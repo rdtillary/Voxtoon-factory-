@@ -1,0 +1,70 @@
+# ============ NEW REEL: copy this folder to reels/<your-reel-name>/ and fill it in ============
+# Folder name = file name of the MP4 (small letters and dashes, e.g. reels/gto-snake-race/).
+# The reel is ONE drone take through the SSB world. Each line below = one sentence of voice-over,
+# and the camera flies to that line's "shot" while it is spoken.
+
+title: My new reel
+voice: Sadaltager        # narrator voice. Others: Puck (loud boy), Achird (calm boy), Charon, Fenrir, Kore...
+tempo: 1.12              # 1.0 = normal speed, 1.12 = a bit faster (Insta pace)
+
+cast:                    # the GD circle (8 chairs, seat 0-7). Only list the ones your story talks about.
+  c7:  { seat: 2, look: loud, bib: 7, voice: Puck }     # looks: calm loud shy a b c d e
+  c12: { seat: 1, look: shy,  bib: 12 }
+  c4:  { seat: 6, look: calm, bib: 4, voice: Achird }
+
+texts:                   # words painted in the world (delete what you don't change)
+  board: ["Galat|tareeka", "Sahi|tareeka"]               # blackboard: line 1 gets a red X, line 2 a green tick. | = new line
+  endTop: COMMENT
+  endWord: PRO
+  endLines: ["PPDT • TAT • WAT", "SRT • AI Interview", "sab ek jagah"]
+  endBottom: link DM mein
+  # stampOut: SCREENED OUT     stampIn: SCREENED IN     screenLabel: PPDT
+  # ticketTo: GHAR   ticketTime: "2:00 PM"   station: SSB JUNCTION   notice1: SCREENING  notice2: DAY 1  notice3: "OIR  ·  PPDT"
+
+cover:                   # the thumbnail (taken from a frame of the reel)
+  top: "SMALL LINE ON TOP"
+  big: "BIG YELLOW|BIG RED"
+  sub: "small pill at the bottom"
+  # frame: 200           # optional: which frame (30 per second)
+
+caption: |
+  Your Instagram caption here 👇
+  #ssb #ssbarena
+
+lines:
+  # say:   the words (Hindi in Devanagari + English words in English, numbers as Hindi words: सात, बारह)
+  # tags:  emotion, 1-word tags only: [ominous] [hushed] [sad] [tense] [cold] [warmly] [softly] [energetic] [excited]
+  # who:   narrator (default) or a cast id like c7 -> that boy's voice + his lips move
+  # shot:  where the camera goes (list several to visit them in one line):
+  #        station_board station_clock station_crowd ticket gate        (railway station, outside)
+  #        oir_desks ppdt_screen gd_wide gd_top assessor blackboard end_screen   (inside the SSB hall)
+  #        face c7   two c7 c12   turn c4  (everyone looks at c4)
+  # mood:  calm sad tense chaos shock hope happy, or "watch c4" (everybody looks at c4)
+  # act:   per person: { c7: shout, c12: scared } -> talk shout scared cry happy nod point stand write,
+  #        or any face: smile beam grin smug think worried nervous sad pained shock angry sideeye unimpressed dazed
+  # stamp: { c7: out, c4: in }   or { ticket: out } (the station ticket gets stamped)
+  # board: 1 or 2 (shows blackboard lines)     timer: start (PPDT screen countdown)
+  # gap:   pause after the line in seconds (default 0.12)
+  - say: "पहली line, hook वाली।"
+    tags: "[ominous] [hushed]"
+    shot: [station_board, station_clock]
+    mood: sad
+  - say: "दूसरी line।"
+    shot: gd_wide
+    mood: chaos
+  - who: c7
+    say: "Sir, मैं सबसे best हूँ!"
+    tags: "[boastful] [yelling]"
+    shot: face c7
+    act: { c7: shout }
+  - say: "तीसरी line, लड़का चार शांत रहता है।"
+    shot: face c4
+    mood: hope
+    stamp: { c4: in }
+  - say: "Board ये देखता है।"
+    shot: blackboard
+    board: 2
+  - say: "Comment करो PRO… मैं link DM में भेज दूँगा।"
+    tags: "[energetic] [friendly]"
+    shot: end_screen
+    mood: happy

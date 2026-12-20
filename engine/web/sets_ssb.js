@@ -1,0 +1,257 @@
+// VOXTOON SSB WORLD (reusable: voxtoon-library/environments/sets_ssb.js). One connected world, ground y = 0, so a drone
+// camera can fly through all of it without a cut:
+//   STATION   x -72..-46 : platform (top y 0), track + blue coaches at x -63.5, canopy, yellow station board, 2:00 clock
+//   WALL/GATE x -42      : compound wall with the "SERVICES SELECTION BOARD" arch over the gate (z 0)
+//   HALL      x -32..0, z -11..11, walls 6.5 m; west wall has a big open window (z -3..3, y 1.4..5.2) to fly through
+//     desks (OIR / PPDT writing) x -28..-19 ; PPDT screen on a stand at x -16 facing -x (picture + 4:00 timer)
+//     GD circle centre GD = [-8, 0] r 2.1 (8 chairs) ; assessor desk at [-8, -5.2] ; blackboard on the north wall (z -10.9)
+//     big LED end screen on the east wall (x -0.15) facing -x
+// world flags read by update(w, f): w.camPos, w.ticket {stamp 0..1}, w.timer seconds, w.stamps [{at:[x,y,z], kind:"out"|"in", k}],
+//   w.board 0..2 (lines shown), w.endk 0..1 (end screen text), w.clock (hour float), w.train (x offset of the coaches)
+export const GD = [-8, 0], GDR = 2.1;
+export const GD_SEATS = Array.from({ length: 8 }, (_, i) => { const a = Math.PI / 2 + (i / 8) * Math.PI * 2; return [GD[0] + Math.cos(a) * GDR, GD[1] + Math.sin(a) * GDR]; });
+export const DESKS = (() => { const o = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) o.push([-27.5 + r * 3.2, -5.4 + c * 3.6]); return o; })();
+export const SCREEN = { x: -16, z: 0, y0: 1.5, w: 4.6, h: 3.2 };
+export const ENDSCR = { x: -0.15, z: 0, y0: 1.15, w: 2.5, h: 4.0 };
+export const ASSESSOR_AT = [-8, -5.6];
+export const BOARD = { x: -8, z: -10.85, y0: 1.0, w: 3.8, h: 3.0 };
+export const TICKET_AT = [-55.85, 1.12, 1.45]; // hero traveller holds it at chest (hero stands at [-56.2, 1.4])
+
+import { TEXTS } from "./plan.js";
+// texts a reel can change (reel.yaml "texts:"); defaults = the PPDT reel
+const TX = { stationHi: "एस.एस.बी. जंक्शन", station: "SSB JUNCTION", gate1: "SERVICES", gate2: "SELECTION BOARD", notice1: "SCREENING", notice2: "DAY 1", notice3: "OIR  ·  PPDT",
+  screenLabel: "PPDT", stampOut: "SCREENED OUT", stampIn: "SCREENED IN", ticketFrom: "SSB", ticketTo: "GHAR", ticketDay: "DAY 1  ·  TIME", ticketTime: "2:00 PM", ticketStamp: "SCREENED OUT",
+  board: ["Sabse zyada|kaun bola", "Group ko saath|kaun laaya"], endTop: "COMMENT", endWord: "PRO", endLines: ["PPDT • TAT • WAT", "SRT • AI Interview", "sab ek jagah"], endBottom: "link DM mein", ...(TEXTS || {}) };
+const fitFont = (g, t, maxW, px, font) => { let s = px; g.font = `900 ${s}px ${font}`; while (s > 30 && g.measureText(t).width > maxW) { s -= 6; g.font = `900 ${s}px ${font}`; } return s; };
+export const buildSets = (H) => {
+  const { THREE, P, scene, world, addW, box, cyl, gbox, MAT, toon, triToon, ctex, T_, signTex, rnd, NOINK, glowMat } = H;
+  const U = {};
+  window.__assets = window.__assets || [];
+  const noInk = (m, parent = scene) => { m.layers.set(NOINK); parent.add(m); return m; };
+  const F = "'Arial Black', 'Avenir Next', Arial, sans-serif", HF = "'Nirmala UI', 'Kohinoor Devanagari', Arial, sans-serif";
+  const canvasPlane = (cw, ch, w, h, x, y, z, ry, tr = false) => {
+    const c = document.createElement("canvas"); c.width = cw; c.height = ch; const tex = ctex(c, false);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: tr, depthWrite: !tr }));
+    m.position.set(x, y, z); m.rotation.y = ry; noInk(m); m.userData = { c, g: c.getContext("2d"), tex, key: null }; return m; };
+  const redraw = (m, key, fn) => { if (m.userData.key === key) return; m.userData.key = key; const { c, g } = m.userData; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); fn(g, c.width, c.height); m.userData.tex.needsUpdate = true; };
+  const tint = (fn, seed, col, sc, gk = 0.5) => triToon(ctex(P.grime(fn(seed, 512, col), seed + 1, gk)), sc);
+  const gm = (hex, k) => (glowMat ? glowMat(hex, k) : new THREE.MeshBasicMaterial({ color: hex }));
+  const dark = toon({ color: 0x2a2a32 }), white = toon({ color: 0xf2f0ea }), steel = toon({ color: 0x8a929c });
+  const wood = tint(P.woodTex, 901, "#8a5a34", 1.3, 0.3), wood2 = tint(P.woodTex, 902, "#5a3a22", 1.2, 0.3);
+  const plaster = tint(P.plasterTex || P.slabTex, 903, "#e6dcc4", 3, 0.35), plasterOut = tint(P.plasterTex || P.slabTex, 904, "#e8c8a0", 3, 0.45);
+  const tileF = tint(P.grimeTileTex || P.slabTex, 905, "#d8d2c4", 2.0, 0.25), concrete = tint(P.slabTex, 906, "#bdb6a8", 2.5, 0.5);
+  const redBrick = tint(P.brickTex, 907, "#a8584a", 1.4, 0.4), olive = toon({ color: 0x5f6b3a });
+
+  // ground: grass campus + asphalt road + gravel by the track
+  { const g = new THREE.PlaneGeometry(900, 900); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, MAT.grass); m.position.y = -0.02; addW(m, false, true); }
+  box(-90, -40, -0.02, 0.005, -60, 60, triToon(T_(P.asphaltTex, 32, 1024, "#6a6458"), 6), false);
+
+  // ================= STATION =================
+  { // platform
+    box(-61, -46, 0, 0.02, -26, 26, concrete, false); box(-61.2, -60.9, -0.6, 0.03, -26, 26, toon({ color: 0xe8d23a }), false); // yellow edge line
+    box(-66, -61, -0.6, -0.55, -60, 60, triToon(T_(P.asphaltTex, 41, 512, "#7a6a5a"), 2), false); // ballast pit
+    box(-66, -61, -0.62, -0.02, -60, 60, toon({ color: 0x6a5e52 }), false);
+    for (const x of [-64.3, -62.7]) { const r = box(x - 0.05, x + 0.05, -0.5, -0.38, -60, 60, steel, false); }
+    for (let z = -58; z < 58; z += 0.9) box(-64.9, -62.1, -0.55, -0.48, z, z + 0.3, wood2, false);
+    // canopy: columns + corrugated roof
+    for (let z = -22; z <= 22; z += 5.5) { cyl(-55, 2.2, z, 0.14, 0.16, 4.4, toon({ color: 0x3a6a8a }), 10); }
+    box(-59.5, -50.5, 4.35, 4.55, -24, 24, MAT.corrugated || dark); box(-59.7, -59.5, 4.0, 4.55, -24, 24, toon({ color: 0xc8402f }));
+    // benches + trunks
+    for (const z of [-15, -9, 9, 15]) { box(-52.6, -51.2, 0.42, 0.48, z - 0.9, z + 0.9, wood); for (const dz of [-0.7, 0.7]) box(-52.4, -51.4, 0, 0.42, z + dz - 0.05, z + dz + 0.05, dark); box(-51.25, -51.15, 0.48, 1.0, z - 0.9, z + 0.9, wood); }
+    // yellow station board (Indian railway style): real 3D sign, steel frame + two pipe posts, painted face in the ink pass
+    { const BX = -50.8, BY = 3.0, BZ = -4.5, BW = 4.2, BH = 1.48;
+      const frameM = toon({ color: 0x1c1d22 }), postM = toon({ color: 0x22242a });
+      box(BX - 0.07, BX + 0.03, BY - BH / 2 - 0.07, BY + BH / 2 + 0.07, BZ - BW / 2 - 0.07, BZ + BW / 2 + 0.07, frameM);
+      for (const z of [BZ - BW / 2 + 0.45, BZ + BW / 2 - 0.45]) { cyl(BX - 0.13, (BY + BH / 2 + 0.05) / 2, z, 0.055, 0.06, BY + BH / 2 + 0.05, postM, 14); cyl(BX - 0.13, BY + BH / 2 + 0.07, z, 0.075, 0.075, 0.04, postM, 14); }
+      const faceC = document.createElement("canvas"); faceC.width = 2048; faceC.height = 722; const fg = faceC.getContext("2d");
+      { const g = fg, w = 2048, h = 722; let sd = 11; const R = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+        const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#f7d23a"); gr.addColorStop(0.55, "#f1c62a"); gr.addColorStop(1, "#dcae22"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+        for (let i = 0; i < 2600; i++) { g.fillStyle = R() < 0.5 ? "rgba(255,240,170,0.10)" : "rgba(120,80,0,0.07)"; g.fillRect(R() * w, R() * h, 2 + R() * 10, 1 + R() * 4); }   // brush/paint texture
+        for (let i = 0; i < 26; i++) { const x = R() * w, y = h * (0.55 + R() * 0.45), l = 30 + R() * 140; const sg = g.createLinearGradient(0, y, 0, y + l); sg.addColorStop(0, "rgba(110,70,20,0.18)"); sg.addColorStop(1, "rgba(110,70,20,0)"); g.fillStyle = sg; g.fillRect(x, y, 3 + R() * 6, l); } // drips of grime
+        const vg = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.62); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(70,45,0,0.22)"); g.fillStyle = vg; g.fillRect(0, 0, w, h);
+        g.strokeStyle = "#141418"; g.lineWidth = 22; g.strokeRect(24, 24, w - 48, h - 48); g.lineWidth = 6; g.strokeRect(54, 54, w - 108, h - 108);
+        for (const [x, y] of [[40, 40], [w - 40, 40], [40, h - 40], [w - 40, h - 40], [w / 2, 40], [w / 2, h - 40]]) { const rg = g.createLinearGradient(x, y + 10, x, y + 70); rg.addColorStop(0, "rgba(140,70,20,0.35)"); rg.addColorStop(1, "rgba(140,70,20,0)"); if (y < h / 2) { g.fillStyle = rg; g.fillRect(x - 4, y + 8, 8, 60); }
+          g.fillStyle = "#3a3a40"; g.beginPath(); g.arc(x, y, 11, 0, 7); g.fill(); g.fillStyle = "rgba(255,255,255,0.45)"; g.beginPath(); g.arc(x - 3, y - 3, 4, 0, 7); g.fill(); }
+        g.textAlign = "center"; g.textBaseline = "middle";
+        const txt = (t, y, font, sp = 0) => { g.font = font; g.fillStyle = "rgba(255,235,150,0.35)"; g.fillText(t, w / 2 + 3, y + 4); g.fillStyle = "#121216"; g.fillText(t, w / 2, y); };
+        txt(TX.stationHi, 210, `900 ${fitFont(g, TX.stationHi, w - 200, 172, HF)}px ${HF}`); txt(TX.station, 440, `900 ${fitFont(g, TX.station, w - 200, 196, F)}px ${F}`);
+        g.fillStyle = "#121216"; g.fillRect(260, 556, w - 520, 5);
+        txt("समुद्र तल से ऊँचाई 503.42 मी.   ·   HEIGHT ABOVE MSL 503.42 M", 618, `800 50px ${F}`);
+        g.globalCompositeOperation = "multiply"; for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(160,130,60,${0.05 + R() * 0.08})`; g.beginPath(); g.arc(R() * w, R() * h, 1 + R() * 3, 0, 7); g.fill(); } g.globalCompositeOperation = "source-over"; }
+      const faceT = ctex(faceC, false); faceT.anisotropy = 8;
+      const fm = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), new THREE.MeshBasicMaterial({ map: faceT })); fm.position.set(BX + 0.035, BY, BZ); fm.rotation.y = Math.PI / 2; addW(fm, false, false); U.stBoard = fm;
+      const bm = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), new THREE.MeshBasicMaterial({ map: faceT })); bm.position.set(BX - 0.075, BY, BZ); bm.rotation.y = -Math.PI / 2; addW(bm, false, false); }
+    // platform clock on the pillar at z -11: bracket, black case, chrome bezel, glass glare. Face is redrawn each second.
+    { const CX = -54.72, CY = 3.1, CZ = -11, CR = 0.62;
+      const caseM = toon({ color: 0x1b1c20 }), chrome = toon({ color: 0xcfd4da });
+      box(-54.86, -54.78, CY - 0.18, CY + 0.18, CZ - 0.09, CZ + 0.09, caseM);                       // bracket into the pillar
+      const cs = cyl(CX, CY, CZ, CR, CR, 0.14, caseM, 48); cs.rotation.z = Math.PI / 2;               // case
+      const bz = new THREE.Mesh(new THREE.TorusGeometry(CR - 0.02, 0.04, 12, 64), chrome); bz.position.set(CX + 0.075, CY, CZ); bz.rotation.y = Math.PI / 2; addW(bz);
+      const c = document.createElement("canvas"); c.width = c.height = 1024; const tex = ctex(c, false); tex.anisotropy = 8;
+      const fm = new THREE.Mesh(new THREE.CircleGeometry(CR - 0.05, 64), new THREE.MeshBasicMaterial({ map: tex })); fm.position.set(CX + 0.072, CY, CZ); fm.rotation.y = Math.PI / 2; addW(fm, false, false);
+      fm.userData = { c, g: c.getContext("2d"), tex, key: null }; U.clock = fm; }
+    // the train (blue Indian coaches) - U.train moves with w.train
+    U.train = new THREE.Group(); const blue = toon({ color: 0x2f5a9a }), cream = toon({ color: 0xe8e0c8 }), roofM = toon({ color: 0x8a8e96 }), winD = gm(0x9fc3df, 1.0);
+    for (let i = 0; i < 6; i++) { const z0 = -70 + i * 23.5; gbox(U.train, -65.0, -62.0, 0.35, 3.55, z0, z0 + 22.5, blue); gbox(U.train, -65.02, -61.98, 1.9, 2.3, z0 + 0.2, z0 + 22.3, cream);
+      const rf = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 22.4, 16, 1, false, 0, Math.PI), roofM); rf.rotation.set(Math.PI / 2, 0, -Math.PI / 2); rf.rotation.order = "ZXY"; rf.position.set(-63.5, 3.5, z0 + 11.25); rf.scale.set(1, 1, 0.28); U.train.add(rf);
+      for (let k = 0; k < 9; k++) { const wn = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.8), winD); wn.position.set(-61.97, 2.65, z0 + 1.6 + k * 2.3); wn.rotation.y = Math.PI / 2; U.train.add(wn); }
+      const dr = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 2.2), toon({ color: 0x23324a })); dr.position.set(-61.96, 1.5, z0 + 0.8); dr.rotation.y = Math.PI / 2; U.train.add(dr); }
+    U.train.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; world.push(o); } }); scene.add(U.train);
+    // poles + wires
+    for (let z = -50; z <= 50; z += 20) { cyl(-66.5, 3.3, z, 0.1, 0.12, 6.6, steel, 8); box(-66.5, -62.5, 6.2, 6.3, z - 0.05, z + 0.05, steel); }
+  }
+  // road / trees between station and SSB
+  const tree = (x, z, s = 1) => { cyl(x, 1.1 * s, z, 0.14 * s, 0.2 * s, 2.2 * s, MAT.trunk, 8); const c = new THREE.Mesh(new THREE.IcosahedronGeometry(1.4 * s, 1), toon({ color: [0x4f8a3a, 0x5f9a42, 0x3f7a34][Math.floor(rnd() * 3)] })); c.position.set(x, 2.9 * s, z); addW(c); };
+  for (let z = -40; z <= 40; z += 7) { const zz = z + (rnd() - 0.5) * 2, ss = 0.9 + rnd() * 0.4; if (Math.abs(zz) > 12) tree(-45, zz, ss); { const z2 = z + 3 + (rnd() - 0.5) * 2, s2 = 0.9 + rnd() * 0.5; if (Math.abs(z2) > 4.5) tree(-37, z2, s2); } }
+
+  // ================= COMPOUND WALL + GATE =================
+  { box(-42.3, -41.7, 0, 2.6, -45, -3.2, redBrick); box(-42.3, -41.7, 0, 2.6, 3.2, 45, redBrick); box(-42.4, -41.6, 2.6, 2.75, -45, 45, white);
+    for (const z of [-3.0, 3.0]) box(-42.6, -41.4, 0, 6.9, z - 0.4, z + 0.4, white);
+    box(-42.5, -41.5, 4.9, 6.7, -2.6, 2.6, olive);
+    U.gateSign = canvasPlane(1600, 600, 4.8, 1.8, -42.55, 5.8, 0, -Math.PI / 2);
+    redraw(U.gateSign, "g", (g, w, h) => { g.fillStyle = "#4f5a2c"; g.fillRect(0, 0, w, h); g.strokeStyle = "#e8c45a"; g.lineWidth = 12; g.strokeRect(12, 12, w - 24, h - 24); g.fillStyle = "#fff4d0"; g.textAlign = "center"; g.textBaseline = "middle"; fitFont(g, TX.gate1, w - 80, 190, F); g.fillText(TX.gate1, w / 2, 200); fitFont(g, TX.gate2, w - 80, 150, F); g.fillText(TX.gate2, w / 2, 430); g.font = `700 60px ${F}`; });
+    U.gateSign2 = canvasPlane(1600, 600, 4.8, 1.8, -41.45, 5.8, 0, Math.PI / 2); U.gateSign2.material.map = U.gateSign.material.map;
+    // iron gate leaves (open)
+    for (const s of [-1, 1]) for (let i = 0; i < 9; i++) box(-42.0 + s * 0 + i * 0.22 * 0, -41.95, 0.1, 2.2, s * 3.1 - s * i * 0.02, s * 3.1 - s * i * 0.02 + 0.04, dark);
+    // drive to the hall
+    box(-41.7, -32, -0.01, 0.012, -2.5, 2.5, triToon(T_(P.asphaltTex, 33, 512, "#55524c"), 4), false);
+    for (const z of [-2.7, 2.7]) for (let x = -41; x < -33; x += 1.2) { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 1), toon({ color: 0xf0f0ea })); s.position.set(x, 0.15, z); s.scale.y = 0.5; addW(s); }
+    // flag pole
+    cyl(-36, 4, 7, 0.06, 0.08, 8, white, 8); U.flag = canvasPlane(300, 200, 1.5, 1.0, -36, 7.4, 7.8, -Math.PI / 2 + 0.3);
+    redraw(U.flag, "f", (g, w, h) => { g.fillStyle = "#ff9933"; g.fillRect(0, 0, w, h / 3); g.fillStyle = "#ffffff"; g.fillRect(0, h / 3, w, h / 3); g.fillStyle = "#138808"; g.fillRect(0, (2 * h) / 3, w, h / 3); g.strokeStyle = "#000080"; g.lineWidth = 4; g.beginPath(); g.arc(w / 2, h / 2, h / 7, 0, Math.PI * 2); g.stroke(); });
+  }
+
+  // ================= THE HALL =================
+  { const X0 = -32, X1 = 0, Z0 = -11, Z1 = 11, HH = 6.5;
+    box(X0, X1, -0.02, 0.012, Z0, Z1, tileF, false);
+    box(X0 - 0.3, X1 + 0.3, HH, HH + 0.3, Z0 - 0.3, Z1 + 0.3, concrete); box(X0 - 0.4, X1 + 0.4, HH + 0.3, HH + 0.9, Z0 - 0.4, Z0 - 0.1, plasterOut); box(X0 - 0.4, X1 + 0.4, HH + 0.3, HH + 0.9, Z1 + 0.1, Z1 + 0.4, plasterOut);
+    // west wall with the open fly-through window
+    box(X0 - 0.3, X0, 0, HH, Z0, -3, plasterOut); box(X0 - 0.3, X0, 0, HH, 3, Z1, plasterOut); box(X0 - 0.3, X0, 0, 1.4, -3, 3, plasterOut); box(X0 - 0.3, X0, 5.2, HH, -3, 3, plasterOut);
+    box(X0 - 0.45, X0 + 0.1, 1.3, 1.45, -3.2, 3.2, white); // sill
+    // other walls (inside plaster, outside warm plaster), windows with glow
+    box(X0, X1, 0, HH, Z0 - 0.3, Z0, plaster); box(X0, X1, 0, HH, Z1, Z1 + 0.3, plaster); box(X1, X1 + 0.3, 0, HH, Z0, Z1, plaster);
+    box(X0, X1, 0, 1.1, Z0, Z0 + 0.05, wood2); box(X0, X1, 0, 1.1, Z1 - 0.05, Z1, wood2); // wainscot
+    for (let x = -29; x < -1; x += 5) { const wn = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.4), gm(0xcfe6ff, 1.25)); wn.position.set(x, 3.6, Z1 - 0.02); wn.rotation.y = Math.PI; noInk(wn); box(x - 1.2, x + 1.2, 2.3, 2.4, Z1 - 0.15, Z1, white); }
+    for (let x = -29; x < -14; x += 5) { const wn = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.4), gm(0xcfe6ff, 1.25)); wn.position.set(x, 3.6, Z0 + 0.02); noInk(wn); }
+    // tube lights + ceiling fans
+    U.fans = [];
+    for (let x = -28; x < -1; x += 6) for (const z of [-5, 5]) { const t = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.06, 0.08), gm(0xfff8e8, 1.6)); t.position.set(x, HH - 0.25, z); noInk(t);
+      const fan = new THREE.Group(); for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.02, 0.14), toon({ color: 0xe8e4da })); b.position.x = 0.4; const p = new THREE.Group(); p.add(b); p.rotation.y = (k * Math.PI * 2) / 3; fan.add(p); }
+      fan.position.set(x + 3, HH - 0.6, z); fan.add(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.12, 10), toon({ color: 0x6a6a72 }))); scene.add(fan); U.fans.push(fan); cyl(x + 3, HH - 0.3, z, 0.015, 0.015, 0.6, dark, 4); }
+    // portraits / notice board on the south wall
+    U.notice = canvasPlane(1024, 600, 3.0, 1.75, -22, 3.0, Z1 - 0.06, Math.PI);
+    redraw(U.notice, "n", (g, w, h) => { g.fillStyle = "#7a5a3a"; g.fillRect(0, 0, w, h); g.fillStyle = "#e8dcc0"; g.fillRect(24, 24, w - 48, h - 48); g.fillStyle = "#1f3f72"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `900 92px ${F}`; g.fillText(TX.notice1, w / 2, 150); g.font = `800 70px ${F}`; g.fillStyle = "#2a2730"; g.fillText(TX.notice2, w / 2, 280); g.fillStyle = "#b5202f"; g.font = `900 64px ${F}`; g.fillText(TX.notice3, w / 2, 420); });
+    // desks + chairs + OIR sheets
+    U.sheets = [];
+    for (const [x, z] of DESKS) { box(x - 0.55, x + 0.55, 0.72, 0.77, z - 0.75, z + 0.75, wood); for (const [dx, dz] of [[-0.5, -0.7], [0.5, -0.7], [-0.5, 0.7], [0.5, 0.7]]) box(x + dx - 0.03, x + dx + 0.03, 0, 0.72, z + dz - 0.03, z + dz + 0.03, dark);
+      const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.3), new THREE.MeshBasicMaterial({ map: signTex((g, w, h) => { g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, w, h); g.fillStyle = "#2a2730"; g.font = "900 64px Arial"; g.fillText("OIR", 20, 70); for (let i = 0; i < 6; i++) g.fillRect(20, 100 + i * 24, 160 + ((i * 47) % 70), 8); }, 256, 256) }));
+      sh.rotation.set(-Math.PI / 2, 0, Math.PI / 2); sh.position.set(x + 0.1, 0.775, z); noInk(sh); U.sheets.push(sh); }
+    // PPDT screen on a stand (faces -x) + 4:00 timer panel
+    const S = SCREEN;
+    box(S.x + 0.02, S.x + 0.2, S.y0 - 0.15, S.y0 + S.h + 0.15, S.z - S.w / 2 - 0.15, S.z + S.w / 2 + 0.15, dark);
+    for (const s of [-1, 1]) { box(S.x + 0.05, S.x + 0.15, 0, S.y0, S.z + s * (S.w / 2 - 0.2) - 0.05, S.z + s * (S.w / 2 - 0.2) + 0.05, steel); box(S.x - 0.4, S.x + 0.5, 0, 0.06, S.z + s * (S.w / 2 - 0.2) - 0.08, S.z + s * (S.w / 2 - 0.2) + 0.08, steel); }
+    U.ppdtMat = new THREE.MeshBasicMaterial({ color: 0xffffff }); U.ppdtMat.color.setScalar(1.05);
+    const loader = new THREE.TextureLoader();
+    window.__assets.push(new Promise((res) => loader.load("ppdt.jpg", (t) => { t.colorSpace = THREE.SRGBColorSpace; U.ppdtMat.map = t; U.ppdtMat.needsUpdate = true; res(); }, undefined, () => res())));
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(S.w, S.h), U.ppdtMat); scr.position.set(S.x, S.y0 + S.h / 2, S.z); scr.rotation.y = -Math.PI / 2; noInk(scr); U.screen = scr;
+    // back of the screen (seen from the GD side)
+    U.timer = canvasPlane(512, 220, 1.5, 0.64, S.x - 0.03, S.y0 + S.h - 0.42, S.z, -Math.PI / 2, true);
+    U.ppdtLabel = canvasPlane(700, 150, 1.6, 0.34, S.x - 0.03, S.y0 + 0.3, S.z - S.w / 2 + 0.95, -Math.PI / 2, true);
+    redraw(U.ppdtLabel, "l", (g, w, h) => { g.fillStyle = "rgba(20,20,28,0.78)"; g.beginPath(); g.roundRect(0, 0, w, h, 30); g.fill(); g.fillStyle = "#ffd23a"; g.font = `900 92px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(TX.screenLabel, w / 2, h / 2 + 4); });
+    // projector on a trolley
+    box(-24.5, -23.9, 0, 0.9, -0.3, 0.3, dark); box(-24.6, -23.8, 0.9, 1.15, -0.35, 0.35, toon({ color: 0xd8d8dc })); U.lens = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), gm(0xfff6d0, 2.0)); U.lens.position.set(-23.76, 1.02, 0); noInk(U.lens);
+    // GD circle: rug + chairs come from world.seats in the story; assessor desk + chair
+    { const rug = new THREE.Mesh(new THREE.CircleGeometry(3.3, 48), tint(P.flatTex, 910, "#8a3a3a", 1.2, 0.25)); rug.rotation.x = -Math.PI / 2; rug.position.set(GD[0], 0.015, GD[1]); addW(rug, false, true);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(3.05, 3.2, 48), toon({ color: 0xe8c45a })); ring.rotation.x = -Math.PI / 2; ring.position.set(GD[0], 0.02, GD[1]); addW(ring, false, true); }
+    { const [ax, az] = ASSESSOR_AT; box(ax - 1.1, ax + 1.1, 0.74, 0.8, az + 0.35, az + 1.05, wood); box(ax - 1.1, ax + 1.1, 0, 0.74, az + 0.95, az + 1.05, wood2);
+      const nm = canvasPlane(512, 128, 0.9, 0.22, ax, 0.55, az + 1.07, 0); redraw(nm, "a", (g, w, h) => { g.fillStyle = "#f4efe2"; g.fillRect(0, 0, w, h); g.fillStyle = "#1f3f72"; g.font = `900 70px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("ASSESSOR", w / 2, h / 2 + 4); });
+      const lamp = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.18, 14, 1, true), toon({ color: 0x2f6a3a, side: THREE.DoubleSide })); lamp.position.set(ax + 0.7, 1.22, az + 0.6); addW(lamp); cyl(ax + 0.7, 1.0, az + 0.6, 0.012, 0.012, 0.45, dark, 4);
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), gm(0xfff0c8, 1.9)); bulb.position.set(ax + 0.7, 1.15, az + 0.6); noInk(bulb);
+      const file = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.03, 0.3), toon({ color: 0xc8a24a })); file.position.set(ax - 0.3, 0.82, az + 0.7); addW(file); }
+    // blackboard (north wall) - comparison lines
+    const B = BOARD; box(B.x - B.w / 2 - 0.12, B.x + B.w / 2 + 0.12, B.y0 - 0.12, B.y0 + B.h + 0.12, B.z - 0.05, B.z + 0.02, wood2);
+    U.board = canvasPlane(1216, 960, B.w, B.h, B.x, B.y0 + B.h / 2, B.z + 0.04, 0);
+    // big LED end screen (east wall)
+    const E = ENDSCR; box(E.x - 0.12, E.x, E.y0 - 0.12, E.y0 + E.h + 0.12, E.z - E.w / 2 - 0.12, E.z + E.w / 2 + 0.12, dark);
+    U.endS = canvasPlane(1000, 1600, E.w, E.h, E.x - 0.3, E.y0 + E.h / 2, E.z, -Math.PI / 2); U.endS.material.color.setScalar(1.12);
+    // flags / crest on the east wall above the screen
+    U.crest = canvasPlane(1024, 200, 3.4, 0.66, E.x - 0.03, E.y0 + E.h + 0.55, E.z, -Math.PI / 2, true);
+    redraw(U.crest, "c", (g, w, h) => { g.fillStyle = "#e8c45a"; g.font = `900 104px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("SSB ARENA", w / 2, h / 2 + 4); });
+  }
+
+  // ================= stamps (billboards that face the camera) =================
+  const mkStamp = (txt, col) => { const m = canvasPlane(1024, 300, 1.9, 0.56, 0, -50, 0, 0, true); redraw(m, txt, (g, w, h) => {
+      g.translate(w / 2, h / 2); g.rotate(-0.12); g.fillStyle = "rgba(255,252,240,0.82)"; g.beginPath(); g.roundRect(-w / 2 + 30, -h / 2 + 40, w - 60, h - 80, 26); g.fill(); g.strokeStyle = col; g.lineWidth = 22; g.beginPath(); g.roundRect(-w / 2 + 30, -h / 2 + 40, w - 60, h - 80, 26); g.stroke();
+      g.lineWidth = 6; g.beginPath(); g.roundRect(-w / 2 + 52, -h / 2 + 62, w - 104, h - 124, 16); g.stroke();
+      g.fillStyle = col; g.font = `900 ${txt.length > 12 ? 118 : 128}px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 0, 8);
+      g.globalCompositeOperation = "destination-out"; for (let i = 0; i < 260; i++) { g.globalAlpha = 0.25 + Math.random() * 0.5; g.fillRect((Math.random() - 0.5) * w, (Math.random() - 0.5) * h, 3 + Math.random() * 8, 2 + Math.random() * 5); } });
+    m.renderOrder = 5; m.material.depthTest = false; return m; };
+  U.stampPool = { out: [0, 1, 2, 3].map(() => mkStamp(TX.stampOut, "#d8202a")), in: [0, 1, 2].map(() => mkStamp(TX.stampIn, "#1f9a3f")) };
+
+  // ================= per-frame =================
+  const drawTicket = (g, w, h, k) => {
+    g.fillStyle = "#f6edd6"; g.fillRect(0, 0, w, h); g.fillStyle = "#e8d8b2"; for (let i = 0; i < 30; i++) g.fillRect(0, i * (h / 30), w, 1);
+    g.fillStyle = "#c8402f"; g.fillRect(0, 0, w, 120); g.fillStyle = "#fff4dc"; g.font = `900 64px ${F}`; g.textAlign = "left"; g.textBaseline = "middle"; g.fillText("INDIAN RAILWAYS  ·  GENERAL", 40, 62);
+    g.fillStyle = "#1c1c22"; g.font = `900 150px ${F}`; g.fillText(TX.ticketFrom, 50, 255); const tw = g.measureText(TX.ticketFrom).width; g.font = `900 120px ${F}`; g.fillText("➜", 80 + tw, 250); fitFont(g, TX.ticketTo, w - 400 - tw, 150, F); g.fillText(TX.ticketTo, 235 + tw, 255);
+    g.font = `800 62px ${F}`; g.fillStyle = "#3a3a44"; g.fillText(TX.ticketDay, 50, 395); g.fillStyle = "#c8402f"; g.font = `900 104px ${F}`; g.fillText(TX.ticketTime, 600, 395);
+    g.setLineDash([16, 12]); g.strokeStyle = "#8a7a5a"; g.lineWidth = 5; g.beginPath(); g.moveTo(w - 150, 130); g.lineTo(w - 150, h - 10); g.stroke(); g.setLineDash([]);
+    if (k > 0) { g.save(); g.translate(w / 2 - 40, h - 105); const s = 0.74 * (1 + 1.6 * Math.pow(1 - Math.min(1, k), 3)); g.scale(s, s); g.rotate(-0.16); g.globalAlpha = Math.min(1, k * 2.5);
+      g.strokeStyle = "#d8202a"; g.lineWidth = 18; g.beginPath(); g.roundRect(-400, -95, 800, 190, 24); g.stroke(); g.fillStyle = "#d8202a"; g.font = `900 122px ${F}`; g.textAlign = "center"; fitFont(g, TX.ticketStamp, 740, 122, F); g.fillText(TX.ticketStamp, 0, 10);
+      g.globalCompositeOperation = "destination-out"; let sd = 7; const R = () => ((sd = (sd * 16807) % 2147483647) / 2147483647); for (let i = 0; i < 300; i++) { g.globalAlpha = 0.3 + R() * 0.5; g.fillRect(-420 + R() * 840, -110 + R() * 220, 3 + R() * 9, 2 + R() * 6); } g.restore(); }
+  };
+  U.ticket = canvasPlane(1100, 680, 0.62, 0.383, TICKET_AT[0], TICKET_AT[1], TICKET_AT[2], Math.PI / 2 - 0.2);
+  U.ticket.renderOrder = 4;
+  // small tickets for the other travellers (static)
+  const fmt = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.floor(Math.max(0, s) % 60)).padStart(2, "0")}`;
+  return {
+    U,
+    update(w, f) {
+      const cam = w.camPos || [0, 5, 0];
+      U.train.position.z = w.train ?? 0;
+      for (const fan of U.fans) fan.rotation.y = f * 0.35;
+      // clock (2:00 PM, second hand ticks)
+      const hr = w.clock ?? 2, sec = Math.floor(f / 30) % 60;
+      redraw(U.clock, `${hr}:${sec}`, (g, W, Hh) => { const r = W / 2; g.translate(r, r);
+        const fg = g.createRadialGradient(-r * 0.2, -r * 0.25, r * 0.1, 0, 0, r); fg.addColorStop(0, "#fffef8"); fg.addColorStop(0.75, "#f4efe0"); fg.addColorStop(1, "#d9d1bb"); g.fillStyle = fg; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+        g.strokeStyle = "#1a1b20"; g.lineWidth = 6; g.beginPath(); g.arc(0, 0, r * 0.9, 0, 7); g.stroke();
+        for (let i = 0; i < 60; i++) { g.save(); g.rotate((i / 60) * Math.PI * 2); g.fillStyle = "#1a1b20"; if (i % 5) g.fillRect(-3, -r * 0.89, 6, r * 0.05); else g.fillRect(-9, -r * 0.89, 18, r * 0.11); g.restore(); }
+        g.fillStyle = "#1a1b20"; g.font = `700 ${Math.round(r * 0.17)}px Georgia, 'Times New Roman', serif`; g.textAlign = "center"; g.textBaseline = "middle";
+        for (let i = 1; i <= 12; i++) { const a = (i / 12) * Math.PI * 2; g.fillText(String(i), Math.sin(a) * r * 0.64, -Math.cos(a) * r * 0.64 + 4); }
+        g.font = `700 ${Math.round(r * 0.06)}px ${F}`; g.fillStyle = "#6a6458"; g.fillText("SSB JN.", 0, r * 0.22); g.font = `600 ${Math.round(r * 0.045)}px ${F}`; g.fillText("QUARTZ", 0, r * 0.31);
+        const hand = (a, l, tail, wd, c, sh = true) => { g.save(); g.rotate(a); if (sh) { g.save(); g.translate(6, 8); g.fillStyle = "rgba(0,0,0,0.22)"; g.beginPath(); g.moveTo(-wd / 2, tail); g.lineTo(-wd * 0.18, -l); g.lineTo(wd * 0.18, -l); g.lineTo(wd / 2, tail); g.fill(); g.restore(); }
+          g.fillStyle = c; g.beginPath(); g.moveTo(-wd / 2, tail); g.lineTo(-wd * 0.18, -l); g.lineTo(wd * 0.18, -l); g.lineTo(wd / 2, tail); g.fill(); g.restore(); };
+        hand(((hr % 12) / 12) * Math.PI * 2, r * 0.5, r * 0.1, 30, "#15161a"); hand(0, r * 0.78, r * 0.12, 22, "#15161a");
+        g.save(); g.rotate((sec / 60) * Math.PI * 2); g.fillStyle = "#c81e28"; g.fillRect(-3, -r * 0.82, 6, r * 1.0); g.beginPath(); g.arc(0, r * 0.14, 16, 0, 7); g.fill(); g.restore();
+        g.fillStyle = "#15161a"; g.beginPath(); g.arc(0, 0, 22, 0, 7); g.fill(); g.fillStyle = "#c81e28"; g.beginPath(); g.arc(0, 0, 10, 0, 7); g.fill();
+        g.save(); g.beginPath(); g.arc(0, 0, r, 0, 7); g.clip(); g.rotate(-0.6); const gl = g.createLinearGradient(-r, 0, r, 0); gl.addColorStop(0.18, "rgba(255,255,255,0)"); gl.addColorStop(0.3, "rgba(255,255,255,0.32)"); gl.addColorStop(0.42, "rgba(255,255,255,0)"); gl.addColorStop(0.55, "rgba(255,255,255,0.12)"); gl.addColorStop(0.6, "rgba(255,255,255,0)"); g.fillStyle = gl; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore();
+        const ig = g.createRadialGradient(0, 0, r * 0.82, 0, 0, r); ig.addColorStop(0, "rgba(0,0,0,0)"); ig.addColorStop(1, "rgba(0,0,0,0.28)"); g.fillStyle = ig; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); });
+      // ticket + stamp
+      const tk = w.ticket ? Math.round((w.ticket.stamp ?? 0) * 20) / 20 : 0;
+      redraw(U.ticket, "t" + tk, (g, W, Hh) => drawTicket(g, W, Hh, tk));
+      // PPDT timer
+      const ts = w.timer ?? 240; redraw(U.timer, "tm" + Math.floor(ts), (g, W, Hh) => { g.fillStyle = "rgba(16,16,22,0.86)"; g.beginPath(); g.roundRect(0, 0, W, Hh, 36); g.fill(); g.strokeStyle = ts < 30 ? "#ff4a3a" : "#ffd23a"; g.lineWidth = 10; g.stroke();
+        g.fillStyle = ts < 30 ? "#ff5a4a" : "#ffffff"; g.font = `900 150px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(fmt(ts), W / 2, Hh / 2 + 8); });
+      // blackboard
+      const bd = w.board ?? 0; redraw(U.board, "b" + bd, (g, W, Hh) => { g.fillStyle = "#24402e"; g.fillRect(0, 0, W, Hh); g.fillStyle = "rgba(255,255,255,0.05)"; let sd = 3; const R = () => ((sd = (sd * 16807) % 2147483647) / 2147483647); for (let i = 0; i < 40; i++) g.fillRect(R() * W, R() * Hh, 200, 30);
+        g.textAlign = "left"; g.textBaseline = "middle"; g.font = `900 118px ${F}`;
+        const cross = (x, y) => { g.strokeStyle = "#ff4a3a"; g.lineWidth = 30; g.lineCap = "round"; g.beginPath(); g.moveTo(x - 55, y - 55); g.lineTo(x + 55, y + 55); g.moveTo(x + 55, y - 55); g.lineTo(x - 55, y + 55); g.stroke(); };
+        const tick = (x, y) => { g.strokeStyle = "#5aff7a"; g.lineWidth = 32; g.lineCap = "round"; g.beginPath(); g.moveTo(x - 60, y); g.lineTo(x - 14, y + 50); g.lineTo(x + 66, y - 60); g.stroke(); };
+        const BL = (TX.board || []).map((t) => String(t).split("|")), bfit = (t) => fitFont(g, t, W - 330, 118, F);
+        if (bd >= 1 && BL[0]) { g.fillStyle = "#f4f2ea"; bfit(BL[0][0]); g.fillText(BL[0][0], 60, 130); if (BL[0][1]) { bfit(BL[0][1]); g.fillText(BL[0][1], 60, 270); } cross(W - 150, 200); }
+        if (bd >= 2 && BL[1]) { g.fillStyle = "#fff6b0"; bfit(BL[1][0]); g.fillText(BL[1][0], 60, 600); if (BL[1][1]) { bfit(BL[1][1]); g.fillText(BL[1][1], 60, 740); } tick(W - 150, 680); g.strokeStyle = "rgba(255,240,150,0.9)"; g.lineWidth = 10; g.beginPath(); g.moveTo(60, 820); g.lineTo(780, 815); g.stroke(); } });
+      // end screen (portrait LED)
+      const ek = Math.round((w.endk ?? 0) * 10) / 10; redraw(U.endS, "e" + ek, (g, W, Hh) => { const gr = g.createLinearGradient(0, 0, 0, Hh); gr.addColorStop(0, "#14203a"); gr.addColorStop(1, "#0a1020"); g.fillStyle = gr; g.fillRect(0, 0, W, Hh);
+        g.textAlign = "center"; g.textBaseline = "middle"; g.globalAlpha = Math.min(1, ek * 2);
+        g.fillStyle = "#ffffff"; g.font = `900 150px ${F}`; fitFont(g, TX.endTop, W - 120, 150, F); g.fillText(TX.endTop, W / 2, 230);
+        g.save(); g.translate(W / 2, 520); const sc = 1 + 0.05 * Math.sin(ek * 12); g.scale(sc, sc); g.fillStyle = "#ffd23a"; g.beginPath(); g.roundRect(-430, -170, 860, 340, 60); g.fill(); g.fillStyle = "#14203a"; fitFont(g, TX.endWord, 780, 240, F); g.fillText(TX.endWord, 0, 16); g.restore();
+        g.globalAlpha = Math.max(0, Math.min(1, ek * 2 - 0.6)); g.fillStyle = "#cfe0ff"; (TX.endLines || []).slice(0, 3).forEach((t, i) => { fitFont(g, t, W - 120, 92, F); g.fillText(t, W / 2, 860 + i * 130); });
+        fitFont(g, TX.endBottom, W - 120, 100, F); g.fillStyle = "#7affa0"; g.fillText(TX.endBottom, W / 2, 1340); g.globalAlpha = 1; });
+      // stamps facing the camera
+      const pools = { out: [...U.stampPool.out], in: [...U.stampPool.in] };
+      for (const arr of Object.values(U.stampPool)) for (const m of arr) m.visible = false;
+      for (const s of w.stamps || []) { const m = pools[s.kind].shift(); if (!m) continue; const k = Math.max(0, Math.min(1, s.k)); if (k <= 0) continue;
+        m.visible = true; m.position.set(...s.at); m.lookAt(cam[0], cam[1], cam[2]); const sc = (s.size || 1) * (1 + 1.4 * Math.pow(1 - k, 3)); m.scale.setScalar(sc); m.material.opacity = Math.min(1, k * 2.2); }
+    },
+  };
+};
+

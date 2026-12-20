@@ -1,0 +1,202 @@
+// "Eleven" staging, house style 9:16 1440x2560, 30 fps, 2676 frames. Cast: castbible.js. Beat sheet with GAG devices: work/beats.tsv.
+// Grammars: DEAD CUTS on the words (bottle cutaway, calendars, photo) · WHIP: Jen -> Tommy · THE WATCHER: month 18 · ONE TAKE: the aisle
+// THROUGH THE OBJECT: into the glass at the end · #7 light: neon, glowing bottles, the real bottle, stained glass · #9 gags on every line
+import { clamp, lin, smooth, smoother, back, lerp, add3, camKeys, kick, blinkAt, idle, q, catmull } from "./motion.js";
+import { LIPS } from "./lips.js";
+import { MIKE, MIKE_WED, MIKE_PAST, JEN, JEN_OUT, TOMMY, KATIE, KATIE_BRIDE, DOUG, SUE, PADDY } from "./castbible.js";
+import { STOOLX } from "./sets24.js";
+import { EXTRAS } from "./cast9.js";
+
+export const FPS = 30, TOTAL = 2676;
+
+// ---------------- light presets ----------------
+const base = { fog: [160, 1500], lift: [0.02, 0.025, 0.05], gain: [1, 1, 1], cloud: [1, 1, 1], disc: 0, expo: 1, stars: 0 };
+const LP = {
+  hot: { ...base, az: 70, el: 62, sun: [1.36, 1.22, 0.98], amb: [0.5, 0.48, 0.54], gnd: [0.36, 0.32, 0.26], top: "#2f86e4", mid: "#8fc4f2", hor: "#f4ead0", sat: 1.12, gain: [1.04, 1.0, 0.95], card: [1.04, 1, 0.95], disc: 0.003 },
+  haze: { ...base, fog: [90, 900], az: 80, el: 50, sun: [1.2, 1.02, 0.8], amb: [0.5, 0.44, 0.44], gnd: [0.36, 0.3, 0.24], top: "#6a9ad8", mid: "#c8cfd8", hor: "#f6dcb4", sat: 0.86, gain: [1.03, 0.99, 0.93], lift: [0.035, 0.03, 0.04], card: [1.0, 0.95, 0.9], cloud: [1, 0.94, 0.86] },
+  golden: { ...base, az: 150, el: 14, sun: [1.6, 1.04, 0.58], amb: [0.38, 0.34, 0.5], gnd: [0.27, 0.22, 0.19], top: "#5a80d0", mid: "#f2c8a8", hor: "#ffe2b0", sat: 1.08, lift: [0.03, 0.02, 0.05], gain: [1.04, 0.99, 0.94], card: [1.07, 0.97, 0.88], cloud: [1, 0.84, 0.72], disc: 0.004 },
+  dawn: { ...base, fog: [120, 1100], az: 20, el: 16, sun: [1.4, 1.0, 0.76], amb: [0.42, 0.4, 0.56], gnd: [0.28, 0.24, 0.24], top: "#5a86d4", mid: "#f0b8b0", hor: "#ffe0a8", sat: 1.1, gain: [1.03, 1, 0.97], card: [1.05, 0.98, 0.93], cloud: [1, 0.86, 0.84], disc: 0.004 },
+  autumn: { ...base, az: 70, el: 34, sun: [1.25, 1.02, 0.78], amb: [0.42, 0.4, 0.52], gnd: [0.32, 0.25, 0.2], top: "#4a86d4", mid: "#a8c8ea", hor: "#f2dcc0", sat: 1.1, gain: [1.02, 1, 0.97], card: [1.03, 0.99, 0.94], cloud: [1, 0.95, 0.9] },
+  winter: { ...base, fog: [80, 700], az: 70, el: 28, sun: [0.86, 0.88, 0.98], amb: [0.5, 0.54, 0.66], gnd: [0.4, 0.42, 0.5], top: "#8a9ab8", mid: "#b8c4d6", hor: "#dfe6ee", sat: 0.84, gain: [0.98, 1, 1.04], card: [0.94, 0.96, 1.02], cloud: [0.88, 0.9, 0.96] },
+  room: { ...base, az: 70, el: 50, sun: [0.7, 0.68, 0.64], amb: [0.44, 0.44, 0.5], gnd: [0.3, 0.28, 0.28], top: "#5a8ad8", mid: "#a8c8ea", hor: "#e8eef4", sat: 0.94, card: [1.0, 0.98, 0.95] },
+  office: { ...base, az: 90, el: 70, sun: [1.0, 1.0, 1.02], amb: [0.52, 0.54, 0.6], gnd: [0.3, 0.3, 0.34], top: "#4a8ad8", mid: "#9ac0ea", hor: "#dfeaf4", sat: 1.0, card: [1, 1, 1.02] },
+  sunny: { ...base, az: 75, el: 48, sun: [1.24, 1.14, 0.96], amb: [0.46, 0.45, 0.54], gnd: [0.32, 0.3, 0.24], top: "#3f86dc", mid: "#8fbcec", hor: "#e6e2d4", sat: 1.1, card: [1.02, 1, 0.97] },
+};
+const hexMix = (a, b, t) => { const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16); const ch = (s) => Math.round(((A >> s) & 255) * (1 - t) + ((B >> s) & 255) * t).toString(16).padStart(2, "0"); return `#${ch(16)}${ch(8)}${ch(0)}`; };
+const blendL = (a, b, t) => { const o = {}; for (const k of Object.keys(a)) { const x = a[k], y = b[k]; o[k] = typeof x === "string" ? hexMix(x, y, t) : Array.isArray(x) ? x.map((v, i) => lerp(v, y[i], t)) : typeof x === "number" ? lerp(x, y, t) : x; } return o; };
+
+// ---------------- helpers ----------------
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const norm = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dist = (a, b) => Math.hypot(...sub(a, b));
+const camRight = (c) => norm(cross(sub(c.look, c.pos), [0, 1, 0]));
+const camUp = (c) => norm(cross(camRight(c), sub(c.look, c.pos)));
+const lightAng = (c, L) => {
+  const d = [Math.cos(L.el * Math.PI / 180) * Math.cos(L.az * Math.PI / 180), Math.sin(L.el * Math.PI / 180), Math.cos(L.el * Math.PI / 180) * Math.sin(L.az * Math.PI / 180)];
+  const r = camRight(c), u = camUp(c), sx = d[0] * r[0] + d[1] * r[1] + d[2] * r[2], sy = d[0] * u[0] + d[1] * u[1] + d[2] * u[2];
+  return q(Math.atan2(-Math.max(0.25, sy), sx), 0.35);
+};
+const walkPh = (d, off = 0) => q((((d / 1.25 + off) % 1) + 1) % 1, 1 / 24);
+const talk = (f, a, b, closed = "smile") => { if (f < a || f >= b) return closed; const i = ((f - a) / 4) | 0; return ["sayA", "sayB", "sayC", "sayB", "sayA", "sayC"][i % 6]; };
+/** REACTIONS: beats = [[frame, expr, {extra opts}], ...] keyed to the narrator's words (frame = word frame from words.json).
+ * Each beat lands 2 frames early and holds until the next; extra opts can swap arms / headTilt / look / tears. */
+const react = (f, beats, base = {}) => { let o = { ...base }; for (const [fr, e, ex] of beats) if (f >= fr - 2) o = { ...o, ...(e ? { expr: e } : {}), ...(ex || {}) }; return o; };
+/** a listener: glances at the speaker (look -1..1), nods on the given frames, and blinks on cuts */
+const listen = (f, side = 1, nods = [], base = {}) => { const nod = nods.some((n) => f >= n && f < n + 8) ? 6 * Math.sin((f % 8) / 8 * Math.PI) : 0; return { look: 0.6 * side, headTilt: q(nod, 1), ...base }; };
+/** FOURPASS CAMERA (16:9): one face across `fill` of the frame HEIGHT. p = [x, z], hy = head-centre height, side orbits, k 0->1 pushes in */
+const faceFill = (p, { hy = 1.51, fill = 0.65, fov = 30, side = 0, up = 0.05, k = 1, headW = 0.52 } = {}) => {
+  const asp = typeof window !== "undefined" && window.FMT ? window.FMT.w / window.FMT.h : 0.5625;
+  const hf = Math.atan(Math.tan((fov * Math.PI) / 360) * Math.min(1, asp)), d0 = headW / fill / 2 / Math.tan(hf), d = d0 * (1 + 1.4 * (1 - k)), a = side * 0.9;
+  return { pos: [p[0] + Math.sin(a) * d, hy + up * d, p[1] + Math.cos(a) * d], look: [p[0], hy - 0.04, p[1]], fov, near: 0.05 }; };
+const keys = (f, ks, ease = smoother) => camKeys(ks.map(([fr, pos, look, fov = 40, roll = 0]) => ({ f: fr, pos, look, fov, roll, ease })), f);
+const pop = (f, a, n = 8) => clamp(back(lin(a, a + n, f)));
+const D = (cam, p, c = 6) => ({ focus: dist(cam.pos, p), cInf: c });
+const person = (id, o, x, z, seed, f, li, opts = {}, extra = {}) => ({ id, kind: "front", outfit: o, pos: [x, z], pull: 0.3, y: 0, opts: { expr: "calm", blink: blinkAt(f, seed), seed, light: li, tilt: q(idle(f, seed).tilt * 0.4, 0.5), headTilt: q(idle(f, seed).head * 0.5, 0.5), ...opts }, ...extra });
+const walker = (id, o, a, b, fa, fb, f, seed, li, ex = {}, extra = {}) => {
+  const k = clamp(lin(fa, fb, f)), x = lerp(a[0], b[0], k), z = lerp(a[1], b[1], k), d = dist([a[0], 0, a[1]], [b[0], 0, b[1]]) * k;
+  return { id, kind: "side", outfit: o, pos: [x, z], dir: [b[0] - a[0], b[1] - a[1]], y: 0, pull: 0.25, opts: { mode: f > fa && f < fb ? "walk" : "stand", phase: walkPh(d, seed * 0.13), expr: "calm", blink: blinkAt(f, seed), seed, light: li, ...ex }, ...extra };
+};
+const animal = (id, br, x, z, mode, f, seed, ex = {}, extra = {}) => ({ id, kind: "dog", outfit: br, pos: [x, z], dir: ex.dir || [1, 0], y: 0, pull: 0.2, opts: { mode, phase: ex.phase ?? 0, happy: 1, blink: blinkAt(f, seed + 50), wag: q((f * 0.2) % 1, 0.125), hat: null, prop: ex.prop || null }, ...extra });
+const card = (id, kind, pos, size, k, ex = {}) => ({ id, kind, pos, size: size * k, bright: true, alpha: k > 0.02 ? 1 : 0, ...ex });
+const splat = (id, f, a, p, size = 1.4, seed = 1, n = 14) => (f >= a && f < a + n ? [{ id, kind: "splat", pos: p, size, t: q((f - a) / n, 0.05), seed, bright: true }] : []);
+const flies = (f, c, n = 5, r = 0.45) => Array.from({ length: n }, (_, i) => ({ id: "fly" + i, kind: "fly", pos: [c[0] + Math.cos(f * 0.23 + i * 1.7) * r * (0.6 + 0.4 * Math.sin(i)), c[1] + 0.25 + 0.18 * Math.sin(f * 0.31 + i * 2.1), c[2] + Math.sin(f * 0.19 + i * 1.3) * r], size: 0.05, bright: false }));
+const hand = (f, seed, amp = 1) => { const t = f / 30; return [amp * (0.018 * Math.sin(2.1 * t + seed) + 0.009 * Math.sin(5.3 * t + seed * 2) + 0.004 * Math.sin(11.7 * t)), amp * (0.014 * Math.sin(1.7 * t + seed * 3) + 0.008 * Math.sin(6.1 * t + 1) + 0.004 * Math.sin(13.1 * t + 2))]; };
+const jitterCam = (cam, j) => { const R = camRight(cam), U = camUp(cam), d = dist(cam.pos, cam.look); return { ...cam, look: add3(cam.look, [R[0] * j[0] * d + U[0] * j[1] * d, R[1] * j[0] * d + U[1] * j[1] * d, R[2] * j[0] * d + U[2] * j[1] * d]) }; };
+/** FRONT-FACING WALK (user rule 2026-11-15: no side-profile walking). Body and face stay to camera, legs step, arms swing.
+ * a/b = [x, z] start/end, fa/fb = frames; stride 1.25 m per cycle; opts go to personFront (arms left at "hang" swing by themselves). */
+const walkF = (id, o, a, b, fa, fb, f, seed, li, opts = {}, extra = {}) => {
+  const k = clamp(lin(fa, fb, f)), x = lerp(a[0], b[0], k), z = lerp(a[1], b[1], k), d = dist([a[0], 0, a[1]], [b[0], 0, b[1]]) * k, moving = f > fa && f < fb;
+  return person(id, o, x, z, seed, f, li, { expr: "calm", ...(moving ? { walk: q((((d / 1.25 + seed * 0.13) % 1) + 1) % 1, 1 / 24) } : {}), ...opts }, extra);
+};
+/** EFFECTS (fx kit). p = [x, y, z]. Each returns an array of fx cards to spread into a shot's fx list. */
+const smokeAt = (f, id, p, { n = 4, amp = 1, rate = 0.022, dark = 0.35, wind = 0.25 } = {}) => Array.from({ length: n }, (_, i) => { const t = ((f * rate + i / n) % 1 + 1) % 1;
+  return { id: `${id}_s${i}`, kind: "smoke", pos: [p[0] + wind * amp * t * 1.6 + 0.12 * Math.sin(i * 2.3), p[1] + t * 1.6 * amp, p[2] + 0.1 * Math.cos(i * 1.7)], size: (0.35 + 0.9 * t) * amp, t: q(t, 0.05), seed: i + 1, dark, alpha: 0.9 * Math.min(1, t * 6) * (1 - t * 0.85), bright: true }; });
+const fireAt = (f, id, p, size = 0.6) => [{ id: `${id}_f`, kind: "fire", pos: [p[0], p[1] + size * 0.6, p[2]], size, t: q((f % 60) / 60, 1 / 30), seed: 3, bright: true }, { id: `${id}_g`, kind: "glow", pos: [p[0], p[1] + size * 0.5, p[2]], size: size * 2.4, alpha: 0.6 + 0.15 * Math.sin(f * 0.9), bright: true }];
+const sparkleAt = (f, id, p, { n = 3, r = 0.22, size = 0.2, rate = 0.05 } = {}) => Array.from({ length: n }, (_, i) => { const t = ((f * rate + i / n) % 1 + 1) % 1, a = i * 2.4 + Math.floor(f * rate + i / n) * 1.7;
+  return { id: `${id}_k${i}`, kind: "sparkle", pos: [p[0] + Math.cos(a) * r, p[1] + Math.sin(a * 1.3) * r * 0.8, p[2] + 0.05], size: size * (0.7 + 0.5 * ((i * 37) % 10) / 10), t: q(t, 0.05), bright: true }; });
+const glintAt = (f, id, p, size = 0.5, period = 45, start = 0) => { const t = (((f - start) % period) + period) % period / 14; return t < 1 ? [{ id: `${id}_gl`, kind: "glint", pos: p, size, t: q(t, 0.05), bright: true }] : []; };
+const sweatAt = (f, id, p, a, n = 16) => (f >= a && f < a + n ? [{ id: `${id}_sw`, kind: "sweat", pos: [p[0] + 0.05 * (f - a) / n, p[1] - 0.08 * (f - a) / n, p[2] + 0.1], size: 0.14, t: q((f - a) / n, 0.05), bright: true }] : []);
+const dustAt = (f, id, a, p, size = 0.8, n = 18) => (f >= a && f < a + n ? [{ id: `${id}_du`, kind: "dust", pos: [p[0], p[1] + 0.15, p[2]], size, t: q((f - a) / n, 0.05), seed: (a % 7) + 1, bright: true }] : []);
+const popAt = (f, id, a, p, size = 0.35, n = 14) => (f >= a && f < a + n ? [{ id: `${id}_pp`, kind: "pop", pos: p, size, t: q((f - a) / n, 0.05), bright: true }] : []);
+/** EAT / DRINK / SMOKE: the arm goes to "mouth" (hand + prop drawn OVER the face, cup rim / bite / filter at the lips) for `hold`
+ * frames every `every` frames, and rests at `rest` in between. Spread into a person's opts: { ...sipAt(f, "mug"), armL: "hip" }.
+ * expr while at the mouth: "whistle" for a sip or a drag, "sayA"/"sayB" alternate after a bite (chewing), "lick" for ice cream. */
+const sipAt = (f, prop, { side = "R", start = 0, every = 45, hold = 14, rest = [380, 560], expr = "whistle", chew = false } = {}) => {
+  const ph = (((f - start) % every) + every) % every, up = ph < hold, arm = up ? "mouth" : { to: side === "R" ? rest : [600 - rest[0], rest[1]], k: 1, front: true };
+  const face = up ? { expr } : chew && ph < hold + 24 ? { expr: (ph >> 2) % 2 ? "sayA" : "sayB" } : {};
+  return side === "R" ? { armR: arm, propR: prop, ...face } : { armL: arm, propL: prop, ...face };
+};
+/** CAR SEATING: a seated character whose head stays under the roof. seatTop = cushion height, roofY = underside of the roof.
+ * Use { sit: true } with extra { y, scale } from this, and make the cab windows see-through (no opaque glass boxes). */
+const carSeat = (seatTop, roofY, hy = 1.27) => { const scale = Math.min(1, (roofY - 0.08 - seatTop) / (hy + 0.27 - 0.47)); return { y: seatTop - 0.47 * scale, scale }; };
+/** CUTTING ON THE WORD (2026-11-15). Re-cut an already-written scene into word-timed angles without rewriting it.
+ * recut(id, marks, views): marks = [a, cut1, cut2, ..., b] (cuts = word START frames from work/words.json, or start-4 for an
+ *   early joke cut); views[k] = null (keep the shot's own camera) | a camera object | (f, r) => camera. Call it at the END of
+ *   the shots file, after every shot exists. Segment ids: id, id_1, id_2 ...
+ * faceOn(actorId, opts) - face-fill on that actor (works sitting/standing/scaled); twoOn(idA, idB, opts) - both in frame;
+ * overOn(idFront, idBack, opts) - over the shoulder of idFront onto idBack. Views carry their own DOF. */
+const actorOf = (r, id) => r.actors.find((x) => x.id === id);
+const headOf = (a) => { const s = a.scale || 1; return [a.pos[0], (a.y || 0) + (a.opts && a.opts.sit ? 1.27 : 1.51) * s, a.pos[1]]; };
+const faceOn = (id, o = {}) => (f, r, a0) => { const a = actorOf(r, id); if (!a) return r.cam; const h = headOf(a); let cam = faceFill([h[0], h[2]], { hy: h[1], fov: 30, ...o }); if (a0 != null && o.creep !== false && typeof creep === "function") cam = creep(cam, f, a0, { push: 0.025, orbit: 1.5 * (o.side >= 0 ? 1 : -1) }); cam.dof = D(cam, h, 12); return cam; };
+const twoOn = (idA, idB, { fov = 34, back = 1.0, up = 0.15, side = 0 } = {}) => (f, r) => { const a = actorOf(r, idA), b = actorOf(r, idB); if (!a || !b) return r.cam; const ha = headOf(a), hb = headOf(b), c = [(ha[0] + hb[0]) / 2, (ha[1] + hb[1]) / 2 - 0.15, (ha[2] + hb[2]) / 2], gap = Math.hypot(ha[0] - hb[0], ha[2] - hb[2]) + 0.9;
+  const asp = typeof window !== "undefined" && window.FMT ? window.FMT.w / window.FMT.h : 0.5625, d = (gap / 2) / Math.tan(Math.atan(Math.tan((fov * Math.PI) / 360) * Math.min(1, asp))) * back;
+  const cam = { pos: [c[0] + Math.sin(side) * d, c[1] + up, c[2] + Math.cos(side) * d], look: c, fov }; cam.dof = D(cam, c, 6); return cam; };
+const overOn = (idFront, idBack, { fov = 30, dist = 1.4 } = {}) => (f, r) => { const a = actorOf(r, idFront), b = actorOf(r, idBack); if (!a || !b) return r.cam; const ha = headOf(a), hb = headOf(b), dx = ha[0] - hb[0], dz = ha[2] - hb[2], L = Math.hypot(dx, dz) || 1;
+  const cam = { pos: [ha[0] + (dx / L) * dist * 0.6 + 0.25, ha[1] + 0.12, ha[2] + (dz / L) * dist + 0.4], look: hb, fov }; cam.dof = D(cam, hb, 10); return cam; };
+const recut = (id, marks, views) => { const i = SHOTS.findIndex((s) => s.id === id); if (i < 0) throw new Error("recut: no shot " + id); const s = SHOTS[i], segs = [];
+  for (let k = 0; k < marks.length - 1; k++) { const v = views[k], a = marks[k]; segs.push({ id: k ? `${id}_${k}` : id, a: marks[k], b: marks[k + 1], fn: v ? (f) => { const r = s.fn(f), cam = typeof v === "function" ? v(f, r, a) : v; return { ...r, cam, ...(cam.dof ? { dof: cam.dof } : {}) }; } : s.fn }); }
+  SHOTS.splice(i, 1, ...segs); };
+/** THE SNAP (2026-11-15 #6, from the reference "face kit / snap" Short): every frame is a new pose, ~72% of a move happens in its
+ *  first 5 frames, then it settles, and once a character stops it is DEAD STILL (no idle sway). Faces switch in 0 frames (react). */
+const snap = (f, a, n = 14) => { if (f <= a) return 0; if (f >= a + n) return 1; return (1 - Math.exp(-(f - a) / 4)) / (1 - Math.exp(-n / 4)); };
+/** value that snaps between keys [[frame, number | [x, y]], ...] (first key = start value) */
+const snapKeys = (f, keys, n = 14) => { let v = keys[0][1]; for (let i = 1; i < keys.length; i++) { const [fr, nv] = keys[i]; if (f < fr) break; const k = snap(f, fr, n); v = Array.isArray(nv) ? nv.map((x, j) => v[j] + (x - v[j]) * k) : v + (nv - v) * k; } return v; };
+/** arm that snaps to each hand target: armR: snapArm(f, [[0, [360, 600]], [1130, [300, 380]]]) */
+const snapArm = (f, keys, n = 14, ex = {}) => ({ to: snapKeys(f, keys, n), k: 1, front: true, ...ex });
+/** held pose: put in a character's opts to kill the idle sway (react beats can still set headTilt / tilt) */
+const DEAD = { tilt: 0, headTilt: 0 };
+/** WHIP that stops in ONE frame: speed falls 49 -> 46 -> 39 -> 32 -> 23 px/frame, then 0. Use as the mix k: mixC(camA, camB, whip(f, a)) */
+const whip = (f, a, n = 6) => { const t = Math.min(1, Math.max(0, (f - a) / n)); return (t - 0.265 * t * t) / 0.735; };
+/** the camera never rests: slow push-in (fraction of the distance per second) + orbit (deg per second) from frame a */
+const creep = (cam, f, a, { push = 0.03, orbit = 1.2, rise = 0 } = {}) => {
+  const t = Math.max(0, f - a) / 30, s = Math.max(0.5, 1 - push * t), an = (orbit * t * Math.PI) / 180, c = Math.cos(an), sn = Math.sin(an);
+  const dx = cam.pos[0] - cam.look[0], dy = cam.pos[1] - cam.look[1], dz = cam.pos[2] - cam.look[2];
+  return { ...cam, pos: [cam.look[0] + (dx * c - dz * sn) * s, cam.look[1] + dy * s + rise * t, cam.look[2] + (dx * sn + dz * c) * s] }; };
+/** GLOW (2026-11-15 #7, the Ricks Clips light study): practical lights that light FACES, glowing props, beams, light pools.
+ *  world.glow = [lampLight(p, col, k, r, set), ...] (max 4) - lights every character within r on the side facing p + lights the set
+ *  world.beams = [beam(p, to, r, col, a), ...] (max 4) - soft additive light cones (desk lamp, flashlight, headlights, window shaft)
+ *  fx: ...haloAt(f, id, p, size, col, boost) - soft bloom halo round a glowing object (boost > 1 blooms)
+ *  look: { pool: { at: [x, y, z], r, k, col }, tint: COL_SH.navy, halo: 0.5 } - light pool on the subject, coloured shadows, halation */
+const COL = { lamp: [1, 0.78, 0.42], candle: [1, 0.62, 0.28], green: [0.5, 1, 0.55], gold: [1, 0.78, 0.25], ice: [0.55, 0.88, 1], neon: [1, 0.35, 0.8], fire: [1, 0.5, 0.18], tv: [0.5, 0.72, 1], red: [1, 0.25, 0.2], moon: [0.6, 0.72, 1] };
+const COL_SH = { navy: [0.05, 0.08, 0.3], teal: [0.0, 0.22, 0.24], plum: [0.22, 0.05, 0.26], warm: [0.25, 0.1, 0.02] };
+const lampLight = (p, col = COL.lamp, k = 1, r = 3, set = 1) => ({ p, col, k, r, set });
+const glowFlick = (f, k, amt = 0.08, seed = 1) => k * (1 - amt + amt * Math.sin(f * 0.9 + seed) * Math.sin(f * 0.37 + seed * 2));
+const haloAt = (f, id, p, size = 0.6, col = COL.lamp, boost = 1.6, pulse = 0.06) => [{ id: id + "_h", kind: "halo", pos: p, size: size * (1 + pulse * Math.sin(f * 0.25)), col, boost, bright: true }];
+const beam = (p, to, r = 0.7, col = COL.lamp, a = 0.22) => ({ p, to, r, col, a });
+/** LIP SYNC (user rule): the speaker's mouth follows the narrator's voice. ...say(f, a, b) LAST in the speaker's opts. */
+const say = (f, a, b, { shout = false } = {}) => { if (f < a || f >= b) return {}; const l = +LIPS[Math.round(f)] || 0; return { mouth: shout ? ["dash", "teeth", "teeth", "O"][l] : ["dash", "o", (Math.round(f) >> 2) % 2 ? "grin" : "smileWide", "O"][l] }; };
+/** GAGS (2026-11-15 #9, Ricks Clips visual-comedy study) - see SKILL.md #9 for the staging formula.
+ *  rage(o)                     purple face (the "face goes purple" line, made literal); pair with earSteam()
+ *  earSteam(f, id, headPos)    steam jets out of both ears
+ *  speedLines(f, id, cam, k)   speed-line burst in front of the lens ("faster than you've ever moved")
+ *  dragged(f, a, b, p0, p1, y) limp body dragged feet-first along the ground (spread into the actor's extra); the dragger walks backwards with
+ *                              both hands at the feet: armR/armL { to: [300, 900] }
+ *  opts: capDown (+ peek "L"/"R") cap pulled over the eyes, one eye peeking; dirty: face covered in dirt */
+const rage = (o, k = 1) => ({ ...o, key: o.key + "Rage", skin: "#9a5ac8" });
+const earSteam = (f, id, h) => [...smokeAt(f, id + "L", [h[0] - 0.28, h[1] + 0.02, h[2]], { n: 3, amp: 0.35, dark: 0, wind: -0.7, rate: 0.07 }), ...smokeAt(f, id + "R", [h[0] + 0.28, h[1] + 0.02, h[2]], { n: 3, amp: 0.35, dark: 0, wind: 0.7, rate: 0.07 })];
+const speedLines = (f, id, cam, k = 1) => { const hh = 0.75 * Math.tan(((cam.fov || 40) * Math.PI) / 360), asp = typeof window !== "undefined" && window.FMT ? window.FMT.w / window.FMT.h : 0.5625; return [card(id + "_spd", "speed", before(cam, 0.75), 1.9 * hh * Math.min(1, asp), 1, { t: q((f % 4) / 4, 0.25), alpha: k, bright: true })]; };
+const dragged = (f, a, b, p0, p1, y = 0.32) => { const k = clamp(lin(a, b, f)); return { pos: [lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k)], y, roll: 88 + 3 * Math.sin(f * 0.6), blob: false }; };
+/** CHARM (2026-11-15 #11): handshakes, whistling strolls, living crowds. See SKILL.md #11.
+ *  shakeArms(f, a, posA, posB, { pump })  -> { A: {armR..}, B: {armL..} }: two people side by side (A left, B right, <= 1.0 m apart)
+ *      reach toward each other so the PALMS MEET at one point between them, then pump up and down 3 times from frame a.
+ *      Spread A into the left person's opts and B into the right person's. Camera roughly front-on (side <= 0.4).
+ *  stroll(f, a, b, opts)  -> walkF opts for a charming walk: hands behind the back, whistling, notes rising (noteFx for the fx list)
+ *  crowd(f, li, { x0, x1, z, n, seed, pool, speed, soft }) -> background walkers crossing both ways, looping forever (dense streets) */
+const shakeArms = (f, a, pA, pB, { pump = 3, y = 560 } = {}) => {
+  const d = Math.hypot(pB[0] - pA[0], pB[1] - pA[1]), px = Math.min(260, (d / 2) / 0.00225), t = f - a, k = clamp(lin(a, a + 6, f));
+  const dy = t >= 6 && t < 6 + pump * 8 ? -14 * Math.sin(((t - 6) / 8) * Math.PI * 2) : 0;
+  return { A: { armR: { to: [lerp(380, 300 + px, k), lerp(600, y, k) + dy], k: 1, front: true } }, B: { armL: { to: [lerp(220, 300 - px, k), lerp(600, y, k) + dy], k: 1, front: true } } };
+};
+const stroll = (f, extra = {}) => ({ expr: "whistle", armR: "behind", armL: "behind", headTilt: 4 * Math.sin(f * 0.18), ...extra });
+const noteFx = (f, id, head) => Array.from({ length: 3 }, (_, i) => { const t = (((f * 0.03) + i / 3) % 1); return { id: `${id}_n${i}`, kind: "note", pos: [head[0] + 0.25 + 0.25 * t, head[1] + 0.1 + 0.6 * t, head[2] + 0.05], size: 0.24, t: q(t, 0.05), rot: 0.3 * Math.sin(i + f * 0.1), bright: false }; });
+const crowd = (f, li, { x0 = -10, x1 = 10, z = 0, n = 8, seed = 1, pool = (typeof EXTRAS !== "undefined" ? EXTRAS : []), speed = 0.045, soft = false, dz = 0.7 } = {}) => {
+  const span = x1 - x0, out = [];
+  for (let i = 0; i < n && pool.length; i++) { const dir = i % 2 ? 1 : -1, ph = ((i * 0.37 + seed * 0.13) % 1), x = x0 + ((((ph + dir * f * speed / span) % 1) + 1) % 1) * span, zz = z + (i % 3) * dz;
+    out.push(walkF("crowd" + seed + "_" + i, pool[(i + seed) % pool.length], [x - dir * 0.6, zz], [x + dir * 0.6, zz], f - 20, f + 20, f, 70 + i + seed, li, { expr: ["calm", "smile", "think", "grin"][i % 4], ...(i % 4 === 1 ? { armR: { to: [470, 300], k: 1, front: true }, propR: ["letter", "phone", "coffee", "bagS"][i % 4] } : {}) }, { soft })); }
+  return out;
+};
+/** RICKS CLIPS FORMULA (2026-11-16 #12). See SKILL.md #12. Needs rc_patch.py in the engine.
+ *  stands(f, li, { x0, x1, y0, z0, rows, per, seed, rise, back, cheer, pool })  -> a grandstand / army / town crowd of cheap lo-res people
+ *      on stepped rows (row r sits at y0 + r*rise, z0 - r*back). cheer: frames where the whole crowd throws its arms up (snap). 40-200 people.
+ *  IRIS(at, r, k)  -> look.iris (spotlight circle, everything else near-black): secret actions, "nobody knew", the sneaky beat
+ *  DREAMLOOK(k)    -> look extras for the imagination palette (pink/purple tint + halation); pair with a neon set or haze
+ *  counterFx(f, id, p, size, from, to, a, b, label, col) -> mechanical counter rolling from `from` to `to` between frames a..b (one roll per number)
+ *  signFx(f, id, p, size, text, { sub, bg, fg, fg2, bulbs, ry })  -> big marquee sign card, letters auto-fit; ry faces it along the set
+ *  macro(p, { dist, side, up, fov }) -> extreme close insert camera on a small object (ticket, scratch, hole, counter, coin)  */
+const stands = (f, li, { x0 = -6, x1 = 6, y0 = 0, z0 = -6, rows = 4, per = 14, seed = 3, rise = 0.55, back = 0.9, cheer = [], pool = (typeof EXTRAS !== "undefined" ? EXTRAS : []), expr = null, soft = true } = {}) => {
+  const out = []; if (!pool.length) return out;
+  const up = cheer.some((c) => f >= c && f < c + 26);
+  for (let r = 0; r < rows; r++) for (let i = 0; i < per; i++) {
+    const n = r * per + i, h = Math.sin(n * 12.9898 + seed * 78.233) * 43758.5453, rnd = h - Math.floor(h), x = lerp(x0, x1, (i + 0.5 + (r % 2) * 0.5) / (per + 0.5)) + (rnd - 0.5) * 0.25;
+    const bob = up ? 0.06 * Math.abs(Math.sin((f + n * 3) * 0.45)) : 0, ex = expr || (up ? ["laugh", "beam", "grin", "shock"][n % 4] : ["calm", "smile", "think", "grin", "sideeye"][n % 5]);
+    const arms = up ? (n % 3 === 0 ? { armR: "up", armL: "up" } : n % 3 === 1 ? { armR: "up" } : { armL: "up", armR: "hip" }) : (n % 6 === 2 ? { armR: "hip" } : {});
+    out.push(person(`st${seed}_${n}`, pool[(n * 5 + r * 2 + seed) % pool.length], x, z0 - r * back, 200 + n, f, li, { expr: ex, ...arms, ...DEAD }, { y: y0 + r * rise + bob, lo: true, soft, blob: false }));
+  }
+  return out;
+};
+const IRIS = (at, r = 0.2, k = 1) => ({ iris: { at, r, k } });
+const DREAMLOOK = (k = 1) => ({ tint: [0.5 * k, 0.05, 0.6 * k], halo: 1.2 * k });
+const counterFx = (f, id, p, size, from, to, a, b, label = "", col = "#ffd23a") => {
+  const steps = Math.max(1, to - from), t = clamp(lin(a, b, f)) * steps, i = Math.min(steps, Math.floor(t)), fr = t - i, val = from + i, w = String(to).length;
+  const k = val >= to ? 0 : 1 - Math.pow(1 - clamp(lin(0.55, 0.8, fr)), 3); // snap roll
+  return [{ id, kind: "counter", pos: p, size, text: String(val).padStart(w, "0"), k: q(k, 0.05), a: { label, col } }];
+};
+const signFx = (f, id, p, size, text, { sub = "", bg = "#c8283a", fg = "#fff4d0", fg2 = "#ffd23a", bulbs = true, ry } = {}) =>
+  [{ id, kind: "marquee", pos: p, size, text, t: bulbs ? q((f * 0.1) % 3, 0.1) : 0, a: { sub, bg, fg, fg2, bulbs }, ...(ry !== undefined ? { ry } : {}), bright: true }];
+const macro = (p, { dist: d = 0.35, side = 0.2, up = 0.08, fov = 30 } = {}) => ({ pos: [p[0] + Math.sin(side) * d, p[1] + up, p[2] + Math.cos(side) * d], look: p, fov, near: 0.02 });
+const before = (cam, d, ox = 0, oy = 0) => { const dir = norm(sub(cam.look, cam.pos)), up = camUp(cam), rt = camRight(cam); return add3(add3(cam.pos, dir.map((v) => v * d)), [rt[0] * ox + up[0] * oy, rt[1] * ox + up[1] * oy, rt[2] * ox + up[2] * oy]); };
+const camKeysCat = (OT, f) => { const fr = OT.map((k) => k[0]), i = Math.max(0, Math.min(fr.length - 2, fr.findIndex((v, j) => f >= v && f < (fr[j + 1] ?? 1e9)))); const e = smooth(lin(fr[i], fr[i + 1], f)), tt = (i + e) / (fr.length - 1); return { pos: catmull(OT.map((k) => k[1]), tt), look: catmull(OT.map((k) => k[2]), tt), fov: lerp(OT[i][3], OT[i + 1][3], e), roll: lerp(OT[i][4] || 0, OT[i + 1][4] || 0, e) }; };
+/** pumpkin flight: p0 -> p1 between frames a..b with an arc of height h; null outside */
+const arcP = (f, a, b, p0, p1, h) => { if (f < a || f > b) return null; const t = (f - a) / (b - a); return [lerp(p0[0], p1[0], t), lerp(p0[1], p1[1], t) + h * 4 * t * (1 - t), lerp(p0[2], p1[2], t), t * 8]; };
+

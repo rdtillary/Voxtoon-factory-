@@ -1,0 +1,13 @@
+// ---------------- transitions ----------------
+const XFS = [];
+export const XF = (f) => { for (const [b, n] of XFS) if (f >= b && f < b + n) { const i = SHOTS.findIndex((s) => s.a === b); return { from: i - 1, to: i, k: smooth((f - b + 1) / (n + 1)) }; } return null; };
+export const SHOTLIST = SHOTS.map((s) => ({ id: s.id, a: s.a, b: s.b }));
+export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f < s.b) || SHOTS[SHOTS.length - 1];
+export const frameState = (f, forceIdx) => {
+  const s = forceIdx !== undefined ? SHOTS[forceIdx] : shotAt(f), r = s.fn(f);
+  const cam = { ...r.cam, pos: [...r.cam.pos], look: [...r.cam.look] };
+  if (!r.ff) { const t = f / 30; cam.pos = add3(cam.pos, [0.008 * Math.sin(1.3 * t), 0.006 * Math.sin(1.7 * t + 1), 0.006 * Math.sin(1.1 * t + 2)]); cam.roll = (cam.roll || 0) + 0.4 * Math.sin(0.7 * t); }
+  const [kx, ky] = kick(f, r.kicks || []);
+  if (kx || ky) { const d = dist(cam.pos, cam.look), R = camRight(cam), U = camUp(cam); cam.look = add3(cam.look, [R[0] * kx * d + U[0] * ky * d, R[1] * kx * d + U[1] * ky * d, R[2] * kx * d + U[2] * ky * d]); }
+  return { shot: s.id, blur: r.blur || null, cam, light: r.L, actors: r.actors || [], fx: r.fx || [], world: { lamps: 0, ...(r.world || {}) }, flash: r.flash || 0, fade: r.fade || 0, ff: r.ff || 0, vign: r.vign ?? 0.18, dof: r.dof, shadow: r.shadow, look: r.look };
+};

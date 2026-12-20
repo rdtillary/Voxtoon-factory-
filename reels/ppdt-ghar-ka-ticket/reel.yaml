@@ -1,0 +1,105 @@
+# PPDT "ghar ka ticket" (the first voxtoon reel, rebuilt from this file as the factory test)
+title: PPDT ghar ka ticket
+voice: Sadaltager      # narrator voice (Gemini TTS)
+tempo: 1.12            # speed-up of the joined voice
+music: ppdt            # music cues follow each line's mood
+
+cast:                  # GD circle: seat 0-7, look = calm | loud | shy | a | b | c | d | e, bib = chest number
+  c7:  { seat: 2, look: loud, bib: 7, voice: Puck }
+  c12: { seat: 1, look: shy,  bib: 12 }
+  c4:  { seat: 6, look: calm, bib: 4, voice: Achird }
+
+texts:                 # words painted in the world (all optional)
+  board: ["Sabse zyada|kaun bola", "Group ko saath|kaun laaya"]
+  endWord: PRO
+
+cover:                 # the thumbnail: big = two lines split by |
+  top: "SSB DAY 1, 2 PM:"
+  big: "AADHE LADKE|GHAR WAPAS"
+  sub: "PPDT ki asli galti?"
+
+caption: |
+  Day 1, dopahar 2 baje. Aadhe ghar wapas. Tum kaun ho: 7, 12 ya 4? 👇
+
+  PPDT discussion mein board sabse loud ladka nahi dhoondhta. Woh dhoondhta hai jo group ko ek story pe le aaye.
+
+  💬 Comment karo "PRO", practice ka link DM mein bhejta hoon 📩
+  📌 Save karo, screening se pehle dekhna.
+
+  #ssb #ppdt #ssbscreening #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+credits: |
+  PPDT picture: "The good Samaritan", engraving, Wellcome Collection (Wellcome V0015273), CC BY 4.0.
+
+lines:
+  - say: "SSB के पहले ही दिन… दोपहर 2 बजे… आधे से ज़्यादा लड़कों के हाथ में घर वापसी का ticket होता है।"
+    tags: "[ominous] [suspenseful] [hushed]"
+    shot: [station_board, station_clock, station_crowd, ticket]
+    mood: sad
+    stamp: { ticket: out }
+    maxgap: 0.32
+  - say: "और ज़्यादातर को पता भी नहीं होता कि गलती कहाँ हुई।"
+    tags: "[sad] [quietly]"
+    shot: [station_crowd, gate]
+    mood: tense
+    gap: 0.3
+  - say: "Screening में ओ-आई-आर के बाद आता है पी-पी-डी-टी। एक धुंधली picture, चार मिनट में story, फिर group discussion।"
+    tags: "[confident]"
+    shot: ppdt_screen
+    timer: start
+  - say: "और discussion शुरू होते ही… chaos! सब एक साथ बोल रहे हैं।"
+    tags: "[tense] [fast]"
+    shot: gd_wide
+    mood: chaos
+  - say: "Chest number सात, सबसे ज़ोर से चिल्लाता है:"
+    tags: "[amused] [quick]"
+    shot: face c7
+    mood: chaos
+  - who: c7
+    say: "Sir!! मेरी story सबसे best है!!"
+    tags: "[boastful] [yelling]"
+    shot: face c7
+    act: { c7: shout, c4: unimpressed }
+    mood: shock
+  - say: "Chest number बारह, डर के चुप बैठा रहता है।"
+    tags: "[softly] [pitying]"
+    shot: face c12
+    act: { c12: scared }
+    mood: tense
+    gap: 0.45
+  - say: "दोनों का result? Screened out।"
+    tags: "[cold] [serious]"
+    shot: two c7 c12
+    stamp: { c7: out, c12: out }
+    act: { c7: sad, c12: cry }
+    mood: shock
+    gap: 0.3
+    maxgap: 0.4
+  - say: "और फिर chest number चार… शोर के बीच में, आराम से बोलता है:"
+    tags: "[warm] [hopeful]"
+    shot: face c4
+    mood: calm
+  - who: c4
+    say: "दोस्तों, हम सबकी story में एक चीज़ common है, picture में एक आदमी मदद कर रहा है। उसी पे एक story बनाते हैं?"
+    tags: "[warmly]"
+    shot: face c4
+    mood: hope
+  - say: "पूरा group उसकी तरफ देखता है। और board भी।"
+    tags: "[softly]"
+    shot: turn c4
+    mood: watch c4
+    stamp: { c4: in }
+    act: { c4: happy, c7: sad, c12: sad }
+    gap: 0.3
+  - say: "Board ये नहीं देखता… कि कौन सबसे ज़्यादा बोला! Board ये देखता है… कि group को साथ कौन लेकर आया!"
+    shot: blackboard
+    board: 2
+  - say: "पर ये calm, ये confidence, SSB के अंदर पहली बार नहीं आता। ये practice से आता है।"
+    tags: "[sincere] [inspiring]"
+    shot: gd_top
+    mood: happy
+    gap: 0.3
+  - say: "इन सब की practice एक जगह चाहिए? Comment करो PRO… मैं link DM में भेज दूँगा।"
+    tags: "[energetic] [friendly]"
+    shot: end_screen
+    mood: happy

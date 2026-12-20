@@ -1,0 +1,159 @@
+name: Make reels
+
+# Runs when a reels/<name>/reel.yaml is added or changed, or by hand (Actions tab > Make reels > Run workflow).
+# Finished reels land in Releases (MP4 + cover + caption).
+on:
+  push:
+    paths: ["reels/**/reel.yaml", "reels/**/picture.*", "reels/**/voice/**"]
+  workflow_dispatch:
+    inputs:
+      reels:
+        description: "Reel folder names, comma separated (empty = every reel changed in the last commit)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  CHUNKS: ${{ vars.CHUNKS || '4' }}   # render jobs per reel (repo variable CHUNKS to change)
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      reels: ${{ steps.pick.outputs.reels }}
+      render: ${{ steps.plan.outputs.render }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: pick
+        name: Which reels
+        run: |
+          if [ -n "${{ github.event.inputs.reels }}" ]; then
+            list="${{ github.event.inputs.reels }}"
+          else
+            before="${{ github.event.before }}"
+            if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$before" 2>/dev/null; then before=$(git hash-object -t tree /dev/null); fi
+            list=$(git diff --name-only "$before" HEAD -- reels | awk -F/ 'NF>2{print $2}' | sort -u | tr '\n' ',')
+          fi
+          json=$(echo "$list" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -v '^$' | grep -v '^_' | while read r; do [ -f "reels/$r/reel.yaml" ] && echo "$r"; done | jq -R . | jq -sc .)
+          echo "reels=$json" >> "$GITHUB_OUTPUT"; echo "Reels: $json"
+      - name: Tools
+        if: steps.pick.outputs.reels != '[]'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pyyaml numpy soundfile scipy
+      - uses: actions/cache@v4
+        if: steps.pick.outputs.reels != '[]'
+        with:
+          path: cache/tts
+          key: tts-${{ github.run_id }}
+          restore-keys: tts-
+      - id: plan
+        name: Voice, plan and sound
+        if: steps.pick.outputs.reels != '[]'
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+        run: |
+          render='[]'
+          for r in $(echo '${{ steps.pick.outputs.reels }}' | jq -r '.[]'); do
+            echo "::group::$r"
+            python tools/build.py all "reels/$r" "work/$r"
+            python audio/factory_audio.py "work/$r"
+            total=$(jq .total "work/$r/plan.json")
+            echo "::notice title=$r::$(( total / 30 )) s, $total frames"
+            for ((c = 0; c < CHUNKS; c++)); do render=$(echo "$render" | jq -c --arg r "$r" --argjson c $c --argjson t $total --argjson n $CHUNKS \
+              '. + [{reel: $r, chunk: $c, a: (($t * $c / $n) | floor), b: ((($t * ($c + 1) / $n) | floor) - 1)}]'); done
+            rm -f "work/$r/out/music.wav" "work/$r/out/sfx.wav" "work/$r/out/mix.wav" "work/$r/vo_raw.wav"
+            echo "::endgroup::"
+          done
+          echo "render=$render" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.reels != '[]'
+        with:
+          name: prep
+          path: work
+          retention-days: 1
+
+  render:
+    needs: prep
+    if: needs.prep.outputs.render != '[]' && needs.prep.outputs.render != ''
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.prep.outputs.render) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: work
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-1.56.1-${{ runner.os }}
+      - name: Renderer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-freefont-ttf fonts-noto-core > /dev/null
+          cd "work/${{ matrix.reel }}"
+          npm init -y > /dev/null && npm i --silent playwright@1.56.1
+          (cd web && npm init -y > /dev/null && npm i --silent three@0.160)
+          npx playwright install --with-deps chromium > /dev/null
+      - name: Render frames ${{ matrix.a }}-${{ matrix.b }}
+        run: tools/render_chunk.sh "work/${{ matrix.reel }}" ${{ matrix.a }} ${{ matrix.b }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "seg-${{ matrix.reel }}-${{ matrix.chunk }}"
+          path: "work/${{ matrix.reel }}/seg.mp4"
+          retention-days: 1
+
+  finish:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        reel: ${{ fromJson(needs.prep.outputs.reels) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: prep
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "seg-${{ matrix.reel }}-*"
+          path: "work/${{ matrix.reel }}/segs"
+      - name: Join + sound + cover
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pyyaml pillow
+          tools/finish.sh "reels/${{ matrix.reel }}" "work/${{ matrix.reel }}" "${{ matrix.reel }}"
+      - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          r="${{ matrix.reel }}"; tag="$r-$(date -u +%Y%m%d-%H%M)-${{ github.run_number }}"
+          o="work/$r/out"
+          gh release create "$tag" "$o/$r.mp4" "$o/cover.jpg" "$o/caption.txt" --title "$r" --notes-file "$o/caption.txt" --target "${{ github.sha }}"
+          echo "::notice title=$r ready::https://github.com/${{ github.repository }}/releases/tag/$tag"
+
+  cleanup:
+    needs: [finish]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete this run's temporary files (keeps the free storage empty)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '.artifacts[].id'); do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true
+          done

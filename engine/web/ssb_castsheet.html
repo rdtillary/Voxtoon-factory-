@@ -1,0 +1,35 @@
+﻿<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#efe6d6">
+<canvas id="c" width="2400" height="2600"></canvas>
+<script type="module">
+// Named cast sheet: every character with one figure per scene look; name + role on top, scene under each figure.
+import * as T from "./toon.js"; import { CAST, TITLE } from "./ssb_cast.js";
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+const CW = 330, FIG = 0.52, ROWH = 820, PAD = 40, W = cv.width, TOP = 150;
+const blocks = []; let x = PAD, y = TOP;
+for (const ch of CAST) { const bw = Math.max(360, ch.looks.length * CW) + 24; if (x + bw > W - PAD) { x = PAD; y += ROWH; } blocks.push({ ch, x, y, bw }); x += bw; }
+cv.height = y + ROWH + PAD;
+g.fillStyle = "#efe6d6"; g.fillRect(0, 0, cv.width, cv.height);
+g.fillStyle = "#23262f"; g.font = "900 72px Avenir Next, Arial"; g.textAlign = "left"; g.textBaseline = "top"; g.fillText(TITLE || "CAST", PAD, PAD);
+g.fillStyle = "#7a6a52"; g.font = "600 30px Avenir Next, Arial"; g.fillText("Every character, named, with how they look in each part of the story", PAD, PAD + 82);
+const fit = (t, max, size, wt) => { let s = size; do { g.font = `${wt} ${s}px Avenir Next, Arial`; s -= 2; } while (g.measureText(t).width > max && s > 14); };
+for (const { ch, x, y, bw } of blocks) {
+  const iw = bw - 24, n = ch.looks.length, cw = iw / n;
+  g.fillStyle = "#fbf6ec"; g.strokeStyle = "#cdbf9f"; g.lineWidth = 4; g.beginPath(); g.roundRect(x, y, iw, ROWH - 40, 26); g.fill(); g.stroke();
+  g.fillStyle = "#23262f"; fit(ch.name, iw - 30, 50, 900); g.textAlign = "center"; g.fillText(ch.name, x + iw / 2, y + 18);
+  g.fillStyle = "#7a6a52"; fit(ch.role, iw - 30, 28, 600); g.fillText(ch.role, x + iw / 2, y + 78);
+  ch.looks.forEach((lk, i) => {
+    const cx = x + i * cw + cw / 2, p = new T.Pen(g), L0 = -Math.PI * 2 / 3;
+    g.save();
+    if (lk.kind === "front") { g.translate(cx - 300 * FIG, y + 120); g.scale(FIG, FIG); T.personFront(p, lk.o, { light: L0, seed: 3 + i, ...lk.opts }); }
+    else if (lk.kind === "dog") { const s = 0.85; g.translate(cx - 330 * s, y + 120 + 520 * FIG - 975 * s + 975 * FIG - 520 * FIG); g.scale(s, s); T.dogSide(p, lk.o, { happy: 1, ...lk.opts }); }
+    else if (lk.kind === "elephant") { const s = 0.55; g.translate(cx - 380 * s, y + 120 + 975 * FIG - 975 * s); g.scale(s, s); T.elephantSide(p, lk.opts); }
+    g.restore();
+    if (i > 0) { g.strokeStyle = "#e2d6bc"; g.lineWidth = 3; g.setLineDash([10, 10]); g.beginPath(); g.moveTo(x + i * cw, y + 120); g.lineTo(x + i * cw, y + ROWH - 70); g.stroke(); g.setLineDash([]); }
+    const parts = lk.label.split(" · ");
+    g.fillStyle = "#c8641a"; fit(parts[0], cw - 20, 26, 900); g.fillText(parts[0], cx, y + 120 + 975 * FIG + 18);
+    if (parts[1]) { g.fillStyle = "#5a4a3a"; fit(parts[1], cw - 20, 22, 600); g.fillText(parts[1], cx, y + 120 + 975 * FIG + 52); }
+  });
+}
+window.done = true;
+</script></body></html>
+

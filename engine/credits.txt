@@ -1,0 +1,24 @@
+PPDT: GHAR KA TICKET (voxtoon reel, @ssb.arena) - credits and sources
+
+PPDT PICTURE (real picture, not AI generated)
+  Title:   The good Samaritan helping a wounded man while a priest and a Levite pass by (engraving)
+  Holder:  Wellcome Collection, London. Wikimedia Commons file "Wellcome V0015273"
+           https://commons.wikimedia.org/wiki/File:The_good_Samaritan_helping_a_wounded_man_while_a_priest_and_Wellcome_V0015273.jpg
+  Licence: CC BY 4.0 (Wellcome Collection) - credit: "Wellcome Collection, CC BY 4.0"
+  Copy used (downloaded): rawpixel public-domain/CC0 copy via Openverse
+           https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAyL2xyL3djdjVmYms3YXgtaW1hZ2UuanBn.jpg
+  Edit:    cropped, greyscale, Gaussian blur, low contrast + grain to look like a real PPDT slide (assets/ppdt_hazy.jpg)
+
+VOICE
+  Google AI Studio / Gemini API, model gemini-3.8-flash-tts.
+  Narrator: voice "Sadaltager". Chest no. 7: voice "Puck". Chest no. 4: voice "Achird".
+
+MUSIC AND SOUND EFFECTS
+  All synthesized from scratch with numpy (voxtoon-library/sfx/sfx_pack.py): clock ticks, train whistle and horn, stamp thuds,
+  whooshes, record scratch, crowd babble (made from discarded TTS takes, chopped and reversed), swell, riser, chalk, pen,
+  chimes, hits, station ambience and three music beds. No third-party audio.
+
+ANIMATION
+  Voxtoon engine (scrap-style-short skill), three.js 0.160 (MIT), rendered with Playwright + Chromium, encoded with ffmpeg.
+
+NOTE (20 Dec 2026): rendering stopped on this PC at frame 420 of 1699 (frames\ kept); the full render is to be done on another machine. Audio mix (out\mix.wav, not yet loudness-normalised) and finish.ps1 are ready.

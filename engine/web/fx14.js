@@ -1,0 +1,50 @@
+// "Shaadi Hall" insert cards (all diegetic, Hindi where a real one would be).
+const INK = "#241726", FD = "'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Mukta', 'Avenir Next', Arial";
+const T = (g, t, x, y, sz, col, wt = 800, al = "center") => { g.font = `${wt} ${sz}px ${FD}`; g.textAlign = al; g.textBaseline = "middle"; g.fillStyle = col; g.fillText(t, x, y); };
+const rr = (g, x, y, w, h, r, fill, lw = 10, stroke = INK) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (lw) { g.lineWidth = lw; g.strokeStyle = stroke; g.stroke(); } };
+const circ = (g, x, y, r, fill, lw = 0) => { g.beginPath(); g.arc(x, y, r, 0, 7); if (fill) { g.fillStyle = fill; g.fill(); } if (lw) { g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); } };
+const marigold = (g, x, y, r) => { for (let i = 0; i < 10; i++) { const a = i * 0.628; circ(g, x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.5, i % 2 ? "#f08a1a" : "#f6a21a"); } circ(g, x, y, r * 0.4, "#c8641a"); };
+const phone = (g, scr = "#f4f6fa") => { rr(g, 60, 30, 480, 940, 60, "#1d1f27", 12); rr(g, 90, 100, 420, 800, 20, scr, 0); };
+export const FX14SIZE = { rate: [900, 560], clock24: [700, 700], panchang: [800, 900], hisaab: [800, 900], shart: [800, 900], plates: [800, 560], dates: [800, 860], surge: [600, 1000], salary: [800, 520], emi: [600, 1000], bijli: [600, 800] };
+export const FX14 = {
+  /** the hall's rate board: text = big price, a = sub line, k = 1 strikes the old price (s.old) */
+  rate: (p, s) => { const g = p.g; rr(g, 20, 20, 860, 520, 30, "#7a1f2e"); rr(g, 50, 50, 800, 460, 18, "#fbf2dc", 6, "#d8a82a"); for (const [x, y] of [[90, 90], [810, 90], [90, 470], [810, 470]]) marigold(g, x, y, 34);
+    T(g, "हॉल का किराया", 450, 130, 66, "#7a1f2e"); T(g, s.text || "₹2,00,000", 450, 280, 150, INK, 900); T(g, s.a || "एक दिन", 450, 420, 58, "#5a4a3a");
+    if ((s.k || 0) > 0) { g.save(); g.globalAlpha = Math.min(1, s.k); g.strokeStyle = "#c9273f"; g.lineWidth = 18; g.lineCap = "round"; g.beginPath(); g.moveTo(170, 330); g.lineTo(730, 230); g.stroke(); g.restore(); } },
+  /** a flip-clock running through 24 hours: t 0..1 */
+  clock24: (p, s) => { const g = p.g, t = s.t ?? 0, h = Math.floor(t * 24) % 24, m = Math.floor((t * 24 * 60) % 60); circ(g, 350, 350, 320, "#fbf6ea", 14); circ(g, 350, 350, 290, null); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g.strokeStyle = INK; g.lineWidth = i % 3 ? 8 : 16; g.beginPath(); g.moveTo(350 + Math.cos(a) * 250, 350 + Math.sin(a) * 250); g.lineTo(350 + Math.cos(a) * 285, 350 + Math.sin(a) * 285); g.stroke(); }
+    const hand = (a, l, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = "round"; g.beginPath(); g.moveTo(350, 350); g.lineTo(350 + Math.cos(a - Math.PI / 2) * l, 350 + Math.sin(a - Math.PI / 2) * l); g.stroke(); };
+    hand(((h % 12) + m / 60) / 12 * Math.PI * 2, 150, 20, INK); hand(m / 60 * Math.PI * 2, 230, 12, INK); circ(g, 350, 350, 22, "#c9273f"); rr(g, 230, 440, 240, 90, 16, "#1d1f27", 0); T(g, `${String(Math.min(24, Math.round(t * 24))).padStart(2, "0")} घंटे`, 350, 490, 52, "#ffb020"); },
+  /** the year's panchang with the shubh muhurat days marked; k = number marked (0..69) */
+  panchang: (p, s) => { const g = p.g, n = Math.round(s.k ?? 0); rr(g, 30, 20, 740, 860, 16, "#fbf2dc", 10); g.fillStyle = "#c8641a"; g.beginPath(); g.roundRect(30, 20, 740, 120, [16, 16, 0, 0]); g.fill(); rr(g, 30, 20, 740, 860, 16, null, 10); T(g, "पंचांग · 2026", 400, 84, 70, "#fff");
+    const M = ["जन", "फर", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सित", "अक्टू", "नव", "दिस"], marked = []; let seed = 7; for (let i = 0; i < 365; i++) { seed = (seed * 9301 + 49297) % 233280; const mo = Math.floor(i / 30.5); const good = [0, 1, 3, 4, 10, 11].includes(mo) ? 0.32 : [2, 5].includes(mo) ? 0.12 : 0.02; if (seed / 233280 < good) marked.push(i); }
+    for (let mo = 0; mo < 12; mo++) { const cx = 70 + (mo % 3) * 230, cy = 170 + Math.floor(mo / 3) * 168; T(g, M[mo], cx + 95, cy + 8, 30, "#7a1f2e"); for (let d = 0; d < 30; d++) { const x = cx + (d % 7) * 28, y = cy + 34 + Math.floor(d / 7) * 26, idx = mo * 30.5 + d | 0, mi = marked.indexOf(idx); rr(g, x, y, 22, 20, 3, mi >= 0 && mi < n ? "#f08a1a" : "#e6dcc8", 0); } }
+    rr(g, 140, 806, 520, 64, 32, "#7a1f2e", 0); T(g, `शुभ मुहूर्त: ${n} दिन`, 400, 840, 44, "#f6d25a"); },
+  /** income vs expenses; k 0..1 reveals the rows, 1 = the red verdict */
+  hisaab: (p, s) => { const g = p.g, k = s.k ?? 1; rr(g, 30, 20, 740, 860, 10, "#fdfaf0", 10); g.fillStyle = "#b8242a"; g.fillRect(34, 24, 732, 110); T(g, "हिसाब · साल भर", 400, 82, 64, "#fff");
+    const R = [["60 दिन का किराया", "₹60,00,000", "#2f8a4a"], ["बिजली", "− ₹18,00,000", "#c9273f"], ["चौकीदार की तनख्वाह", "− ₹1,44,000", "#c9273f"], ["बैंक की EMI", "− ₹48,00,000", "#c9273f"], ["रख-रखाव", "− ₹12,00,000", "#c9273f"]];
+    R.forEach(([a, b, c], i) => { if (k * 6 < i + 1) return; T(g, a, 80, 200 + i * 104, 40, "#3a3040", 700, "left"); T(g, b, 720, 200 + i * 104, 42, c, 900, "right"); g.strokeStyle = "#e0d8c8"; g.lineWidth = 3; g.beginPath(); g.moveTo(80, 246 + i * 104); g.lineTo(720, 246 + i * 104); g.stroke(); });
+    if (k >= 1) { rr(g, 80, 740, 640, 100, 14, "#c9273f", 0); T(g, "घाटा  − ₹19,44,000", 400, 792, 52, "#fff", 900); } },
+  /** the booking terms; k = ticks (0..3), stamp when k >= 4 */
+  shart: (p, s) => { const g = p.g, k = s.k ?? 0; rr(g, 30, 20, 740, 860, 10, "#fdfaf0", 10); g.fillStyle = "#7a1f2e"; g.fillRect(34, 24, 732, 110); T(g, "बुकिंग की शर्तें", 400, 82, 62, "#f6d25a");
+    for (let i = 0; i < 3; i++) { g.fillStyle = "#d8dce4"; g.fillRect(90, 170 + i * 26, 600 - i * 120, 12); }
+    ["खाना", "सजावट", "टेंट"].forEach((t, i) => { const y = 330 + i * 130; rr(g, 90, y - 40, 80, 80, 10, "#fff", 8); if (k > i) { g.strokeStyle = "#2f8a4a"; g.lineWidth = 16; g.lineCap = "round"; g.beginPath(); g.moveTo(104, y); g.lineTo(126, y + 24); g.lineTo(170, y - 36); g.stroke(); } T(g, t, 210, y + 6, 64, INK, 800, "left"); T(g, "— हमारे से", 700, y + 6, 46, "#7a1f2e", 700, "right"); });
+    if (k >= 4) { g.save(); g.translate(400, 770); g.rotate(-0.12); g.strokeStyle = "#c9273f"; g.lineWidth = 10; g.strokeRect(-290, -56, 580, 112); T(g, "सब हमारे से लेना पड़ेगा", 0, 6, 44, "#c9273f", 900); g.restore(); } },
+  /** plate counter: k 0..1 */
+  plates: (p, s) => { const g = p.g, k = s.k ?? 1, n = Math.round(500 * k); rr(g, 20, 20, 760, 520, 30, "#1d1f27"); rr(g, 50, 50, 700, 300, 18, "#0c1010", 6); T(g, `${n} प्लेट`, 400, 150, 96, "#ffb020", 900); T(g, `× ₹1,200`, 400, 260, 70, "#8ad8c8", 900); rr(g, 50, 380, 700, 130, 18, "#2f8a4a", 0); T(g, `₹${(n * 1200).toLocaleString("en-IN")}`, 400, 446, 76, "#fff", 900); },
+  /** a month of dates priced; k 0..1 = the shubh dates light up; s.text = price on the hero date */
+  dates: (p, s) => { const g = p.g, k = s.k ?? 1; rr(g, 30, 20, 740, 820, 16, "#fbf2dc", 10); g.fillStyle = "#c8641a"; g.beginPath(); g.roundRect(30, 20, 740, 110, [16, 16, 0, 0]); g.fill(); rr(g, 30, 20, 740, 820, 16, null, 10); T(g, "नवंबर", 400, 78, 66, "#fff");
+    const shubh = [3, 8, 9, 16, 22, 23, 27]; for (let d = 0; d < 30; d++) { const x = 60 + (d % 6) * 114, y = 160 + Math.floor(d / 6) * 132, on = shubh.includes(d) && k > shubh.indexOf(d) / shubh.length; rr(g, x, y, 100, 116, 10, on ? "#f08a1a" : "#efe6d4", on ? 6 : 0); T(g, String(d + 1), x + 50, y + 40, 40, on ? "#fff" : "#8a7a6a", 900); T(g, on ? (d === 22 ? (s.text || "₹2L") : "₹1.5L") : "₹20K", x + 50, y + 88, on ? 26 : 22, on ? "#7a1f2e" : "#a89a88", 900); } },
+  /** surge pricing on a phone; mode 0 hotel, 1 flight, 2 cab; k 0..1 price climbs */
+  surge: (p, s) => { const g = p.g, k = s.k ?? 1, m = s.mode || 0; phone(g); const [title, unit, a, b, col] = [["होटल · शादी वाला वीकेंड", "प्रति रात", 4500, 12000, "#2f6ab8"], ["फ्लाइट · दिवाली", "एक तरफ़", 3800, 14600, "#2f8a5a"], ["कैब · बारिश में", "राइड", 180, 432, "#2a2226"]][m];
+    g.fillStyle = col; g.fillRect(90, 100, 420, 140); T(g, title, 300, 170, 32, "#fff"); const v = Math.round(a + (b - a) * k); T(g, unit, 300, 300, 34, "#5a6270", 700);
+    T(g, `₹${a.toLocaleString("en-IN")}`, 300, 380, 50, "#8a94a2", 800); g.strokeStyle = "#8a94a2"; g.lineWidth = 6; g.beginPath(); g.moveTo(180, 380); g.lineTo(420, 380); g.stroke();
+    T(g, `₹${v.toLocaleString("en-IN")}`, 300, 500, 100, "#c9273f", 900); if (m === 2) { rr(g, 190, 590, 220, 90, 45, "#c9273f", 0); T(g, `${(1 + 1.4 * k).toFixed(1)}×`, 300, 640, 56, "#fff", 900); }
+    g.strokeStyle = "#c9273f"; g.lineWidth = 12; g.lineJoin = "round"; g.beginPath(); for (let i = 0; i <= 10; i++) { const x = 130 + i * 34, y = 840 - Math.min(i / 10, k) * 120 - 10 * Math.sin(i); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); T(g, "मांग ↑  दाम ↑", 300, 730, 42, INK); },
+  /** salary envelope */
+  salary: (p, s) => { const g = p.g; rr(g, 30, 30, 740, 460, 14, "#e6d6a6", 10); g.fillStyle = "#d8c690"; g.beginPath(); g.moveTo(34, 34); g.lineTo(400, 250); g.lineTo(766, 34); g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); T(g, "तनख्वाह · भोला", 400, 330, 60, "#3a2a1a"); T(g, "₹12,000", 400, 420, 76, "#7a1f2e", 900); },
+  /** bank EMI SMS on a phone */
+  emi: (p, s) => { const g = p.g, k = s.k ?? 1; phone(g, "#eef2f6"); g.fillStyle = "#22304e"; g.fillRect(90, 100, 420, 110); T(g, "BANK · SMS", 300, 156, 42, "#fff", 900); if (k > 0) { rr(g, 120, 260, 360, 360, 30, "#ffffff", 4, "#c8ccd6"); T(g, "EMI कटी", 300, 330, 54, "#c9273f", 900); T(g, "₹4,00,000", 300, 430, 64, INK, 900); T(g, "हॉल लोन · किस्त 37/120", 300, 520, 28, "#5a6270", 700); T(g, "बैलेंस: ₹1,240", 300, 580, 30, "#c9273f", 800); } },
+  /** electricity bill */
+  bijli: (p, s) => { const g = p.g; rr(g, 30, 20, 540, 760, 8, "#fdfaf0", 8); g.fillStyle = "#f0c23e"; g.fillRect(34, 24, 532, 130); T(g, "⚡ बिजली बिल", 300, 92, 62, INK, 900); for (let i = 0; i < 6; i++) { g.fillStyle = "#c8ccd6"; g.fillRect(70, 200 + i * 52, i % 2 ? 300 : 400, 18); } T(g, "हॉल बंद है, फिर भी", 300, 540, 34, "#5a6270", 700); T(g, "₹1,50,000", 300, 640, 92, "#c9273f", 900); },
+};
