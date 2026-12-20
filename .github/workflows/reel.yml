@@ -17,7 +17,7 @@ permissions:
   actions: write
 
 env:
-  CHUNKS: ${{ vars.CHUNKS || '4' }}   # render jobs per reel (repo variable CHUNKS to change)
+  CHUNKS: ${{ vars.CHUNKS || '8' }}   # render machines per reel (repo variable CHUNKS to change)
 
 jobs:
   prep:
@@ -102,12 +102,16 @@ jobs:
           key: pw-1.63.0-${{ runner.os }}
       - name: Renderer
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-freefont-ttf fonts-noto-core > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-freefont-ttf fonts-noto-core mesa-vulkan-drivers > /dev/null
           cd "work/${{ matrix.reel }}"
           npm init -y > /dev/null && npm i --silent playwright@1.63.0
           (cd web && npm init -y > /dev/null && npm i --silent three@0.160)
           npx playwright install --with-deps chromium > /dev/null
       - name: Render frames ${{ matrix.a }}-${{ matrix.b }}
+        env:
+          # Mesa lavapipe (Vulkan on all CPU cores): ~2 s/frame on GitHub's 4-core machines, vs ~20 s with SwiftShader
+          CHROME_ARGS: "--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist --disable-gpu-sandbox --enable-unsafe-swiftshader"
+          PROCS: "1"
         run: tools/render_chunk.sh "work/${{ matrix.reel }}" ${{ matrix.a }} ${{ matrix.b }}
       - uses: actions/upload-artifact@v4
         with:

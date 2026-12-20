@@ -4,7 +4,7 @@
 set -e
 W="$1"; A="$2"; B="$3"
 cd "$W"
-P=$(nproc); N=$((B - A + 1)); STEP=$(( (N + P - 1) / P ))
+P=${PROCS:-$(nproc)}; N=$((B - A + 1)); STEP=$(( (N + P - 1) / P ))
 pids=()
 for ((i = 0; i < P; i++)); do
   a=$((A + i * STEP)); b=$((a + STEP - 1)); [ $b -gt $B ] && b=$B; [ $a -gt $B ] && break
