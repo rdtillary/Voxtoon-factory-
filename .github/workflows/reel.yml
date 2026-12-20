@@ -73,7 +73,7 @@ jobs:
         name: Voice, plan and sound
         if: steps.pick.outputs.reels != '[]'
         env:
-          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
         run: |
           render='[]'; ready='[]'
           for r in $(echo '${{ steps.pick.outputs.reels }}' | jq -r '.[]'); do
