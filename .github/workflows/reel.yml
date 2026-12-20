@@ -41,7 +41,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          done_tags=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --paginate --jq '.[].tag_name' || true)
+          done_tags=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --paginate --jq '.[] | select(.created_at > "2026-12-20T16:40:00Z" or (.tag_name | startswith("ppdt-ghar"))) | .tag_name' || true)  # releases before the no-tags voice fix don't count
           has_release() { echo "$done_tags" | grep -q "^$1-[0-9]\{8\}-"; }
           if [ "${{ github.event_name }}" = "schedule" ]; then
             busy=$(gh api "repos/${{ github.repository }}/actions/workflows/reel.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and (.status == "in_progress" or .status == "queued"))] | length')
