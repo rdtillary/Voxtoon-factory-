@@ -21,7 +21,7 @@ env:
 
 jobs:
   prep:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       reels: ${{ steps.pick.outputs.reels }}
       render: ${{ steps.plan.outputs.render }}
@@ -81,7 +81,7 @@ jobs:
   render:
     needs: prep
     if: needs.prep.outputs.render != '[]' && needs.prep.outputs.render != ''
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -116,7 +116,7 @@ jobs:
 
   finish:
     needs: [prep, render]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -148,7 +148,7 @@ jobs:
   cleanup:
     needs: [finish]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Delete this run's temporary files (keeps the free storage empty)
         env:
