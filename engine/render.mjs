@@ -28,13 +28,14 @@ const port = server.address().port;
 
 const [, , outArg, spec, extra] = process.argv;
 const browser = await chromium.launch({
-  args: process.env.GPU ? [process.platform === "darwin" ? "--use-angle=metal" : process.platform === "win32" ? "--use-angle=d3d11" : "--use-angle=gl", "--ignore-gpu-blocklist", "--enable-gpu", "--disable-gpu-sandbox"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-gpu-sandbox"],
+  args: process.env.CHROME_ARGS ? process.env.CHROME_ARGS.split(" ") : process.env.GPU ? [process.platform === "darwin" ? "--use-angle=metal" : process.platform === "win32" ? "--use-angle=d3d11" : "--use-angle=gl", "--ignore-gpu-blocklist", "--enable-gpu", "--disable-gpu-sandbox"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--disable-gpu-sandbox"],
 });
 // FORMAT: format.json {"w":2560,"h":1440} switches the frame size (default 9:16 1440x2560)
 const FMT = fs.existsSync(path.join(HERE, "format.json")) ? JSON.parse(fs.readFileSync(path.join(HERE, "format.json"), "utf8")) : { w: 1440, h: 2560 };
 const page = await browser.newPage({ viewport: { width: FMT.w, height: FMT.h }, deviceScaleFactor: 1 });
 await page.addInitScript((f) => { window.FMT = f; }, FMT);
 page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.error("[page]", m.text()); });
+if (process.env.GLINFO) page.on("load", async () => {}), console.log("GL:", await (async () => { const p2 = await browser.newPage(); const r = await p2.evaluate(() => { const c = document.createElement("canvas").getContext("webgl2"); const e = c && c.getExtension("WEBGL_debug_renderer_info"); return c ? c.getParameter(e.UNMASKED_RENDERER_WEBGL) : "no webgl2"; }); await p2.close(); return r; })());
 page.on("pageerror", (e) => console.error("[pageerror]", e.message));
 if (process.env.CLASSIC) await page.addInitScript(() => { window.CLASSIC = 1; });
 

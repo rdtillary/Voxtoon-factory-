@@ -1,0 +1,32 @@
+name: Render speed test
+on: workflow_dispatch
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cfg:
+          - { name: swiftshader-1proc, procs: 1, args: "--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist --disable-gpu-sandbox" }
+          - { name: lavapipe-vulkan, procs: 1, args: "--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist --disable-gpu-sandbox --enable-unsafe-swiftshader" }
+          - { name: mesa-gl-egl, procs: 1, args: "--use-angle=gl-egl --use-gl=angle --ignore-gpu-blocklist --disable-gpu-sandbox" }
+          - { name: swiftshader-4proc, procs: 4, args: "--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist --disable-gpu-sandbox" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-freefont-ttf fonts-noto-core mesa-vulkan-drivers libegl-mesa0 libgl1-mesa-dri > /dev/null
+          pip install -q pyyaml numpy soundfile scipy
+          lscpu | grep -E "Model name|^CPU\(s\)|Flags" | cut -c1-200
+          mkdir -p cache/tts && python tools/build.py all reels/ppdt-ghar-ka-ticket work/b
+          cd work/b && npm init -y > /dev/null && npm i --silent playwright@1.63.0 && (cd web && npm init -y > /dev/null && npm i --silent three@0.160) && npx playwright install --with-deps chromium > /dev/null
+      - name: Bench ${{ matrix.cfg.name }}
+        env:
+          CHROME_ARGS: ${{ matrix.cfg.args }}
+          GLINFO: "1"
+        run: |
+          cd work/b
+          for i in $(seq 1 ${{ matrix.cfg.procs }}); do node render.mjs stills/s$i "$((i*100)),$((i*100+1)),$((i*100+2)),$((i*100+3)),$((i*100+4)),$((i*100+5))" 2>&1 | sed "s/^/[p$i] /" & done; wait
