@@ -42,7 +42,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           done_tags=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --paginate --jq '.[] | select(.created_at > "2026-12-20T16:40:00Z" or (.tag_name | startswith("ppdt-ghar"))) | .tag_name' || true)  # releases before the no-tags voice fix don't count
-          has_release() { echo "$done_tags" | grep -q "^$1-[0-9]\{8\}-"; }
+          tr_titles=$(curl -fsS "${{ vars.TRPILOT_URL || 'https://trpilot.vercel.app' }}/api/reels" | jq -r '(.reels // .)[] | .title' 2>/dev/null || true)
+          in_trpilot() { t=$(python3 -c "import yaml;y=yaml.safe_load(open('reels/$1/reel.yaml',encoding='utf-8'));print(y.get('trpilot_title') or y.get('title') or '$1')" 2>/dev/null); [ -n "$t" ] && echo "$tr_titles" | grep -qxF "$t"; }
+          has_release() { echo "$done_tags" | grep -q "^$1-[0-9]\{8\}-" || in_trpilot "$1"; }
           if [ "${{ github.event_name }}" = "schedule" ]; then
             busy=$(gh api "repos/${{ github.repository }}/actions/workflows/reel.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and (.status == "in_progress" or .status == "queued"))] | length')
             if [ "$busy" != "0" ]; then echo "another run is busy; next hour"; echo "reels=[]" >> "$GITHUB_OUTPUT"; exit 0; fi
@@ -161,6 +163,7 @@ jobs:
           pip install -q pyyaml pillow
           tools/finish.sh "reels/${{ matrix.reel }}" "work/${{ matrix.reel }}" "${{ matrix.reel }}"
       - name: Publish to Releases
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
