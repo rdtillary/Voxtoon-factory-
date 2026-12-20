@@ -69,7 +69,11 @@ def cmd_tts(y, rd, wd):
                 if not ks:
                     sys.exit("No Gemini keys: add the repo secret GEMINI_API_KEYS (comma separated)")
             print(f"{d['id']} ({d['voice']}) TTS ...", flush=True)
-            pcm = G.trim(G.synth(d, MODEL, ks, state)); G.write(c, pcm); made += 1
+            try:
+                pcm = G.trim(G.synth(d, MODEL, ks, state))
+            except RuntimeError as e:
+                print("TTS:", e, "- every key is at its limit, try later"); sys.exit(75)
+            G.write(c, pcm); made += 1
         else:
             print(d["id"], "cached")
         shutil.copy(c, dst)

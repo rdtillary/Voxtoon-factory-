@@ -5,6 +5,8 @@ name: Make reels
 on:
   push:
     paths: ["reels/**/reel.yaml", "reels/**/picture.*", "reels/**/voice/**"]
+  schedule:
+    - cron: "17 * * * *"   # every hour: picks up reels that have no release yet (left over, or waiting for voice quota)
   workflow_dispatch:
     inputs:
       reels:
@@ -22,12 +24,13 @@ permissions:
 
 env:
   CHUNKS: ${{ vars.CHUNKS || '8' }}   # render machines per reel (repo variable CHUNKS to change)
+  MAX_REELS: ${{ vars.MAX_REELS || '6' }}   # reels per run; the hourly run continues with the rest
 
 jobs:
   prep:
     runs-on: ubuntu-24.04
     outputs:
-      reels: ${{ steps.pick.outputs.reels }}
+      reels: ${{ steps.plan.outputs.ready }}
       render: ${{ steps.plan.outputs.render }}
     steps:
       - uses: actions/checkout@v4
@@ -35,15 +38,23 @@ jobs:
           fetch-depth: 0
       - id: pick
         name: Which reels
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -n "${{ github.event.inputs.reels }}" ]; then
+          done_tags=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --paginate --jq '.[].tag_name' || true)
+          has_release() { echo "$done_tags" | grep -q "^$1-[0-9]\{8\}-"; }
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            busy=$(gh api "repos/${{ github.repository }}/actions/workflows/reel.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and (.status == "in_progress" or .status == "queued"))] | length')
+            if [ "$busy" != "0" ]; then echo "another run is busy; next hour"; echo "reels=[]" >> "$GITHUB_OUTPUT"; exit 0; fi
+            list=$(ls reels | while read r; do has_release "$r" || echo "$r"; done | tr '\n' ',')
+          elif [ -n "${{ github.event.inputs.reels }}" ]; then
             list="${{ github.event.inputs.reels }}"
           else
             before="${{ github.event.before }}"
             if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$before" 2>/dev/null; then before=$(git hash-object -t tree /dev/null); fi
             list=$(git diff --name-only "$before" HEAD -- reels | awk -F/ 'NF>2{print $2}' | sort -u | tr '\n' ',')
           fi
-          json=$(echo "$list" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -v '^$' | grep -v '^_' | while read r; do [ -f "reels/$r/reel.yaml" ] && echo "$r"; done | jq -R . | jq -sc .)
+          json=$(echo "$list" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -v '^$' | grep -v '^_' | while read r; do [ -f "reels/$r/reel.yaml" ] && echo "$r"; done | head -n "$MAX_REELS" | jq -R . | jq -sc .)
           echo "reels=$json" >> "$GITHUB_OUTPUT"; echo "Reels: $json"
       - name: Tools
         if: steps.pick.outputs.reels != '[]'
@@ -62,10 +73,13 @@ jobs:
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
         run: |
-          render='[]'
+          render='[]'; ready='[]'
           for r in $(echo '${{ steps.pick.outputs.reels }}' | jq -r '.[]'); do
             echo "::group::$r"
-            python tools/build.py all "reels/$r" "work/$r"
+            set +e; python tools/build.py all "reels/$r" "work/$r"; rc=$?; set -e
+            if [ $rc = 75 ]; then echo "::warning title=$r waits::Gemini voice limit reached on every key; the hourly run retries it"; rm -rf "work/$r"; echo "::endgroup::"; continue; fi
+            [ $rc = 0 ] || { echo "::error title=$r::voice/plan failed (see log)"; rm -rf "work/$r"; echo "::endgroup::"; continue; }
+            ready=$(echo "$ready" | jq -c --arg r "$r" '. + [$r]')
             python audio/factory_audio.py "work/$r"
             total=$(jq .total "work/$r/plan.json")
             echo "::notice title=$r::$(( total / 30 )) s, $total frames"
@@ -74,7 +88,8 @@ jobs:
             rm -f "work/$r/out/music.wav" "work/$r/out/sfx.wav" "work/$r/out/mix.wav" "work/$r/vo_raw.wav"
             echo "::endgroup::"
           done
-          echo "render=$render" >> "$GITHUB_OUTPUT"
+          echo "render=$render" >> "$GITHUB_OUTPUT"; echo "ready=$ready" >> "$GITHUB_OUTPUT"
+          mkdir -p work && touch work/.keep
       - uses: actions/upload-artifact@v4
         if: steps.pick.outputs.reels != '[]'
         with:

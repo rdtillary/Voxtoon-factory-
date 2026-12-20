@@ -62,7 +62,7 @@ def synth(line, model, ks, state):
             if code in (429, 403, 500, 502, 503, 504):
                 state["i"] += 1
                 tries += 1
-                time.sleep(2)
+                time.sleep(5)
                 continue
             raise
         except (KeyError, IndexError) as e:

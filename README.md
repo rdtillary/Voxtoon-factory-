@@ -15,7 +15,7 @@ Write one small text file per reel. GitHub renders it in the cloud (voice, 3D an
 
 **TR pilot:** every finished reel is also sent straight into TR pilot's Trial Pool (same as its Upload button), titled with the reel's `title:`. Turn off with the repo variable `TRPILOT` = `off`; put it in a Series Bucket with the variable `TRPILOT_BUCKET` = bucket id; if you switch on TR pilot's password lock, add the secret `TRPILOT_PASSWORD`. To re-render without sending, Run workflow and type yes in "skip TR pilot".
 
-Many reels at once: add several folders in one commit; they render in parallel.
+Many reels at once: add the folders in one commit (or several). Each run makes up to 6 reels (repo variable `MAX_REELS`); an hourly run keeps going with every reel that has no release yet, so 50 scripts finish on their own. If all Gemini keys hit their daily limit, those reels wait and the hourly run retries them.
 Re-render one: change its `reel.yaml` and commit, or **Actions → Make reels → Run workflow** and type the folder name.
 
 ### Optional files in a reel folder
