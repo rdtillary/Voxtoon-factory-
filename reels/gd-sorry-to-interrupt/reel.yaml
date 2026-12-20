@@ -1,0 +1,97 @@
+# GD: sorry to interrupt (factory batch 1, 20 Dec 2026)
+title: 'GD: sorry to interrupt'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  c7:
+    seat: 2
+    look: loud
+    bib: 7
+    voice: Puck
+  c12:
+    seat: 1
+    look: shy
+    bib: 12
+    voice: Achird
+  c4:
+    seat: 6
+    look: calm
+    bib: 4
+    voice: Achird
+texts:
+  board:
+  - Sorry to|interrupt
+  - Point|jodta hoon
+  endWord: PRO
+cover:
+  top: GD MEIN
+  big: '''SORRY TO|INTERRUPT'''
+  sub: ye line tumhe out karti hai?
+caption: 'GD mein ''sorry to interrupt'' bolke kood pade? Board ise kaise dekhta hai? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: GD में ये तीन शब्द बोलते ही… board की नज़र आप पे टिक जाती है, गलत वजह से।
+  tags: '[ominous]'
+  shot:
+  - gd_wide
+  - face c7
+  mood: tense
+- who: c7
+  say: Sorry to interrupt! पर मेरी बात सुनो!
+  tags: '[loud] [pushy]'
+  shot:
+  - face c7
+  mood: chaos
+  act:
+    c7: shout
+- say: दस मिनट में चौथी बार sorry… और चौथी बार किसी की बात काटी।
+  tags: '[amused] [fast]'
+  shot:
+  - two c7 c12
+  mood: chaos
+  act:
+    c12: sad
+  stamp:
+    c7: out
+- say: Sorry बोलने से interrupt जायज़ नहीं हो जाता।
+  tags: '[serious]'
+  shot:
+  - assessor
+  mood: sad
+- say: 'Chest four ने wait किया, gap आया, और बोला:'
+  tags: '[calm]'
+  shot:
+  - face c4
+  mood: hope
+- who: c4
+  say: बारह जो बोल रहा था, उसमें एक point जोड़ता हूँ।
+  tags: '[calm] [clear]'
+  shot:
+  - face c4
+  mood: hope
+  act:
+    c4: point
+    c12: smile
+- say: दूसरे की बात आगे बढ़ाना, यही GD का असली skill है।
+  tags: '[inspiring]'
+  shot:
+  - turn c4
+  mood: watch c4
+  act:
+    c4: happy
+  stamp:
+    c4: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

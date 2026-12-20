@@ -1,0 +1,99 @@
+# IO: girlfriend hai? (factory batch 1, 20 Dec 2026)
+title: 'IO: girlfriend hai?'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  io:
+    voice: Charon
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+  endLines:
+  - AI Interview • PIQ
+  - IO cross-questions
+  - sab ek jagah
+cover:
+  top: 'IO NE POOCHA:'
+  big: GIRLFRIEND|HAI?
+  sub: jhooth bola toh...
+caption: 'IO ne poocha: girlfriend hai? Candidate ne turant bola ''No sir''. Phir kya hua? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: आई-ओ ने पूछा, girlfriend है? और candidate ने वो किया जो ज़्यादातर लड़के करते हैं।
+  tags: '[playful] [suspenseful]'
+  shot:
+  - face io
+  - io_wide
+  mood: tense
+- who: io
+  say: कोई ख़ास दोस्त? Girlfriend?
+  tags: '[casual] [slight smile]'
+  shot:
+  - face io
+  mood: calm
+  act:
+    io: smile
+- who: hero
+  say: No sir! बिलकुल नहीं sir।
+  tags: '[too quick] [nervous]'
+  shot:
+  - face hero
+  mood: tense
+  act:
+    hero: scared
+- say: 'दो मिनट बाद, IO: weekend पे कहाँ जाते हो? किसके साथ? और कहानी खुद खुल गई।'
+  tags: '[amused]'
+  shot:
+  - io_over
+  - face hero
+  mood: shock
+  act:
+    hero: shock
+  stamp:
+    hero: out
+- say: Girlfriend होना कोई problem नहीं है। झूठ बोलना है।
+  tags: '[serious] [firm]'
+  shot:
+  - io_side
+  mood: sad
+- say: IO ये देखता है कि आप relationships को कितनी maturity से handle करते हो।
+  tags: '[calm]'
+  shot:
+  - io_cand
+  mood: calm
+- who: hero
+  say: Yes sir, college की दोस्त है। दोनों अपनी तैयारी पे focus करते हैं, वो भी exam दे रही है।
+  tags: '[honest] [relaxed]'
+  shot:
+  - face hero
+  mood: hope
+  act:
+    hero: happy
+- say: सीधा, सच, और बात खत्म।
+  tags: '[warm]'
+  shot:
+  - face io
+  mood: happy
+  act:
+    io: nod
+  stamp:
+    hero: in
+- say: IO जैसे cross-questions की practice करनी है? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

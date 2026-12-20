@@ -1,0 +1,99 @@
+# IO ke saamne bluff (factory batch 1, 20 Dec 2026)
+title: IO ke saamne bluff
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  io:
+    voice: Charon
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+  endLines:
+  - AI Interview • PIQ
+  - IO cross-questions
+  - sab ek jagah
+cover:
+  top: IO KE SAAMNE
+  big: BLUFF|MAT KARNA
+  sub: '''I don''t know'' galat nahi'
+caption: 'IO ne ek defence ka sawal poocha. Candidate ne guess maara. Phir IO ne agla sawal poocha... 👇 ''I don''t know sir'' bolna galat hai?
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: ‘I don’t know sir’ बोलना गलत है? इस candidate ने भी यही सोचा था।
+  tags: '[curious] [suspenseful]'
+  shot:
+  - face hero
+  - io_wide
+  mood: tense
+- who: io
+  say: Rafale में कौन सा engine है?
+  tags: '[calm] [testing]'
+  shot:
+  - face io
+  mood: calm
+- who: hero
+  say: Sir… Rolls Royce का… शायद।
+  tags: '[unsure] [bluffing]'
+  shot:
+  - face hero
+  mood: tense
+  act:
+    hero: scared
+- who: io
+  say: अच्छा? Thrust कितना है? Kaun सा version?
+  tags: '[fast] [piercing]'
+  shot:
+  - face io
+  mood: chaos
+  act:
+    io: point
+- say: एक guess ने तीन सवाल और खोल दिए। और हर एक पे candidate और नीचे गिरा।
+  tags: '[dramatic]'
+  shot:
+  - io_over
+  mood: shock
+  act:
+    hero: shock
+  stamp:
+    hero: out
+- say: IO आपकी knowledge नहीं, आपकी integrity नाप रहा था।
+  tags: '[serious]'
+  shot:
+  - io_side
+  mood: sad
+- who: hero
+  say: Sir, ये मुझे ठीक से नहीं पता। आज ही पढ़ूँगा।
+  tags: '[honest] [calm]'
+  shot:
+  - face hero
+  mood: hope
+  act:
+    hero: happy
+- say: एक line। और IO अगले topic पे चला गया, आपकी इज़्ज़त के साथ।
+  tags: '[warm]'
+  shot:
+  - face io
+  mood: happy
+  act:
+    io: nod
+  stamp:
+    hero: in
+- say: IO जैसे cross-questions की practice करनी है? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

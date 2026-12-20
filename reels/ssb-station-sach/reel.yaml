@@ -1,0 +1,79 @@
+# SSB station ka sach (factory batch 1, 20 Dec 2026)
+title: SSB station ka sach
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  c7:
+    seat: 2
+    look: loud
+    bib: 7
+    voice: Puck
+  c12:
+    seat: 1
+    look: shy
+    bib: 12
+    voice: Achird
+  c4:
+    seat: 6
+    look: calm
+    bib: 4
+    voice: Achird
+texts:
+  endWord: PRO
+cover:
+  top: 'SSB JUNCTION:'
+  big: 100 MEIN SE|KITNE?
+  sub: baaki kya galti karte hain
+caption: 'Is station pe har batch mein sau ladke utarte hain. Wapas jaate waqt kitne recommended hote hain? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: इस station पे हर batch में सौ लड़के उतरते हैं… वापसी में ज़्यादातर के हाथ में सिर्फ ticket होता है।
+  tags: '[ominous] [slow]'
+  shot:
+  - station_board
+  - station_crowd
+  - ticket
+  mood: sad
+  stamp:
+    ticket: out
+- say: Recommended? सौ में से गिने चुने।
+  tags: '[serious] [hushed]'
+  shot:
+  - station_clock
+  mood: sad
+- say: 'और ज़्यादातर की गलती एक ही होती है: वो SSB को exam समझकर आते हैं।'
+  tags: '[serious]'
+  shot:
+  - station_crowd
+  - gate
+  mood: tense
+- say: रट्टे वाले answers, copy की हुई stories, और अंदर से कोई तैयारी नहीं।
+  tags: '[fast]'
+  shot:
+  - oir_desks
+  - ppdt_screen
+  mood: tense
+- say: SSB पाँच दिन में आपकी असली personality देखता है। वो एक रात में नहीं बनती।
+  tags: '[sincere]'
+  shot:
+  - gd_wide
+  mood: calm
+- say: 'Daily थोड़ी practice: WAT, SRT, PPDT, interview। यही फर्क बनाती है।'
+  tags: '[confident] [inspiring]'
+  shot:
+  - gd_top
+  mood: hope
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

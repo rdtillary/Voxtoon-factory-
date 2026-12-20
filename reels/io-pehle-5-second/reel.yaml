@@ -1,0 +1,99 @@
+# IO room ke pehle 5 second (factory batch 1, 20 Dec 2026)
+title: IO room ke pehle 5 second
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  io:
+    voice: Charon
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+  endLines:
+  - AI Interview • PIQ
+  - IO cross-questions
+  - sab ek jagah
+cover:
+  top: IO ROOM MEIN
+  big: PEHLE 5|SECOND
+  sub: yahin faisla shuru
+caption: 'Interview ka pehla sawal aane se pehle hi IO bahut kuch note kar chuka hota hai. Pehle 5 second mein kya dikhta hai? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: आई-ओ के पहले सवाल से पहले ही… पहले पाँच second में आपका interview शुरू हो चुका होता है।
+  tags: '[suspenseful] [hushed]'
+  shot:
+  - io_door
+  - io_wide
+  mood: tense
+  act:
+    hero: enter
+- say: Candidate अंदर आया, बिना पूछे बैठ गया, और नज़रें सीधा फर्श पे।
+  tags: '[dry]'
+  shot:
+  - io_wide
+  - face hero
+  mood: tense
+  act:
+    hero: nervous
+- say: IO ने अभी कुछ नहीं पूछा… पर file पे पहली line लिख दी।
+  tags: '[ominous]'
+  shot:
+  - face io
+  - io_piq
+  mood: shock
+  act:
+    io: write
+  stamp:
+    hero: out
+- say: 'ये तीन चीज़ें IO पहले देखता है: आप कैसे अंदर आते हो, कैसे wish करते हो, और नज़र मिलाते हो या नहीं।'
+  tags: '[serious] [clear]'
+  shot:
+  - io_side
+  mood: calm
+- say: 'Fix: दरवाज़े पे permission, शांत चाल, Good morning sir, और बैठने से पहले उनके इशारे का इंतज़ार।'
+  tags: '[confident]'
+  shot:
+  - io_cand
+  mood: hope
+- who: hero
+  say: Good morning sir।
+  tags: '[calm] [confident]'
+  shot:
+  - face hero
+  mood: hope
+  act:
+    hero: happy
+- who: io
+  say: Please, बैठो।
+  tags: '[warm]'
+  shot:
+  - face io
+  mood: happy
+  act:
+    io: smile
+  stamp:
+    hero: in
+- say: पहली impression दोबारा नहीं मिलती।
+  tags: '[firm]'
+  shot:
+  - io_wide
+  mood: happy
+- say: IO जैसे cross-questions की practice करनी है? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

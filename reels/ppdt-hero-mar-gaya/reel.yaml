@@ -1,0 +1,95 @@
+# PPDT: hero mar gaya (factory batch 1, 20 Dec 2026)
+title: 'PPDT: hero mar gaya'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  c7:
+    seat: 2
+    look: loud
+    bib: 7
+    voice: Puck
+  c12:
+    seat: 1
+    look: shy
+    bib: 12
+    voice: Achird
+  c4:
+    seat: 6
+    look: calm
+    bib: 4
+    voice: Achird
+texts:
+  board:
+  - Hero mar|gaya
+  - Hero ne|action liya
+  endWord: PRO
+cover:
+  top: 'PPDT STORY:'
+  big: HERO MAR|GAYA
+  sub: aur candidate bhi out
+caption: 'PPDT story mein hero mar gaya, sab dukhi. Aur candidate screened out. Positive story kaise likhein? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: PPDT की story में hero मर गया… और साथ में candidate का SSB भी।
+  tags: '[dramatic] [hushed]'
+  shot:
+  - ppdt_screen
+  - face c12
+  mood: sad
+  timer: start
+- say: धुंधली picture, एक आदमी ज़मीन पे। चार मिनट।
+  tags: '[suspenseful]'
+  shot:
+  - ppdt_screen
+  mood: tense
+- say: 'Chest twelve ने लिखा: accident हुआ, कोई मदद को नहीं आया, आदमी मर गया।'
+  tags: '[slow] [sad]'
+  shot:
+  - face c12
+  mood: sad
+  act:
+    c12: write
+- who: c12
+  say: मेरी story में… hero बच नहीं पाया।
+  tags: '[sad] [quiet]'
+  shot:
+  - face c12
+  mood: sad
+  act:
+    c12: cry
+  stamp:
+    c12: out
+- say: Board दुख नहीं, आपका नज़रिया पढ़ता है। Hero मुसीबत में क्या करता है?
+  tags: '[serious]'
+  shot:
+  - assessor
+  mood: calm
+- say: 'Picture वही। Story: राहगीर ने first aid दी, लोगों को जोड़ा, ambulance बुलाई, जान बचाई।'
+  tags: '[warm] [confident]'
+  shot:
+  - face c4
+  mood: hope
+  act:
+    c4: write
+- say: Situation बुरी हो सकती है। आपका hero action लेता है।
+  tags: '[inspiring]'
+  shot:
+  - blackboard
+  mood: happy
+  board: 2
+  stamp:
+    c4: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

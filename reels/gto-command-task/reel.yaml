@@ -1,0 +1,101 @@
+# Command task: kamzor saathi (factory batch 1, 20 Dec 2026)
+title: 'Command task: kamzor saathi'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  c7:
+    seat: 1
+    look: loud
+    bib: 7
+    voice: Puck
+  c12:
+    seat: 2
+    look: shy
+    bib: 12
+    voice: Achird
+  c4:
+    seat: 5
+    look: calm
+    bib: 4
+    voice: Achird
+  gto:
+    voice: Orus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'COMMAND TASK:'
+  big: KAMZOR|SAATHI MILA
+  sub: GTO ne jaan boojh ke diya
+caption: 'Command task mein GTO jaan boojh ke sabse kamzor saathi deta hai. Tum use kaise lead karoge? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Command task में जी-टी-ओ जानबूझकर आपको group का सबसे कमज़ोर लड़का देता है।
+  tags: '[ominous] [serious]'
+  shot:
+  - gface gto
+  - gto_wide
+  mood: tense
+- who: gto
+  say: Commander chest seven। Subordinate, chest twelve। पंद्रह मिनट।
+  tags: '[firm]'
+  shot:
+  - gface gto
+  mood: calm
+- who: c7
+  say: तुमसे नहीं होगा, बस वहीं खड़े रहो, मैं करता हूँ!
+  tags: '[annoyed] [bossy]'
+  shot:
+  - gface c7
+  mood: chaos
+  act:
+    c7: shout
+    c12: sad
+- say: और यहीं commander, command भूल गया।
+  tags: '[dry]'
+  shot:
+  - gto_officer
+  mood: shock
+  act:
+    gto: write
+  stamp:
+    c7: out
+- say: 'GTO देख रहा था: आप कमज़ोर साथी से काम निकालते हो, या उसे side कर देते हो?'
+  tags: '[serious]'
+  shot:
+  - gto_pgt
+  mood: sad
+- who: c4
+  say: Chest twelve, rope तुम पकड़ो, मैं plank दूँगा। तुम सबसे हल्के हो, उस पार तुम जाओगे।
+  tags: '[calm] [encouraging]'
+  shot:
+  - gface c4
+  mood: hope
+  act:
+    c4: point
+    c12: smile
+- say: कमज़ोर साथी में भी काम ढूँढना, यही officer like quality है।
+  tags: '[inspiring]'
+  shot:
+  - gto_group
+  mood: happy
+  act:
+    c4: happy
+    c12: happy
+  stamp:
+    c4: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

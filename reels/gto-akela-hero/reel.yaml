@@ -1,0 +1,106 @@
+# GTO: sabse zyada kaam, phir bhi out (factory batch 1, 20 Dec 2026)
+title: 'GTO: sabse zyada kaam, phir bhi out'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  c7:
+    seat: 1
+    look: loud
+    bib: 7
+    voice: Puck
+  c12:
+    seat: 2
+    look: shy
+    bib: 12
+    voice: Achird
+  c4:
+    seat: 5
+    look: calm
+    bib: 4
+    voice: Achird
+  gto:
+    voice: Orus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'GTO GROUND:'
+  big: AKELA HERO|OUT
+  sub: sabse zyada kaam kiya, phir bhi
+caption: 'Poore task mein sabse zyada kaam chest number 7 ne kiya. Phir bhi GTO ne cut kar diya. Kyun? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: पूरे task में सबसे ज़्यादा पसीना इसी लड़के ने बहाया… और फिर भी जी-टी-ओ ने इसे काट दिया।
+  tags: '[ominous] [dramatic]'
+  shot:
+  - gto_wide
+  - gface c7
+  mood: tense
+- say: Progressive group task। Planks, rope, drum, और बीच में red zone।
+  tags: '[clear]'
+  shot:
+  - gto_pgt
+  mood: calm
+- who: c7
+  say: हटो सब! मुझे पता है कैसे करना है!
+  tags: '[yelling] [bossy]'
+  shot:
+  - gface c7
+  mood: chaos
+  act:
+    c7: shout
+- say: Chest seven ने plank उठाया, idea किसी का नहीं सुना, और बाकी group बस खड़ा देखता रहा।
+  tags: '[fast]'
+  shot:
+  - gto_group
+  - gface c12
+  mood: chaos
+  act:
+    c12: sad
+    c4: sad
+- say: जी-टी-ओ ने clipboard पे लिखा… और task पूरा होने से पहले ही।
+  tags: '[ominous]'
+  shot:
+  - gto_officer
+  mood: shock
+  act:
+    gto: write
+  stamp:
+    c7: out
+- say: जी-टी-ओ को मज़दूर नहीं चाहिए। leader चाहिए जो सबको काम में लगाए।
+  tags: '[serious] [firm]'
+  shot:
+  - gface gto
+  mood: sad
+- who: c4
+  say: Chest four, तुम्हारा idea अच्छा है, तुम rope पकड़ो, मैं drum संभालता हूँ।
+  tags: '[calm] [inclusive]'
+  shot:
+  - gface c4
+  mood: hope
+  act:
+    c4: point
+- say: Group साथ चला। और clipboard पे दूसरा नाम लिखा गया।
+  tags: '[warm]'
+  shot:
+  - gto_group
+  mood: happy
+  act:
+    c4: happy
+  stamp:
+    c4: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

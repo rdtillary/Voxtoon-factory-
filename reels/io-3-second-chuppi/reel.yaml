@@ -1,0 +1,106 @@
+# IO ka sawal: 3 weakness (factory batch 1, 20 Dec 2026)
+title: 'IO ka sawal: 3 weakness'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  io:
+    voice: Charon
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+  endLines:
+  - AI Interview • PIQ
+  - IO cross-questions
+  - sab ek jagah
+cover:
+  top: 'IO ROOM, SSB DAY 3:'
+  big: 3 SECOND KI|CHUPPI
+  sub: aur SSB khatam?
+caption: 'IO ne bas itna poocha: apni 3 weakness batao. Aur candidate chup. 3 second. Tum kya bolte? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: IO ने बस इतना पूछा… और candidate का SSB वहीं खत्म हो गया।
+  tags: '[ominous] [hushed]'
+  shot:
+  - face io
+  - io_wide
+  mood: tense
+- who: io
+  say: अपनी तीन weakness बताओ।
+  tags: '[calm] [firm]'
+  shot:
+  - face io
+  mood: tense
+  act:
+    io: write
+- say: एक… दो… तीन second। कमरे में सिर्फ पंखे की आवाज़।
+  tags: '[slow] [suspenseful]'
+  shot:
+  - face hero
+  - io_lamp
+  mood: tense
+  act:
+    hero: scared
+- who: hero
+  say: Sir… मैं… perfectionist हूँ।
+  tags: '[nervous] [hesitant]'
+  shot:
+  - face hero
+  mood: tense
+  act:
+    hero: scared
+- say: IO ने pen रख दिया। ये जवाब वो दिन में बीस बार सुनता है।
+  tags: '[dry]'
+  shot:
+  - io_over
+  mood: sad
+  act:
+    io: unimpressed
+  stamp:
+    hero: out
+- say: गलती weakness में नहीं थी। गलती थी, अपने आप को कभी ईमानदारी से देखा ही नहीं।
+  tags: '[serious]'
+  shot:
+  - io_side
+  mood: sad
+- say: 'सही तरीका: एक असली weakness, और उस पे आप अभी क्या कर रहे हो।'
+  tags: '[confident]'
+  shot:
+  - io_cand
+  mood: hope
+- who: hero
+  say: Sir, मैं जल्दी nervous हो जाता हूँ, इसलिए college में हर हफ्ते debate में खुद का नाम लिखवाता हूँ।
+  tags: '[honest] [steady]'
+  shot:
+  - face hero
+  mood: hope
+  act:
+    hero: happy
+- say: 'ये जवाब IO को बताता है: ये लड़का खुद को जानता है।'
+  tags: '[warm]'
+  shot:
+  - face io
+  mood: happy
+  act:
+    io: nod
+  stamp:
+    hero: in
+- say: IO जैसे cross-questions की practice करनी है? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

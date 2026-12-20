@@ -1,0 +1,95 @@
+# GTO: chup ladka bhi jeeta (factory batch 1, 20 Dec 2026)
+title: 'GTO: chup ladka bhi jeeta'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  c7:
+    seat: 1
+    look: loud
+    bib: 7
+    voice: Puck
+  c12:
+    seat: 2
+    look: shy
+    bib: 12
+    voice: Achird
+  c4:
+    seat: 5
+    look: calm
+    bib: 4
+    voice: Achird
+  gto:
+    voice: Orus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'GROUP TASK:'
+  big: CHUP LADKA|JEET GAYA
+  sub: loud hona zaroori nahi
+caption: 'Poore group task mein wo sirf 3 baar bola. Phir bhi GTO ne usi ka naam likha. Kaise? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: पूरे group task में ये लड़का सिर्फ तीन बार बोला… और जी-टी-ओ ने इसी का नाम लिखा।
+  tags: '[curious] [suspenseful]'
+  shot:
+  - gface c4
+  - gto_wide
+  mood: tense
+- say: बाकी group में सब plan चिल्ला रहे थे। कोई किसी की नहीं सुन रहा था।
+  tags: '[fast]'
+  shot:
+  - gto_group
+  mood: chaos
+  act:
+    c7: shout
+    c12: talk
+- who: c7
+  say: मेरा plan best है! plank यहाँ रखो!
+  tags: '[yelling]'
+  shot:
+  - gface c7
+  mood: chaos
+  act:
+    c7: shout
+  stamp:
+    c7: out
+- say: 'Chest four चुप रहा, सबको सुनता रहा… फिर सिर्फ एक बार बोला:'
+  tags: '[calm] [slow]'
+  shot:
+  - gface c4
+  mood: hope
+- who: c4
+  say: दोनों के idea मिलाते हैं। drum बीच में, plank ऊपर।
+  tags: '[calm] [clear]'
+  shot:
+  - gface c4
+  mood: hope
+  act:
+    c4: point
+- say: और group उसी plan पे चल पड़ा। Loud आवाज़ नहीं, काम का idea जीतता है।
+  tags: '[inspiring]'
+  shot:
+  - gto_pgt
+  - gto_officer
+  mood: happy
+  act:
+    gto: write
+    c4: happy
+  stamp:
+    c4: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

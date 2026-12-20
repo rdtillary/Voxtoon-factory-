@@ -1,0 +1,98 @@
+# Best friend ki 3 kamiyan (factory batch 1, 20 Dec 2026)
+title: Best friend ki 3 kamiyan
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  io:
+    voice: Charon
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+  endLines:
+  - AI Interview • PIQ
+  - IO cross-questions
+  - sab ek jagah
+cover:
+  top: 'IO NE POOCHA:'
+  big: DOST KI|3 KAMIYAN
+  sub: dono jawab galat
+caption: 'IO: apne best friend ki 3 kamiyan batao. Ek ne burai ki, ek ne kaha koi kami nahi. Dono out. Kyun? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: आई-ओ का ये सवाल दोस्ती नहीं, आपकी नीयत पकड़ता है।
+  tags: '[ominous]'
+  shot:
+  - face io
+  - io_wide
+  mood: tense
+- who: io
+  say: अपने best friend की तीन कमियाँ बताओ।
+  tags: '[calm] [firm]'
+  shot:
+  - face io
+  mood: calm
+  act:
+    io: write
+- who: hero
+  say: Sir, वो lazy है, झूठ बोलता है, और पैसे वापस नहीं करता।
+  tags: '[eager] [slightly mocking]'
+  shot:
+  - face hero
+  mood: tense
+  act:
+    hero: talk
+- say: जिस दोस्त की इतनी बुराई… उस पे IO भरोसा करे, या आप पे?
+  tags: '[dry]'
+  shot:
+  - io_over
+  mood: shock
+  act:
+    io: unimpressed
+  stamp:
+    hero: out
+- say: और 'sir, उसमें कोई कमी नहीं', ये भी out। मतलब आप लोगों को ध्यान से देखते ही नहीं।
+  tags: '[serious]'
+  shot:
+  - io_side
+  mood: sad
+- say: 'सही तरीका: कमी, पर इज़्ज़त के साथ, और साथ में उसकी एक खूबी।'
+  tags: '[confident] [clear]'
+  shot:
+  - io_cand
+  mood: hope
+- who: hero
+  say: Sir, वो planning में कमज़ोर है, पर मुश्किल में सबसे पहले वही पहुँचता है।
+  tags: '[warm] [sincere]'
+  shot:
+  - face hero
+  mood: hope
+  act:
+    hero: happy
+- say: Balanced नज़र, यही officer की नज़र है।
+  tags: '[warm]'
+  shot:
+  - face io
+  mood: happy
+  act:
+    io: nod
+  stamp:
+    hero: in
+- say: IO जैसे cross-questions की practice करनी है? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

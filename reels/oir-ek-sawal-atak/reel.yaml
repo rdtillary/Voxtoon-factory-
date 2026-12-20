@@ -1,0 +1,86 @@
+# OIR: ek sawal pe atakna (factory batch 1, 20 Dec 2026)
+title: 'OIR: ek sawal pe atakna'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  c7:
+    seat: 2
+    look: loud
+    bib: 7
+    voice: Puck
+  c12:
+    seat: 1
+    look: shy
+    bib: 12
+    voice: Achird
+  c4:
+    seat: 6
+    look: calm
+    bib: 4
+    voice: Achird
+texts:
+  board:
+  - Atke toh|chhodo
+  - 30 sec|rule
+  endWord: PRO
+  notice3: OIR  ·  50 Qs
+cover:
+  top: 'SSB SCREENING:'
+  big: OIR KI|SABSE BADI GALTI
+  sub: aadhe ladke yahin out
+caption: 'OIR mein ek sawal pe 2 minute laga diye? Yahi galti aadhe ladkon ko screening mein out karti hai. 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: SSB के पहले दिन, ओ-आई-आर में… एक galti आधे लड़कों को बाहर कर देती है।
+  tags: '[ominous] [serious]'
+  shot:
+  - station_board
+  - oir_desks
+  mood: tense
+- say: पचास सवाल, बहुत कम time। और ये लड़का सवाल number seven पे अटका है।
+  tags: '[fast] [tense]'
+  shot:
+  - oir_desks
+  mood: tense
+- say: दो मिनट… एक series… और बाकी सवाल अभी बाकी हैं।
+  tags: '[slow] [suspenseful]'
+  shot:
+  - oir_desks
+  mood: chaos
+- who: assessor
+  say: Time up! Pen नीचे!
+  tags: '[loud] [firm]'
+  shot:
+  - assessor
+  mood: shock
+- say: Last पंद्रह सवाल खाली। और उनमें आधे सबसे आसान थे।
+  tags: '[sad]'
+  shot:
+  - oir_desks
+  - gd_top
+  mood: sad
+- say: 'Rule: तीस second में नहीं बना, तो छोड़ो, आगे बढ़ो, आखिर में लौटो।'
+  tags: '[confident] [clear]'
+  shot:
+  - blackboard
+  mood: hope
+  board: 2
+- say: OIR में ज़्यादा सवाल सही करना ज़रूरी है, एक सवाल जीतना नहीं।
+  tags: '[inspiring]'
+  shot:
+  - gd_wide
+  mood: happy
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

@@ -1,0 +1,105 @@
+# GTO: red zone chhua (factory batch 1, 20 Dec 2026)
+title: 'GTO: red zone chhua'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  c7:
+    seat: 1
+    look: loud
+    bib: 7
+    voice: Puck
+  c12:
+    seat: 2
+    look: shy
+    bib: 12
+    voice: Achird
+  c4:
+    seat: 5
+    look: calm
+    bib: 4
+    voice: Achird
+  gto:
+    voice: Orus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'GTO KA TEST:'
+  big: RED ZONE|CHHUA
+  sub: chhupaya ya bataya?
+caption: 'Red zone ko pair chhu gaya. Kisi ne nahi dekha... GTO ke alawa. Tum kya karte? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: एक पैर red zone पे पड़ा… और किसी ने नहीं देखा। सिवाय एक इंसान के।
+  tags: '[suspenseful] [hushed]'
+  shot:
+  - gto_pgt
+  - gto_officer
+  mood: tense
+- who: gto
+  say: Red मतलब out of bounds। छुआ, तो पूरा structure फिर से।
+  tags: '[firm] [loud]'
+  shot:
+  - gface gto
+  mood: calm
+- say: Chest twelve का जूता red पे लगा। उसने चुपचाप पैर हटाया… और आगे बढ़ गया।
+  tags: '[slow] [dramatic]'
+  shot:
+  - gface c12
+  - gto_group
+  mood: tense
+  act:
+    c12: scared
+- say: उसे लगा उसने बचा लिया।
+  tags: '[dry]'
+  shot:
+  - gface c12
+  mood: tense
+  act:
+    c12: nervous
+- say: 'जी-टी-ओ के clipboard पे… एक शब्द: honesty, cross।'
+  tags: '[ominous]'
+  shot:
+  - gto_officer
+  mood: shock
+  act:
+    gto: write
+  stamp:
+    c12: out
+- say: Task फिर से करना कोई हार नहीं। छुपाना है।
+  tags: '[serious]'
+  shot:
+  - gface gto
+  mood: sad
+- who: c4
+  say: Sir, मेरा पैर red पे लगा। हम वापस start करेंगे।
+  tags: '[honest] [loud] [calm]'
+  shot:
+  - gface c4
+  mood: hope
+  act:
+    c4: stand
+- say: Group पीछे गया। पर ये लड़का board की नज़र में आगे निकल गया।
+  tags: '[warm] [inspiring]'
+  shot:
+  - gto_group
+  mood: happy
+  act:
+    c4: happy
+  stamp:
+    c4: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy

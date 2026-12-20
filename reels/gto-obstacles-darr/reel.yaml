@@ -1,0 +1,97 @@
+# Individual obstacles ka darr (factory batch 1, 20 Dec 2026)
+title: Individual obstacles ka darr
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  c7:
+    seat: 1
+    look: loud
+    bib: 7
+    voice: Puck
+  c12:
+    seat: 2
+    look: shy
+    bib: 12
+    voice: Achird
+  c4:
+    seat: 5
+    look: calm
+    bib: 4
+    voice: Achird
+  gto:
+    voice: Orus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'GTO OBSTACLES:'
+  big: OBSTACLE|CHHOD DIYA?
+  sub: asli galti ye hai
+caption: 'Individual obstacles mein ek obstacle pe ruk gaye, peeche mude, chhod diya. Ye galti kitni badi hai? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Obstacle number five के सामने तीन second रुके… और पूरा GTO day हाथ से निकल गया।
+  tags: '[suspenseful] [dramatic]'
+  shot:
+  - gto_obstacles
+  - gface c12
+  mood: tense
+- say: दस obstacles, तीन मिनट। हर एक के अलग points।
+  tags: '[clear] [fast]'
+  shot:
+  - gto_obstacles
+  mood: calm
+- say: Chest twelve tiger leap के सामने पहुँचा… नीचे देखा… और वापस मुड़ गया।
+  tags: '[slow] [tense]'
+  shot:
+  - gface c12
+  mood: tense
+  act:
+    c12: scared
+- who: c12
+  say: Sir, ये छोड़ता हूँ।
+  tags: '[nervous] [quiet]'
+  shot:
+  - gface c12
+  mood: shock
+  act:
+    c12: sad
+  stamp:
+    c12: out
+- say: Obstacle छोड़ना points खोना है। पर डर के बिना कोशिश किए मुड़ना, वो GTO के clipboard पे जाता है।
+  tags: '[serious]'
+  shot:
+  - gto_officer
+  mood: sad
+  act:
+    gto: write
+- say: Chest four भी गिरा, पर उठा, दोबारा भागा, और number five पार किया।
+  tags: '[energetic] [inspiring]'
+  shot:
+  - gface c4
+  - gto_obstacles
+  mood: hope
+  act:
+    c4: happy
+- say: GTO को perfect athlete नहीं, हार ना मानने वाला चाहिए।
+  tags: '[warm]'
+  shot:
+  - gface gto
+  mood: happy
+  stamp:
+    c4: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  tags: '[energetic] [friendly]'
+  shot: end_screen
+  mood: happy
