@@ -11,6 +11,10 @@ on:
         description: "Reel folder names, comma separated (empty = every reel changed in the last commit)"
         required: false
         default: ""
+      skip_trpilot:
+        description: "Type yes to NOT send these reels to TR pilot"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -149,6 +153,16 @@ jobs:
           o="work/$r/out"
           gh release create "$tag" "$o/$r.mp4" "$o/cover.jpg" "$o/caption.txt" --title "$r" --notes-file "$o/caption.txt" --target "${{ github.sha }}"
           echo "::notice title=$r ready::https://github.com/${{ github.repository }}/releases/tag/$tag"
+      - name: Send to TR pilot (Trial Pool)
+        if: vars.TRPILOT != 'off' && github.event.inputs.skip_trpilot != 'yes'
+        env:
+          TRPILOT_URL: ${{ vars.TRPILOT_URL || 'https://trpilot.vercel.app' }}
+          TRPILOT_PASSWORD: ${{ secrets.TRPILOT_PASSWORD }}
+          TRPILOT_BUCKET: ${{ vars.TRPILOT_BUCKET }}
+        run: |
+          r="${{ matrix.reel }}"
+          title=$(python3 -c "import yaml,sys;y=yaml.safe_load(open('reels/$r/reel.yaml',encoding='utf-8'));print(y.get('trpilot_title') or y.get('title') or '$r')")
+          node tools/trpilot_upload.mjs "work/$r/out/$r.mp4" "$title"
 
   cleanup:
     needs: [finish]

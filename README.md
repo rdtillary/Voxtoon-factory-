@@ -13,6 +13,8 @@ Write one small text file per reel. GitHub renders it in the cloud (voice, 3D an
 3. **Commit**. The **Actions** tab shows "Make reels" running (about 25–50 min).
 4. Download: **Releases** (right side of the repo page) → newest `<reel-name>-…` → `<reel-name>.mp4`, `cover.jpg`, `caption.txt`.
 
+**TR pilot:** every finished reel is also sent straight into TR pilot's Trial Pool (same as its Upload button), titled with the reel's `title:`. Turn off with the repo variable `TRPILOT` = `off`; put it in a Series Bucket with the variable `TRPILOT_BUCKET` = bucket id; if you switch on TR pilot's password lock, add the secret `TRPILOT_PASSWORD`. To re-render without sending, Run workflow and type yes in "skip TR pilot".
+
 Many reels at once: add several folders in one commit; they render in parallel.
 Re-render one: change its `reel.yaml` and commit, or **Actions → Make reels → Run workflow** and type the folder name.
 
