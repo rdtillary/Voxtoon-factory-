@@ -29,7 +29,7 @@ def vo_lines(y):
     for i, l in enumerate(y["lines"]):
         who = l.get("who", "narrator")
         voice = l.get("voice") or (cast.get(who, {}) or {}).get("voice") or y.get("voice", "Sadaltager")
-        d = {"id": f"L{i + 1:02d}", "text": str(l["say"]).strip(), "tags": l.get("tags", ""), "voice": voice, "speaker": who}
+        d = {"id": f"L{i + 1:02d}", "text": str(l["say"]).strip(), "tags": l.get("tags", "") if os.environ.get("TTS_TAGS") == "1" else "", "voice": voice, "speaker": who}
         for k in ("gap", "maxgap"):
             if k in l:
                 d[k] = l[k]
