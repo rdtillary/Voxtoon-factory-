@@ -169,7 +169,7 @@ def sfx(N, P):
 
 
 if __name__ == "__main__":
-    wd = sys.argv[1]; od = os.path.join(wd, "out"); os.makedirs(od, exist_ok=True)
+    wd = os.path.abspath(sys.argv[1]); od = os.path.join(wd, "out"); os.makedirs(od, exist_ok=True)
     P = json.load(open(os.path.join(wd, "plan.json"), encoding="utf-8"))
     voice = os.path.join(wd, "vo.wav")
     N = voice_len(voice)
