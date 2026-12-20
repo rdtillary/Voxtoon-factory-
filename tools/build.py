@@ -81,6 +81,14 @@ def cmd_voice(y, rd, wd):
     tempo = str(y.get("tempo", 1.12))
     subprocess.run([sys.executable, os.path.join(T, "vo_join.py"), os.path.join(wd, "vo_lines.json"), os.path.join(wd, "vo_lines"), os.path.join(wd, "vo_raw.wav"), os.path.join(wd, "timing.json"), "--tempo", tempo], check=True)
     subprocess.run([sys.executable, os.path.join(ROOT, "audio", "declick.py"), os.path.join(wd, "vo_raw.wav"), os.path.join(wd, "vo.wav")], check=True)
+    hold = float(y.get("hold", 1.5))  # seconds of end card after the last word
+    if hold > 0:
+        import soundfile as sf, numpy as np
+        v, sr = sf.read(os.path.join(wd, "vo.wav"), always_2d=True)
+        v = np.concatenate([v, np.zeros((int(hold * sr), v.shape[1]))]); sf.write(os.path.join(wd, "vo.wav"), v, sr, subtype="PCM_24")
+        tp = os.path.join(wd, "timing.json"); t = json.load(open(tp))
+        total = int(np.ceil(len(v) / sr * 30)); t["lips"] += [0] * (total - t["total"]); t["spk"] += [""] * (total - t["total"]); t["total"] = total
+        json.dump(t, open(tp, "w"), indent=0)
 
 
 def plan(y, t):

@@ -1,4 +1,5 @@
-# PPDT "ghar ka ticket" (the first voxtoon reel, rebuilt from this file as the factory test)
+# PPDT "ghar ka ticket" (the first voxtoon reel, rebuilt from this file as the factory test).
+# voice/ holds that reel's original Gemini takes, so this test needs no TTS. Delete voice/ to re-voice it with your keys.
 title: PPDT ghar ka ticket
 voice: Sadaltager      # narrator voice (Gemini TTS)
 tempo: 1.12            # speed-up of the joined voice
@@ -99,7 +100,7 @@ lines:
     shot: gd_top
     mood: happy
     gap: 0.3
-  - say: "इन सब की practice एक जगह चाहिए? Comment करो PRO… मैं link DM में भेज दूँगा।"
+  - say: "इन सब की practice एक जगह चाहिए? Comment करो PRO।"
     tags: "[energetic] [friendly]"
     shot: end_screen
     mood: happy
