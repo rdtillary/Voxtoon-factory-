@@ -8,10 +8,9 @@ P=$(nproc); N=$((B - A + 1)); STEP=$(( (N + P - 1) / P ))
 pids=()
 for ((i = 0; i < P; i++)); do
   a=$((A + i * STEP)); b=$((a + STEP - 1)); [ $b -gt $B ] && b=$B; [ $a -gt $B ] && break
-  RESUME=1 node render.mjs frames "$a-$b" > "render_$i.log" 2>&1 & pids+=($!)
+  (set -o pipefail; RESUME=1 node render.mjs frames "$a-$b" 2>&1 | sed -u "s/^/[p$i] /" | tee "render_$i.log") & pids+=($!)
 done
 fail=0; for p in "${pids[@]}"; do wait $p || fail=1; done
-tail -n 2 render_*.log
 [ $fail = 0 ] || { cat render_*.log | grep -i error | head -20; exit 1; }
 for ((f = A; f <= B; f++)); do [ -s "frames/f$(printf %04d $f).jpg" ] || { echo "missing frame $f"; exit 1; }; done
 ffmpeg -v error -y -framerate 30 -start_number "$A" -i frames/f%04d.jpg -frames:v "$N" \

@@ -49,7 +49,9 @@ if (outArg === "page") {
   const frames = parse(spec);
   fs.mkdirSync(outArg, { recursive: true });
   await page.goto(`http://127.0.0.1:${port}/index.html`);
+  const tl = Date.now();
   await page.waitForFunction("window.ready === true", null, { timeout: 300000 });
+  console.log(`world ready in ${((Date.now() - tl) / 1000).toFixed(1)} s`);
   const t0 = Date.now();
   let n = 0;
   for (const f of frames) {
@@ -58,7 +60,7 @@ if (outArg === "page") {
     const url = await page.evaluate((f) => window.renderFrame(f), f);
     fs.writeFileSync(file, Buffer.from(url.split(",")[1], "base64"));
     n++;
-    if (n % 10 === 0 || frames.length < 40) console.log(`frame ${f} done (${n} rendered, ${((Date.now() - t0) / n / 1000).toFixed(2)} s/frame)`);
+    if (n % 10 === 0 || n <= 3 || frames.length < 40) console.log(`frame ${f} done (${n} rendered, ${((Date.now() - t0) / n / 1000).toFixed(2)} s/frame)`);
   }
   console.log(`DONE ${n} frames in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 }
