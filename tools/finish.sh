@@ -1,7 +1,7 @@
 #!/bin/bash
 # finish.sh <reel dir> <work dir> <name>: joins the rendered segments, adds the mixed sound -> out/<name>.mp4 + cover + caption
 set -e
-R="$1"; W="$2"; NAME="$3"; HERE="$(cd "$(dirname "$0")/.." && pwd)"
+R="$(cd "$1" && pwd)"; W="$(cd "$2" && pwd)"; NAME="$3"; HERE="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$W"
 find segs -name seg.mp4 | sort -V | sed "s|^|file '$PWD/|; s|$|'|" > segs.txt
 cat segs.txt
