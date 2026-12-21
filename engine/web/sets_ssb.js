@@ -31,7 +31,7 @@ export const HOME_MOM = [-25.6, -23.4], HOME_DAD = [-21.8, -22.6], HOME_HERO = [
 export const PODIUM = [-9.6, 9.0], STAGE_Y = 0.35;
 export const TICKET_AT = [-55.85, 1.12, 1.45]; // hero traveller holds it at chest (hero stands at [-56.2, 1.4])
 
-import { TEXTS } from "./plan.js";
+import { TEXTS, PLAN as SPLAN } from "./plan.js";
 // texts a reel can change (reel.yaml "texts:"); defaults = the PPDT reel
 const TX = { stationHi: "एस.एस.बी. जंक्शन", station: "SSB JUNCTION", gate1: "SERVICES", gate2: "SELECTION BOARD", notice1: "SCREENING", notice2: "DAY 1", notice3: "OIR  ·  PPDT",
   screenLabel: "PPDT", stampOut: "SCREENED OUT", stampIn: "SCREENED IN", ticketFrom: "SSB", ticketTo: "GHAR", ticketDay: "DAY 1  ·  TIME", ticketTime: "2:00 PM", ticketStamp: "SCREENED OUT",
@@ -189,6 +189,7 @@ export const buildSets = (H) => {
     U.board = canvasPlane(1216, 960, B.w, B.h, B.x, B.y0 + B.h / 2, B.z + 0.04, 0);
     // big LED end screen (east wall)
     const E = ENDSCR; box(E.x - 0.12, E.x, E.y0 - 0.12, E.y0 + E.h + 0.12, E.z - E.w / 2 - 0.12, E.z + E.w / 2 + 0.12, dark);
+    U.scrImgs = []; for (let i = 1; i <= (SPLAN.screenN || 0); i++) { const im = new Image(); window.__assets.push(new Promise((res) => { im.onload = res; im.onerror = res; })); im.src = `screen/s${String(i).padStart(3, "0")}.jpg`; U.scrImgs.push(im); }
     U.endS = canvasPlane(1000, 1600, E.w, E.h, E.x - 0.3, E.y0 + E.h / 2, E.z, -Math.PI / 2); U.endS.material.color.setScalar(1.12);
     // flags / crest on the east wall above the screen
     U.crest = canvasPlane(1024, 200, 3.4, 0.66, E.x - 0.03, E.y0 + E.h + 0.55, E.z, -Math.PI / 2, true);
@@ -423,7 +424,10 @@ export const buildSets = (H) => {
         if (bd >= 1 && BL[0]) { g.fillStyle = "#f4f2ea"; bfit(BL[0][0]); g.fillText(BL[0][0], 60, 130); if (BL[0][1]) { bfit(BL[0][1]); g.fillText(BL[0][1], 60, 270); } cross(W - 150, 200); }
         if (bd >= 2 && BL[1]) { g.fillStyle = "#fff6b0"; bfit(BL[1][0]); g.fillText(BL[1][0], 60, 600); if (BL[1][1]) { bfit(BL[1][1]); g.fillText(BL[1][1], 60, 740); } tick(W - 150, 680); g.strokeStyle = "rgba(255,240,150,0.9)"; g.lineWidth = 10; g.beginPath(); g.moveTo(60, 820); g.lineTo(780, 815); g.stroke(); } });
       // end screen (portrait LED)
-      const ek = Math.round((w.endk ?? 0) * 10) / 10; redraw(U.endS, "e" + ek, (g, W, Hh) => { const gr = g.createLinearGradient(0, 0, 0, Hh); gr.addColorStop(0, "#14203a"); gr.addColorStop(1, "#0a1020"); g.fillStyle = gr; g.fillRect(0, 0, W, Hh);
+      const ek = Math.round((w.endk ?? 0) * 10) / 10;
+      if (w.scr != null && w.scr >= 0 && U.scrImgs.length && ek <= 0) redraw(U.endS, "s" + w.scr, (g, W, Hh) => { const im = U.scrImgs[w.scr % U.scrImgs.length]; g.fillStyle = "#0a0c12"; g.fillRect(0, 0, W, Hh);
+          const ih = Hh - 60, iw = ih * (im.naturalWidth / Math.max(1, im.naturalHeight)), x = (W - iw) / 2; g.save(); g.beginPath(); g.roundRect(x - 14, 16, iw + 28, ih + 28, 60); g.fillStyle = "#1c1e26"; g.fill(); g.beginPath(); g.roundRect(x, 30, iw, ih, 46); g.clip(); g.drawImage(im, x, 30, iw, ih); g.restore(); });
+      else redraw(U.endS, "e" + ek, (g, W, Hh) => { const gr = g.createLinearGradient(0, 0, 0, Hh); gr.addColorStop(0, "#14203a"); gr.addColorStop(1, "#0a1020"); g.fillStyle = gr; g.fillRect(0, 0, W, Hh);
         g.textAlign = "center"; g.textBaseline = "middle"; g.globalAlpha = Math.min(1, ek * 2);
         g.fillStyle = "#ffffff"; g.font = `900 150px ${F}`; fitFont(g, TX.endTop, W - 120, 150, F); g.fillText(TX.endTop, W / 2, 230);
         g.save(); g.translate(W / 2, 520); const sc = 1 + 0.05 * Math.sin(ek * 12); g.scale(sc, sc); g.fillStyle = "#ffd23a"; g.beginPath(); g.roundRect(-430, -170, 860, 340, 60); g.fill(); g.fillStyle = "#14203a"; fitFont(g, TX.endWord, 780, 240, F); g.fillText(TX.endWord, 0, 16); g.restore();

@@ -109,6 +109,8 @@ def plan(y, t):
             d["watch"] = l["watch"]
         if l.get("piq"):
             d["piq"] = int(l["piq"])
+        if l.get("screen"):
+            d["screen"] = True
         if l.get("lect"):
             d["lect"] = int(l["lect"])
         lines.append(d)
@@ -156,6 +158,14 @@ def cmd_story(y, rd, wd):
     if pic:
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", pic, "-q:v", "3", os.path.join(web, "ppdt.jpg")], check=True)
     P = plan(y, t)
+    sd = os.path.join(rd, "screen")  # optional phone screen recording as frames screen/s001.jpg ... (10 fps), shown on the LED screen
+    P["screenN"] = 0
+    if os.path.isdir(sd):
+        fr = sorted(f for f in os.listdir(sd) if f.endswith(".jpg"))
+        os.makedirs(os.path.join(web, "screen"), exist_ok=True)
+        for i, f in enumerate(fr):
+            shutil.copy(os.path.join(sd, f), os.path.join(web, "screen", f"s{i + 1:03d}.jpg"))
+        P["screenN"] = len(fr)
     json.dump(P, open(os.path.join(wd, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(web, "plan.js"), "w", encoding="utf-8").write(
         "export const PLAN = " + json.dumps(P, ensure_ascii=False) + ";\nexport const TEXTS = " + json.dumps(y.get("texts") or {}, ensure_ascii=False) + ";\n")

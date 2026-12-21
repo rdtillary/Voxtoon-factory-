@@ -71,6 +71,8 @@ Object.assign(SHOTLIB, {
   home_door: { z: "home", A: C([-20.4, 1.7, -21.6], [-18.2, 1.4, -18.5], 48), B: C([-20.8, 1.65, -21.2], [-18.4, 1.4, -18.6], 46) },
   home_letter: { z: "home", A: C([-22.6, 1.6, -20.6], [-23.5, 0.47, -21.8], 44), B: C([-22.9, 1.35, -20.9], [-23.5, 0.47, -21.8], 42) },
   home_cal: { z: "home", A: C([-27.0, 2.05, -20.8], [-30, 2.0, -20.5], 46), B: C([-27.3, 2.05, -20.8], [-30, 2.0, -20.5], 44) },
+  screen: { z: "hall", A: C([-7.2, 3.1, 0.6], [-0.15, 3.15, 0], 50), B: C([-5.6, 3.15, 0.25], [-0.15, 3.15, 0], 46) },
+  screen_close: { z: "hall", A: C([-4.6, 3.3, -0.5], [-0.15, 3.25, 0], 44), B: C([-4.1, 3.2, 0.4], [-0.15, 3.2, 0], 42) },
   lect_wide: { z: "hall", A: C([-7.2, 2.6, 2.2], [-9.8, 1.5, 9.0], 48), B: C([-8.4, 2.3, 3.8], [-9.6, 1.6, 9.2], 46) },
   lect_board: { z: "hall", A: C([-10.8, 2.3, 5.6], [-11.6, 2.2, 8.4], 46), B: C([-11.2, 2.25, 6.3], [-11.6, 2.2, 8.4], 44) },
   
@@ -336,6 +338,8 @@ const posOf = (id, zone) => {
   if (zone === "hall") return id === "hero" && LECT ? LECTH : SEATS[id] != null ? head(id) : null;
   return null; };
 const lectAt = (f) => { let q = 0; for (const x of LINES) if (x.lect && f >= x.a + 6) q = x.lect; return q; };
+const scrL = LINES.filter((x) => x.screen), scrStart = scrL.length ? scrL[0].a : -1;
+const scrAt = (f) => (scrStart < 0 || !LINES[lineAt(f)].screen ? -1 : Math.floor(Math.max(0, f - scrStart) / 6));  // 10 fps recording at half speed, loops
 const piqAt = (f) => { let q = 0; for (const x of LINES) if (x.piq && f >= x.a + 6) q = x.piq; return q; };
 const boardAt = (f) => { let b = 0; for (const [fr, k] of PLAN.boards || []) if (f >= fr) b = Math.max(b, k); return b; };
 const timerLine = LINES.find((x) => x.timer), timerStart = timerLine ? timerLine.a + 6 : null, timerRate = timerLine ? 240 / Math.max(30, timerLine.b2 - timerLine.a - 10) : 4;
@@ -366,7 +370,7 @@ SHOTS.push({ id: "drone", a: 0, b: TOTAL, fn: (f) => {
   const world = {
     camPos: cam.pos, seats: seats(f), train: zone === "station" ? -8 + f * 0.02 : 0,
     ticket: { stamp: ticketK }, timer: timerStart == null || f < timerStart ? 240 : Math.max(0, 240 - (f - timerStart) * timerRate), clock: PLAN.clock ?? 2,
-    stamps, board: boardAt(f), endk: clamp((f - endStart) / 40), piq: piqAt(f), lect: lectAt(f), lectT: LECT ? clamp(180 - Math.max(0, f - lectStart - 20) / 30, 0, 180) : 180,
+    stamps, board: boardAt(f), endk: clamp((f - endStart) / 40), piq: piqAt(f), scr: scrAt(f), lect: lectAt(f), lectT: LECT ? clamp(180 - Math.max(0, f - lectStart - 20) / 30, 0, 180) : 180,
     glow: zone === "station" || zone === "gto" || zone === "home" ? [] : zone === "conf" ? [lampLight([9.8, 2.6, -6.25], COL.ice, 0.4, 5, 0.3)] : zone === "io" ? [lampLight([6.4, 1.17, 5.1], COL.lamp, 0.9, 2.6, 0.5), lampLight([10.2, 1.9, 6.0], COL.ice, 0.5, 4, 0.3)] : f < endStart ? [lampLight([ASSESSOR_AT[0] + 0.7, 1.15, ASSESSOR_AT[1] + 0.6], COL.lamp, 0.8, 3, 0.4), lampLight([-16.3, 3.0, 0], COL.tv, 0.5, 5, 0.3), ...(glowWho ? [lampLight([SP(glowWho)[0] - 0.6, 1.9, SP(glowWho)[1]], COL.gold, clamp((f - l.a) / 40) * 0.9, 2.4, 0.3)] : [])] : [lampLight([-0.6, 3.2, 0], COL.ice, clamp((f - endStart) / 60), 6, 0.5)],
     flakes: zone === "hall" || zone === "io" || zone === "conf" || zone === "home" ? { c: cam.look, box: [8, 5, 8], size: 6, fall: 0.04, col: [1, 0.95, 0.82], a: 0.4 } : null,
   };

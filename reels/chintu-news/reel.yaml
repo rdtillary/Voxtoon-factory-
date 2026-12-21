@@ -1,0 +1,115 @@
+# Chintu current affairs (own VO + phone screen recording on the LED), 21 Dec 2026
+title: Chintu current affairs
+voice: Sadaltager
+tempo: 1.0
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 9
+texts:
+  stampOut: BLANK
+  stampIn: IO IMPRESSED
+  homeLetter: THE DAILY NEWS
+  endTop: COMMENT
+  endWord: NEWS
+  endLines:
+  - 15 defence cards daily
+  - SSB angle + quiz
+  - pehla din FREE
+  endBottom: link DM mein
+cover:
+  top: 'SSB INTERVIEW:'
+  big: AAJ KI|DEFENCE NEWS?
+  sub: Chintu ekdum blank
+caption: 'Chintu ko newspaper padhne ka mann hi nahi karta 😴 20 page, mushkil bhasha,
+  aadhe page pe ads…
+
+
+  SSB Arena Current Affairs: roz subah 6 baje 15 defence cards, har card pe 3 points
+  + SSB angle (IO question, GD, lecturette). Right swipe = save, left = skip, end
+  mein 10 sawaal ka quiz.
+
+
+  Pehla din bilkul FREE. Comment karo NEWS, link DM mein bhej dunga 📩
+
+
+  #ssb #currentaffairs #defencenews #nda #cds #afcat #ssbinterview #ssbpreparation
+  #indianarmy #ssbarena
+
+  '
+lines:
+- say: SSB interview. IO ने पूछा, "आज की कोई बड़ी defence news बताओ?"
+  shot:
+  - io_wide
+  - face io
+  mood: tense
+- say: और चिंटू... एकदम blank.
+  shot:
+  - face hero
+  mood: shock
+  act:
+    hero: scared
+  stamp:
+    hero: out
+- say: क्योंकि चिंटू को newspaper पढ़ने का मन ही नहीं करता। बीस page, मुश्किल भाषा,
+    और आधे page पे सिर्फ ads.
+  shot:
+  - home_letter
+  - home_wide
+  mood: sad
+- say: फिर दोस्त ने दिखाया, SSB Arena का Current Affairs.
+  shot:
+  - screen
+  mood: hope
+  screen: true
+- say: रोज़ सुबह छह बजे, पंद्रह नए cards. सिर्फ defence और काम की news.
+  shot:
+  - screen
+  mood: hope
+  screen: true
+- say: हर card पे photo, और तीन छोटे points. तीस second में पूरी news समझ आ जाती है।
+  shot:
+  - screen_close
+  mood: hope
+  screen: true
+- say: और नीचे, SSB angle. IO क्या पूछ सकता है, GD या lecturette का topic क्या बन
+    सकता है।
+  shot:
+  - screen
+  mood: hope
+  screen: true
+- say: काम का card? Right swipe, save. बेकार? Left swipe, skip.
+  shot:
+  - screen_close
+  mood: hope
+  screen: true
+- say: Saved tab में सारी revision एक जगह।
+  shot:
+  - screen
+  mood: hope
+  screen: true
+- say: और end में, दस सवाल का daily quiz, ताकि news याद भी रहे।
+  shot:
+  - screen_close
+  mood: hope
+  screen: true
+- say: अब IO पूछता है, तो चिंटू बोलता है, "Sir, IAF HTT-40 'अंकुर' trainer induct
+    कर रही है, पूरा Made in India."
+  shot:
+  - face hero
+  mood: hope
+  act:
+    hero: happy
+- say: IO भी impressed.
+  shot:
+  - face io
+  mood: hope
+  act:
+    io: nod
+  stamp:
+    hero: in
+- say: पहला दिन बिल्कुल free. Comment करो NEWS, और link DM में भेज दूँगा।
+  shot:
+  - end_screen
+  mood: hope
