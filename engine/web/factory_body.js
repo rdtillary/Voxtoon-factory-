@@ -55,14 +55,37 @@ Object.assign(SHOTLIB, {
   gto_snake: { z: "gto", A: C([-12.6, 1.6, 15.0], [-14.2, 0.3, 17.0], 44), B: C([-11.8, 2.0, 16.4], [-14.0, 0.3, 17.0], 46) },
   gto_sign: { z: "gto", A: C([-19.6, 2.4, 14.6], [-12.6, 2.0, 15.2], 52), B: C([-18.3, 2.2, 15.1], [-12.6, 2.0, 15.2], 52) },
 });
-const zoneAt = (p) => (p[0] < -40 ? "station" : p[0] > 0.2 && p[2] > 1.3 && p[2] < 11.2 ? "io" : p[2] > 11.6 && p[0] < 5 ? "gto" : "hall");
+const zoneAt = (p) => (p[0] < -40 ? "station" : p[0] > 0.2 && p[2] > 1.3 && p[2] < 11.2 ? "io" : p[0] > 0.2 && p[2] < -1.3 && p[2] > -11.3 ? "conf" : p[2] > 11.6 && p[0] < 5 ? "gto" : p[2] < -12 && p[0] < -10 ? "home" : "hall");
+// Day 5 conference room, home, lecturette stage
+const BH = (k) => [BOARD_SEATS[k][0], HEADY, BOARD_SEATS[k][1]], CHEROH = [CONF_HERO[0], HEADY, CONF_HERO[1]];
+const MOMH = [HOME_MOM[0], HEADY + 0.03, HOME_MOM[1]], DADH = [HOME_DAD[0], HEADY + 0.03, HOME_DAD[1]], HHEROH = [HOME_HERO[0], 1.52, HOME_HERO[1]];
+const LECTH = [PODIUM[0], 1.52 + STAGE_Y, PODIUM[1] + 0.42];
+Object.assign(SHOTLIB, {
+  conf_door: { z: "conf", A: C([1.0, 1.8, -7.6], [7.0, 1.3, -6.25], 50), B: C([1.6, 1.75, -7.2], [7.2, 1.25, -6.25], 46) },
+  conf_wide: { z: "conf", A: C([1.4, 2.8, -1.9], [6.6, 1.0, -6.6], 52), B: C([1.9, 2.5, -2.3], [6.8, 1.05, -6.5], 48) },
+  conf_board: { z: "conf", A: C([4.2, 1.7, -2.4], [7.8, 1.25, -6.25], 48), B: C([4.6, 1.6, -2.9], [7.8, 1.25, -6.6], 46) },
+  conf_hero: { z: "conf", A: C([6.0, 1.6, -7.3], [3.9, 1.26, -6.2], 42), B: C([5.6, 1.5, -6.9], [3.9, 1.26, -6.25], 38) },
+  conf_back: { z: "conf", A: C([1.6, 1.5, -5.6], [7.8, 1.3, -6.25], 42), B: C([2.2, 1.45, -5.9], [7.8, 1.3, -6.25], 38) },
+  home_wide: { z: "home", A: C([-24.0, 3.2, -12.8], [-24.0, 1.0, -22.0], 52), B: C([-24.0, 2.4, -14.6], [-23.8, 1.1, -22.2], 50) },
+  home_sofa: { z: "home", A: C([-23.6, 1.7, -19.2], [-25.6, 1.25, -23.4], 44), B: C([-24.0, 1.6, -20.0], [-25.6, 1.25, -23.4], 40) },
+  home_door: { z: "home", A: C([-20.4, 1.7, -21.6], [-18.2, 1.4, -18.5], 48), B: C([-20.8, 1.65, -21.2], [-18.4, 1.4, -18.6], 46) },
+  home_letter: { z: "home", A: C([-22.6, 1.6, -20.6], [-23.5, 0.47, -21.8], 44), B: C([-22.9, 1.35, -20.9], [-23.5, 0.47, -21.8], 42) },
+  home_cal: { z: "home", A: C([-27.0, 2.05, -20.8], [-30, 2.0, -20.5], 46), B: C([-27.3, 2.05, -20.8], [-30, 2.0, -20.5], 44) },
+  lect_wide: { z: "hall", A: C([-7.2, 2.6, 2.2], [-9.8, 1.5, 9.0], 48), B: C([-8.4, 2.3, 3.8], [-9.6, 1.6, 9.2], 46) },
+  lect_board: { z: "hall", A: C([-10.8, 2.3, 5.6], [-11.6, 2.2, 8.4], 46), B: C([-11.2, 2.25, 6.3], [-11.6, 2.2, 8.4], 44) },
+  
+});
 const gtoSpot = (k) => GTO_SPOTS[SEATS[k] ?? 0];
 const faceAt = (h, to, { d = 1.6, up = 0.25, fov = 40, side = 0 } = {}) => { const dir = norm([to[0] - h[0], 0, to[2] - h[2]]), a = Math.atan2(dir[0], dir[2]) + side; return C([h[0] + Math.sin(a) * d, h[1] + up, h[2] + Math.cos(a) * d], [h[0], h[1] - 0.02, h[2]], fov); };
 // parametric shots: "face c7", "two c7 c12", "turn c4" (everyone looks at c4, seen from behind the group)
 const shotOf = (spec) => {
   if (typeof spec === "object" && spec) return { z: zoneAt(spec.pos), A: C(spec.pos, spec.look, spec.fov || 44), B: C(spec.pos2 || spec.pos, spec.look2 || spec.look, spec.fov2 || spec.fov || 44) };
   const [name, ...args] = String(spec || "gd_wide").trim().split(/\s+/);
+  if (name === "lect_timer") return SHOTLIB.lect_board;
   if (SHOTLIB[name]) return SHOTLIB[name];
+  if (name === "bface" && BOARD_SEATS[args[0]]) { const h = BH(args[0]); return { z: "conf", A: faceAt(h, CHEROH, { d: 2.0, up: 0.3, fov: 42, side: 0.2 }), B: faceAt(h, CHEROH, { d: 1.5, up: 0.18, fov: 40, side: 0.1 }) }; }
+  if (name === "hface" && ["mom", "dad", "hero"].includes(args[0])) { const h = args[0] === "mom" ? MOMH : args[0] === "dad" ? DADH : HHEROH; const to = [-24, 1.4, -15]; return { z: "home", A: faceAt(h, to, { d: 2.0, up: 0.3, fov: 42 }), B: faceAt(h, to, { d: 1.5, up: 0.18, fov: 40, side: 0.12 }) }; }
+  if (name === "lect_face") return { z: "hall", A: faceAt(LECTH, [-8, 1.5, 0], { d: 2.2, up: 0.2, fov: 42 }), B: faceAt(LECTH, [-8, 1.5, 0], { d: 1.6, up: 0.1, fov: 40, side: 0.12 }) };
   if (name === "face" && args[0] === "io") return { z: "io", A: faceAt(IOH, HEROH, { d: 1.9, up: 0.3, fov: 42, side: 0.25 }), B: faceAt(IOH, HEROH, { d: 1.45, up: 0.18, fov: 40, side: 0.12 }) };
   if (name === "face" && args[0] === "hero") return { z: "io", A: faceAt(HEROH, IOH, { d: 1.9, up: 0.3, fov: 42, side: -0.25 }), B: faceAt(HEROH, IOH, { d: 1.45, up: 0.18, fov: 40, side: -0.12 }) };
   if (name === "gface" && args[0] === "gto") { const h = [GTO_OFF[0], 1.52, GTO_OFF[1]]; return { z: "gto", A: faceAt(h, [GTO_C[0], 1.5, GTO_C[1] - 5], { d: 2.4, up: 0.3, fov: 42 }), B: faceAt(h, [GTO_C[0], 1.5, GTO_C[1] - 5], { d: 1.8, up: 0.2, fov: 40, side: 0.12 }) }; }
@@ -83,7 +106,11 @@ const H2G = [C([-29.5, 3.0, 0.4], [-40, 3.0, 0], 50), C([-36.2, 3.4, 0.2], [-35.
 const G2H = [C([-34.5, 6.0, 9.5], [-36.2, 3.4, 0], 52), C([-36.4, 3.4, 0.4], [-30, 3.0, 0], 46), C([-29.5, 3.0, 0.4], [-20, 1.8, 0], 50)];
 const S2G = [C([-50.4, 5.7, 0.2], [-42, 5.8, 0], 56), C([-43.5, 6.8, 6.5], [-30, 1.5, 20], 52)];
 const G2S = [C([-40.5, 6.8, 8.0], [-50, 3.0, 0], 52), C([-46, 4.5, 0.5], [-56, 2.5, 0], 52)];
-const ROUTE = { "station>hall": TO_HALL, "hall>station": TO_STATION, "hall>io": H2IO, "io>hall": IO2H, "hall>gto": H2G, "gto>hall": G2H, "station>gto": S2G, "gto>station": G2S,
+const H2C = [C([-4.0, 2.2, -8.0], [0, 1.7, -8.0], 50), C([-0.3, 1.7, -8.0], [4.5, 1.5, -7.4], 50), C([2.2, 1.9, -7.4], [7.0, 1.3, -6.25], 48)];
+const C2H = [C([2.4, 1.9, -7.9], [-1, 1.7, -8.0], 50), C([0.3, 1.7, -8.0], [-4, 1.9, -7.4], 50), C([-3.5, 2.4, -6.4], [-8, 1.6, -2], 50)];
+const H2HOME = [C([-29.5, 3.0, -0.4], [-40, 3.0, 0], 50), C([-36.2, 3.4, -0.2], [-35.5, 3.4, -9], 50), C([-33, 4.6, -11.5], [-24, 1.5, -20], 52)];
+const HOME2H = [C([-33, 4.6, -11.5], [-36.2, 3.4, 0], 52), C([-36.4, 3.4, -0.4], [-30, 3.0, 0], 46), C([-29.5, 3.0, -0.4], [-20, 1.8, 0], 50)];
+const ROUTE = { "hall>conf": H2C, "conf>hall": C2H, "hall>home": H2HOME, "home>hall": HOME2H, "station>hall": TO_HALL, "hall>station": TO_STATION, "hall>io": H2IO, "io>hall": IO2H, "hall>gto": H2G, "gto>hall": G2H, "station>gto": S2G, "gto>station": G2S,
   "station>io": [...TO_HALL, ...H2IO], "io>station": [...IO2H, ...TO_STATION], "io>gto": [...IO2H, ...H2G], "gto>io": [...G2H, ...H2IO] };
 
 // ---------------- the drone path, built from the lines ----------------
@@ -96,7 +123,7 @@ const KEYS = (() => {
     const S = shotOf(bt.shot), len = bt.b - bt.a;
     if (i === 0) { push(0, S.A); zone = S.z; push(bt.b, S.B); return; }
     const prev = K[K.length - 1];
-    if (S.z !== zone) { const way = ROUTE[zone + ">" + S.z] || [], tr = Math.min(len * 0.6, 22 * (way.length + 1));
+    if (S.z !== zone) { const way = ROUTE[zone + ">" + S.z] || [...(ROUTE[zone + ">hall"] || []), ...(ROUTE["hall>" + S.z] || [])], tr = Math.min(len * 0.6, 22 * (way.length + 1));
       way.forEach((w, j) => push(bt.a + (tr * (j + 1)) / (way.length + 1), w)); push(bt.a + tr + 6, S.A); }
     else { const d = Math.hypot(...sub(S.A.pos, prev[1])), tr = clamp(d * 3.2, 12, Math.max(12, len * 0.45)); push(bt.a + tr, S.A); }
     push(bt.b, S.B); zone = S.z;
@@ -134,8 +161,10 @@ const IOL = { ...HALL, fog: [30, 200], sun: [0.92, 0.82, 0.66], amb: [0.5, 0.46,
 const IOX = { ...IOL, sat: 1.2, gain: [1.1, 0.96, 0.9], card: [1.07, 0.96, 0.92], amb: [0.44, 0.4, 0.46] };
 const IOS = { ...IOL, sat: 0.92, gain: [0.98, 0.99, 1.04], card: [0.98, 0.99, 1.03] };
 const GTOL = { ...STATION, az: 120, el: 52, sat: 1.14 };
+const CONFL = { ...HALL, fog: [30, 200], sun: [0.95, 0.92, 0.86], amb: [0.52, 0.52, 0.58], sat: 1.06, card: [1.02, 1.0, 0.98] };
+const HOMEL = { ...STATION, fog: [40, 400], az: 200, el: 40, sun: [1.15, 1.02, 0.82], amb: [0.52, 0.48, 0.5], sat: 1.12, gain: [1.06, 1.0, 0.93], card: [1.05, 1.0, 0.94] };
 const zoneOf = (f) => zoneAt(pathAt(f).pos);
-const lightFor = (f) => { const z = zoneOf(f); if (z === "station") return STATION; if (z === "gto") return GTOL;
+const lightFor = (f) => { const z = zoneOf(f); if (z === "station") return STATION; if (z === "gto") return GTOL; if (z === "conf") return moodAt(f) === "sad" ? { ...CONFL, sat: 0.9 } : CONFL; if (z === "home") return moodAt(f) === "sad" ? { ...HOMEL, sat: 0.9, gain: [0.98, 0.99, 1.04] } : HOMEL;
   if (z === "io") { const m = moodAt(f); return m === "chaos" || m === "tense" || m === "shock" ? IOX : m === "sad" ? IOS : IOL; } const m = moodAt(f); return m === "chaos" || m === "tense" ? HALLX : m === "happy" || m === "hope" ? HALLW : m === "sad" ? HALLS : HALL; };
 const lightAt = (f) => { const i = lineAt(f), a = LINES[i].a; if (i === 0 || f >= a + 30) return lightFor(f); return blendL(lightFor(a - 1), lightFor(f), smooth(lin(a, a + 30, f))); };
 
@@ -238,6 +267,41 @@ const ioRoom = (f, li, cam) => {
     out.push(person("hero", HERO, HERO_AT[0], HERO_AT[1], 79, f, li, o, { y: 0 })); }
   return out;
 };
+// Day 5 conference: board behind the table (pres, psych, io, gto, techo), the candidate (hero) alone on the chair
+const BOARDO = { pres: PRESIDENT, psych: PSYCH, io: IO, gto: GTO, techo: TECHO };
+const conference = (f, li, cam) => {
+  if (zoneOf(f) !== "conf" && !(zoneOf(f) === "hall" && pathAt(f).pos[0] > -6 && pathAt(f).pos[2] < -3)) return [];
+  const l = LN(f), out = [];
+  Object.entries(BOARD_SEATS).forEach(([k, [x, z]], i) => { const h = BH(k), { o } = actOf(k, i + 1, f, l, cam, true, h); o.look = lookTo(cam, h, CHEROH) * 0.8;
+    if (l.who !== k && !(l.act && l.act[k])) o.expr = l.mood === "happy" || l.mood === "hope" ? "smile" : l.mood === "tense" || l.mood === "chaos" ? "squint" : "calm";
+    if (!(l.act && l.act[k])) { o.armR = { to: [400, 580], k: 1, front: true }; o.armL = { to: [230, 590], k: 1, front: true }; }
+    out.push(person("b_" + k, BOARDO[k], x, z, 110 + i, f, li, o, { y: 0 })); });
+  { const { o } = actOf("hero", 4, f, l, cam, true, CHEROH); o.look = lookTo(cam, CHEROH, BH("pres")) * 0.9;
+    if (enterL && f < enterL.a) return out;
+    if (enterL && f < enterL.a + Math.round((enterL.b2 - enterL.a) * 0.6)) { const fb = enterL.a + Math.round((enterL.b2 - enterL.a) * 0.6); out.push(walkF("hero", HERO, [1.2, -8.0], [CONF_HERO[0] - 0.05, CONF_HERO[1] - 0.1], enterL.a, fb - 8, f, 79, li, { ...o, sit: false, expr: "nervous", armR: "hang", armL: "hang" })); return out; }
+    out.push(person("hero", HERO, CONF_HERO[0], CONF_HERO[1], 79, f, li, o, { y: 0 })); }
+  return out;
+};
+// home: mother on the sofa, father in the armchair, the candidate (hero) standing (act hero: enter = comes in at the door)
+const home = (f, li, cam) => {
+  if (zoneOf(f) !== "home" && !(pathAt(f).pos[2] < -9 && pathAt(f).pos[0] < -10)) return [];
+  const l = LN(f), out = [];
+  const { o: om } = actOf("mom", 1, f, l, cam, true, MOMH); om.look = lookTo(cam, MOMH, HHEROH) * 0.7; out.push(person("mom", MOTHER, HOME_MOM[0], HOME_MOM[1], 120, f, li, om, { y: 0.03 }));
+  const { o: od } = actOf("dad", 2, f, l, cam, true, DADH); od.look = lookTo(cam, DADH, HHEROH) * 0.7; out.push(person("dad", FATHER, HOME_DAD[0], HOME_DAD[1], 121, f, li, od, { y: 0.03 }));
+  const { o } = actOf("hero", 4, f, l, cam, false, HHEROH); o.sit = false; o.look = lookTo(cam, HHEROH, MOMH) * 0.6;
+  if (enterL && f < enterL.a) return out;
+  if (enterL && f < enterL.a + Math.round((enterL.b2 - enterL.a) * 0.6)) { const fb = enterL.a + Math.round((enterL.b2 - enterL.a) * 0.6); out.push(walkF("hero", HERO, [-18.6, -18.6], HOME_HERO, enterL.a, fb - 8, f, 79, li, { ...o, expr: "sad", armR: "bag", armL: "hang" })); return out; }
+  out.push(person("hero", HERO, HOME_HERO[0], HOME_HERO[1], 79, f, li, o, { y: 0 }));
+  return out;
+};
+// lecturette: the candidate (hero) at the podium on the stage
+const LECT = PLAN.beats.some((b) => String(b.shot).startsWith("lect"));
+const lectStart = (() => { const b = PLAN.beats.find((x) => String(x.shot).startsWith("lect")); return b ? b.a : 0; })();
+const lecturette = (f, li, cam) => {
+  if (!LECT || zoneOf(f) !== "hall" || pathAt(f).pos[2] < -1) return [];
+  const l = LN(f), { o } = actOf("hero", 4, f, l, cam, false, LECTH); o.sit = false; if (!(l.act && l.act.hero)) { o.armR = { to: [380, 520], k: 1, front: true }; o.armL = { to: [220, 520], k: 1, front: true }; }
+  return [person("hero", HERO, PODIUM[0], PODIUM[1] + 0.42, 79, f, li, o, { y: STAGE_Y })];
+};
 // GTO ground: the cast (same faces as the GD circle) stand in a group, the GTO with a clipboard
 const gtoGround = (f, li, cam) => {
   if (zoneOf(f) !== "gto" && !(pathAt(f).pos[2] > 8 && pathAt(f).pos[0] > -42)) return [];
@@ -263,6 +327,15 @@ const seats = (f) => {
 const STAMPS = []; // {id, kind, a, b}
 LINES.forEach((l, i) => { for (const [id, kind] of Object.entries(l.stamp || {})) { if (id === "ticket") continue; const nx = LINES[Math.min(LINES.length - 1, i + 1)];
   STAMPS.push({ id, kind: kind === "in" ? "in" : "out", a: l.a + 8, b: (i + 1 < LINES.length ? nx.b2 : l.b2) }); } });
+// where a character's head is in the current zone (null = not here)
+const posOf = (id, zone) => {
+  if (zone === "io") return id === "hero" ? [HERO_AT[0], HEADY, HERO_AT[1]] : id === "io" ? IOH : null;
+  if (zone === "conf") return id === "hero" ? CHEROH : BOARD_SEATS[id] ? BH(id) : null;
+  if (zone === "home") return id === "hero" ? HHEROH : id === "mom" ? MOMH : id === "dad" ? DADH : null;
+  if (zone === "gto") return id === "gto" ? [GTO_OFF[0], 1.52, GTO_OFF[1]] : SEATS[id] != null ? [gtoSpot(id)[0], 1.52, gtoSpot(id)[1]] : null;
+  if (zone === "hall") return id === "hero" && LECT ? LECTH : SEATS[id] != null ? head(id) : null;
+  return null; };
+const lectAt = (f) => { let q = 0; for (const x of LINES) if (x.lect && f >= x.a + 6) q = x.lect; return q; };
 const piqAt = (f) => { let q = 0; for (const x of LINES) if (x.piq && f >= x.a + 6) q = x.piq; return q; };
 const boardAt = (f) => { let b = 0; for (const [fr, k] of PLAN.boards || []) if (f >= fr) b = Math.max(b, k); return b; };
 const timerLine = LINES.find((x) => x.timer), timerStart = timerLine ? timerLine.a + 6 : null, timerRate = timerLine ? 240 / Math.max(30, timerLine.b2 - timerLine.a - 10) : 4;
@@ -273,19 +346,18 @@ const SH = (c, r = 9) => ({ c, r });
 const SHOTS = [];
 SHOTS.push({ id: "drone", a: 0, b: TOTAL, fn: (f) => {
   const cam = camAt(f), L = lightAt(f), li = lightAng(cam, L), l = LN(f), zone = zoneOf(f);
-  const actors = [...station(f, li, cam), ...deskKids(f, li), ...gd(f, li, cam), ...ioRoom(f, li, cam), ...gtoGround(f, li, cam)];
+  const actors = [...station(f, li, cam), ...deskKids(f, li), ...gd(f, li, cam), ...ioRoom(f, li, cam), ...gtoGround(f, li, cam), ...conference(f, li, cam), ...home(f, li, cam), ...lecturette(f, li, cam)];
   const fx = [];
-  for (const id of [...IDS, "hero", "io", "gto"]) {
-    const bp = id === "hero" ? HERO_AT : id === "io" ? IO_AT : id === "gto" ? GTO_OFF : zone === "gto" ? gtoSpot(id) : SP(id);
-    if ((id === "hero" || id === "io") && zone !== "io") continue; if (id === "gto" && zone !== "gto") continue;
-    const h = [bp[0], zone === "gto" ? 1.78 : 1.55, bp[1]];
+  for (const id of [...IDS, "hero", "io", "gto", "pres", "psych", "techo", "mom", "dad"]) {
+    const pp = posOf(id, zone); if (!pp) continue; const bp = [pp[0], pp[2]];
+    const h = [pp[0], pp[1] + 0.28, pp[2]];
     if (shouting(f, id)) fx.push(...earSteam(f, id + "s", h));
     if (l.act && l.act[id] === "scared") for (let a = l.a + 6; a < l.b2; a += 40) fx.push(...sweatAt(f, "sw" + id + a, [h[0] + 0.15, 1.38, h[2]], a, 18));
     if (l.act && l.act[id] === "happy") fx.push(...sparkleAt(f, "sp" + id, [h[0], 1.6, h[2]], { n: 3, r: 0.35, size: 0.16 }));
   }
   const stamps = [];
-  for (const s of STAMPS) if (f >= s.a && f < s.b && (SEATS[s.id] != null || s.id === "hero" || s.id === "io")) { const p = s.id === "hero" ? HERO_AT : s.id === "io" ? IO_AT : zone === "gto" ? gtoSpot(s.id) : SP(s.id), k = clamp((f - s.a) / 6);
-    const sm = zone === "io" ? 0.6 : 1, sy = zone === "gto" ? 0.3 : zone === "io" ? 0.05 : 0;
+  for (const s of STAMPS) if (f >= s.a && f < s.b && posOf(s.id, zone)) { const pp = posOf(s.id, zone), p = [pp[0], pp[2]], k = clamp((f - s.a) / 6);
+    const sm = zone === "hall" || zone === "gto" ? 1 : 0.6, sy = pp[1] - HEADY + (zone === "io" ? 0.05 : 0);
     stamps.push({ kind: s.kind, at: [p[0] + (s.kind === "in" ? 0 : 0.3 * sm), (s.kind === "in" ? 2.05 : 1.9) + sy, p[1] + 0.15], k, size: (s.kind === "in" ? 0.65 : 0.55) * sm });
     if (s.kind === "out") fx.push(...popAt(f, "pop" + s.id + s.a, s.a + 4, [p[0], 1.75, p[1]], 0.3)); else if (f > s.a) fx.push(...sparkleAt(f, "si" + s.id, [p[0], 1.6, p[1]], { n: 3, r: 0.35, size: 0.16 })); }
   const ticketK = PLAN.ticketAt >= 0 ? clamp((f - PLAN.ticketAt) / 7) : 0;
@@ -294,15 +366,15 @@ SHOTS.push({ id: "drone", a: 0, b: TOTAL, fn: (f) => {
   const world = {
     camPos: cam.pos, seats: seats(f), train: zone === "station" ? -8 + f * 0.02 : 0,
     ticket: { stamp: ticketK }, timer: timerStart == null || f < timerStart ? 240 : Math.max(0, 240 - (f - timerStart) * timerRate), clock: PLAN.clock ?? 2,
-    stamps, board: boardAt(f), endk: clamp((f - endStart) / 40), piq: piqAt(f),
-    glow: zone === "station" || zone === "gto" ? [] : zone === "io" ? [lampLight([6.4, 1.17, 5.1], COL.lamp, 0.9, 2.6, 0.5), lampLight([10.2, 1.9, 6.0], COL.ice, 0.5, 4, 0.3)] : f < endStart ? [lampLight([ASSESSOR_AT[0] + 0.7, 1.15, ASSESSOR_AT[1] + 0.6], COL.lamp, 0.8, 3, 0.4), lampLight([-16.3, 3.0, 0], COL.tv, 0.5, 5, 0.3), ...(glowWho ? [lampLight([SP(glowWho)[0] - 0.6, 1.9, SP(glowWho)[1]], COL.gold, clamp((f - l.a) / 40) * 0.9, 2.4, 0.3)] : [])] : [lampLight([-0.6, 3.2, 0], COL.ice, clamp((f - endStart) / 60), 6, 0.5)],
-    flakes: zone === "hall" || zone === "io" ? { c: cam.look, box: [8, 5, 8], size: 6, fall: 0.04, col: [1, 0.95, 0.82], a: 0.4 } : null,
+    stamps, board: boardAt(f), endk: clamp((f - endStart) / 40), piq: piqAt(f), lect: lectAt(f), lectT: LECT ? clamp(180 - Math.max(0, f - lectStart - 20) / 30, 0, 180) : 180,
+    glow: zone === "station" || zone === "gto" || zone === "home" ? [] : zone === "conf" ? [lampLight([9.8, 2.6, -6.25], COL.ice, 0.4, 5, 0.3)] : zone === "io" ? [lampLight([6.4, 1.17, 5.1], COL.lamp, 0.9, 2.6, 0.5), lampLight([10.2, 1.9, 6.0], COL.ice, 0.5, 4, 0.3)] : f < endStart ? [lampLight([ASSESSOR_AT[0] + 0.7, 1.15, ASSESSOR_AT[1] + 0.6], COL.lamp, 0.8, 3, 0.4), lampLight([-16.3, 3.0, 0], COL.tv, 0.5, 5, 0.3), ...(glowWho ? [lampLight([SP(glowWho)[0] - 0.6, 1.9, SP(glowWho)[1]], COL.gold, clamp((f - l.a) / 40) * 0.9, 2.4, 0.3)] : [])] : [lampLight([-0.6, 3.2, 0], COL.ice, clamp((f - endStart) / 60), 6, 0.5)],
+    flakes: zone === "hall" || zone === "io" || zone === "conf" || zone === "home" ? { c: cam.look, box: [8, 5, 8], size: 6, fall: 0.04, col: [1, 0.95, 0.82], a: 0.4 } : null,
   };
-  const lookD = zone === "station" || zone === "gto" ? 3 : shotNow(f).startsWith("face") || zone === "io" ? 6 : 4;
+  const lookD = zone === "station" || zone === "gto" ? 3 : shotNow(f).startsWith("face") || zone === "io" || zone === "conf" || zone === "home" ? 6 : 4;
   const fast = speedAt(f) > 0.6;
   const tint = zone === "station" || zone === "gto" ? COL_SH.navy : l.mood === "chaos" || l.mood === "tense" ? COL_SH.plum : l.mood === "happy" || l.mood === "hope" ? COL_SH.teal : COL_SH.navy;
   const kicks = []; for (const s of STAMPS) kicks.push({ f: s.a + 2, a: 0.02 }); if (PLAN.ticketAt >= 0) kicks.push({ f: PLAN.ticketAt + 2, a: 0.02 });
   for (const ln of LINES) if (ln.act && Object.values(ln.act).includes("shout")) kicks.push({ f: ln.a + 2, a: 0.02 });
-  return { cam, L, actors, fx, world, dof: D(cam, cam.look, lookD), shadow: SH(cam.look, zone === "station" || zone === "gto" ? 18 : zone === "io" ? 8 : 12), blur: fast ? { n: 3, span: 0.3 } : null, vign: 0.2,
+  return { cam, L, actors, fx, world, dof: D(cam, cam.look, lookD), shadow: SH(cam.look, zone === "station" || zone === "gto" ? 18 : zone === "io" || zone === "conf" || zone === "home" ? 8 : 12), blur: fast ? { n: 3, span: 0.3 } : null, vign: 0.2,
     look: { tint, halo: f > endStart ? 0.45 : 0.25, ...(glowWho ? { pool: { at: head(glowWho), r: 0.55, k: 0.7, col: [1, 0.86, 0.62] } } : {}) }, kicks };
 } });

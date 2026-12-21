@@ -22,6 +22,13 @@ export const IO_AT = [7.5, 6.0], HERO_AT = [4.55, 6.0], IODESK = { x0: 5.5, x1: 
 export const GTO_C = [-25, 22], GTO_OFF = [-19.5, 19.2];
 export const GTO_SPOTS = Array.from({ length: 8 }, (_, i) => [-27.6 + (i % 4) * 1.15 + (i >= 4 ? 0.55 : 0), 18.2 - (i >= 4 ? 1.1 : 0)]);
 export const OBST = [[-33, 31.5, "1"], [-28.8, 31.5, "2"], [-24.6, 31.5, "3"], [-20.4, 31.5, "4"], [-16.2, 31.5, "5"]];
+// CONFERENCE ROOM (Day 5) annexe: x 0.3..10.3, z -11..-1.5, door in the hall's east wall at z -9..-7; the board behind a long table, candidate alone
+export const CONFDOOR = [-9, -7];
+export const BOARD_SEATS = { psych: [7.8, -8.65], io: [7.8, -7.45], pres: [7.8, -6.25], gto: [7.8, -5.05], techo: [7.8, -3.85] }, CONF_HERO = [3.9, -6.25];
+// HOME (north of the hall, open-front living room x -30..-18, z -26..-16)
+export const HOME_MOM = [-25.6, -23.4], HOME_DAD = [-21.8, -22.6], HOME_HERO = [-23.6, -19.6];
+// LECTURETTE stage in the hall (south-east corner), podium + topic stand
+export const PODIUM = [-9.6, 9.0], STAGE_Y = 0.35;
 export const TICKET_AT = [-55.85, 1.12, 1.45]; // hero traveller holds it at chest (hero stands at [-56.2, 1.4])
 
 import { TEXTS } from "./plan.js";
@@ -29,7 +36,7 @@ import { TEXTS } from "./plan.js";
 const TX = { stationHi: "एस.एस.बी. जंक्शन", station: "SSB JUNCTION", gate1: "SERVICES", gate2: "SELECTION BOARD", notice1: "SCREENING", notice2: "DAY 1", notice3: "OIR  ·  PPDT",
   screenLabel: "PPDT", stampOut: "SCREENED OUT", stampIn: "SCREENED IN", ticketFrom: "SSB", ticketTo: "GHAR", ticketDay: "DAY 1  ·  TIME", ticketTime: "2:00 PM", ticketStamp: "SCREENED OUT",
   board: ["Sabse zyada|kaun bola", "Group ko saath|kaun laaya"], ioPlate: "INTERVIEWING OFFICER", piqTitle: "PIQ FORM", piqName: "CHEST NO. 14",
-  piq: ["Hobbies: Reading", "Sports: Cricket", "NCC: C certificate", "Attempts: 2", "Strength: Leadership"], ioClock: 11, gtoSign: "GTO GROUND", gtoSub: "GROUP TESTING", endTop: "COMMENT", endWord: "PRO", endLines: ["PPDT • TAT • WAT", "SRT • AI Interview", "sab ek jagah"], endBottom: "link DM mein", ...(TEXTS || {}) };
+  piq: ["Hobbies: Reading", "Sports: Cricket", "NCC: C certificate", "Attempts: 2", "Strength: Leadership"], ioClock: 11, gtoSign: "GTO GROUND", gtoSub: "GROUP TESTING", confSign: "CONFERENCE", confSub: "DAY 5  ·  BOARD", homeCal: "SSB  ·  14 MARCH", homeLetter: "CALL UP LETTER", lectTopic: "LECTURETTE", lectCards: ["Social media", "Agniveer", "My hero", "Climate"], lectTime: "3:00", endTop: "COMMENT", endWord: "PRO", endLines: ["PPDT • TAT • WAT", "SRT • AI Interview", "sab ek jagah"], endBottom: "link DM mein", ...(TEXTS || {}) };
 const fitFont = (g, t, maxW, px, font) => { let s = px; g.font = `900 ${s}px ${font}`; while (s > 30 && g.measureText(t).width > maxW) { s -= 6; g.font = `900 ${s}px ${font}`; } return s; };
 export const buildSets = (H) => {
   const { THREE, P, scene, world, addW, box, cyl, gbox, MAT, toon, triToon, ctex, T_, signTex, rnd, NOINK, glowMat } = H;
@@ -137,7 +144,7 @@ export const buildSets = (H) => {
     box(X0 - 0.3, X0, 0, HH, Z0, -3, plasterOut); box(X0 - 0.3, X0, 0, HH, 3, Z1, plasterOut); box(X0 - 0.3, X0, 0, 1.4, -3, 3, plasterOut); box(X0 - 0.3, X0, 5.2, HH, -3, 3, plasterOut);
     box(X0 - 0.45, X0 + 0.1, 1.3, 1.45, -3.2, 3.2, white); // sill
     // other walls (inside plaster, outside warm plaster), windows with glow
-    box(X0, X1, 0, HH, Z0 - 0.3, Z0, plaster); box(X0, X1, 0, HH, Z1, Z1 + 0.3, plaster); box(X1, X1 + 0.3, 0, HH, Z0, IODOOR[0], plaster); box(X1, X1 + 0.3, 0, HH, IODOOR[1], Z1, plaster); box(X1, X1 + 0.3, 2.6, HH, IODOOR[0], IODOOR[1], plaster); // door to the IO room
+    box(X0, X1, 0, HH, Z0 - 0.3, Z0, plaster); box(X0, X1, 0, HH, Z1, Z1 + 0.3, plaster); box(X1, X1 + 0.3, 0, HH, Z0, CONFDOOR[0], plaster); box(X1, X1 + 0.3, 0, HH, CONFDOOR[1], IODOOR[0], plaster); box(X1, X1 + 0.3, 2.6, HH, CONFDOOR[0], CONFDOOR[1], plaster); box(X1 - 0.08, X1 + 0.38, 2.6, 2.75, CONFDOOR[0] - 0.1, CONFDOOR[1] + 0.1, wood2); box(X1 - 0.08, X1 + 0.38, 0, 2.75, CONFDOOR[0] - 0.1, CONFDOOR[0], wood2); box(X1 - 0.08, X1 + 0.38, 0, 2.75, CONFDOOR[1], CONFDOOR[1] + 0.1, wood2); box(X1, X1 + 0.3, 0, HH, IODOOR[1], Z1, plaster); box(X1, X1 + 0.3, 2.6, HH, IODOOR[0], IODOOR[1], plaster); // door to the IO room
     box(X1 - 0.08, X1 + 0.38, 2.6, 2.75, IODOOR[0] - 0.1, IODOOR[1] + 0.1, wood2); box(X1 - 0.08, X1 + 0.38, 0, 2.75, IODOOR[0] - 0.1, IODOOR[0], wood2); box(X1 - 0.08, X1 + 0.38, 0, 2.75, IODOOR[1], IODOOR[1] + 0.1, wood2);
     box(X0, X1, 0, 1.1, Z0, Z0 + 0.05, wood2); box(X0, X1, 0, 1.1, Z1 - 0.05, Z1, wood2); // wainscot
     for (let x = -29; x < -1; x += 5) { const wn = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.4), gm(0xcfe6ff, 1.25)); wn.position.set(x, 3.6, Z1 - 0.02); wn.rotation.y = Math.PI; noInk(wn); box(x - 1.2, x + 1.2, 2.3, 2.4, Z1 - 0.15, Z1, white); }
@@ -275,6 +282,73 @@ export const buildSets = (H) => {
     for (const [x, z, s2] of [[-37.5, 15.5, 1.1], [-12, 34.5, 1.2], [-37.5, 34, 1.0], [-24, 36.8, 1.3], [-12.2, 25, 0.9]]) tree(x, z, s2);
   }
 
+
+  // ================= CONFERENCE ROOM (Day 5) =================
+  { const X0 = 0.3, X1 = 10.3, Z0 = -11, Z1 = -1.5, HH = 3.8;
+    const wallC = tint(P.plasterTex || P.slabTex, 940, "#e4dcc8", 3, 0.3), teak = tint(P.woodTex, 941, "#5a321a", 1.1, 0.25), carpetB = tint(P.flatTex || P.slabTex, 942, "#2a3a6a", 1.4, 0.25);
+    box(X0, X1, -0.02, 0.012, Z0, Z1, tint(P.woodTex, 943, "#8a5a34", 2.2, 0.25), false);
+    { const r = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 8.0), carpetB); r.rotation.x = -Math.PI / 2; r.position.set(5.4, 0.018, -6.25); addW(r, false, true); }
+    box(X0, X1, 0, HH, Z0 - 0.3, Z0, wallC); box(X0, X1, 0, HH, Z1, Z1 + 0.3, wallC); box(X1, X1 + 0.3, 0, HH, Z0, Z1, wallC);
+    box(X0 - 0.3, X1 + 0.3, HH, HH + 0.25, Z0 - 0.3, Z1 + 0.3, concrete); box(X0 - 0.3, X1 + 0.3, HH + 0.25, HH + 0.5, Z0 - 0.4, Z0 - 0.1, plasterOut);
+    box(X0, X1, 0, 1.0, Z0, Z0 + 0.04, teak); box(X0, X1, 0, 1.0, Z1 - 0.04, Z1, teak); box(X1 - 0.04, X1, 0, 1.0, Z0, Z1, teak);
+    // long board table with green top, nameplates, glasses, files
+    box(6.5, 7.3, 0.74, 0.8, -9.3, -3.2, teak); box(6.55, 7.25, 0.8, 0.806, -9.25, -3.25, toon({ color: 0x2f5a3a }), false); box(6.5, 6.56, 0, 0.74, -9.3, -3.2, teak);
+    const NP = { psych: "PSYCHOLOGIST", io: "INTERVIEWING OFFICER", pres: "PRESIDENT", gto: "G.T.O.", techo: "TECH. OFFICER" };
+    for (const [k, [x, z]] of Object.entries(BOARD_SEATS)) { const np = canvasPlane(800, 160, 0.62, 0.124, 6.47, 0.87, z, -Math.PI / 2); box(6.49, 6.56, 0.8, 0.94, z - 0.33, z + 0.33, wood2);
+      redraw(np, "n", (g, w, h) => { g.fillStyle = k === "pres" ? "#6a1a1a" : "#1c1a16"; g.fillRect(0, 0, w, h); g.strokeStyle = "#d8b45a"; g.lineWidth = 8; g.strokeRect(8, 8, w - 16, h - 16); g.fillStyle = "#f0d68a"; g.textAlign = "center"; g.textBaseline = "middle"; fitFont(g, NP[k], w - 60, 80, F); g.fillText(NP[k], w / 2, h / 2 + 3); });
+      box(6.75, 7.1, 0.806, 0.83, z - 0.2, z + 0.2, toon({ color: [0xc8a24a, 0x2f5a9a, 0xb5202f, 0x5f6b3a, 0xe8e0c8][Object.keys(NP).indexOf(k)] }), false);
+      { const gl = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.12, 14), new THREE.MeshBasicMaterial({ color: 0xcfe6f2, transparent: true, opacity: 0.55 })); gl.position.set(6.7, 0.87, z + 0.36); noInk(gl); }
+      const ch = toon({ color: 0x3a1f18 }); box(x - 0.28, x + 0.28, 0.42, 0.52, z - 0.3, z + 0.3, ch); box(x + 0.22, x + 0.34, 0.52, 1.5, z - 0.32, z + 0.32, ch); }
+    // candidate's chair alone in the middle
+    { const [x, z] = CONF_HERO; box(x - 0.25, x + 0.25, 0.42, 0.48, z - 0.25, z + 0.25, wood); box(x - 0.29, x - 0.23, 0.48, 1.15, z - 0.25, z + 0.25, wood); for (const [dx, dz] of [[-0.22, -0.22], [0.22, -0.22], [-0.22, 0.22], [0.22, 0.22]]) box(x + dx - 0.025, x + dx + 0.025, 0, 0.42, z + dz - 0.025, z + dz + 0.025, dark); }
+    // east wall: crest banner + flags; side walls: portraits
+    U.confSign = canvasPlane(1400, 560, 3.6, 1.44, X1 - 0.05, 2.75, -6.25, -Math.PI / 2);
+    redraw(U.confSign, "s", (g, w, h) => { g.fillStyle = "#1f3f72"; g.fillRect(0, 0, w, h); g.strokeStyle = "#e8c45a"; g.lineWidth = 16; g.strokeRect(16, 16, w - 32, h - 32); g.fillStyle = "#e8c45a"; g.textAlign = "center"; g.textBaseline = "middle"; fitFont(g, TX.confSign, w - 120, 190, F); g.fillText(TX.confSign, w / 2, 220); g.fillStyle = "#ffffff"; fitFont(g, TX.confSub, w - 160, 100, F); g.fillText(TX.confSub, w / 2, 410); });
+    for (const [z, cols] of [[-9.9, ["#ff9933", "#ffffff", "#138808"]], [-2.6, ["#b5202f", "#1f3f72", "#5aa0e0"]]]) { cyl(X1 - 0.4, 1.1, z, 0.025, 0.03, 2.2, 0xc8a24a, 8); const fl = canvasPlane(300, 200, 0.7, 0.46, X1 - 0.42, 1.9, z + 0.37, -Math.PI / 2); redraw(fl, "f", (g, w, h) => { cols.forEach((c, i) => { g.fillStyle = c; g.fillRect(0, (i * h) / 3, w, h / 3 + 1); }); }); }
+    for (const x of [2.4, 5.0, 7.6]) { const pf = canvasPlane(400, 500, 0.7, 0.88, x, 2.3, Z0 + 0.04, 0); box(x - 0.4, x + 0.4, 1.81, 2.79, Z0 + 0.005, Z0 + 0.03, wood2); redraw(pf, "p", (g, w, h) => { g.fillStyle = "#d8d0bc"; g.fillRect(0, 0, w, h); g.fillStyle = "#5f6b3a"; g.beginPath(); g.ellipse(w / 2, h * 0.75, w * 0.36, h * 0.3, 0, 0, 7); g.fill(); g.fillStyle = "#b47a52"; g.beginPath(); g.arc(w / 2, h * 0.38, w * 0.2, 0, 7); g.fill(); g.fillStyle = "#4a5530"; g.fillRect(w * 0.27, h * 0.12, w * 0.46, h * 0.1); }); }
+    for (let x = 2.5; x < 9; x += 3) { const t = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.05, 0.08), gm(0xfff8e8, 1.5)); t.position.set(x, HH - 0.06, -6.25); noInk(t); }
+  }
+
+  // ================= HOME (open-front living room, north of the hall) =================
+  { const X0 = -30, X1 = -18, Z0 = -26, Z1 = -16, HH = 3.2;
+    const wallH = tint(P.plasterTex || P.slabTex, 950, "#f0d8b0", 3, 0.3), tileH = tint(P.grimeTileTex || P.slabTex, 951, "#e8e2d4", 2.2, 0.2), fab = toon({ color: 0x6a3a6a }), teakH = tint(P.woodTex, 952, "#7a4a28", 1.1, 0.25);
+    box(X0, X1, -0.02, 0.03, Z0, Z1, tileH, false);
+    box(X0, X1, 0, HH, Z0 - 0.3, Z0, wallH); box(X0 - 0.3, X0, 0, HH, Z0, Z1, wallH); box(X1, X1 + 0.3, 0, HH, Z0, -19.5, wallH); box(X1, X1 + 0.3, 2.3, HH, -19.5, -17.6, wallH); box(X1, X1 + 0.3, 0, HH, -17.6, Z1, wallH);
+    box(X0 - 0.4, X1 + 0.4, HH, HH + 0.2, Z0 - 0.4, Z1 + 0.6, toon({ color: 0xb8a890 })); box(X1 - 0.02, X1 + 0.32, 0, 2.3, -19.5, -19.38, teakH);
+    { const dr = box(X1 + 0.05, X1 + 0.12, 0.02, 2.28, -19.4, -18.5, teakH); }
+    // back wall: window with sky, curtains; family photo; calendar
+    { const wn = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.4), gm(0xd8ecff, 1.3)); wn.position.set(-20.6, 1.9, Z0 + 0.02); noInk(wn); for (const x of [-21.8, -19.4]) box(x - 0.04, x + 0.04, 1.2, 2.6, Z0, Z0 + 0.1, white); box(-21.9, -19.3, 1.16, 1.24, Z0, Z0 + 0.12, white); box(-21.9, -19.3, 2.56, 2.64, Z0, Z0 + 0.1, white);
+      for (const [a, b] of [[-22.4, -21.8], [-19.4, -18.8]]) box(a, b, 0.9, 2.75, Z0 + 0.06, Z0 + 0.16, toon({ color: 0x2f7a6a })); }
+    U.homePhoto = canvasPlane(600, 440, 1.1, 0.8, -25.6, 2.2, Z0 + 0.05, 0); box(-26.2, -25.0, 1.75, 2.65, Z0 + 0.005, Z0 + 0.04, teakH);
+    redraw(U.homePhoto, "p", (g, w, h) => { g.fillStyle = "#e8dcc0"; g.fillRect(0, 0, w, h); const P3 = [[0.25, "#c8402f", "#b47a52"], [0.5, "#8ec4ec", "#d9a77c"], [0.75, "#efe6cf", "#b47a52"]]; for (const [x, c, sk] of P3) { g.fillStyle = c; g.beginPath(); g.ellipse(w * x, h * 0.85, w * 0.11, h * 0.25, 0, 0, 7); g.fill(); g.fillStyle = sk; g.beginPath(); g.arc(w * x, h * 0.42, w * 0.075, 0, 7); g.fill(); g.fillStyle = "#1a1210"; g.beginPath(); g.arc(w * x, h * 0.37, w * 0.075, Math.PI, 0); g.fill(); } });
+    U.homeCal = canvasPlane(400, 520, 0.5, 0.65, X0 + 0.05, 2.0, -21.0, Math.PI / 2);
+    redraw(U.homeCal, "c", (g, w, h) => { g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, w, h); g.fillStyle = "#c8202a"; g.fillRect(0, 0, w, 110); g.fillStyle = "#fff"; g.font = `900 64px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("MARCH", w / 2, 58); g.fillStyle = "#2a2730"; g.font = `700 34px ${F}`; for (let i = 0; i < 30; i++) g.fillText(String(i + 1), 50 + (i % 6) * 60, 170 + Math.floor(i / 6) * 62);
+      g.strokeStyle = "#c8202a"; g.lineWidth = 8; g.beginPath(); g.arc(50 + (13 % 6) * 60, 170 + Math.floor(13 / 6) * 62, 28, 0, 7); g.stroke(); g.fillStyle = "#c8202a"; fitFont(g, TX.homeCal, w - 30, 40, F); g.fillText(TX.homeCal, w / 2, h - 40); });
+    // sofa (mother), armchair (father), centre table with tea, TV on a cabinet, suitcase by the door, fan
+    { const [x, z] = HOME_MOM; box(x - 1.3, x + 1.3, 0.25, 0.45, z - 0.45, z + 0.45, fab); box(x - 1.3, x + 1.3, 0.45, 1.0, z - 0.6, z - 0.4, fab); for (const s2 of [-1, 1]) box(x + s2 * 1.3 - 0.15, x + s2 * 1.3 + 0.15, 0.25, 0.65, z - 0.6, z + 0.45, fab); box(x - 1.25, x + 1.25, 0, 0.25, z - 0.5, z + 0.4, dark); }
+    { const [x, z] = HOME_DAD; const fm = toon({ color: 0x8a5a2a }); box(x - 0.4, x + 0.4, 0.25, 0.45, z - 0.4, z + 0.4, fm); box(x + 0.3, x + 0.45, 0.45, 1.05, z - 0.4, z + 0.4, fm); for (const s2 of [-1, 1]) box(x - 0.4, x + 0.4, 0.45, 0.62, z + s2 * 0.42 - 0.06, z + s2 * 0.42 + 0.06, fm); box(x - 0.38, x + 0.38, 0, 0.25, z - 0.38, z + 0.38, dark); }
+    box(-24.6, -23.0, 0.42, 0.47, -22.3, -21.5, teakH); for (const [dx, dz] of [[-0.7, -0.35], [0.7, -0.35], [-0.7, 0.35], [0.7, 0.35]]) box(-23.8 + dx - 0.03, -23.8 + dx + 0.03, 0, 0.42, -21.9 + dz - 0.03, -21.9 + dz + 0.03, teakH);
+    for (const dx of [-0.25, 0.2]) { cyl(-23.8 + dx, 0.52, -21.9, 0.05, 0.04, 0.1, 0xe8e4da, 12); }
+    box(X0, X0 + 0.5, 0, 0.6, -25.2, -23.4, teakH); U.tv = box(X0 + 0.15, X0 + 0.22, 0.75, 1.55, -25.0, -23.6, dark); { const sc = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.7), gm(0x6a9ad8, 1.2)); sc.position.set(X0 + 0.23, 1.15, -24.3); sc.rotation.y = Math.PI / 2; noInk(sc); }
+    { const sb = toon({ color: 0x2a3a5a }); box(-19.2, -18.6, 0, 0.75, -18.4, -17.9, sb); box(-19.0, -18.8, 0.75, 0.85, -18.25, -18.05, dark); box(-19.6, -19.0, 0, 0.5, -17.6, -17.25, toon({ color: 0x6a4a2a })); }
+    { const fan = new THREE.Group(); for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.02, 0.14), toon({ color: 0xe8e4da })); b.position.x = 0.4; const pv = new THREE.Group(); pv.add(b); pv.rotation.y = (k * Math.PI * 2) / 3; fan.add(pv); } fan.position.set(-24, HH - 0.4, -21); scene.add(fan); U.fans.push(fan); cyl(-24, HH - 0.2, -21, 0.015, 0.015, 0.4, dark, 4); }
+    // the call-up letter on the centre table (TX.homeLetter)
+    U.homeLetter = canvasPlane(600, 420, 0.32, 0.22, -23.5, 0.48, -21.8, 0); U.homeLetter.rotation.set(-Math.PI / 2, 0, 0.2);
+    redraw(U.homeLetter, "l", (g, w, h) => { g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, w, h); g.fillStyle = "#1f3f72"; g.fillRect(0, 0, w, 80); g.fillStyle = "#fff"; g.font = `900 44px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; fitFont(g, TX.homeLetter, w - 40, 44, F); g.fillText(TX.homeLetter, w / 2, 42); g.fillStyle = "#c8c2b0"; for (let i = 0; i < 6; i++) g.fillRect(40, 130 + i * 44, w - 80 - (i % 3) * 60, 10); });
+    // garden path + a lamp post outside
+    box(-25, -23, -0.01, 0.02, -16, -12, concrete, false);
+  }
+
+  // ================= LECTURETTE stage (inside the hall, south-east) =================
+  { const [px, pz] = PODIUM, Y = STAGE_Y; box(-12.5, -7, 0, Y, 6.5, 10.9, tint(P.woodTex, 960, "#8a5a34", 1.5, 0.25)); box(-12.5, -7, Y - 0.06, Y, 6.42, 6.5, toon({ color: 0xe8c45a }));
+    box(px - 0.35, px + 0.35, Y, Y + 1.12, pz - 0.28, pz + 0.28, tint(P.woodTex, 961, "#5a3a22", 1.0, 0.25)); const top = box(px - 0.42, px + 0.42, Y + 1.12, Y + 1.18, pz - 0.36, pz + 0.3, wood);
+    const mic = cyl(px, Y + 1.32, pz - 0.2, 0.008, 0.008, 0.3, dark, 6); mic.rotation.x = -0.5; const mh = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), dark); mh.position.set(px, Y + 1.46, pz - 0.28); addW(mh);
+    U.lectCrest = canvasPlane(800, 300, 0.62, 0.23, px, Y + 0.75, pz - 0.29, Math.PI); redraw(U.lectCrest, "c", (g, w, h) => { g.fillStyle = "#1f3f72"; g.fillRect(0, 0, w, h); g.fillStyle = "#e8c45a"; g.font = `900 120px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("SSB", w / 2, h / 2 + 6); });
+    // topic stand (board) beside the podium: 4 topic cards, one circled (w.lect)
+    cyl(-11.6, (Y + 1.2) / 2 + Y / 2, 8.4, 0.03, 0.03, 1.4, steel, 8); U.lectBoard = canvasPlane(900, 1000, 1.1, 1.22, -11.6, Y + 1.85, 8.38, Math.PI); box(-12.2, -11.0, Y + 1.2, Y + 2.48, 8.4, 8.45, dark);
+    U.lectTimer = canvasPlane(500, 220, 0.6, 0.26, -8.0, Y + 1.5, 10.7, Math.PI, true); cyl(-8.0, Y + 0.65, 10.72, 0.025, 0.025, 1.3, steel, 6);
+  }
+
   // ================= stamps (billboards that face the camera) =================
   const mkStamp = (txt, col) => { const m = canvasPlane(1024, 300, 1.9, 0.56, 0, -50, 0, 0, true); redraw(m, txt, (g, w, h) => {
       g.translate(w / 2, h / 2); g.rotate(-0.12); g.fillStyle = "rgba(255,252,240,0.82)"; g.beginPath(); g.roundRect(-w / 2 + 30, -h / 2 + 40, w - 60, h - 80, 26); g.fill(); g.strokeStyle = col; g.lineWidth = 22; g.beginPath(); g.roundRect(-w / 2 + 30, -h / 2 + 40, w - 60, h - 80, 26); g.stroke();
@@ -330,6 +404,10 @@ export const buildSets = (H) => {
         g.fillStyle = "#2a2730"; g.font = `800 46px ${F}`; g.fillText(TX.piqName, 40, 190); g.fillStyle = "#c8c2b0"; g.fillRect(40, 225, W - 80, 4);
         (TX.piq || []).slice(0, 6).forEach((t, i) => { const y = 300 + i * 120; g.fillStyle = "#2a2730"; fitFont(g, t, W - 90, 50, F); g.fillText(t, 44, y); g.fillStyle = "#d8d2c0"; g.fillRect(40, y + 40, W - 80, 3);
           if (pq === i + 1) { g.strokeStyle = "#d8202a"; g.lineWidth = 12; g.beginPath(); g.ellipse(W / 2, y, W / 2 - 14, 58, -0.03, 0, 7); g.stroke(); } }); });
+      // lecturette: topic cards (w.lect = card picked, 0 none) + 3:00 timer (w.lectT seconds)
+      const lc = w.lect ?? 0; redraw(U.lectBoard, "l" + lc + "_" + Math.floor(w.lectT ?? 180), (g, W, Hh) => { g.fillStyle = "#24402e"; g.fillRect(0, 0, W, Hh); g.fillStyle = "#f4f2ea"; g.textAlign = "center"; g.textBaseline = "middle"; fitFont(g, TX.lectTopic, W - 80, 96, F); g.fillText(TX.lectTopic, W / 2, 90); const lt2 = w.lectT ?? 180; g.fillStyle = lt2 < 30 ? "#ff5a4a" : "#ffd23a"; g.font = `900 92px ${F}`; g.fillText(fmt(lt2), W / 2, Hh - 70);
+        (TX.lectCards || []).slice(0, 4).forEach((t, i) => { const y = 250 + i * 190; g.fillStyle = lc === i + 1 ? "#ffd23a" : "#f4f2ea"; g.fillRect(70, y - 70, W - 140, 140); g.fillStyle = "#1c1c22"; fitFont(g, t, W - 200, 70, F); g.fillText(t, W / 2, y + 4); if (lc === i + 1) { g.strokeStyle = "#ff4a3a"; g.lineWidth = 14; g.strokeRect(56, y - 84, W - 112, 168); } }); });
+      const lt = w.lectT ?? 180; redraw(U.lectTimer, "t" + Math.floor(lt), (g, W, Hh) => { g.fillStyle = "rgba(16,16,22,0.88)"; g.beginPath(); g.roundRect(0, 0, W, Hh, 30); g.fill(); g.fillStyle = lt < 30 ? "#ff5a4a" : "#ffffff"; g.font = `900 140px ${F}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(fmt(lt), W / 2, Hh / 2 + 8); });
       // ticket + stamp
       const tk = w.ticket ? Math.round((w.ticket.stamp ?? 0) * 20) / 20 : 0;
       redraw(U.ticket, "t" + tk, (g, W, Hh) => drawTicket(g, W, Hh, tk));

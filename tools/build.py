@@ -109,6 +109,8 @@ def plan(y, t):
             d["watch"] = l["watch"]
         if l.get("piq"):
             d["piq"] = int(l["piq"])
+        if l.get("lect"):
+            d["lect"] = int(l["lect"])
         lines.append(d)
     # board: a "board: 2" line shows line 1 at its start and line 2 halfway
     boards, cur = [], 0
@@ -163,8 +165,8 @@ def cmd_story(y, rd, wd):
 import { clamp, lin, smooth, smoother, back, lerp, add3, camKeys, kick, blinkAt, idle, q, catmull } from "./motion.js";
 import { LIPS } from "./lips.js";
 import { PLAN } from "./plan.js";
-import { GD_OTHERS, TRAVEL, HERO_TRAVEL, ASSESSOR, CAND_BASE, withBib, IO, GTO } from "./ssb_cast.js";
-import { GD, GD_SEATS, DESKS, SCREEN, ENDSCR, ASSESSOR_AT, BOARD, TICKET_AT, IODOOR, IO_AT, HERO_AT, IODESK, PIQ_AT, GTO_C, GTO_OFF, GTO_SPOTS, OBST } from "./sets_ssb.js";
+import { GD_OTHERS, TRAVEL, HERO_TRAVEL, ASSESSOR, CAND_BASE, withBib, IO, GTO, PRESIDENT, PSYCH, TECHO, MOTHER, FATHER } from "./ssb_cast.js";
+import { GD, GD_SEATS, DESKS, SCREEN, ENDSCR, ASSESSOR_AT, BOARD, TICKET_AT, IODOOR, IO_AT, HERO_AT, IODESK, PIQ_AT, GTO_C, GTO_OFF, GTO_SPOTS, OBST, CONFDOOR, BOARD_SEATS, CONF_HERO, HOME_MOM, HOME_DAD, HOME_HERO, PODIUM, STAGE_Y } from "./sets_ssb.js";
 import { EXTRAS } from "./cast9.js";
 """
     rest = "\n".join(head[8:]).replace("export const FPS = 30, TOTAL = 2676;", f"export const FPS = 30, TOTAL = {t['total']};")

@@ -33,6 +33,11 @@ export const ASSESSOR = { key: "assessor", build: "stout", skin: S3, hairStyle: 
 export const GTO = { key: "gto", build: "adult", skin: S4, hairStyle: "man", hair: "#1a1210", moustache: "#1a1210", top: "#5f6b3a", collar: "#7a8650", pants: "#4a5530", shoe: "#1c1c22", peakCap: "#7a1f2a", belt: "#3a2a1a" };
 export const IO = { key: "io", build: "adult", skin: S3, hairStyle: "man", hair: "#2a2a2e", glasses2: true, top: "#2f3a52", suit: true, collar: "#f6f4ee", tie: "#8a2a2a", pants: "#2f3a52", shoe: "#141418" };
 
+export const PRESIDENT = { key: "pres", build: "stout", skin: S3, hairStyle: "man", hair: "#e8e6e2", moustache: "#f0eee8", top: "#5f6b3a", collar: "#7a8650", pants: "#4a5530", shoe: "#1c1c22", peakCap: "#a8202a", belt: "#3a2a1a" };
+export const PSYCH = { key: "psych", build: "adult", skin: S2, hairStyle: "bob", hair: "#2a1a14", glasses: true, earring: true, top: "#f2efe6", collar: "#ffffff", skirt: "#3a4a6a", pants: "#3a4a6a", shoe: "#1c1c22" };
+export const TECHO = { key: "techo", build: "tall", skin: S4, hairStyle: "man", hair: "#1a1210", moustache: "#1a1210", top: "#4a6a9a", collar: "#6a8abf", pants: "#2a3a5a", shoe: "#1c1c22", peakCap: "#2a3a5a", belt: "#2a2430" };
+export const MOTHER = { key: "mom", build: "stout", skin: S3, hairStyle: "bun", hair: "#1a1210", earring: true, top: "#c8402f", collar: "#e8c45a", skirt: "#b8302a", pants: "#b8302a", shoe: "#8a4a2a" };
+export const FATHER = { key: "dad", build: "stout", skin: S4, hairStyle: "man", hair: "#9a9690", moustache: "#5a5650", glasses2: true, top: "#efe6cf", collar: "#f8f2e2", pants: "#d8ccb0", shoe: "#5a3a24" };
 export const TITLE = "VOXTOON SSB CAST";
 export const CAST = [
   { name: "CHEST NO. 4", role: "calm leader · screened in", looks: [L("GD · calm", C4, { expr: "smile", armR: { to: [430, 520], k: 1, front: true } }), L("TRAVEL", HERO_TRAVEL, { expr: "calm", armR: "bag" })] },
