@@ -1,0 +1,84 @@
+# Call up letter aaya (factory batch 2, 21 Dec 2026)
+title: Call up letter aaya
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  mom:
+    voice: Sulafat
+  dad:
+    voice: Iapetus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'GHAR PE:'
+  big: CALL UP|LETTER AAYA
+  sub: papa ne kya kaha?
+caption: 'Call up letter aaya. Mummy khush, papa chup. Phir papa ne ek line boli jo har aspirant ko sunni chahiye 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Call up letter आया… और घर में दो तरह के चेहरे।
+  shot:
+  - home_wide
+  - home_letter
+  mood: tense
+  act:
+    hero: enter
+    mom: beam
+- who: mom
+  say: मेरा बेटा फ़ौजी बनेगा!
+  shot:
+  - hface mom
+  mood: happy
+  act:
+    mom: happy
+- who: dad
+  say: पहले selection तो हो जाए। सुना है सौ में से गिने चुने होते हैं।
+  shot:
+  - hface dad
+  mood: tense
+  act:
+    dad: unimpressed
+- say: Candidate चुप। Calendar पे तारीख, सिर्फ चालीस दिन दूर।
+  shot:
+  - home_cal
+  - hface hero
+  mood: sad
+  act:
+    hero: worried
+- who: hero
+  say: Papa, सौ में से गिने चुने वही होते हैं, जो रोज़ तैयारी करते हैं। मैं आज से रोज़ करूँगा।
+  shot:
+  - hface hero
+  mood: hope
+  act:
+    hero: smile
+- who: dad
+  say: तो फिर आज से। मैं रोज़ पूछूँगा।
+  shot:
+  - hface dad
+  mood: happy
+  act:
+    dad: smile
+- say: चालीस दिन काफी हैं। अगर हर दिन गिना जाए।
+  shot:
+  - home_wide
+  mood: happy
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  shot: end_screen
+  mood: happy

@@ -1,0 +1,76 @@
+# Psych ne WAT padha (factory batch 2, 21 Dec 2026)
+title: Psych ne WAT padha
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  pres:
+    voice: Alnilam
+  psych:
+    voice: Kore
+  io:
+    voice: Charon
+  gto:
+    voice: Orus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'DAY 5:'
+  big: PSYCH NE|WAT PADHA
+  sub: ek word, poora sach
+caption: 'Conference mein psychologist ne tumhara ek WAT sentence padh ke sunaya. Sharminda hoge ya proud? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Conference में psychologist ने candidate का एक WAT sentence सबके सामने पढ़ दिया।
+  shot:
+  - bface psych
+  - conf_wide
+  mood: tense
+- who: psych
+  say: Word था, Failure। तुमने लिखा, Failure मेरी ज़िन्दगी का हिस्सा है। ऐसा क्यों?
+  shot:
+  - bface psych
+  mood: tense
+- who: hero
+  say: Sir… वो… जल्दी में लिख दिया था।
+  shot:
+  - conf_hero
+  mood: shock
+  act:
+    hero: scared
+  stamp:
+    hero: out
+- say: WAT में लिखा हर शब्द, आपके दिमाग की असली तस्वीर है। Board उसे पढ़ता है।
+  shot:
+  - conf_back
+  mood: sad
+- say: 'Failure पे positive sentence: Failure सिखाता है कि अगली कोशिश कैसे बेहतर करनी है।'
+  shot:
+  - conf_board
+  mood: hope
+- say: ये आदत exam में नहीं बनती। रोज़ practice से बनती है।
+  shot:
+  - bface pres
+  mood: happy
+  act:
+    pres: nod
+  stamp:
+    hero: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  shot: end_screen
+  mood: happy

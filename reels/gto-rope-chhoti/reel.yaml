@@ -1,0 +1,85 @@
+# GTO: rope chhoti pad gayi (factory batch 2, 21 Dec 2026)
+title: 'GTO: rope chhoti pad gayi'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  c7:
+    seat: 1
+    look: loud
+    bib: 7
+    voice: Puck
+  c12:
+    seat: 2
+    look: shy
+    bib: 12
+    voice: Achird
+  c4:
+    seat: 5
+    look: calm
+    bib: 4
+    voice: Achird
+  gto:
+    voice: Orus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'GTO TASK:'
+  big: ROPE CHHOTI|PAD GAYI
+  sub: ab kya karoge?
+caption: 'Group task ke beech rope chhoti pad gayi. Aadha group ruk gaya. Ek ne kya kiya? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Task के बीच rope छोटी पड़ गई… और पूरा group रुक गया।
+  shot:
+  - gto_pgt
+  - gto_group
+  mood: tense
+- who: c7
+  say: Sir, rope छोटी है, ये task हो ही नहीं सकता!
+  shot:
+  - gface c7
+  mood: chaos
+  act:
+    c7: shout
+- say: GTO ने कुछ नहीं कहा। बस clipboard पे कुछ लिखा।
+  shot:
+  - gto_officer
+  mood: shock
+  act:
+    gto: write
+  stamp:
+    c7: out
+- say: GTO जानबूझकर कम सामान देता है। वो देखता है, आप हल ढूँढते हो या बहाना।
+  shot:
+  - gface gto
+  mood: sad
+- who: c4
+  say: Rope को plank से बाँधते हैं, plank पुल बनेगा, rope सिर्फ़ सहारा।
+  shot:
+  - gface c4
+  mood: hope
+  act:
+    c4: point
+- say: Group फिर चला। Resourcefulness, सबसे कीमती OLQ।
+  shot:
+  - gto_group
+  mood: happy
+  act:
+    c4: happy
+  stamp:
+    c4: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  shot: end_screen
+  mood: happy

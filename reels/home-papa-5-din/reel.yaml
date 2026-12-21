@@ -1,0 +1,80 @@
+# Papa: SSB mein 5 din kya? (factory batch 2, 21 Dec 2026)
+title: 'Papa: SSB mein 5 din kya?'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  mom:
+    voice: Sulafat
+  dad:
+    voice: Iapetus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'PAPA NE POOCHA:'
+  big: 5 DIN MEIN|KYA HOTA HAI?
+  sub: 30 second mein samjho
+caption: 'Papa ne poocha: SSB mein 5 din kya karte ho? Ye reel save karo, ghar walon ko bhi dikhao 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Papa ने पूछा, SSB में पाँच दिन क्या करते हो? और candidate ने तीस second में समझा दिया।
+  shot:
+  - home_wide
+  - hface dad
+  mood: calm
+- who: dad
+  say: पाँच दिन क्या करते हो वहाँ?
+  shot:
+  - hface dad
+  mood: calm
+  act:
+    dad: squint
+- who: hero
+  say: 'Day one screening: OIR और PPDT। Day two psychology: TAT, WAT, SRT और SD।'
+  shot:
+  - hface hero
+  mood: calm
+  act:
+    hero: talk
+- who: hero
+  say: Day three और four, GTO ground के tasks, और बीच में IO का interview।
+  shot:
+  - hface hero
+  - home_sofa
+  mood: hope
+  act:
+    hero: talk
+- who: hero
+  say: और Day five, conference। पूरा board मिलकर फैसला करता है।
+  shot:
+  - hface hero
+  mood: hope
+- who: mom
+  say: मतलब पढ़ाई नहीं, इंसान परखते हैं।
+  shot:
+  - hface mom
+  mood: happy
+  act:
+    mom: smile
+- say: बिलकुल। और इंसान बनने की practice रोज़ होती है।
+  shot:
+  - home_wide
+  mood: happy
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  shot: end_screen
+  mood: happy

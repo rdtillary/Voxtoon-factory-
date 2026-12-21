@@ -76,3 +76,7 @@ lines:
 # GTO ground shots: gto_wide gto_pgt gto_group gto_officer gto_obstacles gto_snake gto_sign, "gface gto", "gface c7" (any cast member with a seat)
 #   cast: gto: { voice: Orus }; the GD cast members (with seats) stand on the ground as the group. who: gto
 # Stamps work on hero/io and on the GTO group too (texts: stampOut: NOT RECOMMENDED, stampIn: RECOMMENDED).
+# MORE SETS (21 Dec 2026)
+# Day 5 conference: conf_door conf_wide conf_board conf_hero conf_back, "bface pres|psych|io|gto|techo"; cast pres/psych voices; act { hero: enter } walks in
+# Home: home_wide home_sofa home_door home_letter home_cal, "hface mom|dad|hero"; cast mom/dad voices; texts homeCal, homeLetter
+# Lecturette (hall): lect_wide lect_board lect_face; lect: 2 = highlight topic card 2; texts lectCards: [4 topics]; the 3:00 timer runs from the first lect shot

@@ -1,0 +1,90 @@
+# Conference: agar recommend nahi hue toh? (factory batch 2, 21 Dec 2026)
+title: 'Conference: agar recommend nahi hue toh?'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  pres:
+    voice: Alnilam
+  psych:
+    voice: Kore
+  io:
+    voice: Charon
+  gto:
+    voice: Orus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'SSB DAY 5, CONFERENCE:'
+  big: AGAR REJECT|HUE TOH?
+  sub: 90 second ka asli test
+caption: 'Day 5 conference mein President ne bas ek sawal poocha. Tumhara jawab kya hota? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: पाँच दिन की मेहनत… और फैसला सिर्फ नब्बे second की conference में।
+  shot:
+  - conf_door
+  - conf_wide
+  mood: tense
+  act:
+    hero: enter
+- say: पूरा board सामने। बीच में President।
+  shot:
+  - conf_board
+  mood: tense
+- who: pres
+  say: अगर इस बार recommend नहीं हुए, तो क्या करोगे?
+  shot:
+  - bface pres
+  mood: tense
+- who: hero
+  say: Sir… पता नहीं sir। शायद कोई और job देखूँगा।
+  shot:
+  - conf_hero
+  mood: shock
+  act:
+    hero: scared
+  stamp:
+    hero: out
+- say: ये जवाब board को बता देता है कि ये सपना कितना कमज़ोर है।
+  shot:
+  - conf_back
+  mood: sad
+- say: Board हार नहीं, आपका इरादा देखता है।
+  shot:
+  - bface psych
+  mood: calm
+- who: hero
+  say: Sir, जो कमी रह गई उस पे काम करूँगा, और अगली बार और बेहतर होकर आऊँगा।
+  shot:
+  - conf_hero
+  mood: hope
+  act:
+    hero: happy
+- say: President ने सिर हिलाया। Conference खत्म।
+  shot:
+  - bface pres
+  - conf_wide
+  mood: happy
+  act:
+    pres: nod
+  stamp:
+    hero: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  shot: end_screen
+  mood: happy

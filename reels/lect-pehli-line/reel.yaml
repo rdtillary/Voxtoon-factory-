@@ -1,0 +1,83 @@
+# Lecturette ki pehli line (factory batch 2, 21 Dec 2026)
+title: Lecturette ki pehli line
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  c7:
+    seat: 2
+    look: loud
+    bib: 7
+  c12:
+    seat: 1
+    look: shy
+    bib: 12
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'LECTURETTE:'
+  big: PEHLI LINE|BORING?
+  sub: group 5 second mein so gaya
+caption: 'Lecturette ki pehli line se hi group decide kar leta hai sunna hai ya nahi. Aisi line bolo 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Lecturette की पहली line में ही group तय कर लेता है, सुनना है या नहीं।
+  shot:
+  - lect_wide
+  - lect_face
+  mood: tense
+- who: hero
+  say: Good morning everyone। आज मेरा topic है, Social media।
+  shot:
+  - lect_face
+  mood: calm
+- say: और GD वाले चेहरे… उबासी।
+  shot:
+  - face c7
+  - face c12
+  mood: sad
+  act:
+    c7: unimpressed
+    c12: dazed
+  stamp:
+    hero: out
+- say: 'Fix: शुरुआत एक सवाल या एक चौंकाने वाले fact से करो।'
+  shot:
+  - lect_board
+  mood: hope
+  lect: 1
+- who: hero
+  say: आपने आज अपना phone कितनी बार unlock किया? सौ से ज़्यादा? यही है social media की ताक़त।
+  shot:
+  - lect_face
+  mood: hope
+  act:
+    hero: point
+- say: अब सबकी नज़र speaker पे।
+  shot:
+  - face c7
+  - lect_wide
+  mood: watch hero
+  act:
+    c7: think
+    c12: smile
+  stamp:
+    hero: in
+- say: Lecturette और interview की practice करनी है? Comment करो PRO।
+  shot: end_screen
+  mood: happy

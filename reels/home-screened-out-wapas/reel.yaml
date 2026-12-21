@@ -1,0 +1,73 @@
+# Screened out, ghar wapas (factory batch 2, 21 Dec 2026)
+title: Screened out, ghar wapas
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  mom:
+    voice: Sulafat
+  dad:
+    voice: Iapetus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'SCREENED OUT KE BAAD:'
+  big: GHAR KI|CHUPPI
+  sub: papa ne kya kaha
+caption: 'Screening mein out hoke ghar aaye. Sabse mushkil pal wahi hota hai. Papa ka ek jawab sab badal deta hai 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Screening में out होकर घर लौटना… SSB का सबसे भारी सफ़र।
+  shot:
+  - home_wide
+  - home_door
+  mood: sad
+  act:
+    hero: enter
+- say: Mummy ने कुछ नहीं पूछा। बस पानी का glass रख दिया।
+  shot:
+  - hface mom
+  mood: sad
+  act:
+    mom: sad
+- who: hero
+  say: Papa, मुझसे नहीं होगा।
+  shot:
+  - hface hero
+  mood: sad
+  act:
+    hero: cry
+- who: dad
+  say: एक बार गिरने से कोई हारता नहीं। ये बता, गलती कहाँ हुई?
+  shot:
+  - hface dad
+  mood: hope
+- say: और यहीं से असली तैयारी शुरू हुई। Rejection का कारण लिखा, और उसी पे काम।
+  shot:
+  - home_sofa
+  - home_cal
+  mood: hope
+- say: Screening में ज़्यादातर गलतियाँ PPDT और OIR की practice से ठीक होती हैं।
+  shot:
+  - home_wide
+  mood: happy
+  act:
+    hero: smile
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  shot: end_screen
+  mood: happy

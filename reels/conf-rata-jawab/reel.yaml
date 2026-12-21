@@ -1,0 +1,85 @@
+# Rata hua jawab pakda gaya (factory batch 2, 21 Dec 2026)
+title: Rata hua jawab pakda gaya
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  pres:
+    voice: Alnilam
+  psych:
+    voice: Kore
+  io:
+    voice: Charon
+  gto:
+    voice: Orus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'DAY 5 BOARD:'
+  big: RATA HUA|JAWAB
+  sub: board ko sab pata hai
+caption: 'Interview, conference, sab mein same rata hua jawab. Board ne kaise pakda? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Interview में भी यही line, conference में भी यही line… और board ने पकड़ लिया।
+  shot:
+  - conf_wide
+  - bface io
+  mood: tense
+- who: pres
+  say: Army क्यों? एक line में।
+  shot:
+  - bface pres
+  mood: calm
+- who: hero
+  say: Sir, I want to serve my nation with honour, courage and…
+  shot:
+  - conf_hero
+  mood: tense
+  act:
+    hero: talk
+- say: यही शब्द। Same order में। IO ने file देखी, फिर President को।
+  shot:
+  - bface io
+  mood: shock
+  act:
+    io: unimpressed
+  stamp:
+    hero: out
+- say: रटे हुए जवाब सुनने में अच्छे लगते हैं। पर board को इंसान चाहिए, tape recorder नहीं।
+  shot:
+  - conf_back
+  mood: sad
+- who: hero
+  say: Sir, NCC camp की वो सुबह, जब पहली बार किसी ने मुझे सलाम किया, बस तभी तय कर लिया था।
+  shot:
+  - conf_hero
+  mood: hope
+  act:
+    hero: happy
+- say: अपनी कहानी, अपने शब्दों में।
+  shot:
+  - bface pres
+  mood: happy
+  act:
+    pres: smile
+  stamp:
+    hero: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  shot: end_screen
+  mood: happy

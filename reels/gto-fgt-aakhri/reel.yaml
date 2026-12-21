@@ -1,0 +1,87 @@
+# GTO: final group task (factory batch 2, 21 Dec 2026)
+title: 'GTO: final group task'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  c7:
+    seat: 1
+    look: loud
+    bib: 7
+    voice: Puck
+  c12:
+    seat: 2
+    look: shy
+    bib: 12
+    voice: Achird
+  c4:
+    seat: 5
+    look: calm
+    bib: 4
+    voice: Achird
+  gto:
+    voice: Orus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'GTO KA AAKHRI TASK:'
+  big: LAST CHANCE|FGT
+  sub: thak gaye toh?
+caption: 'Final group task: 4 din ki thakaan, aakhri mauka. Yahan log haar maan lete hain. Tum? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: चार दिन की थकान… और GTO का आख़िरी task। यहीं ज़्यादातर लड़के हार मान लेते हैं।
+  shot:
+  - gto_wide
+  - gto_group
+  mood: tense
+- who: gto
+  say: Final group task। पंद्रह मिनट। सबसे आख़िरी मौका।
+  shot:
+  - gface gto
+  mood: tense
+- who: c12
+  say: Chest twelve बैठ गया। अब मुझसे नहीं होगा।
+  shot:
+  - gface c12
+  mood: sad
+  act:
+    c12: cry
+- say: आख़िरी task, आख़िरी impression।
+  shot:
+  - gto_officer
+  mood: shock
+  act:
+    gto: write
+  stamp:
+    c12: out
+- who: c4
+  say: Chest four उसके पास गया। उठो, बस पंद्रह मिनट और, साथ में।
+  shot:
+  - gface c4
+  mood: hope
+  act:
+    c4: point
+- say: थकान सबको होती है। पर आख़िरी पल का जोश, board कभी नहीं भूलता।
+  shot:
+  - gto_group
+  mood: happy
+  act:
+    c4: happy
+    c12: smile
+  stamp:
+    c4: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  shot: end_screen
+  mood: happy

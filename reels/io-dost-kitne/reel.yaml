@@ -1,0 +1,83 @@
+# IO: kitne dost hain? (factory batch 2, 21 Dec 2026)
+title: 'IO: kitne dost hain?'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  io:
+    voice: Charon
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'IO KA SAWAL:'
+  big: KITNE DOST|HAIN?
+  sub: '''bahut sir'' galat hai'
+caption: 'IO: tumhare kitne dost hain? ''Bahut sir, 200!'' IO ka next sawal sab khol deta hai 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Kitne दोस्त हैं? ये गिनती का नहीं, रिश्तों का सवाल है।
+  shot:
+  - face io
+  - io_wide
+  mood: tense
+- who: io
+  say: तुम्हारे कितने दोस्त हैं?
+  shot:
+  - face io
+  mood: calm
+- who: hero
+  say: बहुत sir! दो सौ से ज़्यादा।
+  shot:
+  - face hero
+  mood: calm
+  act:
+    hero: beam
+- who: io
+  say: अच्छा। तीन close friends के नाम, और उनकी एक एक problem बताओ।
+  shot:
+  - face io
+  mood: tense
+  act:
+    io: squint
+- say: और गिनती वहीं रुक गई।
+  shot:
+  - face hero
+  - io_over
+  mood: shock
+  act:
+    hero: nervous
+  stamp:
+    hero: out
+- who: hero
+  say: Sir, पाँच close दोस्त हैं। रवि की job गई थी, तो हम सबने मिलकर उसकी interview तैयारी करवाई।
+  shot:
+  - face hero
+  mood: hope
+  act:
+    hero: happy
+- say: Numbers नहीं, गहराई।
+  shot:
+  - face io
+  mood: happy
+  act:
+    io: nod
+  stamp:
+    hero: in
+- say: IO जैसे cross-questions की practice करनी है? Comment करो PRO।
+  shot: end_screen
+  mood: happy

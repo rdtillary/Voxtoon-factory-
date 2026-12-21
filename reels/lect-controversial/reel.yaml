@@ -1,0 +1,82 @@
+# Lecturette: controversial topic (factory batch 2, 21 Dec 2026)
+title: 'Lecturette: controversial topic'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  c7:
+    seat: 2
+    look: loud
+    bib: 7
+  c12:
+    seat: 1
+    look: shy
+    bib: 12
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+  lectCards:
+  - Social media
+  - Agniveer
+  - My hero
+  - Climate
+cover:
+  top: 'LECTURETTE:'
+  big: EK TARAF|MAT JHUKO
+  sub: controversial topic ka rule
+caption: 'Lecturette mein controversial topic mila? Ek taraf jhuk gaye toh board kya sochta hai? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Controversial topic मिला… और candidate ने एक ही side पकड़ ली।
+  shot:
+  - lect_board
+  - lect_face
+  mood: tense
+  lect: 2
+- who: hero
+  say: ये scheme पूरी तरह गलत है! इससे कुछ फायदा नहीं!
+  shot:
+  - lect_face
+  mood: chaos
+  act:
+    hero: shout
+- say: ग़ुस्से वाला speech board को officer नहीं, activist लगता है।
+  shot:
+  - lect_wide
+  mood: shock
+  stamp:
+    hero: out
+- say: 'Rule: दोनों पहलू, facts के साथ, और आख़िर में आपकी संतुलित राय।'
+  shot:
+  - lect_board
+  mood: hope
+- who: hero
+  say: इसके फायदे हैं, कुछ चिंताएँ भी हैं। मेरी राय में सही बदलावों के साथ ये scheme काम कर सकती है।
+  shot:
+  - lect_face
+  mood: hope
+  act:
+    hero: nod
+- say: Balanced सोच, यही officer की पहचान है।
+  shot:
+  - lect_wide
+  mood: happy
+  stamp:
+    hero: in
+- say: Lecturette और interview की practice करनी है? Comment करो PRO।
+  shot: end_screen
+  mood: happy

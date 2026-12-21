@@ -1,0 +1,80 @@
+# IO: ghar mein tumhari zimmedari? (factory batch 2, 21 Dec 2026)
+title: 'IO: ghar mein tumhari zimmedari?'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  io:
+    voice: Charon
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'IO KA SAWAL:'
+  big: GHAR MEIN|KYA KARTE HO?
+  sub: '''kuch nahi sir'' = out?'
+caption: 'IO: ghar mein tumhari kya zimmedari hai? ''Kuch nahi sir, padhai karta hoon''. Phir? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: आई-ओ का ये छोटा सा सवाल… आपकी responsibility का पूरा हिसाब लगा लेता है।
+  shot:
+  - face io
+  - io_wide
+  mood: tense
+- who: io
+  say: घर में तुम्हारी क्या ज़िम्मेदारी है?
+  shot:
+  - face io
+  mood: calm
+- who: hero
+  say: कुछ नहीं sir। Mummy सब करती हैं, मैं बस पढ़ाई करता हूँ।
+  shot:
+  - face hero
+  mood: calm
+  act:
+    hero: smile
+- say: 'IO ने लिखा: dependent।'
+  shot:
+  - io_piq
+  - io_over
+  mood: shock
+  act:
+    io: write
+  stamp:
+    hero: out
+- say: Officer पचास जवानों की ज़िम्मेदारी लेता है। Board देखता है, शुरुआत घर से हुई या नहीं।
+  shot:
+  - io_side
+  mood: sad
+- who: hero
+  say: Sir, सुबह दूध और सब्ज़ी मैं लाता हूँ, और छोटी बहन को maths पढ़ाता हूँ।
+  shot:
+  - face hero
+  mood: hope
+  act:
+    hero: happy
+- say: छोटे काम, बड़ा संकेत।
+  shot:
+  - face io
+  mood: happy
+  act:
+    io: nod
+  stamp:
+    hero: in
+- say: IO जैसे cross-questions की practice करनी है? Comment करो PRO।
+  shot: end_screen
+  mood: happy

@@ -1,0 +1,89 @@
+# Lecturette: topic kaise chunein (factory batch 2, 21 Dec 2026)
+title: 'Lecturette: topic kaise chunein'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  c7:
+    seat: 2
+    look: loud
+    bib: 7
+  c12:
+    seat: 1
+    look: shy
+    bib: 12
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+  lectCards:
+  - Social media
+  - Agniveer
+  - My hero
+  - Climate
+cover:
+  top: 'LECTURETTE:'
+  big: GALAT TOPIC|CHUNA
+  sub: 3 minute ka jaal
+caption: 'Lecturette mein 4 topic milte hain. Sabse smart topic chuna aur 40 second mein khatam. Kaun sa chunoge? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: चार topics, तीन minute की तैयारी… और ज़्यादातर लड़के पहले ही second में हार जाते हैं।
+  shot:
+  - lect_board
+  - lect_wide
+  mood: tense
+  lect: 0
+- say: Candidate ने सबसे भारी topic उठाया, Agniveer, क्योंकि वो impressive लगा।
+  shot:
+  - lect_board
+  mood: tense
+  lect: 2
+- who: hero
+  say: Sir, Agniveer… एक scheme है… जो… बहुत अच्छी है…
+  shot:
+  - lect_face
+  mood: shock
+  act:
+    hero: nervous
+- say: चालीस second बाद, कहने को कुछ नहीं बचा।
+  shot:
+  - lect_wide
+  - lect_face
+  mood: sad
+  stamp:
+    hero: out
+- say: 'Rule: वो topic चुनो जिस पे तीन minute बोल सको, जो smart लगे वो नहीं।'
+  shot:
+  - lect_board
+  mood: hope
+  lect: 3
+- who: hero
+  say: My hero, मेरे दादाजी, जिन्होंने बासठ की लड़ाई देखी…
+  shot:
+  - lect_face
+  mood: hope
+  act:
+    hero: happy
+- say: अपनी कहानी पे आप कभी अटकते नहीं।
+  shot:
+  - lect_wide
+  mood: happy
+  stamp:
+    hero: in
+- say: Lecturette और interview की practice करनी है? Comment करो PRO।
+  shot: end_screen
+  mood: happy

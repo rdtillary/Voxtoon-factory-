@@ -1,0 +1,88 @@
+# Board se koi sawal? (factory batch 2, 21 Dec 2026)
+title: Board se koi sawal?
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  pres:
+    voice: Alnilam
+  psych:
+    voice: Kore
+  io:
+    voice: Charon
+  gto:
+    voice: Orus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'CONFERENCE KA END:'
+  big: KOI SAWAL|HAI?
+  sub: ye mat poochna
+caption: 'President ne poocha: ''Board se kuch poochna hai?'' Candidate ne jo poocha, board hans pada. 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Conference के आख़िर में President ने पूछा… और candidate ने गलत सवाल पूछ लिया।
+  shot:
+  - conf_wide
+  - bface pres
+  mood: tense
+- who: pres
+  say: कुछ पूछना चाहते हो board से?
+  shot:
+  - bface pres
+  mood: calm
+  act:
+    pres: smile
+- who: hero
+  say: Sir… result कब आएगा? और मेरा हुआ या नहीं?
+  shot:
+  - conf_hero
+  mood: shock
+  act:
+    hero: nervous
+- say: Board के चेहरे पे हल्की मुस्कान। पर file में ये बात चली गई।
+  shot:
+  - conf_board
+  - bface psych
+  mood: sad
+  act:
+    psych: unimpressed
+  stamp:
+    hero: out
+- say: Result का सवाल बेचैनी दिखाता है। सवाल न हो, तो No sir, thank you, बिलकुल ठीक है।
+  shot:
+  - conf_back
+  mood: calm
+- who: hero
+  say: No sir। Thank you for the opportunity।
+  shot:
+  - conf_hero
+  mood: hope
+  act:
+    hero: smile
+- say: शांत, confident, और बात खत्म।
+  shot:
+  - bface pres
+  mood: happy
+  act:
+    pres: nod
+  stamp:
+    hero: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  shot: end_screen
+  mood: happy

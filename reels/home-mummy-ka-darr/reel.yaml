@@ -1,0 +1,77 @@
+# Mummy ka darr (factory batch 2, 21 Dec 2026)
+title: Mummy ka darr
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  mom:
+    voice: Sulafat
+  dad:
+    voice: Iapetus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'MUMMY NE KAHA:'
+  big: ARMY MAT|JAANA
+  sub: tumhara jawab?
+caption: 'Mummy ne kaha: Army mein khatra hai, mat jaa. Tumhara jawab kya hota? Yahi jawab IO bhi sunna chahta hai 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Mummy का एक सवाल… और उसका जवाब ही आपका IO interview का सबसे अच्छा जवाब है।
+  shot:
+  - home_wide
+  - hface mom
+  mood: tense
+- who: mom
+  say: Army में बहुत ख़तरा है बेटा। कोई और job कर ले।
+  shot:
+  - hface mom
+  mood: sad
+  act:
+    mom: worried
+- who: hero
+  say: Candidate पहले चिढ़ गया। आप नहीं समझोगे mummy!
+  shot:
+  - hface hero
+  mood: chaos
+  act:
+    hero: angry
+- say: ग़ुस्सा जवाब नहीं है। डर को समझना जवाब है।
+  shot:
+  - home_sofa
+  mood: sad
+- who: hero
+  say: Mummy, ख़तरा है, पर training उससे बड़ी है। और मैं वो काम करना चाहता हूँ जिस पे आपको गर्व हो।
+  shot:
+  - hface hero
+  mood: hope
+  act:
+    hero: soft
+- say: Mummy ने कुछ नहीं कहा। बस आँखें भर आईं।
+  shot:
+  - hface mom
+  mood: happy
+  act:
+    mom: wet
+- say: Family को convince करना, motivation का सबसे सच्चा test है।
+  shot:
+  - home_wide
+  mood: happy
+- say: IO जैसे cross-questions की practice करनी है? Comment करो PRO।
+  shot: end_screen
+  mood: happy

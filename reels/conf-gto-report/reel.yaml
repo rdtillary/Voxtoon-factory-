@@ -1,0 +1,86 @@
+# Conference: GTO ki report (factory batch 2, 21 Dec 2026)
+title: 'Conference: GTO ki report'
+voice: Sadaltager
+tempo: 1.1
+music: ppdt
+cast:
+  hero:
+    look: calm
+    bib: 14
+    voice: Achird
+  pres:
+    voice: Alnilam
+  psych:
+    voice: Kore
+  io:
+    voice: Charon
+  gto:
+    voice: Orus
+texts:
+  stampOut: NOT RECOMMENDED
+  stampIn: RECOMMENDED
+  endWord: PRO
+cover:
+  top: 'DAY 5 BOARD:'
+  big: GTO NE|SAB BATA DIYA
+  sub: ab kya bologe?
+caption: 'Conference mein President ne GTO ki report padhi: ''tumne group ko dominate kiya''. Defend karoge ya maanoge? 👇
+
+
+  💬 Comment karo "PRO", practice ka link DM mein 📩
+
+  📌 Save karo, SSB se pehle kaam aayega.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+
+  '
+lines:
+- say: Conference में President ने GTO की report उठाई… और candidate का चेहरा उतर गया।
+  shot:
+  - conf_wide
+  - bface pres
+  mood: tense
+- who: pres
+  say: GTO कहते हैं, group task में तुमने किसी की नहीं सुनी। क्या कहोगे?
+  shot:
+  - bface pres
+  mood: tense
+- who: hero
+  say: नहीं sir, बाकी सब गलत plan दे रहे थे, इसलिए मुझे ही करना पड़ा।
+  shot:
+  - conf_hero
+  mood: chaos
+  act:
+    hero: angry
+- say: Board के सामने board की ही बात काट दी।
+  shot:
+  - bface gto
+  - conf_back
+  mood: shock
+  act:
+    gto: unimpressed
+  stamp:
+    hero: out
+- say: Day 5 पे बहस नहीं, honesty जीतती है।
+  shot:
+  - conf_board
+  mood: sad
+- who: hero
+  say: Sir, सही है। उस दिन मैं जल्दी में था। अब सबकी बात सुनकर plan बनाने की practice कर रहा हूँ।
+  shot:
+  - conf_hero
+  mood: hope
+  act:
+    hero: happy
+- say: गलती मानना भी एक officer like quality है।
+  shot:
+  - bface pres
+  mood: happy
+  act:
+    pres: smile
+  stamp:
+    hero: in
+- say: इन सब की practice एक जगह चाहिए? Comment करो PRO।
+  shot: end_screen
+  mood: happy
