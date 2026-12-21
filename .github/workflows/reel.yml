@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       reels:
-        description: "Reel folder names, comma separated (empty = every reel changed in the last commit)"
+        description: "Reel folder names, comma separated (empty = every reel changed in the last commit; auto = next reels without a release)"
         required: false
         default: ""
       skip_trpilot:
@@ -45,8 +45,10 @@ jobs:
           tr_titles=$(curl -fsS "${{ vars.TRPILOT_URL || 'https://trpilot.vercel.app' }}/api/reels" | jq -r '(.reels // .)[] | .title' 2>/dev/null || true)
           in_trpilot() { t=$(python3 -c "import yaml;y=yaml.safe_load(open('reels/$1/reel.yaml',encoding='utf-8'));print(y.get('trpilot_title') or y.get('title') or '$1')" 2>/dev/null); [ -n "$t" ] && echo "$tr_titles" | grep -qxF "$t"; }
           has_release() { echo "$done_tags" | grep -q "^$1-[0-9]\{8\}-" || in_trpilot "$1"; }
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            busy=$(gh api "repos/${{ github.repository }}/actions/workflows/reel.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and (.status == "in_progress" or .status == "queued"))] | length')
+          mode="${{ github.event.inputs.reels }}"
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "$mode" = "auto" ] || [ "$mode" = "auto-chain" ]; then
+            busy=0
+            [ "$mode" = "auto-chain" ] || busy=$(gh api "repos/${{ github.repository }}/actions/workflows/reel.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and (.status == "in_progress" or .status == "queued"))] | length')
             if [ "$busy" != "0" ]; then echo "another run is busy; next hour"; echo "reels=[]" >> "$GITHUB_OUTPUT"; exit 0; fi
             list=$(ls reels | while read r; do has_release "$r" || echo "$r"; done | tr '\n' ',')
           elif [ -n "${{ github.event.inputs.reels }}" ]; then
@@ -183,7 +185,7 @@ jobs:
           node tools/trpilot_upload.mjs "work/$r/out/$r.mp4" "$title"
 
   cleanup:
-    needs: [finish]
+    needs: [prep, finish]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -194,3 +196,8 @@ jobs:
           for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '.artifacts[].id'); do
             gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true
           done
+      - name: Start the next reels now (GitHub often skips the hourly timer)
+        if: needs.prep.outputs.reels != '[]' && needs.prep.outputs.reels != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/reel.yml/dispatches" -f ref=main -f "inputs[reels]=auto-chain" || true
