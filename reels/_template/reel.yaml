@@ -80,3 +80,13 @@ lines:
 # Day 5 conference: conf_door conf_wide conf_board conf_hero conf_back, "bface pres|psych|io|gto|techo"; cast pres/psych voices; act { hero: enter } walks in
 # Home: home_wide home_sofa home_door home_letter home_cal, "hface mom|dad|hero"; cast mom/dad voices; texts homeCal, homeLetter
 # Lecturette (hall): lect_wide lect_board lect_face; lect: 2 = highlight topic card 2; texts lectCards: [4 topics]; the 3:00 timer runs from the first lect shot
+# REALISTIC IO ROOM (22 Dec 2026, "pro" set: engine/web/io_pro.js room + cast3d.js 3D characters + factory_pro.js camera and acting)
+# Use ONLY iop_* shots in the whole reel; example: reels/pakka-confidence-trap. who: io / hero / narrator. Set tempo about 1.05.
+#   shot: iop_io iop_io_ecu iop_io_desk iop_over_hero iop_hero iop_hero_ecu iop_board iop_wide iop_phone iop_lens; "iop_hero@0.5" = starts halfway through the line
+#   Times: name@0 = start of the line, @1 = last word, @1.2 = in the pause after it, @-0.2 = just before it. Separate several with commas.
+#   face:  { io: "stern, doubt@0.5", hero: "nervous" }   neutral calm stern ask doubt cold unimpressed letdown knowing confident startled nervous doubtself panic crushed relief resolve
+#   hands: { io: "desk|steeple|pen|open|chin", hero: "lap|fidget|fist|open|collar" }     gaze: { io: "lens" }  lens (at the viewer) file away no
+#   cue:   file (IO shuts the PIQ file), fileopen, board (row 1 of the honour board lights up), app1 app2 app3 app4 (phone: chat, Pakka?, FREE, price), end (COMMENT PRO)
+#   cap:   "word *yellow | next caption@0.5"   ! in front = very big       sfx: "low_boom@0.1:-3" (audio/masters name @ time : dB)      gap / maxgap: pauses in seconds
+#   texts: iop: { boardTitle, boardSub, roll: [[name, year] x5], plate, crest, app: { q1, a1, q2, freeL, free, priceL, price, end1, end2, end3 } }
+# manual: true (top level) = the automatic runs skip this reel; start it by hand with its folder name.

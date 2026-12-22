@@ -15,7 +15,8 @@ if fr is None:  # a strong moment: the ticket stamp, else the first stamp, else 
     sh = [(l["a"] + l["b"]) // 2 for l in P["lines"] if "shout" in (l.get("act") or {}).values()]
     fr = P["ticketAt"] + 20 if P.get("ticketAt", -1) >= 0 else (st or sh or [P["total"] // 3])[0]
 fr = max(0, min(P["total"] - 1, int(fr)))
-src = os.path.join(wd, "frames", f"f{fr:04d}.jpg")
+src = os.path.join(rd, "cover.jpg")  # optional: a clean still for the cover (no caption on it)
+if not os.path.exists(src): src = os.path.join(wd, "frames", f"f{fr:04d}.jpg")
 if not os.path.exists(src):  # take it from the finished video
     import glob, subprocess
     mp4 = [m for m in glob.glob(os.path.join(wd, "out", "*.mp4"))][0]; src = os.path.join(wd, "out", "cover_src.png")

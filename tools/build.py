@@ -7,7 +7,7 @@
   python tools/build.py story  reels/<name> work/<name>     # web/ folder with plan.js, lips.js, story.js ready to render
   python tools/build.py all    reels/<name> work/<name>     # all of the above
 """
-import hashlib, json, os, shutil, subprocess, sys
+import hashlib, json, os, re, shutil, subprocess, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -95,6 +95,60 @@ def cmd_voice(y, rd, wd):
         json.dump(t, open(tp, "w"), indent=0)
 
 
+def is_pro(y):
+    """a reel whose every shot is iop_* plays in the realistic IO room (io_pro.js + factory_pro.js)"""
+    shots = [x for l in y["lines"] for x in (l.get("shot") if isinstance(l.get("shot"), list) else [l.get("shot", "")])]
+    return all(str(x).startswith("iop_") for x in shots)
+
+
+def marks(spec, d, default=0.0, sep=","):
+    """'ask, doubt@0.6' -> [[frame, 'ask'], [frame, 'doubt']]; @ is the moment inside the spoken line (0 start, 1 last word, 1.2 = in the pause after it)"""
+    out = []
+    for x in str(spec).split(sep):
+        n, _, at = x.strip().partition("@")
+        if n:
+            out.append([round(d["a"] + float(at or default) * (d["b"] - d["a"])), n.strip()])
+    return out
+
+
+def pro_plan(y, lines):
+    """tracks of the pro room: faces, hands, gaze, prop cues, extra sounds, captions"""
+    tr, cues, snd, caps = {}, [], [], []
+    for l, d in zip(y["lines"], lines):
+        for key, name in (("face", "face"), ("hands", "hand"), ("gaze", "gaze")):
+            for who, spec in (l.get(key) or {}).items():
+                tr.setdefault(name + who.capitalize(), []).extend(marks(spec, d))
+        cues += marks(l["cue"], d) if l.get("cue") else []
+        for f, n in marks(re.sub(r"@([\d.-]+):(-?\d+)", r":\2@\1", l["sfx"]), d) if l.get("sfx") else []:
+            n, _, db = n.partition(":"); snd.append([f, n, float(db or -8)])
+        parts = marks(l["cap"], d, sep="|") if l.get("cap") else []
+        for i, (f, txt) in enumerate(parts):
+            caps.append({"a": f, "b": parts[i + 1][0] if i + 1 < len(parts) else d["b"] + min(6, max(2, d["b2"] - d["b"])), "t": txt.lstrip("!").strip(), "big": txt.startswith("!")})
+    for k in tr:
+        tr[k].sort(key=lambda x: x[0]); tr[k][0][0] = min(0, tr[k][0][0])
+    return {"tracks": tr, "cues": cues, "sfx": snd, "caps": caps}
+
+
+def mouth(wav, lines, total):
+    """lip sync for the 3D cast: per frame [opening 0..1, width -1..1, speaker], from loudness and brightness of the voice"""
+    import numpy as np, soundfile as sf
+    v, sr = sf.read(wav, always_2d=True); v = v.mean(1); n = int(sr / 30); win = np.hanning(2 * n); fr = np.fft.rfftfreq(2 * n, 1 / sr)
+    lo, hi = (fr > 250) & (fr < 1000), (fr > 1700) & (fr < 3600)
+    pad = np.concatenate([np.zeros(n), v, np.zeros(3 * n)]); E, W = np.zeros(total + 1), np.zeros(total + 1)
+    for i in range(total):
+        c = int((i + 0.5) * sr / 30) + n; x = pad[c - n:c + n]
+        if len(x) < 2 * n: break
+        E[i] = np.sqrt(np.mean((x * win) ** 2)); S = np.abs(np.fft.rfft(x * win)) ** 2; W[i] = np.log10((S[hi].sum() + 1e-9) / (S[lo].sum() + 1e-9))
+    out = [[0, 0, ""] for _ in range(total)]
+    for l in lines:
+        if l["who"] == "narrator": continue
+        a, b = l["a"], min(total, l["b"] + 2); e = E[a:b]; ref = max(1e-4, np.percentile(e, 90)); o = np.clip(e / ref, 0, 1.15) ** 0.8; o[o < 0.13] = 0
+        w = np.clip((W[a:b] - np.median(W[a:b])) * 0.9, -1, 1) * np.clip(o * 3, 0, 1)
+        k = np.array([0.2, 0.6, 0.2]); o = np.convolve(np.pad(o, 1), k, "valid"); w = np.convolve(np.pad(w, 1), k, "valid")
+        for i in range(b - a): out[a + i] = [round(float(min(1, o[i] * 0.8)), 3), round(float(w[i]) * 0.7, 3), l["who"]]
+    return out
+
+
 def plan(y, t):
     lines, total = [], t["total"]
     for i, (l, tl) in enumerate(zip(y["lines"], t["lines"])):
@@ -111,6 +165,8 @@ def plan(y, t):
             d["piq"] = int(l["piq"])
         if l.get("screen"):
             d["screen"] = True
+        if l.get("music"):
+            d["music"] = l["music"]
         if l.get("lect"):
             d["lect"] = int(l["lect"])
         lines.append(d)
@@ -130,6 +186,11 @@ def plan(y, t):
     for l, d in zip(y["lines"], lines):
         sh = l.get("shot", "gd_wide"); sh = sh if isinstance(sh, list) else [sh]
         n = len(sh); span = d["b2"] + 1 - d["a"]
+        if any("@" in str(x) for x in sh):  # "iop_board@0.3" = this shot starts 30% into the spoken line
+            at = [(f, nm) for x in sh for f, nm in marks(x, d)]
+            for k, (f, nm) in enumerate(at):
+                beats.append({"a": f, "b": (at[k + 1][0] if k + 1 < n else d["b2"] + 1) - 1, "shot": nm})
+            d["shot"] = at[0][1]; continue
         for k, x in enumerate(sh):
             beats.append({"a": d["a"] + round(k * span / n), "b": d["a"] + round((k + 1) * span / n) - 1, "shot": x})
         d["shot"] = sh[0]
@@ -166,6 +227,9 @@ def cmd_story(y, rd, wd):
         for i, f in enumerate(fr):
             shutil.copy(os.path.join(sd, f), os.path.join(web, "screen", f"s{i + 1:03d}.jpg"))
         P["screenN"] = len(fr)
+    pro = is_pro(y)
+    if pro:
+        P.update(pro_plan(y, P["lines"])); P["pro"] = True; P["mouth"] = mouth(os.path.join(wd, "vo.wav"), P["lines"], P["total"])
     json.dump(P, open(os.path.join(wd, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(web, "plan.js"), "w", encoding="utf-8").write(
         "export const PLAN = " + json.dumps(P, ensure_ascii=False) + ";\nexport const TEXTS = " + json.dumps(y.get("texts") or {}, ensure_ascii=False) + ";\n")
@@ -181,7 +245,9 @@ import { EXTRAS } from "./cast9.js";
 """
     rest = "\n".join(head[8:]).replace("export const FPS = 30, TOTAL = 2676;", f"export const FPS = 30, TOTAL = {t['total']};")
     assert f"TOTAL = {t['total']}" in rest
-    body = open(os.path.join(web, "factory_body.js"), encoding="utf-8").read()
+    if pro:
+        imports += 'import { ZERO, FACES } from "./cast3d.js";\nimport { IOP, IOP_X } from "./io_pro.js";\n'
+    body = open(os.path.join(web, "factory_pro.js" if pro else "factory_body.js"), encoding="utf-8").read()
     open(os.path.join(web, "story.js"), "w", encoding="utf-8").write(imports + rest + "\n" + body + "\n" + open(os.path.join(web, "_tail.txt"), encoding="utf-8-sig").read())
     print("story.js built,", t["total"], "frames,", round(t["total"] / 30, 1), "s")
 

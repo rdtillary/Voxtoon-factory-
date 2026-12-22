@@ -1,10 +1,12 @@
-﻿// "Scrap Wood" engine: toon world + ink + grade + lens blur + canvas character cards, native 1440x2560.
+// "Scrap Wood" engine: toon world + ink + grade + lens blur + canvas character cards, native 1440x2560.
 import * as THREE from "three";
 import * as T from "./toon.js";
 import * as P from "./paint.js";
 import { frameState, TOTAL, XF } from "./story.js";
 import { FXK, FXKSIZE } from "./fxkit.js";
 import { buildSets } from "./sets_ssb.js";
+import { PLAN, TEXTS } from "./plan.js";
+import { buildIOPro } from "./io_pro.js";
 import { FX12 as FXA, FX12SIZE as FXAS } from "./fx12.js";
 import { FX13, FX13SIZE } from "./fx13.js";
 import { FX14, FX14SIZE } from "./fx14.js";
@@ -108,7 +110,11 @@ const makeSeat = (kind) => {
 };
 const glowMat = (hex, k = 1.7) => { const m = new THREE.MeshBasicMaterial({ color: hex }); m.color.multiplyScalar(k); return m; };
 const glowify = (mesh, k = 1.6) => { mesh.material.color.setScalar(k); return mesh; };
-const SETS = buildSets({ THREE, P, scene, world, addW, box, cyl, sph, grp, gbox, MAT, toon, triToon, ctex, T_, winMat, signTex, signM, rnd, NOINK, glowMat, glowify });
+// PRO SETS: a reel whose shots are all iop_* builds only the realistic IO room (io_pro.js)
+const PRO = !!(PLAN && PLAN.pro);
+if (PRO || (PLAN && PLAN.caps)) { for (const [n, u] of [["Cinzel", "Cinzel.ttf"], ["CapInter", "InterDisplay-Black.otf"]]) { const ff = new FontFace(n, `url(./fonts/${u})`, n === "Cinzel" ? { weight: "400 900" } : {}); document.fonts.add(await ff.load()); } }
+const IOROOM = PRO ? buildIOPro({ THREE, scene, world, renderer, NOINK, TEXTS }) : null;
+const SETS = PRO ? { update() {} } : buildSets({ THREE, P, scene, world, addW, box, cyl, sph, grp, gbox, MAT, toon, triToon, ctex, T_, winMat, signTex, signM, rnd, NOINK, glowMat, glowify });
 // ---------- sky + clouds ----------
 const skyMat = new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false,
@@ -252,6 +258,7 @@ const getFx = (id, kind) => {
 
 // ---------- post ----------
 const rtColor = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+const rtSub = PRO ? new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType }) : null; // pro room, moving frames: the blur itself smooths the edges, so no MSAA there
 const rtND = new THREE.WebGLRenderTarget(W, H, { type: THREE.FloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
 const rtPost = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
 const ndWorld = new THREE.ShaderMaterial({
@@ -266,11 +273,11 @@ const inkMat = new THREE.ShaderMaterial({
   uniforms: {
     tColor: { value: rtColor.texture }, tND: { value: rtND.texture }, texel: { value: new THREE.Vector2(1 / W, 1 / H) }, px: { value: PX },
     inkCol: { value: new THREE.Color(0x0b0a0c) }, fogCol: { value: new THREE.Color() }, sat: { value: 1.08 }, expo: { value: 1 },
-    lift: { value: new THREE.Vector3(0.02, 0.025, 0.05) }, gain: { value: new THREE.Vector3(1, 1, 1) }, vign: { value: 0.18 }, flash: { value: 0 }, fade: { value: 0 }, ff: { value: 0 }, seed: { value: 0 }, inkK: { value: 1 }, depthK: { value: 1 }, uPool: { value: new THREE.Vector4(0.5, 0.5, 0.4, 0) }, uIris: { value: new THREE.Vector4(0.5, 0.5, 0.25, 0) }, uIrisS: { value: 0.02 }, uPoolC: { value: new THREE.Color(1, 0.85, 0.6) }, uTint: { value: new THREE.Color(0, 0, 0) }, uHalo: { value: 0 },
+    lift: { value: new THREE.Vector3(0.02, 0.025, 0.05) }, gain: { value: new THREE.Vector3(1, 1, 1) }, vign: { value: 0.18 }, flash: { value: 0 }, fade: { value: 0 }, ff: { value: 0 }, seed: { value: 0 }, inkK: { value: 1 }, depthK: { value: 1 }, film: { value: 0 }, uPool: { value: new THREE.Vector4(0.5, 0.5, 0.4, 0) }, uIris: { value: new THREE.Vector4(0.5, 0.5, 0.25, 0) }, uIrisS: { value: 0.02 }, uPoolC: { value: new THREE.Color(1, 0.85, 0.6) }, uTint: { value: new THREE.Color(0, 0, 0) }, uHalo: { value: 0 },
   },
   vertexShader: FSV,
   fragmentShader: `uniform sampler2D tColor; uniform sampler2D tND; uniform vec2 texel; uniform float px; uniform vec3 inkCol; uniform vec3 fogCol;
-  uniform float sat; uniform float expo; uniform vec3 lift; uniform vec3 gain; uniform float vign; uniform float flash; uniform float fade; uniform float ff; uniform float seed; uniform float inkK; uniform float depthK; uniform vec4 uPool; uniform vec4 uIris; uniform float uIrisS; uniform vec3 uPoolC; uniform vec3 uTint; uniform float uHalo; varying vec2 vUv;
+  uniform float sat; uniform float expo; uniform vec3 lift; uniform vec3 gain; uniform float vign; uniform float flash; uniform float fade; uniform float ff; uniform float seed; uniform float inkK; uniform float depthK; uniform float film; uniform vec4 uPool; uniform vec4 uIris; uniform float uIrisS; uniform vec3 uPoolC; uniform vec3 uTint; uniform float uHalo; varying vec2 vUv;
   vec3 shoulder(vec3 x){ return mix(x, 0.78 + 0.3 * (1.0 - exp(-(x - 0.78) / 0.3)), step(0.78, x)); }
   float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7)) + seed * 17.13) * 43758.5453); }
   void main(){
@@ -302,7 +309,7 @@ const inkMat = new THREE.ShaderMaterial({
       for (int i = 0; i < 16; i++) { float fi = float(i) + 0.5, ang = fi * 2.39996 + 1.3, rr = sqrt(fi / 16.0) * 70.0 * px; vec3 sb = texture2D(tColor, vUv + vec2(cos(ang), sin(ang)) * rr * texel).rgb * expo; float lb = dot(sb, vec3(0.2126, 0.7152, 0.0722)); hb += sb * smoothstep(0.62, 1.2, lb); }
       c += hb / 16.0 * 0.22 * uHalo; }
     float ink = 0.0;
-    if (dot(nc, nc) > 0.25 && zc < 4000.0) {
+    if (inkK > 0.0 && dot(nc, nc) > 0.25 && zc < 4000.0) {
       float w = mix(5.0, 3.2, smoothstep(1.8, 4.5, log(zc))) * px;
       float bD = 99.0, bC = 99.0;
       for (int d = 0; d < 4; d++) {
@@ -329,10 +336,10 @@ const inkMat = new THREE.ShaderMaterial({
     c = mix(vec3(l), c, sat);
     c = c * gain + lift * (1.0 - clamp(c, 0.0, 1.0));
     c = shoulder(c);
-    { c = max(c - 0.03, 0.0) * 1.04; c = mix(c, c * c * (3.0 - 2.0 * c), 0.38); // POLISH BRIGHT: lighter blacks, gentler S-curve
+    { c = max(c - 0.03, 0.0) * 1.04; c = mix(c, c * c * (3.0 - 2.0 * c), 0.38 - 0.2 * film); // POLISH BRIGHT: lighter blacks, gentler S-curve
       float l2 = clamp(dot(c, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
-      c += (1.0 - l2) * (1.0 - l2) * vec3(0.004, 0.0, 0.016) + l2 * l2 * vec3(0.03, 0.012, -0.025);
-      float l3 = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(vec3(l3), c, 1.08); }
+      c += (1.0 - l2) * (1.0 - l2) * mix(vec3(0.004, 0.0, 0.016), vec3(0.0, 0.003, 0.006), film) + l2 * l2 * vec3(0.03, 0.012, -0.025) * (1.0 - 0.6 * film);
+      float l3 = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(vec3(l3), c, 1.08 - 0.12 * film); }
     if (uIris.w > 0.0) { vec2 iq = (vUv - uIris.xy) * (texel.x < texel.y ? vec2(texel.y / texel.x, 1.0) : vec2(1.0, texel.x / texel.y)); // RC IRIS
       float ir = smoothstep(uIris.z, uIris.z + uIrisS, length(iq)); c = mix(c, c * 0.05 + vec3(0.006, 0.004, 0.014), ir * uIris.w); }
     if (uPool.w > 0.0) { vec2 pq = (vUv - uPool.xy) * (texel.x < texel.y ? vec2(texel.y / texel.x, 1.0) : vec2(1.0, texel.x / texel.y)); // LIGHT POOL
@@ -348,9 +355,9 @@ const inkMat = new THREE.ShaderMaterial({
   }`,
 });
 const dofMat = new THREE.ShaderMaterial({
-  uniforms: { tColor: { value: rtPost.texture }, tND: { value: rtND.texture }, texel: { value: new THREE.Vector2(1 / W, 1 / H) }, focus: { value: 10 }, cInf: { value: 0 }, cMax: { value: 24 } },
+  uniforms: { tColor: { value: rtPost.texture }, tND: { value: rtND.texture }, texel: { value: new THREE.Vector2(1 / W, 1 / H) }, focus: { value: 10 }, cInf: { value: 0 }, cMax: { value: 24 }, taps: { value: 64 } },
   vertexShader: FSV,
-  fragmentShader: `uniform sampler2D tColor; uniform sampler2D tND; uniform vec2 texel; uniform float focus; uniform float cInf; uniform float cMax; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tColor; uniform sampler2D tND; uniform vec2 texel; uniform float focus; uniform float cInf; uniform float cMax; uniform float taps; varying vec2 vUv;
   float coc(float z){ z = z > 0.0 ? z : 1e5; return min(cMax, cInf * abs(1.0 - focus / max(z, 0.05))); }
   float cocN(vec4 n){ return (n.y > 0.2 && abs(n.x) < 0.01 && abs(n.z) < 0.01) ? 0.0 : coc(n.a); } // FOURPASS: sharp actors
   vec3 enc(vec3 c){ c = clamp(c, 0.0, 1.0); return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
@@ -360,7 +367,8 @@ const dofMat = new THREE.ShaderMaterial({
     if (cInf < 0.3 || cc < 0.6) { gl_FragColor = vec4(enc(c0), 1.0); return; }
     vec3 acc = c0; float ws = 1.0;
     for (int i = 0; i < 64; i++) {
-      float fi = float(i) + 0.5, r = sqrt(fi / 64.0) * cc, a = fi * 2.39996;
+      if (float(i) >= taps) break;
+      float fi = float(i) + 0.5, r = sqrt(fi / taps) * cc, a = fi * 2.39996;
       vec2 uv = vUv + vec2(cos(a), sin(a)) * r * texel;
       float cq = cocN(texture2D(tND, uv));
       float w = clamp(cq - r + 1.0, 0.0, 1.0);
@@ -379,8 +387,8 @@ const applyLight = (L, S) => {
   sun.color.setRGB(L.sun[0], L.sun[1], L.sun[2]); sun.intensity = Math.PI * 1.12;
   hemi.color.setRGB(L.amb[0], L.amb[1], L.amb[2]); hemi.groundColor.setRGB(L.gnd[0], L.gnd[1], L.gnd[2]); hemi.intensity = Math.PI * 0.8;
   const c = v3(S.shadow.c), r = S.shadow.r;
-  sun.position.copy(c).addScaledVector(d, 200); sun.target.position.copy(c);
-  const sc = sun.shadow.camera; sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = 1; sc.far = 420; sc.updateProjectionMatrix();
+  const sd = S.shadow.tight || 200; sun.position.copy(c).addScaledVector(d, sd); sun.target.position.copy(c);
+  const sc = sun.shadow.camera; sc.left = -r; sc.right = r; sc.top = r; sc.bottom = -r; sc.near = S.shadow.tight ? 0.1 : 1; sc.far = S.shadow.tight ? sd * 2 : 420; sun.shadow.normalBias = 0.03; sun.shadow.bias = S.shadow.tight ? -0.0012 : -0.0005; sc.updateProjectionMatrix();
   skyMat.uniforms.top.value.copy(col(L.top)).convertSRGBToLinear(); skyMat.uniforms.hor.value.copy(col(L.hor)).convertSRGBToLinear(); skyMat.uniforms.mid.value.copy(col(L.mid)).convertSRGBToLinear();
   skyMat.uniforms.sunDir.value.copy(d); skyMat.uniforms.sunCol.value.setRGB(L.sun[0] * 0.6, L.sun[1] * 0.5, L.sun[2] * 0.4); skyMat.uniforms.sunSize.value = L.disc || 0; skyMat.uniforms.stars.value = L.stars || 0;
   scene.fog.color.copy(col(L.hor)).convertSRGBToLinear(); scene.fog.near = L.fog[0]; scene.fog.far = L.fog[1];
@@ -391,6 +399,7 @@ const applyLight = (L, S) => {
 const allWins = []; scene.traverse((o) => { if (o.isMesh && o.userData.win) allWins.push(o); });
 const camRightOf = () => { const r = new THREE.Vector3(); camera.matrixWorld.extractBasis(r, new THREE.Vector3(), new THREE.Vector3()); return r; };
 const SEASON = { leaf: [[0xe0782e, 0xc9402f, 0xe8b43a], [0x8a7a6a, 0x8a7a6a, 0x8a7a6a], [0x8ac45a, 0xf2a6c0, 0x6fb04a]] };
+let SUB = false, FAST = false; // pro room: motion-blur sub-frames reuse the pose and the shadows of the first one (only the camera moves)
 const renderCore = (f, forceIdx) => {
   const S = frameState(f, forceIdx);
   camera.position.set(...S.cam.pos); camera.up.set(0, 1, 0); camera.lookAt(...S.cam.look);
@@ -410,7 +419,7 @@ const renderCore = (f, forceIdx) => {
   // set pieces
   { const w = S.world, n = w.lamps ?? 0;
     winMat.color.setRGB(lerpN(0.55, 1.6, n), lerpN(0.72, 1.05, n), lerpN(0.85, 0.45, n));
-    SETS.update(w, f);
+    SETS.update(w, f); if (IOROOM && w.iop && !SUB) IOROOM.update(w.iop);
     { const used = new Set();
       for (const st of w.seats || []) {
         const key = st.id + ":" + st.kind; used.add(key);
@@ -424,6 +433,7 @@ const renderCore = (f, forceIdx) => {
   }
   // cards
   const GL = (S.world.glow || []).slice(0, GLOWN), camU_ = new THREE.Vector3(); camera.matrixWorld.extractBasis(new THREE.Vector3(), camU_, new THREE.Vector3());
+  if (PRO) for (const l of glowPL) l.visible = false; // the pro room has its own lights: unused lamps cost render time
   glowPL.forEach((l, i) => { const g = GL[i]; if (!g || !LOOK4()) { l.intensity = 0; return; } const c = glowCol(g.col); l.position.set(...g.p); l.color.setRGB(c[0], c[1], c[2]); l.distance = (g.r ?? 3) * 1.6; l.decay = 2; l.intensity = (g.k ?? 1) * (g.set ?? 1) * 2; });
   { const BM = (S.world.beams || []).slice(0, GLOWN); beams.forEach((m, i) => { const b = BM[i]; m.visible = !!b && LOOK4(); if (!m.visible) return; const from = new THREE.Vector3(...b.p), to = new THREE.Vector3(...b.to), d = to.clone().sub(from), len = d.length();
     m.position.copy(from); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), d.normalize()); m.scale.set(b.r ?? 0.6, len, b.r ?? 0.6); const c = glowCol(b.col); m.material.uniforms.uC.value.setRGB(c[0], c[1], c[2]); m.material.uniforms.uA.value = b.a ?? 0.3; }); }
@@ -485,8 +495,9 @@ const renderCore = (f, forceIdx) => {
   for (const [i, m] of clouds.entries()) { const b = m.userData.base; m.position.set(b[0] + camera.position.x * 0.9 + f * 0.25 * (1 + (i % 3) * 0.3), b[1], b[2]); m.quaternion.copy(camera.quaternion); m.material.color.setRGB(...S.light.cloud); }
   sky.position.copy(camera.position);
   // pass 1: colour
-  renderer.shadowMap.enabled = true; renderer.shadowMap.needsUpdate = true;
-  renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear();
+  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = !SUB; renderer.shadowMap.needsUpdate = !SUB;
+  const rtC = FAST ? rtSub : rtColor; inkMat.uniforms.tColor.value = rtC.texture; dofMat.uniforms.taps.value = FAST ? 20 : 64;
+  renderer.setRenderTarget(rtC); renderer.setClearColor(0x000000, 1); renderer.clear();
   renderer.render(scene, camera);
   // pass 2: normal + depth
   const hidden = [], swapped = [];
@@ -507,6 +518,7 @@ const renderCore = (f, forceIdx) => {
       inkMat.uniforms.uPool.value.set(u[0], u[1], po.r ?? 0.45, po.k ?? 0.7); const pc = po.col || [1, 0.85, 0.6]; inkMat.uniforms.uPoolC.value.setRGB(pc[0], pc[1], pc[2]); } else inkMat.uniforms.uPool.value.w = 0;
     { const ir = lk.iris; if (ir) { let u = ir.c || [0.5, 0.5]; if (ir.at) { const v = new THREE.Vector3(...ir.at).project(camera); u = [v.x * 0.5 + 0.5, v.y * 0.5 + 0.5]; } inkMat.uniforms.uIris.value.set(u[0], u[1], ir.r ?? 0.25, ir.k ?? 1); inkMat.uniforms.uIrisS.value = ir.soft ?? 0.02; } else inkMat.uniforms.uIris.value.w = 0; } // RC IRIS
     const tn = LOOK4() && lk.tint ? lk.tint : [0, 0, 0]; inkMat.uniforms.uTint.value.setRGB(tn[0], tn[1], tn[2]); inkMat.uniforms.uHalo.value = LOOK4() ? (lk.halo ?? 0) : 0; }
+  inkMat.uniforms.inkK.value = FAST ? 0 : S.look?.ink ?? 1; inkMat.uniforms.depthK.value = S.look?.depth ?? 1; inkMat.uniforms.film.value = S.look?.film ?? 0; // film 1 = neutral, photographic grade (pro sets)
   inkMat.uniforms.flash.value = S.flash || 0; inkMat.uniforms.vign.value = S.vign ?? 0.18; inkMat.uniforms.fade.value = S.fade || 0; inkMat.uniforms.ff.value = S.ff || 0; inkMat.uniforms.seed.value = f % 97;
   fsQuad.material = inkMat; renderer.setRenderTarget(rtPost); renderer.render(fsScene, fsCam);
   // pass 4: lens blur -> screen
@@ -518,14 +530,19 @@ const accum = document.createElement("canvas"); accum.width = W; accum.height = 
 const drawBlurred = (f, forceIdx) => {
   const S0 = frameState(f, forceIdx), b = S0.blur;
   if (!b || window.NOBLUR) { renderCore(f, forceIdx); actx.globalAlpha = 1; actx.drawImage(canvas, 0, 0); return; }
-  for (let i = 0; i < b.n; i++) { renderCore(f + b.span * (i / (b.n - 1) - 0.5), forceIdx); actx.globalAlpha = 1 / (i + 1); actx.drawImage(canvas, 0, 0); }
-  actx.globalAlpha = 1;
+  for (let i = 0; i < b.n; i++) { FAST = PRO; SUB = PRO && i > 0; renderCore(f + b.span * (i / (b.n - 1) - 0.5), forceIdx); actx.globalAlpha = 1 / (i + 1); actx.drawImage(canvas, 0, 0); }
+  actx.globalAlpha = 1; SUB = FAST = false;
 };
+// CAPTIONS (reel.yaml `cap:`): PLAN.caps = [{a, b, t, big, who}], *word* = highlight
+const drawCaps = (g, f) => { const c = (PLAN.caps || []).find((x) => f >= x.a && f < x.b); if (!c) return; const u = W / 1080, k = Math.min(1, (f - c.a + 1) / 5), e = 1 - Math.pow(1 - k, 3), px = (c.big ? 172 : 68) * u, y0 = (c.y ?? (c.big ? 1400 : 1440)) * (H / 1920);
+  g.save(); g.font = `900 ${px}px CapInter, Inter, Arial`; g.textBaseline = "middle"; g.textAlign = "left"; g.lineJoin = "round"; const sp = g.measureText(" ").width, L = [[]]; let w = 0;
+  for (const raw of c.t.split(" ")) { const hi = raw.startsWith("*"), t = raw.replace(/\*/g, ""), m = g.measureText(t).width; if (w + m > 900 * u && L[L.length - 1].length) { L.push([]); w = 0; } L[L.length - 1].push({ t, m, hi }); w += m + sp; }
+  g.globalAlpha = Math.min(1, k * 1.5); L.forEach((l, i) => { const tw = l.reduce((s, x) => s + x.m, 0) + sp * (l.length - 1); let x = W / 2 - tw / 2; const y = y0 + (i - (L.length - 1) / 2) * px * 1.18 + (1 - e) * 26 * u; for (const q of l) { g.shadowColor = "rgba(0,0,0,0.65)"; g.shadowBlur = 22 * u; g.shadowOffsetY = 5 * u; g.strokeStyle = "rgba(14,10,8,0.92)"; g.lineWidth = px * 0.13; g.strokeText(q.t, x, y); g.shadowColor = "transparent"; g.fillStyle = q.hi ? "#ffc83a" : "#fffdf6"; g.fillText(q.t, x, y); x += q.m + sp; } }); g.restore(); };
 const tmp = document.createElement("canvas"); tmp.width = W; tmp.height = H; const tctx = tmp.getContext("2d");
 window.renderFrame = (f) => {
   actx.globalAlpha = 1; actx.clearRect(0, 0, W, H);
   const xf = XF(f);
-  if (!xf) { drawBlurred(f); return accum.toDataURL("image/jpeg", 0.95); }
+  if (!xf) { drawBlurred(f); if (PLAN && PLAN.caps && !window.NOCAPS) drawCaps(actx, f); return accum.toDataURL("image/jpeg", 0.95); }
   drawBlurred(f, xf.from); tctx.globalAlpha = 1; tctx.drawImage(accum, 0, 0);
   actx.clearRect(0, 0, W, H); drawBlurred(f, xf.to);
   tctx.globalAlpha = xf.k; tctx.drawImage(accum, 0, 0); tctx.globalAlpha = 1;

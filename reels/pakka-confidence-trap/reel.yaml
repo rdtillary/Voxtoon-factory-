@@ -1,0 +1,144 @@
+# "Pakka?": the IO confidence trap. Realistic IO room (iop_* shots), one continuous camera move. 22 Dec 2026
+title: Pakka? IO confidence trap
+manual: true             # never rendered or sent out by the automatic runs; render it by hand (Actions > Make reels > reels: pakka-confidence-trap)
+voice: Sadaltager
+tempo: 1.05
+hold: 1.8
+cast:
+  io: { voice: Charon }
+  hero: { voice: Achird }
+cover:
+  frame: 176
+  top: "IO KA SABSE KHATARNAK SAWAL"
+  big: "PAKKA?"
+  sub: "sahi jawab, phir bhi trap"
+caption: |
+  "Pakka?" 😳 IO ka sabse khatarnak sawal.
+
+  Pehla Param Vir Chakra: Major Somnath Sharma, 4 Kumaon, Badgam, 3 November 1947. Jawab sahi tha. Phir IO ne bas itna poocha: "Pakka?"… aur candidate ne apna sach badal diya.
+
+  (Naik Jadunath Singh, 1 Rajput, Tain Dhar, 6 February 1948: doosre Param Vir Chakra vijeta 🇮🇳)
+
+  IO GK check nahi kar raha tha. Wo dekh raha tha ki dabaav mein tum apne sach par tikte ho ya nahi.
+
+  Isi cross-questioning ki practice karo SSB Arena ke AI IO ke saath. Pehla interview FREE, unlimited sirf ₹99/month.
+
+  Comment karo PRO, link DM mein 📩
+  Tum hote, toh jawab badalte? Sach batana 👇
+
+  #ssb #ssbinterview #paramvirchakra #personalinterview #nda #cds #afcat #ssbarena
+lines:
+- who: io
+  say: "पहला परम वीर चक्र किसे मिला था?"
+  shot: iop_io
+  mood: calm
+  face: { io: "stern, ask@0.12, stern@1.05", hero: "calm, neutral@0.4" }
+  hands: { io: "pen", hero: "lap" }
+  cap: "Pehla *PARAM *VIR *CHAKRA | kise mila tha?@0.6"
+  gap: 0.45
+  maxgap: 0.12
+- who: hero
+  say: "Sir, Major सोमनाथ शर्मा।"
+  shot: iop_hero
+  mood: calm
+  face: { hero: "confident", io: "cold@0.9" }
+  hands: { hero: "open@0.05, lap@0.95", io: "desk@0.5" }
+  cap: "Sir, *Major *Somnath *Sharma"
+  gap: 0.75
+- who: io
+  say: "पक्का?"
+  shot: iop_io_ecu
+  mood: tense
+  face: { io: "doubt@-0.25", hero: "neutral" }
+  gaze: { io: "lens@-0.6" }
+  cap: "!*PAKKA?"
+  music: stop
+  sfx: "low_boom@0.1:-3"
+  gap: 0.8
+- who: hero
+  say: "अ... जी sir."
+  shot: iop_hero
+  mood: tense
+  maxgap: 0.35
+  face: { hero: "startled@-0.12, nervous@0.4" }
+  hands: { hero: "fidget@0.2" }
+  cap: "Umm... ji sir"
+  sfx: "heartbeat@0.7:-6, heartbeat@1.25:-6"
+  gap: 0.6
+- who: io
+  say: "एक बार और... सोच लो।"
+  shot: iop_over_hero
+  mood: tense
+  maxgap: 0.45
+  face: { io: "cold@-0.1", hero: "doubtself@0.5" }
+  hands: { io: "steeple@-0.4" }
+  gaze: { io: "no@-0.1" }
+  cap: "Ek baar aur... | *soch *lo@0.6"
+  sfx: "clock_tick@0:-9, clock_tock@0.25:-9, clock_tick@0.5:-9, clock_tock@0.75:-9, clock_tick@1:-7, clock_tock@1.25:-7"
+  gap: 0.7
+- who: hero
+  say: "Sir... शायद... नायक जदुनाथ सिंह?"
+  shot: iop_hero_ecu
+  mood: tense
+  maxgap: 0.4
+  face: { hero: "doubtself, panic@0.36, nervous@0.98" }
+  gaze: { hero: "away, no@0.38" }
+  hands: { hero: "fidget" }
+  cap: "Sir... shayad... | *Naik *Jadunath *Singh?@0.42"
+  sfx: "heartbeat@0.05:-5, heartbeat@0.3:-5, heartbeat@0.55:-5"
+  gap: 0.5
+- say: "IO ने file बंद कर दी।"
+  shot: iop_io_desk
+  mood: shock
+  face: { io: "unimpressed@-0.3, letdown@0.4", hero: "crushed@0.6" }
+  gaze: { io: "file@0.05, no@1.2" }
+  hands: { io: "desk@-0.3" }
+  cue: "file@0.42"
+  cap: "IO ne *file *band kar di"
+  sfx: "paper_slap@0.66:0, thunk@0.68:-3, low_boom@0.7:-7"
+  gap: 0.5
+- say: "रुको! पहला जवाब बिल्कुल सही था।"
+  shot: iop_board
+  mood: hope
+  face: { hero: "crushed" }
+  cue: "board@0.38"
+  cap: "!*RUKO! | Pehla jawab@0.28 | *BILKUL *SAHI tha ✓@0.55"
+  sfx: "record_scratch@0:-6, ding@0.6:-6, sparkle@0.66:-10"
+  gap: 0.6
+- say: "IO GK check नहीं कर रहा था। वो देख रहा था, कि दबाव में तुम अपने सच पर टिकते हो... या नहीं।"
+  shot: [iop_wide, iop_io@0.36, iop_hero@0.72]
+  mood: calm
+  face: { io: "calm, cold@0.3", hero: "crushed, nervous@0.5, doubtself@0.8" }
+  hands: { io: "pen@0.1", hero: "fidget" }
+  cap: "IO *GK *check | nahi kar raha tha@0.17 | Wo dekh raha tha,@0.36 | ki *dabaav mein@0.52 | tum *apne *sach par@0.63 | *tikte ho... ya nahi@0.77"
+  gap: 0.25
+- say: "और ये confidence पढ़ने से नहीं आता। Cross-question झेलने से आता है।"
+  shot: iop_hero
+  mood: hope
+  face: { hero: "nervous, resolve@0.5, confident@0.95" }
+  gaze: { hero: "no, lens@0.55" }
+  hands: { hero: "lap@0.4" }
+  cap: "Ye confidence | *padhne se nahi aata@0.28 | *CROSS-QUESTION@0.56 | jhelne se aata hai@0.76"
+  gap: 0.2
+- say: "SSB Arena का AI IO तुम्हारी PIQ पढ़ के, ऐसे ही cross-question करता है। पहला interview free। Unlimited, सिर्फ निन्यानवे रुपये में।"
+  shot: iop_phone
+  mood: happy
+  face: { io: "calm" }
+  cue: "app1@0.12, app2@0.38, app3@0.58, app4@0.8"
+  cap: "SSB Arena ka *AI *IO | tumhari *PIQ padh ke@0.2 | aise hi *cross-question karta hai@0.35 | Pehla interview *FREE@0.57 | Unlimited sirf *₹99@0.76"
+  sfx: "ding@0.12:-14, ding@0.38:-12, ding@0.58:-9, ding@0.8:-9, sparkle@0.82:-12"
+  gap: 0.25
+- say: "तुम होते, तो जवाब बदलते? सच बताना।"
+  shot: iop_lens
+  mood: tense
+  face: { io: "knowing@-0.1, doubt@0.62, knowing@1.1" }
+  gaze: { io: "lens@-0.3" }
+  hands: { io: "desk@-0.3" }
+  cap: "Tum hote, toh *jawab *badalte? | *Sach batana@0.65"
+  gap: 0.25
+- say: "AI IO से बचके दिखाओ। Comment करो PRO!"
+  shot: iop_phone
+  mood: happy
+  cue: "end@0.42"
+  cap: "AI IO se *bachke dikhao"
+  sfx: "sparkle@0.5:-7, thunk@0.55:-6"

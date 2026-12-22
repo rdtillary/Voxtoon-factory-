@@ -121,11 +121,13 @@ def sfx(N, P):
         place(out, x, F(fr), 10 ** (db / 20))
     L, beats, total = P["lines"], P["beats"], P["total"]
     station = lambda s: str(s).startswith(("station", "ticket", "gate"))
+    for fr, name, db in P.get("sfx", []): Pl(name, fr, db)  # own cues of the reel (yaml "sfx:")
+    pro = bool(P.get("pro"))
     # whooshes on every shot change (long when the drone changes place)
     for i in range(1, len(beats)):
         if beats[i]["shot"] == beats[i - 1]["shot"]: continue
         far = station(beats[i]["shot"]) != station(beats[i - 1]["shot"])
-        Pl("whoosh_long" if far else "whoosh_short", beats[i]["a"] - 6, -8 if far else -11)
+        Pl("whoosh_long" if far else "whoosh_short", beats[i]["a"] - (12 if pro else 6), -8 if far else -18 if pro else -11)  # pro room: soft, the camera moves in the pauses
     # station ambience while we are at the station
     st_beats = [b for b in beats if station(b["shot"])]
     if st_beats:
@@ -153,6 +155,7 @@ def sfx(N, P):
                 place(out, pan(y[0], pn), F(a + d), 10 ** (db / 20))
         if "shout" in acts: Pl("table_slam", a, -4); Pl("thunk", a + 6, -8)
         if "scared" in acts: Pl("heartbeat", a + 18, -6); Pl("heartbeat", a + 40, -6)
+        if pro: continue
         if l.get("mood") == "shock" and prev_loud and "shout" not in acts: Pl("record_scratch", a - 8, -3)
         if "happy" in acts or l.get("mood") == "hope": Pl("sparkle", a + 4, -12)
         prev_loud = l.get("mood") == "chaos" or "shout" in acts
@@ -161,6 +164,7 @@ def sfx(N, P):
         else:
             for i, d in enumerate((-12, -8, -3, 1)): Pl("puff", fr + d, -16, -0.3 + 0.2 * i)
             Pl("ding", fr, -8); Pl("sparkle", fr + 2, -12)
+    if pro: return fades(out, 0.005, 0.3)
     for fr, k in P.get("boards", []): Pl("chalk", fr, -10); Pl("ding", fr + 20, -14)
     eb = next((b["a"] for b in beats if str(b["shot"]).startswith("end_screen")), None)
     if eb is not None: Pl("sparkle", eb + 10, -9)

@@ -58,6 +58,10 @@ jobs:
             if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$before" 2>/dev/null; then before=$(git hash-object -t tree /dev/null); fi
             list=$(git diff --name-only "$before" HEAD -- reels | awk -F/ 'NF>2{print $2}' | sort -u | tr '\n' ',')
           fi
+          # "manual: true" in reel.yaml = only render when the reel is named by hand (no push / hourly run, so no automatic upload)
+          if [ -z "$mode" ] || [ "$mode" = "auto" ] || [ "$mode" = "auto-chain" ]; then
+            list=$(echo "$list" | tr ',' '\n' | while read r; do grep -qs '^manual: *true' "reels/$r/reel.yaml" || echo "$r"; done | tr '\n' ',')
+          fi
           json=$(echo "$list" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -v '^$' | grep -v '^_' | while read r; do [ -f "reels/$r/reel.yaml" ] && echo "$r"; done | head -n "$MAX_REELS" | jq -R . | jq -sc .)
           echo "reels=$json" >> "$GITHUB_OUTPUT"; echo "Reels: $json"
       - name: Tools
