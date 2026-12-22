@@ -1,0 +1,43 @@
+  key #1: HTTP 429 {
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+  key #5: HTTP 429 {
+  key #6: HTTP 429 {
+  key #7: HTTP 429 {
+  key #1: HTTP 429 {
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+  key #5: HTTP 429 {
+  key #6: HTTP 429 {
+  key #7: HTTP 429 {
+  key #1: HTTP 429 {
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+  key #5: HTTP 429 {
+  key #6: HTTP 429 {
+  key #7: HTTP 429 {
+stories/siachen/vo/L01.wav gemini-3.8-flash-tts RuntimeError('all keys failed')
+stories/siachen/vo/L01.wav gemini-3.8-flash-lite-tts 8.18
+  key #1: HTTP 429 {
+stories/siachen/vo/L02.wav gemini-3.8-flash-lite-tts 3.7
+  key #2: HTTP 429 {
+stories/siachen/vo/L03.wav gemini-3.8-flash-lite-tts 9.19
+stories/siachen/vo/L04.wav gemini-3.8-flash-lite-tts 3.42
+  key #3: HTTP 429 {
+stories/siachen/vo/L05.wav gemini-3.8-flash-lite-tts 7.75
+stories/siachen/vo/L06.wav gemini-3.8-flash-lite-tts 2.62
+stories/siachen/vo/L07.wav gemini-3.8-flash-lite-tts 8.42
+stories/siachen/vo/L08.wav gemini-3.8-flash-lite-tts 3.91
+  key #4: HTTP 429 {
+stories/siachen/vo/L09.wav gemini-3.8-flash-lite-tts 4.38
+stories/siachen/vo/L10.wav gemini-3.8-flash-lite-tts 5.55
+stories/siachen/vo/L11.wav gemini-3.8-flash-lite-tts 1.19
+stories/siachen/vo/L12.wav gemini-3.8-flash-lite-tts 4.6
+stories/siachen/vo/L13.wav gemini-3.8-flash-lite-tts 7.04
+  key #5: HTTP 429 {
+stories/siachen/vo/L14.wav gemini-3.8-flash-lite-tts 2.98
+stories/siachen/vo/L15.wav gemini-3.8-flash-lite-tts 3.9
+stories/siachen/vo/L16.wav gemini-3.8-flash-lite-tts 4.7
