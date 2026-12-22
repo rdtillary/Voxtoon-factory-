@@ -1,4 +1,5 @@
 name: Voice only
+# Optional voice_jobs/<name>/model.txt = another Gemini TTS model (each model has its own daily quota).
 # Put voice_jobs/<name>/reel.yaml on a claude/** branch: every line is voiced (TAKES takes) and committed next to it. Renders and publishes nothing.
 on:
   push:
@@ -23,5 +24,5 @@ jobs:
           save() { git add voice_jobs; git diff --cached --quiet && return 0; git commit -qm "Voice takes"; for i in 1 2 3; do git pull -q --rebase && git push -q && return 0; sleep 3; done; }
           jobs=$(git diff --name-only HEAD~1 HEAD -- voice_jobs | grep reel.yaml$)
           for t in $(seq 1 $TAKES); do for y in $jobs; do
-            d=$(dirname "$y"); python tools/build.py lines "$d" "/tmp/v"; python tools/gemini_tts.py /tmp/v/vo_lines.json "$d/take$t" || true; save
+            d=$(dirname "$y"); python tools/build.py lines "$d" "/tmp/v"; python tools/gemini_tts.py /tmp/v/vo_lines.json "$d/take$t" --model "$(cat "$d/model.txt" 2>/dev/null || echo gemini-3.8-flash-tts)" || true; save
           done; done

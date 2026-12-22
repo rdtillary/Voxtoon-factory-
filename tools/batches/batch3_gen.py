@@ -72,7 +72,7 @@ reel("v2d-5-din", "SSB ke 5 din: sabse mushkil kaunsa?", [
     L("io", "वो... जो तुम वहाँ पहली बार दोगे।", "iop_io_ecu", "Wo... jo tum wahan *PEHLI *BAAR doge", "tense", io="knowing@-0.2, cold@0.8", gio="lens@-0.3", sfx="low_boom@0.9:-5", gap=0.7),
     L("n", "तुम्हें किस दिन से डर लगता है? एक से पाँच, number comment करो।", "iop_phone", "Tumhe kis din se *darr lagta hai? | *1 *se *5, number comment karo@0.5", "happy", io="calm", cue="end@0.5", sfx="sparkle@0.55:-7"),
 ], "SSB ke 5 din: sabse mushkil kaunsa? 🇮🇳\n\nDay 1 Screening\nDay 2 Psych\nDay 3-4 GTO + Interview\nDay 5 Conference\n\n📌 Save kar lo. Tumhe kis din se darr lagta hai? 1 se 5, number comment karo 👇",
-     end={"end2": "1 se 5", "end3": "Kaunsa din sabse mushkil?"}, board=("SSB KE 5 DIN", "KAUNSA MUSHKIL?", [["Screening", "D1"], ["Psych test", "D2"], ["GTO tasks", "D3"], ["GTO + interview", "D4"], ["Conference", "D5"]]), hero="white", io="navy", wall="teal", big="5 DIN", top="SABSE MUSHKIL DIN KAUNSA?", ref="ssb.arena SSB DAY 1, 381K")
+     end={"end2": "1 se 5", "end3": "Kaunsa din bhaari?"}, board=("SSB KE 5 DIN", "KAUNSA MUSHKIL?", [["Screening", "D1"], ["Psych test", "D2"], ["GTO tasks", "D3"], ["GTO + interview", "D4"], ["Conference", "D5"]]), hero="white", io="navy", wall="teal", big="5 DIN", top="SABSE MUSHKIL DIN KAUNSA?", ref="ssb.arena SSB DAY 1, 381K")
 
 # 3. @ssb.arena "The Interview: SSB day 3" (304K): a full interview scene with a turn
 reel("v2d-friendly-io", "IO friendly tha... wahi trap tha", [
