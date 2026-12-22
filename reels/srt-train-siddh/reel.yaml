@@ -1,0 +1,105 @@
+# Train SRT with Siddh (collaboration, 22 Dec 2026). Two hosts with their own voices, 2D characters in the 3D story sets (story_sets.js).
+title: 'SRT: Train mein gunde, tum kya karoge?'
+manual: true             # rendered by hand (Actions > Make reels > reels: srt-train-siddh)
+voice: Sadaltager
+tempo: 1.1
+hold: 1.8
+cast:
+  siddh: { voice: Puck }
+  rd: { voice: Sadaltager }
+cover:
+  frame: 40
+  top: "TRAIN MEIN GUNDE..."
+  big: "TUM KYA|KAROGE?"
+  sub: "Real SSB SRT"
+caption: |
+  Train mein kuch gunde ek ladki ko ched rahe hain. Tum kya karoge? 👀
+
+  Ye ek real SRT hai jo SSB mein poocha jaata hai. "Akela maar dunga" likha, toh psychologist ko Bollywood hero dikhega, officer nahi.
+
+  ✅ Sahi approach:
+  1. Co-passengers ko saath lo
+  2. Ladki ko safe karo
+  3. 139 (Rail helpline) aur TTE ko inform karo
+  4. Agle station par RPF se pakadwao
+
+  Hall mein aise 60 situations, 30 minute. Har faisle ke liye 30 second ⏱️
+
+  Free timed mocks ke liye comment karo PRO, link DM mein 📩
+  Tumhara jawab kya hota? Comment mein likho 👇
+
+  #ssb #srt #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #ssbarena
+lines:
+- who: siddh
+  say: Train में कुछ गुंडे एक लड़की को छेड़ रहे हैं... तुम क्या करोगे?
+  shot: [trn_wide, trn_girl@0.4, trn_siddh@0.73]
+  mood: tense
+  face: { siddh: "ask@0.7", girl: "scared, panic@0.42", g1: "leer, laugh@0.25" }
+  hands: { siddh: "ask@0.76" }
+  cap: "*TRAIN mein kuch *gunde | ek ladki ko ched rahe hain@0.3 | !*TUM KYA *KAROGE?@0.75"
+  sfx: "train_pass@-0.1:-16, low_boom@0.75:-5"
+  maxgap: 0.4
+  gap: 0.35
+- who: siddh
+  say: ये एक real SRT है, जो Army के SSB में पूछा जाता है।
+  shot: trn_siddh
+  mood: tense
+  face: { siddh: "confident" }
+  hands: { siddh: "both@0.05" }
+  cap: "Ye ek *REAL *SRT hai | jo Army ke *SSB mein poocha jaata hai@0.42"
+  maxgap: 0.2
+  gap: 0.25
+- who: rd
+  say: नब्बे percent लोग बोलते हैं, "अकेला मार दूँगा!" और वहीं psychologist समझ जाता है, कि ये Bollywood hero है, officer नहीं।
+  shot: [trn_rd, trn_hero@0.24, psy_face@0.4, psy_sheet@0.68]
+  mood: chaos
+  music: chaos
+  face: { rd: "unimpressed, knowing@0.15", psych: "ask@0.36, unimpressed@0.54" }
+  hands: { rd: "open", psych: "chin@0.5" }
+  gaze: { psych: "lens@0.5" }
+  cue: "hit@0.28, write@0.1, stamp@0.81"
+  cap: "*90% log bolte hain | !*AKELA MAAR *DUNGA!@0.25 | Aur wahin *psychologist samajh jaata hai@0.392 | ki ye *BOLLYWOOD *HERO hai@0.683 | *officer *nahi@0.89"
+  sfx: "table_slam@0.27:-1, thunk@0.29:-3, record_scratch@0.39:-8, stamp@0.81:1, low_boom@0.815:-4"
+  maxgap: 0.2
+  gap: 0.35
+- who: siddh
+  say: सही approach. Co-passengers को साथ लेकर, लड़की को safe करो। और तुरंत, one three nine RPF Helpline और TTE को inform करके, अगले station पर उन्हें पकड़वाओ।
+  shot: [trn_siddh, trn_rally@0.1, trn_phone@0.39, trn_call@0.665, stn_wide@0.835]
+  mood: hope
+  face: { siddh: "confident" }
+  hands: { siddh: "one" }
+  cue: "dial@0.46"
+  cap: "*SAHI *approach | *Co-passengers ko saath lekar@0.105 | ladki ko *SAFE karo@0.271 | Aur turant@0.389 | *139@0.472 | *RPF *Helpline@0.555 | aur *TTE ko inform karke@0.671 | agle *station par@0.841 | unhe *PAKADWAO@0.92"
+  sfx: "ding@0.03:-9, sparkle@0.12:-12, ding@0.48:-12, ding@0.5:-12, ding@0.52:-12, train_horn@0.81:-9, ding@0.93:-9"
+  maxgap: 0.2
+  gap: 0.35
+- who: rd
+  say: पर hall में ऐसे साठ situations, तीस minute में solve करने होते हैं। हर फ़ैसले के लिए, सिर्फ़ तीस second!
+  shot: [hall_rd, hall_wide@0.15, hall_clock@0.65]
+  mood: tense
+  face: { rd: "stern, ask@0.1" }
+  hands: { rd: "both" }
+  cue: "sixty@0.17, thirty@0.43, count@0.68"
+  cap: "Par *HALL mein | aise *60 *situations@0.145 | *30 *MINUTE mein solve@0.425 | Har faisle ke liye@0.657 | !Sirf *30 *SECOND@0.81"
+  sfx: "ding@0.17:-10, ding@0.43:-10, clock_tick@0.66:-7, clock_tock@0.74:-7, clock_tick@0.82:-6, clock_tock@0.9:-6, clock_tick@0.98:-5, heartbeat@0.84:-5"
+  maxgap: 0.2
+  gap: 0.3
+- who: rd
+  say: इसीलिए SSB Arena पर, real-timer SRT और PPDT drills लगाओ।
+  shot: [trn_phone]
+  mood: happy
+  cue: "app1@0, app2@0.71"
+  cap: "Isiliye *SSB *ARENA par | *real-timer *SRT@0.398 | aur *PPDT *drills lagao@0.71"
+  sfx: "ding@0.05:-11, ding@0.71:-10"
+  maxgap: 0.2
+  gap: 0.25
+- who: siddh
+  say: Free timed mocks के लिए, PRO comment करो। SSB Arena का link, सीधा DM में आ जाएगा।
+  shot: [trn_after, trn_phone@0.5]
+  mood: happy
+  face: { siddh: "happy", rd: "confident" }
+  hands: { siddh: "both, one@0.28", rd: "thumb" }
+  cue: "end@0.48"
+  cap: "*FREE timed mocks ke liye | !*PRO comment karo@0.3 | *Link seedha *DM mein@0.55"
+  sfx: "sparkle@0.3:-7, thunk@0.5:-6, sparkle@0.53:-9"
+  maxgap: 0.2

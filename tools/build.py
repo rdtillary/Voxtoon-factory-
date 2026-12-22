@@ -101,6 +101,16 @@ def is_pro(y):
     return all(str(x).startswith("iop_") for x in shots)
 
 
+STORY = ("trn_", "psy_", "stn_", "hall_")
+STORY_CAP_Y = {"trn_siddh": 1420, "trn_rd": 1420, "hall_rd": 1420, "trn_hero": 1560, "psy_sheet": 1640, "trn_phone": 1640, "hall_clock": 1590, "hall_wide": 1440}
+
+
+def is_story(y):
+    """a reel whose every shot is a story shot plays in the train / office / station / hall sets (story_sets.js + factory_story.js)"""
+    shots = [x for l in y["lines"] for x in (l.get("shot") if isinstance(l.get("shot"), list) else [l.get("shot", "")])]
+    return all(str(x).startswith(STORY) for x in shots)
+
+
 def marks(spec, d, default=0.0, sep=","):
     """'ask, doubt@0.6' -> [[frame, 'ask'], [frame, 'doubt']]; @ is the moment inside the spoken line (0 start, 1 last word, 1.2 = in the pause after it)"""
     out = []
@@ -125,7 +135,8 @@ def pro_plan(y, lines):
         for i, (f, txt) in enumerate(parts):
             caps.append({"a": f, "b": parts[i + 1][0] if i + 1 < len(parts) else d["b"] + min(6, max(2, d["b2"] - d["b"])), "t": txt.lstrip("!").strip(), "big": txt.startswith("!"), **({"y": 1500} if str(d["shot"]) in ("iop_phone", "iop_board") else {})})  # these two shots need the middle of the frame for their own text
     for k in tr:
-        tr[k].sort(key=lambda x: x[0]); tr[k][0][0] = min(0, tr[k][0][0])
+        tr[k].sort(key=lambda x: x[0])
+        if not is_story(y): tr[k][0][0] = min(0, tr[k][0][0])
     return {"tracks": tr, "cues": cues, "sfx": snd, "caps": caps}
 
 
@@ -227,9 +238,14 @@ def cmd_story(y, rd, wd):
         for i, f in enumerate(fr):
             shutil.copy(os.path.join(sd, f), os.path.join(web, "screen", f"s{i + 1:03d}.jpg"))
         P["screenN"] = len(fr)
-    pro = is_pro(y)
+    story = is_story(y); pro = is_pro(y) or story
     if pro:
-        P.update(pro_plan(y, P["lines"])); P["pro"] = True; P["mouth"] = mouth(os.path.join(wd, "vo.wav"), P["lines"], P["total"])
+        P.update(pro_plan(y, P["lines"]))
+        if story:  # captions keep clear of the text inside these shots
+            for c in P["caps"]:
+                sh = next((b["shot"] for b in reversed(P["beats"]) if b["a"] <= c["a"] + 3), "")
+                if sh in STORY_CAP_Y: c["y"] = STORY_CAP_Y[sh]
+        P["pro"] = True; P["story"] = story; P["mouth"] = mouth(os.path.join(wd, "vo.wav"), P["lines"], P["total"])
     json.dump(P, open(os.path.join(wd, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(web, "plan.js"), "w", encoding="utf-8").write(
         "export const PLAN = " + json.dumps(P, ensure_ascii=False) + ";\nexport const TEXTS = " + json.dumps(y.get("texts") or {}, ensure_ascii=False) + ";\n")
@@ -246,8 +262,8 @@ import { EXTRAS } from "./cast9.js";
     rest = "\n".join(head[8:]).replace("export const FPS = 30, TOTAL = 2676;", f"export const FPS = 30, TOTAL = {t['total']};")
     assert f"TOTAL = {t['total']}" in rest
     if pro:
-        imports += 'import { ZERO, FACES } from "./cast3d.js";\nimport { IOP, IOP_X } from "./io_pro.js";\n'
-    body = open(os.path.join(web, "factory_pro.js" if pro else "factory_body.js"), encoding="utf-8").read()
+        imports += 'import { ZERO, FACES } from "./cast3d.js";\n' + ('import { SETX } from "./story_sets.js";\n' if story else 'import { IOP, IOP_X } from "./io_pro.js";\n')
+    body = open(os.path.join(web, "factory_story.js" if story else "factory_pro.js" if pro else "factory_body.js"), encoding="utf-8").read()
     open(os.path.join(web, "story.js"), "w", encoding="utf-8").write(imports + rest + "\n" + body + "\n" + open(os.path.join(web, "_tail.txt"), encoding="utf-8-sig").read())
     print("story.js built,", t["total"], "frames,", round(t["total"] / 30, 1), "s")
 

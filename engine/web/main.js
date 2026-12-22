@@ -7,6 +7,7 @@ import { FXK, FXKSIZE } from "./fxkit.js";
 import { buildSets } from "./sets_ssb.js";
 import { PLAN, TEXTS } from "./plan.js";
 import { buildIOPro } from "./io_pro.js";
+import { buildStorySets } from "./story_sets.js";
 import { FX12 as FXA, FX12SIZE as FXAS } from "./fx12.js";
 import { FX13, FX13SIZE } from "./fx13.js";
 import { FX14, FX14SIZE } from "./fx14.js";
@@ -118,7 +119,7 @@ const ndCardMat = (map, pullU, sharpU = { value: 0 }) => new THREE.ShaderMateria
 // PRO SETS: a reel whose shots are all iop_* builds only the realistic IO room (io_pro.js)
 const PRO = !!(PLAN && PLAN.pro);
 if (PRO || (PLAN && PLAN.caps)) { for (const [n, u] of [["Cinzel", "Cinzel.ttf"], ["CapInter", "InterDisplay-Black.otf"], ["CapMont", "Montserrat.ttf"]]) { const ff = new FontFace(n, `url(./fonts/${u})`, n !== "CapInter" ? { weight: "400 900" } : {}); document.fonts.add(await ff.load()); } }
-const IOROOM = PRO ? buildIOPro({ THREE, scene, world, renderer, camera, ndCardMat, NOINK, TEXTS, cast: PLAN.cast3d ? "3d" : "2d" }) : null;
+const IOROOM = PRO && PLAN.story ? buildStorySets({ THREE, scene, world, renderer, camera, ndCardMat, NOINK, TEXTS }) : PRO ? buildIOPro({ THREE, scene, world, renderer, camera, ndCardMat, NOINK, TEXTS, cast: PLAN.cast3d ? "3d" : "2d" }) : null;
 const SETS = PRO ? { update() {} } : buildSets({ THREE, P, scene, world, addW, box, cyl, sph, grp, gbox, MAT, toon, triToon, ctex, T_, winMat, signTex, signM, rnd, NOINK, glowMat, glowify });
 // ---------- sky + clouds ----------
 const skyMat = new THREE.ShaderMaterial({

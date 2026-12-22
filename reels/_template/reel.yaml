@@ -90,3 +90,9 @@ lines:
 #   cap:   "word *yellow | next caption@0.5"   ! in front = very big       sfx: "low_boom@0.1:-3" (audio/masters name @ time : dB)      gap / maxgap: pauses in seconds
 #   cue row1..row5 = light up list rows one by one (no tick).  texts: iop: { look: { wall, curtain, hero: {...}, io: {...} }, piq: [7 lines], boardTitle, boardSub, roll: [[name, year] x5], plate, crest, app: { q1, a1, q2, freeL, free, priceL, price, end1, end2, end3 } }
 # manual: true (top level) = the automatic runs skip this reel; start it by hand with its folder name.
+# STORY SETS (22 Dec 2026: engine/web/story_sets.js sets + cast, factory_story.js stages, camera and acting). Same 2D-in-3D look, whip pans between places.
+# Use ONLY these shots in the whole reel; example: reels/srt-train-siddh (two hosts: siddh and rd, each with an own voice).
+#   train: trn_wide trn_girl trn_goon (3 goons round a girl) trn_siddh trn_rd trn_two (the hosts) trn_hero (dream fight) trn_rally (co-passengers) trn_call (139 + TTE) trn_after trn_phone
+#   office: psy_face psy_sheet (answer sheet with a stamp)   station: stn_wide (RPF arrest)   hall: hall_rd hall_wide hall_clock (60 desks, 30 second clock)
+#   cue: hit write stamp dial app1 app2 end sixty thirty count        extra faces: leer laugh angry rage scared dizzy happy heroic
+#   New people: add them to CAST in story_sets.js (clothes, hair, hat, beard); new places in a scene: STAGES and SHOTDEF in factory_story.js.
