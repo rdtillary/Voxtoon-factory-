@@ -2,7 +2,7 @@
 name: siachen-rescue
 title: सियाचिन 2016
 voice: {name: Enceladus, tags: "[mysterious]"}
-tempo: 1.10
+tempo: 1.21
 sources: []
 lines:
 - {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान।", cap: "Zameen se|*19,600 *feet upar,|barf ke neeche dabe|*10 *jawan.", shots: [{block: climb, id: "00", extra: true, exact: true, w: 1.5}, {block: camp10, id: "01n", exact: true, w: 1}], count: 19600, mood: dark, tag: "[mysterious]"}
