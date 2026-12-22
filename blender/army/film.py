@@ -1,19 +1,19 @@
 """Scene blocks. python film.py BLOCK OUT.blend   (env NF = frames). Each block sets its own ground, light, cast and drone move."""
 import os,sys,json
 BLOCK,_,ANG_=sys.argv[1].partition(':');sys.argv[1]=BLOCK;ANG_ and os.environ.__setitem__('ANGLE',ANG_);NFR=int(os.environ.setdefault('NF','150'))
-CFGS=dict(climb=dict(build=False),camp10=dict(pit=False,blocks=350),peaks=dict(pit=False,blocks=350),flagdrone=dict(pit=False,debris=False,blocks=0),avalanche=dict(pit=False,debris=False,blocks=0),aftermath=dict(pit=False),night=dict(pit=False,flake=1.2),march=dict(pit=False,debris=False,blocks=0),
+CFGS=dict(buried=dict(build=False),climb=dict(build=False),camp10=dict(pit=False,blocks=350),peaks=dict(pit=False,blocks=350),flagdrone=dict(pit=False,debris=False,blocks=0),avalanche=dict(pit=False,debris=False,blocks=0),aftermath=dict(pit=False),night=dict(pit=False,flake=1.2),march=dict(pit=False,debris=False,blocks=0),
   search=dict(pit=False,blocks=420),dig=dict(),storm=dict(blocks=300),under=dict(build=False),shaft=dict(build=False),pulse=dict(build=False),radar=dict(build=False),stretcher=dict(pit=False,debris=False,blocks=0),heli=dict(pit=False,debris=False,blocks=0),lamps=dict(pit=False,debris=False,blocks=0),salute=dict(pit=False,debris=False,blocks=0),dogs=dict(pit=False,blocks=300))
 os.environ['CFG']=json.dumps(CFGS.get(BLOCK,dict(pit=False,debris=False,blocks=0) if BLOCK[:2]=='k_' else {}))
 from cast import *
 D=N/FPS;ANG=os.environ.get('ANGLE','')
 # second camera angles, for cuts inside a long line (a shot written as block:b)
-ALT=dict(k_village2=[(0,(10,-9,8.5),(-4,14,2)),(3,(6.5,-3,7),(-6,18,2))],k_march=[(0,(-1.1,-7.2,.62),(0,-2,.7)),(3,(-.7,-8.6,.8),(0,-3.5,.7))],k_window=[(0,(1.5,1.0,1.5),(.3,5,1.7)),(3,(-.9,.9,1.7),(.2,5,1.7))],peaks=[(0,(15,-30,3.4),(0,5,3.4)),(3,(4.5,-8,2.0),(-.5,6,2.4))],avalanche=[(0,(-16,-62,36),(0,40,10)),(3,(-6,-44,24),(0,30,6))],night=[(0,(-8.4,-5.0,2.0),(-1.6,3,1.0)),(3,(-6.4,-3.0,1.2),(-1.4,3,1.0))],
+ALT=dict(buried=[(0,(-.7,-5.6,-4.6),(-.2,0,-5.4)),(1.4,(.55,-3.0,-6.5),(1.3,.3,-7.0)),(3,(1.75,-1.45,-6.62),(1.85,.45,-7.12))],k_village2=[(0,(10,-9,8.5),(-4,14,2)),(3,(6.5,-3,7),(-6,18,2))],k_march=[(0,(-1.1,-7.2,.62),(0,-2,.7)),(3,(-.7,-8.6,.8),(0,-3.5,.7))],k_window=[(0,(1.5,1.0,1.5),(.3,5,1.7)),(3,(-.9,.9,1.7),(.2,5,1.7))],peaks=[(0,(15,-30,3.4),(0,5,3.4)),(3,(4.5,-8,2.0),(-.5,6,2.4))],avalanche=[(0,(-16,-62,36),(0,40,10)),(3,(-6,-44,24),(0,30,6))],night=[(0,(-8.4,-5.0,2.0),(-1.6,3,1.0)),(3,(-6.4,-3.0,1.2),(-1.4,3,1.0))],
   march=[(0,(1.1,-7.6,.34),(0,-2.5,.75)),(3,(.8,-8.9,.42),(0,-3.5,.9))],dig=[(0,(1.5,-1.9,.75),(-.5,.35,.05)),(3,(.35,-2.2,.55),(-.45,.35,.15))],stretcher=[(0,(1.5,-3.6,1.25),(-.1,.3,.85)),(3,(1.1,-5.6,1.45),(-.1,-1.6,.85))],
   heli=[(0,(-6.2,-2.6,1.0),(-2.4,7,2.2)),(1.5,(-5.6,-3.0,1.0),(.6,12,5)),(3,(-5.0,-3.4,1.1),(6,24,11))],lamps=[(0,(-.25,-.62,.20),(0,.1,.06)),(3,(.35,-.66,.17),(.05,.1,.06))],salute=[(0,(-2.0,-2.6,1.55),(-1.0,-1.0,1.55)),(3,(-1.25,-2.75,1.62),(-1.0,-1.0,1.58))],
   k_carry=[(0,(2.6,-3.4,2.3),(0,1.0,.4)),(3,(1.5,-5.2,1.9),(0,-.6,.4))],k_ambulance=[(0,(-2.7,-7.6,.6),(-.5,3,1)),(3,(-1.9,-8.4,.9),(0,2,1))],k_carrytop=[(0,(2.5,-1.0,.7),(0,2.5,.5)),(3,(2.3,-3.0,1.0),(0,.6,.5))])
 _drone=drone
 def drone(keys,**k):
-    if ANG and BLOCK in ALT:keys=scale(ALT[BLOCK]);k['floor']=min(k.get('floor') or .5,.16)
+    if ANG and BLOCK in ALT:keys=scale(ALT[BLOCK]);k['floor']=None if BLOCK=='buried' else min(k.get('floor') or .5,.16)
     return _drone(keys,**k)
 WHITE=(.80,.82,.84);BEIGE=(.62,.55,.42);OLIVE=(.10,.12,.055)
 v3=lambda *a:np.array(a,float)
@@ -242,10 +242,10 @@ def blkmesh():
         for w,c in zip(B.verts,V):w.co=c
         me=bpy.data.meshes.new('rb');B.to_mesh(me);me.materials.append(bpy.data.materials.get('cave') or SN);_bk.append(me);return me
     return _bk[int(rng.integers(6))]
-def fallen(x,y,z,yaw,**kw):
+def fallen(x,y,z,yaw,br=1.,**kw):
     """jawan lying on his back, knees a little bent, one hand on the chest; breathing"""
     B=Matrix.Translation((x,y,z))@Matrix.Rotation(math.radians(yaw),4,'Z')@Matrix.Translation((0,.9,.12))@Matrix.Rotation(math.radians(90),4,'X')@Matrix.Rotation(math.pi,4,'Z')
-    return Man(lambda t:dict(lean=5+1.6*math.sin(t*2.1),head=(8,24),hands={'l':((.07,-.215-.006*math.sin(t*2.1),1.17),(-.9,-.05,.25),(0,1,.1)),'r':((-.36,-.02,.80),(-.1,-.1,-1),(0,1,0))},elbow={'l':(.7,.12,1.0)},feet={'l':(.12,-.20,.16,18,14),'r':(-.13,.0,.02,24,-22)},knee={'l':(.35,-2.4,.8),'r':(-.8,-2.,.6)}),lambda t:B,goggles=False,asleep=True,curl=.45,step=4,**kw)
+    return Man(lambda t:dict(lean=5+br*1.6*math.sin(t*2.1),head=(8,24),hands={'l':((.07,-.215-br*.006*math.sin(t*2.1),1.17),(-.9,-.05,.25),(0,1,.1)),'r':((-.36,-.02,.80),(-.1,-.1,-1),(0,1,0))},elbow={'l':(.7,.12,1.0)},feet={'l':(.12,-.20,.16,18,14),'r':(-.13,.0,.02,24,-22)},knee={'l':(.35,-2.4,.8),'r':(-.8,-2.,.6)}),lambda t:B,goggles=False,asleep=True,curl=.45,step=4,**kw)
 def cavelight(kind='blue'):
     w=bpy.data.worlds.new('w');sc.world=w;w.node_tree.nodes['Background'].inputs[0].default_value=(.10,.24,.42,1);w.node_tree.nodes['Background'].inputs[1].default_value=.35
 def drift(n,x,y,z,r,h):
@@ -259,18 +259,42 @@ def under():
     LENS_['k']=1.0;cavelight();fl,m=cave(0,0,0,1.75,2.1,1.0);fallen(0,-.1,fl,0);halfburied(fl,0,0,m);rubble(0,0,fl,34,.75,1.7,.05,.24,m)
     lamp((.55,-1.0,.62),16,(.45,.72,1),.25);lamp((-1.0,.9,.5),9,(.35,.62,1),.3);lamp((.9,-1.25,fl+.35),3.2,(1,.66,.35),.08);drift(500,0,-.5,fl,1.3,1.3)
     breath(0,-.98,fl+.36);drone(scale([(0,(1.05,.75,.42),(0,-.55,fl+.2)),(1.6,(.78,-.35,.12),(0,-.80,fl+.22)),(3.6,(.50,-1.12,fl+.62),(.0,-.88,fl+.20))]),lens=20,floor=None,shake=.012);finish(.15)
+def buried():
+    """cut-away of the snow: ten jawans buried at different depths, still and cold; only the deepest one breathes (warm light)"""
+    LENS_['k']=1.0;sky('blue');fl,m=cave(0,90,0,1,1,1);P=[]
+    for r in range(5):
+        for c in(-1,1):P.append((c*1.30+.16*math.sin(r*2.3+c),-1.25-1.45*r+.24*math.sin(r*1.7+c*1.3)))
+    P[9]=(1.25,-7.05);W_,HH=1.22,.50
+    def Y(X,Z):
+        y=.10*fbm(X*.9,Z*.9,0*X+3,5)+.03*np.abs(fbm(X*5,Z*5,0*X+7,4))
+        for i,(x,z) in enumerate(P):
+            dx=(X-x)/W_;dz=(Z-z)/HH;d=np.hypot(dx,dz)*(1+.16*fbm(X*2.4+i,Z*2.4,0*X+i,3));y=y+1.15*ss(1.02,.86,d)*ss(-.80,-.70,dz)
+        return y
+    v,q=grid(np.linspace(-7,7,1000),np.linspace(-14,.0,1000),lambda X,Z:0*X);X,Z=v[:,0],v[:,1];top=.12*fbm(X*.6,0*X,0*X+9,3);y=Y(X,Z);Z2=np.where(Z>-.6,Z+top*(Z+.6)/.6,Z);o=fastmesh('wall',np.stack([X,y,Z2],-1),q,m)
+    # white snow on the first metre, blue ice below
+    s=grid(np.linspace(-30,30,400),np.linspace(0,60,400),lambda X,Y_:.12*fbm(X*.6,0*X,0*X+9,3)+.5*fbm(X*.12,Y_*.12,0*X+4,4)*ss(0,6,Y_)+.05*fbm(X*2,Y_*2,0*X+4,4)*ss(0,.6,Y_));fastmesh('snowtop',s[0],s[1],SN)
+    band=grid(np.linspace(-7,7,500),np.linspace(-.75,0,60),lambda X,Z:0*X);X,Z=band[0][:,0],band[0][:,1];t=(Z+.75)/.75;e=.12*fbm(X*.6,0*X,0*X+9,3);Zb=Z*(1+.5*fbm(X*.8,0*X+2,0*X,4))+e*t;fastmesh('band',np.stack([X,Y(X,Zb)-.05-.05*ss(0,.4,t)*ss(1.2,.9,t),Zb],-1),band[1],SN)
+    for i,(x,z) in enumerate(P):
+        live=i==9;s=1 if i%2 else -1;s=1 if live else s*(1 if i%3 else -1);fallen(x,.55,z-HH*.74,90*s,br=1.3 if live else 0.,suitcol=WHITE if live else (WHITE,OLIVE,BEIGE,WHITE,WHITE,BEIGE,WHITE,OLIVE,WHITE)[i])
+        for k in range(9):
+            o=bpy.data.objects.new('rb',blkmesh());sc.collection.objects.link(o);q=rng.uniform(.04,.13);o.location=(x+rng.uniform(-1,1),rng.uniform(.05,.25),z-HH*.74+q*.2);o.scale=(q,q*.8,q*.7);o.rotation_euler=rng.uniform(0,6.3,3)
+        lamp((x-.2*s,-.05,z+.22),6.5 if live else 1.5,(1,.58,.22) if live else (.40,.66,1),.12)
+        if live:breath(x+.80*s,.36,z-HH*.74+.36,1.5,.13)
+    lamp((-3,-7,-3),420,(.45,.68,1),2.);lamp((3,-6,3),420,(.9,.95,1),1.5)
+    tent(-2.6,6,.5,sq=.45).location=(-2.3,5,-.1);flag(2.0,3.,.1,h=2.6,w=1.3,yaw=.2);snowfall(1500,8,(0,-2,1.5),(-2,.4,-.3),(.003,.009),2,4)
+    drone(scale([(0,(.2,-5.2,1.5),(.1,3,.2)),(.6,(0,-4.6,-1.2),(0,0,-2.0)),(1.5,(-.1,-6.0,-3.6),(0,0,-3.8)),(3,(0,-6.9,-3.75),(0,0,-3.85))]),lens=20,floor=None,shake=.01);finish(.95)
 def puffmat(name,col=(.9,.94,1),dens=.5,em=.12):
     """soft edged snow-dust ball: opaque in the middle, clear at the rim"""
-    m=mat(name,col,1);nt=m.node_tree;n=nt.nodes;L=nt.links;b=n['Principled BSDF'];lw=n.new('ShaderNodeLayerWeight');lw.inputs[0].default_value=.5;r=n.new('ShaderNodeMapRange');r.inputs[1].default_value=1.;r.inputs[2].default_value=.25 if dens<.3 else .42;r.inputs[3].default_value=0;r.inputs[4].default_value=dens;L.new(lw.outputs[1],r.inputs[0])
+    m=mat(name,col,1);nt=m.node_tree;n=nt.nodes;L=nt.links;b=n['Principled BSDF'];lw=n.new('ShaderNodeLayerWeight');lw.inputs[0].default_value=.5;r=n.new('ShaderNodeMapRange');r.inputs[1].default_value=1.;r.inputs[2].default_value=.02 if dens<.15 else .25 if dens<.3 else .42;r.inputs[3].default_value=0;r.inputs[4].default_value=dens;L.new(lw.outputs[1],r.inputs[0])
     g=n.new('ShaderNodeNewGeometry');t=n.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=1.7 if dens>.3 else 14;t.inputs['Detail'].default_value=2;tc=n.new('ShaderNodeTexCoord');L.new(tc.outputs['Object'],t.inputs['Vector']);q=n.new('ShaderNodeMath');q.operation='MULTIPLY';L.new(r.outputs[0],q.inputs[0]);k=n.new('ShaderNodeMapRange');k.inputs[1].default_value=.35;k.inputs[2].default_value=.6;L.new(t.outputs[0],k.inputs[0]);L.new(k.outputs[0],q.inputs[1]) if dens<.3 else setattr(q.inputs[1],'default_value',1.);L.new(q.outputs[0],b.inputs['Alpha'])
     b.inputs['Emission Color'].default_value=(*col,1);b.inputs['Emission Strength'].default_value=em;b.inputs['Specular IOR Level'].default_value=0;m.cycles.emission_sampling='NONE';return m
-def breath(x,y,z):
-    m=puffmat('breath',(.8,.9,1),.16,.25);B=bmesh.new();bmesh.ops.create_icosphere(B,subdivisions=3,radius=1);me=bpy.data.meshes.new('br');B.to_mesh(me);me.materials.append(m);[setattr(p,'use_smooth',True) for p in me.polygons]
+def breath(x,y,z,k=1.,dens=.16):
+    m=puffmat('breath',(.8,.9,1),dens,.25);B=bmesh.new();bmesh.ops.create_icosphere(B,subdivisions=3,radius=1);me=bpy.data.meshes.new('br');B.to_mesh(me);me.materials.append(m);[setattr(p,'use_smooth',True) for p in me.polygons]
     for c in range(int(D/2.9)+1):
-        for i in range(7):
+        for i in (range(7) if k==1 else (1,3,5)):
             o=bpy.data.objects.new('br',me);sc.collection.objects.link(o);f0=8+c*2.9*FPS+i*3
             for u in np.linspace(0,1,7):
-                r=.012+.10*u;o.location=(x+.05*(i-3)*u,y-.10*u-.02*i*u,z+.22*u+.01*i);o.scale=(r,r,r*.8) if 0<u<1 else (.0005,)*3;o.keyframe_insert('location',frame=f0+u*46);o.keyframe_insert('scale',frame=f0+u*46)
+                r=(.012+.10*u)*k*(1 if k==1 else .7+.6*((i*5)%7)/6);o.location=(x+(.05 if k==1 else .035)*(i-3)*u,y-.10*u-.02*i*u,z+.22*u+.01*i);o.scale=(r,r,r*.8) if 0<u<1 else (.0005,)*3;o.keyframe_insert('location',frame=f0+u*46);o.keyframe_insert('scale',frame=f0+u*46)
 DEPTH=9.1
 def shaftmesh():
     fl,m=cave(0,0,-DEPTH+.55,1.8,2.1,1.0,open_up=(0,-.3,.95));A,Z=np.meshgrid(np.linspace(0,2*np.pi,301)[:-1],np.linspace(.6,-DEPTH+1.15,520));R=.98+.10*fbm(np.cos(A)*2,np.sin(A)*2,Z*1.1,5)+.035*np.abs(fbm(np.cos(A)*9,np.sin(A)*9,Z*2.2,3))+.7*ss(-.3,.6,Z);v=np.stack([R*np.cos(A),-.3+R*np.sin(A),Z],-1).reshape(-1,3);i=np.arange(519*300).reshape(519,300);j=np.roll(i,-1,1);fastmesh('shaft',v,np.stack([i,j,j+300,i+300],-1).reshape(-1,4),m)
