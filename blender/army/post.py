@@ -59,7 +59,7 @@ run('node',W+'/ov.cjs',H+'/overlay.html',W)
 # ---------------------------------------------------------------- picture
 X='1080:1920:flags=lanczos,setsar=1';parts=[]
 for s in SH:
-    o=f"{W}/{s['id']}.mp4";src=f"{d}/shots/{s['id']}.mp4";n_=s['n'];enc=['-frames:v',n_,'-r',FPS,'-c:v','libx264','-crf',12,'-preset','veryfast','-pix_fmt','yuv420p',o]
+    o=f"{W}/{s['id']}.mp4";src=f"{d}/shots/{s.get('src',s['id'])}.mp4";n_=s['n'];enc=['-frames:v',n_,'-r',FPS,'-c:v','libx264','-crf',12,'-preset','veryfast','-pix_fmt','yuv420p',o]
     if s['block']=='photo':
         run('ffmpeg','-v','error','-y','-loop',1,'-framerate',FPS,'-i',d+'/'+S['photo']['file'],'-filter_complex',f"[0]scale=-2:1920,crop=1080:1920,boxblur=40:3,eq=brightness=-.22:saturation=.7[b];[0]scale=2400:-2,zoompan=z='1+.05*on/{n_}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x608:fps={FPS}[p];[b][p]overlay=0:640,fade=in:0:8",*enc)
     elif os.path.exists(src):
@@ -117,6 +117,6 @@ mu=mu+.18*convolve_st(mu,make_ir(2.4,9,hf=.7))[:,:mu.shape[1]];mu=fades(mu[:,:n]
 env=dict(os.environ,MUSDB=str(S.get('music_db',13)),SFXDB=str(S.get('sfx_db',8)),SFXPK='0.62',DUCK='5');A=H+'/../../audio/'
 subprocess.run([sys.executable,A+'mix.py',W+'/vo.wav',W+'/music.wav',W+'/sfx.wav',W+'/mix.wav'],check=True,env=env,cwd=A);subprocess.run([sys.executable,A+'finish_audio.py',W+'/mix.wav',W+'/final.wav'],check=True,cwd=A)
 # ---------------------------------------------------------------- join
-G="eq=contrast=1.05:saturation=1.10,vignette=PI/6,unsharp=5:5:.45"
+G="eq=contrast=1.08:saturation=1.10:gamma=1.16,vignette=PI/9,unsharp=5:5:.45"
 run('ffmpeg','-v','error','-y','-f','concat','-safe',0,'-i',W+'/parts.txt','-f','concat','-safe',0,'-i',W+'/ov.txt','-i',W+'/final.wav','-filter_complex',f"[0]{G}[v];[1]fps={FPS},format=rgba[o];[v][o]overlay=0:0:format=auto,format=yuv420p[x]",'-map','[x]','-map','2:a','-frames:v',N,'-r',FPS,'-c:v','libx264','-crf',18,'-preset','medium','-c:a','aac','-b:a','192k','-movflags','+faststart',f"{O}/{S['name']}.mp4")
 print('DONE',N/FPS,'s')
