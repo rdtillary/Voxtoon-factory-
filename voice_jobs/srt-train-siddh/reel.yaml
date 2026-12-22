@@ -1,0 +1,20 @@
+# Train SRT reel with Siddh (22 Dec 2026): two hosts, two voices
+voice: Sadaltager
+cast:
+  siddh: { voice: Puck }
+  rd: { voice: Sadaltager }
+lines:
+- who: siddh
+  say: Train में कुछ गुंडे एक लड़की को छेड़ रहे हैं... तुम क्या करोगे?
+- who: siddh
+  say: ये एक real SRT है, जो Army के SSB में पूछा जाता है।
+- who: rd
+  say: नब्बे percent लोग बोलते हैं, "अकेला मार दूँगा!" और वहीं psychologist समझ जाता है, कि ये Bollywood hero है, officer नहीं।
+- who: siddh
+  say: सही approach. Co-passengers को साथ लेकर, लड़की को safe करो। और तुरंत, one three nine RPF Helpline और TTE को inform करके, अगले station पर उन्हें पकड़वाओ।
+- who: rd
+  say: पर hall में ऐसे साठ situations, तीस minute में solve करने होते हैं। हर फ़ैसले के लिए, सिर्फ़ तीस second!
+- who: rd
+  say: इसीलिए SSB Arena पर, real-timer SRT और PPDT drills लगाओ।
+- who: siddh
+  say: Free timed mocks के लिए, PRO comment करो। SSB Arena का link, सीधा DM में आ जाएगा।
