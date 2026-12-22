@@ -57,7 +57,7 @@ reel("v2d-58-percent", "IO: 12th mein sirf 58%?", [
     L("n", "याद रखो। गलती मानो। क्या बदला, बताओ। और proof दो।", "iop_board", "Galti maano@0.2 | Kya *badla, batao@0.45 | Aur *proof do@0.78", "hope", cue="row1@0.2, row2@0.45, row3@0.78", sfx="ding@0.2:-10, ding@0.45:-10, ding@0.78:-8", gap=0.4),
     L("n", "तुम्हारा weak point क्या है? Practice करनी है, तो comment करो PRO।", "iop_phone", "Tumhara *weak *point kya hai? | Comment karo *PRO@0.7", "happy", io="calm", cue="end@0.62", sfx="sparkle@0.7:-7, thunk@0.75:-6"),
 ], "12th mein 58%... aur IO ne wahi pakad liya. 😳\n\nKam marks reject nahi karwate, bahane karwate hain.\n📌 Formula: galti maano, kya badla batao, proof do.\n\nTumhara weak point kya hai? Comment karo 👇\nAI IO se practice karni hai toh PRO likho, link DM mein.",
-     board=("KAMZORI KA JAWAB", "3 STEPS", [["Galti maano", ""], ["Kya badla batao", ""], ["Proof do", ""], ["Bahana mat do", "✗"], ["Rona mat", "✗"]]), hero="cream", io="olive", wall="blue", big="58%?", top="IO NE MARKSHEET PAKAD LI", ref="WDA Eye Opener Interview, 687K")
+     board=("KAMZORI KA JAWAB", "3 STEPS", [["Galti maano", ""], ["Kya badla batao", ""], ["Proof do", ""]]), hero="cream", io="olive", wall="blue", big="58%?", top="IO NE MARKSHEET PAKAD LI", ref="WDA Eye Opener Interview, 687K")
 
 # 2. @ssb.arena "SSB DAY 1" animation (381K): the five days from the inside
 reel("v2d-5-din", "SSB ke 5 din: sabse mushkil kaunsa?", [
@@ -102,7 +102,7 @@ reel("v2d-day1-day30", "Day 1 vs Day 30: apne baare mein batao", [
     L("n", "बदला क्या? रोज़ एक सवाल। ज़ोर से बोलकर। Record करके।", "iop_board", "Badla kya? | *Roz ek sawal@0.25 | *Zor se bolkar@0.5 | *Record karke@0.76", "hope", io="knowing", cue="row1@0.25, row2@0.5, row3@0.76", sfx="ding@0.25:-10, ding@0.5:-10, ding@0.76:-8", gap=0.45),
     L("n", "तुम्हारा Day one आज है। Comment में लिखो, Day one।", "iop_phone", "Tumhara Day 1 *AAJ hai | Comment mein likho *DAY *1@0.5", "happy", io="calm", cue="end@0.5", sfx="sparkle@0.55:-7, thunk@0.6:-6"),
 ], "Day 1 vs Day 30. Wahi kamra, wahi sawal, alag jawab. 🔥\n\n📌 Roz ek sawal, zor se bolkar, record karke.\n\nAaj tumhara Day 1 hai? Comment mein likho DAY 1 👇",
-     end={"end2": "DAY 1", "end3": "Aaj se shuru"}, board=("30 DIN KA RULE", "ROZ 10 MINUTE", [["Roz ek sawal", ""], ["Zor se bolkar", ""], ["Record karke", ""], ["Khud suno", ""], ["Kal behtar", ""]]), hero="blue", io="maroon", wall="olive", big="DAY 30", top="WAHI LADKA, WAHI SAWAL", ref="ssb.arena Lalit Day 1/30, 253K")
+     end={"end2": "DAY 1", "end3": "Aaj se shuru"}, board=("30 DIN KA RULE", "ROZ 10 MINUTE", [["Roz ek sawal", ""], ["Zor se bolkar", ""], ["Record karke", ""]]), hero="blue", io="maroon", wall="olive", big="DAY 30", top="WAHI LADKA, WAHI SAWAL", ref="ssb.arena Lalit Day 1/30, 253K")
 
 # 5. @ssb.arena PPDT "7, 12 ya 4?" (148K, 1,022 comments): the viewer picks an answer
 reel("v2d-a-b-ya-c", "A, B ya C: officer kaun?", [
@@ -117,7 +117,7 @@ reel("v2d-a-b-ya-c", "A, B ya C: officer kaun?", [
     L("n", "सच बताना, तुम्हारा जवाब क्या था? A, B, या C?", "iop_lens", "Sach batana, tumhara jawab kya tha? *A, *B, ya *C?", "tense", io="knowing", gio="lens@-0.3", hio="desk", gap=0.3),
     pro("ऐसे सवालों की practice चाहिए? Comment करो PRO!", "Aise sawalon ki practice? Comment karo *PRO", "0.6"),
 ], "Team ka ek ladka kaam nahi kar raha. Tum kya karoge? 🤔\n\nA. Shikayat\nB. Uska kaam khud\nC. Dikkat poochna, kaam baantna\n\nSach batana, video rukne se pehle tumhara jawab kya tha? A, B ya C 👇",
-     board=("OFFICER KAUN?", "A, B YA C", [["Shikayat", "A"], ["Akela hero", "B"], ["Team ko saath", "C"], ["Chup rehna", "✗"], ["Gussa karna", "✗"]]), hero="lilac", io="navy", wall="rust", big="A, B, C?", top="INMEIN SE OFFICER KAUN?", ref="ssb.arena PPDT 7, 12 ya 4, 148K")
+     board=("OFFICER KAUN?", "A, B YA C", [["Shikayat", "A"], ["Akela hero", "B"], ["Team ko saath", "C"]]), hero="lilac", io="navy", wall="rust", big="A, B, C?", top="INMEIN SE OFFICER KAUN?", ref="ssb.arena PPDT 7, 12 ya 4, 148K")
 
 # 6. Warriors Defence Academy Short "Aise fanste hain candidate SSB interview mein" (126K): one question, one trap
 reel("v2d-jhooth-bolte-ho", "IO: jhooth bolte ho?", [
@@ -162,7 +162,7 @@ reel("v2d-reject-3-reason", "Reject hone ke 3 reason, IO se suno", [
     L("n", "तीनों की practice, IO से पहले AI IO के साथ करो।", "iop_phone", "Teeno ki practice IO se pehle *AI *IO ke saath karo", "happy", io="calm", cue="app1@0.1, app2@0.4, app3@0.75", sfx="ding@0.1:-14, ding@0.4:-12, ding@0.75:-9", gap=0.25),
     pro("तुम किस number पर हो? और comment करो PRO!", "Tum kis number par ho? Comment karo *PRO", "0.55"),
 ], "IO kisko reject karta hai? Uske hi muh se suno. 😶\n\n1️⃣ Rata hua jawab\n2️⃣ PIQ kuch aur, muh se kuch aur\n3️⃣ Ek cross-question mein toot jaana\n\nTum kis number par atakte ho? Comment karo 👇 Aur PRO likho, link DM mein.",
-     app=("Hobby?", "Reading... gaming!", "PIQ mein kya likha?"), board=("REJECT LIST", "IO KI DIARY", [["Rata hua jawab", "1"], ["PIQ se alag", "2"], ["Toot jaana", "3"], ["Kam knowledge", "✗"], ["Kam height", "✗"]]), hero="mint", io="maroon", wall="blue", big="REJECT", top="IO KHUD BATA RAHA HAI", ref="ssb.arena #1 reject reason, 82K")
+     app=("Hobby?", "Reading... gaming!", "PIQ mein kya likha?"), board=("REJECT LIST", "IO KI DIARY", [["Rata hua jawab", ""], ["PIQ se alag", ""], ["Toot jaana", ""]]), hero="mint", io="maroon", wall="blue", big="REJECT", top="IO KHUD BATA RAHA HAI", ref="ssb.arena #1 reject reason, 82K")
 
 # 9. @ssb.arena "NDA 2 2027 target hai?" (55K, 1,876 saves): dates worth saving, as a scene
 reel("v2d-nda2-2027", "NDA 2 2027: date yaad hai?", [
@@ -193,7 +193,7 @@ reel("v2d-hobby-gym", "PIQ mein hobby: Gym", [
     L("n", "अपनी hobby comment करो। देखते हैं, IO क्या पूछेगा।", "iop_lens", "Apni *HOBBY comment karo. Dekhte hain IO kya *poochega", "tense", io="knowing", gio="lens", gap=0.3),
     pro("और practice के लिए, comment करो PRO!", "Aur practice ke liye *PRO", "0.5"),
 ], "PIQ mein hobby likhi: Gym. Teesre sawal par khatam. 😳\n\n(Bench press ki main muscle: Pectoralis major 💪)\n📌 Har hobby par 3 jawab ready rakho: kab se, kaise, kyun.\n\nApni hobby comment karo, batata hoon IO us par kya poochega 👇",
-     app=("Hobby: Gym?", "2 saal se, sir!", "Muscle ka naam?"), board=("HOBBY KE 3 JAWAB", "PIQ RULE", [["Kab se?", ""], ["Kaise?", ""], ["Kyun?", ""], ["Kya seekha?", ""], ["Aage kya?", ""]]), piq=["Chest No: 14", "Education: B.Sc", "NCC: B certificate", "Hobby: Gym", "Sports: Kabaddi", "Attempt: 1st", "Responsibility: Monitor"], hero="lilac", io="olive", wall="rust", big="GYM", top="HOBBY LIKHI, IO NE PAKDA", ref="ssb.arena IO ka Trap Part 1, 42K")
+     app=("Hobby: Gym?", "2 saal se, sir!", "Muscle ka naam?"), board=("HOBBY KE 3 JAWAB", "PIQ RULE", [["Kab se?", ""], ["Kaise?", ""], ["Kyun?", ""]]), piq=["Chest No: 14", "Education: B.Sc", "NCC: B certificate", "Hobby: Gym", "Sports: Kabaddi", "Attempt: 1st", "Responsibility: Monitor"], hero="lilac", io="olive", wall="rust", big="GYM", top="HOBBY LIKHI, IO NE PAKDA", ref="ssb.arena IO ka Trap Part 1, 42K")
 
 for name, y, ref in R:
     d = os.path.join(OUT, name); os.makedirs(d, exist_ok=True)

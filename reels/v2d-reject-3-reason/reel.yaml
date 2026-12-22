@@ -64,15 +64,11 @@ texts:
     boardSub: IO KI DIARY
     roll:
     - - Rata hua jawab
-      - '1'
+      - ''
     - - PIQ se alag
-      - '2'
+      - ''
     - - Toot jaana
-      - '3'
-    - - Kam knowledge
-      - ✗
-    - - Kam height
-      - ✗
+      - ''
 lines:
 - who: io
   say: मैं बताता हूँ, मैं किसको reject करता हूँ।

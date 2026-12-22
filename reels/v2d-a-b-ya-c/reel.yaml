@@ -64,10 +64,6 @@ texts:
       - B
     - - Team ko saath
       - C
-    - - Chup rehna
-      - ✗
-    - - Gussa karna
-      - ✗
 lines:
 - who: io
   say: Team का एक लड़का काम नहीं कर रहा। तुम क्या करोगे?

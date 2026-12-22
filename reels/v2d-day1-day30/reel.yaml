@@ -59,10 +59,6 @@ texts:
       - ''
     - - Record karke
       - ''
-    - - Khud suno
-      - ''
-    - - Kal behtar
-      - ''
 lines:
 - say: Day one.
   shot: iop_wide
