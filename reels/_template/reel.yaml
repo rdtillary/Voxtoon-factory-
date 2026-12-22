@@ -80,7 +80,7 @@ lines:
 # Day 5 conference: conf_door conf_wide conf_board conf_hero conf_back, "bface pres|psych|io|gto|techo"; cast pres/psych voices; act { hero: enter } walks in
 # Home: home_wide home_sofa home_door home_letter home_cal, "hface mom|dad|hero"; cast mom/dad voices; texts homeCal, homeLetter
 # Lecturette (hall): lect_wide lect_board lect_face; lect: 2 = highlight topic card 2; texts lectCards: [4 topics]; the 3:00 timer runs from the first lect shot
-# REALISTIC IO ROOM (22 Dec 2026, "pro" set: engine/web/io_pro.js room + cast3d.js 3D characters + factory_pro.js camera and acting)
+# REALISTIC IO ROOM (22 Dec 2026, "pro" set: engine/web/io_pro.js room + cast2d.js 2D characters + factory_pro.js camera and acting)
 # Use ONLY iop_* shots in the whole reel; example: reels/pakka-confidence-trap. who: io / hero / narrator. Set tempo about 1.05.
 #   shot: iop_io iop_io_ecu iop_io_desk iop_over_hero iop_hero iop_hero_ecu iop_board iop_wide iop_phone iop_lens; "iop_hero@0.5" = starts halfway through the line
 #   Times: name@0 = start of the line, @1 = last word, @1.2 = in the pause after it, @-0.2 = just before it. Separate several with commas.

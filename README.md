@@ -18,7 +18,7 @@ Write one small text file per reel. GitHub renders it in the cloud (voice, 3D an
 Many reels at once: add the folders in one commit (or several). Each run makes up to 6 reels (repo variable `MAX_REELS`); an hourly run keeps going with every reel that has no release yet, so 50 scripts finish on their own. If all Gemini keys hit their daily limit, those reels wait and the hourly run retries them.
 Re-render one: change its `reel.yaml` and commit, or **Actions → Make reels → Run workflow** and type the folder name.
 
-**Realistic IO room:** a reel that uses only `iop_*` shots plays in the detailed IO room with 3D characters, real expressions, captions and one smooth camera move. The options are at the end of `reels/_template/reel.yaml`; working example: `reels/pakka-confidence-trap/`. A line `manual: true` keeps a reel out of the automatic runs.
+**Realistic IO room:** a reel that uses only `iop_*` shots plays in the detailed IO room with flat 2D characters in the 3D world, real expressions, captions and one smooth camera move. The options are at the end of `reels/_template/reel.yaml`; working example: `reels/pakka-confidence-trap/`. A line `manual: true` keeps a reel out of the automatic runs.
 
 ### Optional files in a reel folder
 - `picture.jpg`: replaces the PPDT picture on the screen (use a real, credited picture).
@@ -32,7 +32,7 @@ Re-render one: change its `reel.yaml` and commit, or **Actions → Make reels �
 
 ## What's inside
 - `engine/web/`: voxtoon engine (three.js toon renderer), `sets_ssb.js` (railway station → SSB gate → hall with OIR desks, PPDT screen, GD circle, assessor, blackboard, end screen), `ssb_cast.js`, `factory_body.js` (turns reel.yaml lines into one continuous drone take + acting).
-- Pro set: `io_pro.js` (realistic IO room: honour board, PIQ file, lamp, phone, own lights), `cast3d.js` (3D IO + candidate, 17 facial expressions, hands, lip sync), `factory_pro.js` (camera, acting, prop cues).
+- Pro set: `io_pro.js` (3D IO room: autumn window, green buttoned leather, honour board, PIQ file, lamp, phone, own lights), `cast2d.js` (the flat 2D IO + candidate: thick outlines, stick arms, lip sync), `cast3d.js` (the 17 shared facial expressions, plus an older 3D cast), `factory_pro.js` (camera, acting, prop cues).
 - `tools/build.py`: reel.yaml → TTS (Gemini, key rotation) → joined voice + timing → story.js. `render_chunk.sh`, `finish.sh`.
 - `audio/`: scrap-style music instruments + sound-effects-skill SFX masters; `factory_audio.py` cues them from the plan and mixes (-14 LUFS).
 - Local run (Linux): `python tools/build.py all reels/x work/x && python audio/factory_audio.py work/x`, then render with `tools/render_chunk.sh work/x 0 <frames-1>` and `tools/finish.sh`.

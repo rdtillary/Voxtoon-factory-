@@ -123,7 +123,7 @@ def pro_plan(y, lines):
             n, _, db = n.partition(":"); snd.append([f, n, float(db or -8)])
         parts = marks(l["cap"], d, sep="|") if l.get("cap") else []
         for i, (f, txt) in enumerate(parts):
-            caps.append({"a": f, "b": parts[i + 1][0] if i + 1 < len(parts) else d["b"] + min(6, max(2, d["b2"] - d["b"])), "t": txt.lstrip("!").strip(), "big": txt.startswith("!")})
+            caps.append({"a": f, "b": parts[i + 1][0] if i + 1 < len(parts) else d["b"] + min(6, max(2, d["b2"] - d["b"])), "t": txt.lstrip("!").strip(), "big": txt.startswith("!"), **({"y": 1500} if str(d["shot"]) in ("iop_phone", "iop_board") else {})})  # these two shots need the middle of the frame for their own text
     for k in tr:
         tr[k].sort(key=lambda x: x[0]); tr[k][0][0] = min(0, tr[k][0][0])
     return {"tracks": tr, "cues": cues, "sfx": snd, "caps": caps}

@@ -10,16 +10,16 @@ const ramp = (f, a, n) => smoother(clamp((f - a) / n));
 const PC = (pos, look, fov) => ({ pos, look, fov });
 const IH = IOP.ioHead, HH = IOP.heroHead, PH = IOP.phone, BD = IOP.board;
 const PSHOT = {
-  iop_io: { A: PC([-0.02, 1.31, 0.66], [IH[0], 1.17, 0], 37), B: PC([0.17, 1.3, 0.52], [IH[0], 1.19, 0], 35) },
-  iop_io_ecu: { A: PC([0.16, 1.28, 0.36], [IH[0], 1.195, 0.01], 34), B: PC([0.32, 1.28, 0.28], [IH[0], 1.21, 0.01], 32) },
+  iop_io: { A: PC([0.42, 1.36, 1.52], [IH[0] - 0.13, 1.09, 0], 45), B: PC([0.5, 1.34, 1.36], [IH[0] - 0.12, 1.11, 0], 43) },
+  iop_io_ecu: { A: PC([0.46, 1.28, 1.08], [IH[0] - 0.05, 1.18, 0.01], 42), B: PC([0.56, 1.28, 0.94], [IH[0] - 0.04, 1.2, 0.01], 38) },
   iop_io_desk: { A: PC([-0.25, 1.62, 0.98], [IH[0] - 0.2, 1.05, 0.02], 42), B: PC([-0.12, 1.55, 0.9], [IH[0] - 0.2, 1.07, 0.02], 39) },
   iop_over_hero: { A: PC([-1.75, 1.62, 0.62], [IH[0], 1.12, -0.05], 38), B: PC([-1.6, 1.55, 0.56], [IH[0], 1.14, -0.05], 36) },
-  iop_hero: { A: PC([0.34, 1.31, 0.68], [HH[0], 1.17, 0], 37), B: PC([0.15, 1.3, 0.55], [HH[0], 1.19, 0], 35) },
-  iop_hero_ecu: { A: PC([-0.04, 1.27, 0.52], [HH[0], 1.235, 0], 34), B: PC([-0.2, 1.27, 0.42], [HH[0], 1.245, 0], 31) },
+  iop_hero: { A: PC([-0.22, 1.36, 1.55], [HH[0] + 0.06, 1.09, 0], 46), B: PC([-0.31, 1.34, 1.4], [HH[0] + 0.05, 1.11, 0], 44) },
+  iop_hero_ecu: { A: PC([-0.3, 1.28, 1.14], [HH[0] - 0.01, 1.18, 0], 44), B: PC([-0.4, 1.28, 1.0], [HH[0] - 0.01, 1.2, 0], 41) },
   iop_board: { A: PC([-1.0, 1.74, -0.05], [BD[0], BD[1] - 0.16, BD[2] - 0.02], 50), B: PC([-1.22, 1.78, -0.32], [BD[0], BD[1] - 0.1, BD[2] - 0.05], 49) },
-  iop_wide: { A: PC([-2.7, 1.95, 2.9], [0.3, 0.98, -0.1], 48), B: PC([-2.35, 1.85, 2.65], [0.3, 1.0, -0.1], 46) },
-  iop_phone: { A: PC([PH[0] - 0.72, PH[1] - 0.04, PH[2] + 0.28], [PH[0], PH[1] - 0.06, PH[2]], 42), B: PC([PH[0] - 0.53, PH[1] - 0.045, PH[2] + 0.205], [PH[0], PH[1] - 0.058, PH[2]], 42) },
-  iop_lens: { A: PC([0.05, 1.32, 0.6], [IH[0], 1.22, 0], 35), B: PC([0.26, 1.3, 0.46], [IH[0], 1.235, 0], 33) },
+  iop_wide: { A: PC([-0.3, 1.8, 3.5], [0.17, 0.98, 0], 71), B: PC([0.05, 1.7, 3.42], [0.17, 1.0, 0], 69) },
+  iop_phone: { A: PC([PH[0] - 0.72, PH[1] - 0.04, PH[2] + 0.1], [PH[0], PH[1] - 0.06, PH[2] - 0.01], 42), B: PC([PH[0] - 0.55, PH[1] - 0.045, PH[2] + 0.05], [PH[0], PH[1] - 0.058, PH[2] - 0.01], 42) },
+  iop_lens: { A: PC([0.42, 1.36, 1.3], [IH[0] - 0.1, 1.12, 0], 44), B: PC([0.52, 1.34, 1.14], [IH[0] - 0.08, 1.15, 0], 42) },
 };
 const RX = IOP_X, V3 = (p) => [p[0] + RX, p[1], p[2]];
 const pshot = (s) => { if (s && typeof s === "object") return { A: PC(s.pos, s.look, s.fov || 40), B: PC(s.pos2 || s.pos, s.look2 || s.look, s.fov2 || s.fov || 40) }; const k = PSHOT[String(s)]; if (!k) throw new Error("unknown pro shot " + s); return k; };
@@ -90,13 +90,13 @@ const appAt = (f) => { const k = (n, d) => Math.round(clamp((f - cueAt(n) - d) /
 const penAt = (f, p) => { const R = p.arms.R; if ((R.curl ?? 0) < 0.55 || R.to[1] < 0.87 || R.to[1] > 1.0) return { at: [IOP.file[0] + 0.03, 0.812, -0.2], rot: [Math.PI / 2, 0, 0.5] }; return { at: [IOP.io[0] - R.to[2] - 0.055, R.to[1] + 0.012, R.to[0] + 0.03], rot: [0.5, 0.3, -0.9] }; };
 
 // ---------------- light ----------------
-const IOPL = { ...base, fog: [40, 400], az: -103, el: 34, sun: [1.02, 0.86, 0.6], amb: [0.34, 0.335, 0.35], gnd: [0.22, 0.18, 0.15], top: "#8fb8ea", mid: "#cfe0f2", hor: "#f4ead8", sat: 1.0, gain: [1.02, 1.0, 0.98], card: [1, 1, 1], lift: [0.012, 0.012, 0.02], disc: 0 };
-const IOPT = { ...IOPL, sat: 0.95, gain: [0.99, 0.995, 1.0] };
+const IOPL = { ...base, fog: [40, 400], az: -103, el: 34, sun: [1.02, 0.86, 0.6], amb: [0.34, 0.335, 0.35], gnd: [0.22, 0.18, 0.15], top: "#8fb8ea", mid: "#cfe0f2", hor: "#f4ead8", sat: 1.16, gain: [1.05, 1.03, 1.0], card: [1, 1, 1], lift: [0.012, 0.012, 0.02], disc: 0 };
+const IOPT = { ...IOPL, sat: 1.08, gain: [0.99, 0.995, 1.0] };
 const tenseAt = (f) => { let v = 0; for (const l of LINES) { if (f < l.a) break; v = lerp(v, ["tense", "shock", "sad"].includes(l.mood) ? 1 : 0, smooth(clamp((f - l.a) / 30))); } return v; };
 
 const SHOTS = [{ id: "pro", a: 0, b: TOTAL, fn: (f) => {
   const cam = camAt(f), io = ioAt(f, cam), hero = actor("hero", f, cam), sw = swing(f), tn = tenseAt(f), wide = clamp((cam.r - 1.6) / 1.4);
   return { cam, L: blendL(IOPL, IOPT, tn), actors: [], fx: [], world: { iop: { t: f / 30, io, hero, file: fileK(f), board: boardK(f), app: appAt(f), pen: penAt(f, io) }, glow: [], flakes: null },
-    dof: { focus: cam.r, cInf: lerp(20, 7, wide), cMax: 20 }, shadow: { c: V3([0.2, 0.9, 0]), r: 3.4, tight: 9 }, blur: sw > 0.012 ? { n: Math.round(clamp(sw * 170, 4, 10)), span: 0.5 } : null,
-    vign: 0.24 + 0.14 * tn, look: { ink: 0.12, depth: 0.25, shade: 0, halo: 0, film: 1, tint: [0, 0, 0] }, kicks: [] };
+    dof: { focus: cam.r, cInf: lerp(20, 7, wide), cMax: 20 }, shadow: { c: V3([0.2, 0.9, 0]), r: 3.4, tight: 9 }, blur: sw > 0.012 ? { n: Math.round(clamp(sw * 240, 6, 14)), span: 0.38 } : null,
+    vign: 0.24 + 0.14 * tn, look: { ink: 0.12, depth: 0.25, shade: 0, halo: 0, film: 0.55, tint: [0, 0, 0] }, kicks: [] };
 } }];

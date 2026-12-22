@@ -110,10 +110,15 @@ const makeSeat = (kind) => {
 };
 const glowMat = (hex, k = 1.7) => { const m = new THREE.MeshBasicMaterial({ color: hex }); m.color.multiplyScalar(k); return m; };
 const glowify = (mesh, k = 1.6) => { mesh.material.color.setScalar(k); return mesh; };
+const ndCardMat = (map, pullU, sharpU = { value: 0 }) => new THREE.ShaderMaterial({
+  uniforms: { map: { value: map }, uPull: pullU, uSharp: sharpU }, side: THREE.DoubleSide,
+  vertexShader: "uniform float uPull; varying vec2 vUv; varying float vZ; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); float d = length(mv.xyz); mv.xyz *= max(0.15, (d - uPull) / d); vZ = -mv.z; gl_Position = projectionMatrix * mv; }",
+  fragmentShader: "uniform sampler2D map; uniform float uSharp; varying vec2 vUv; varying float vZ; void main(){ if (texture2D(map, vUv).a < 0.5) discard; gl_FragColor = vec4(0.0, 0.3 * uSharp, 0.0, vZ); }",
+});
 // PRO SETS: a reel whose shots are all iop_* builds only the realistic IO room (io_pro.js)
 const PRO = !!(PLAN && PLAN.pro);
-if (PRO || (PLAN && PLAN.caps)) { for (const [n, u] of [["Cinzel", "Cinzel.ttf"], ["CapInter", "InterDisplay-Black.otf"]]) { const ff = new FontFace(n, `url(./fonts/${u})`, n === "Cinzel" ? { weight: "400 900" } : {}); document.fonts.add(await ff.load()); } }
-const IOROOM = PRO ? buildIOPro({ THREE, scene, world, renderer, NOINK, TEXTS }) : null;
+if (PRO || (PLAN && PLAN.caps)) { for (const [n, u] of [["Cinzel", "Cinzel.ttf"], ["CapInter", "InterDisplay-Black.otf"], ["CapMont", "Montserrat.ttf"]]) { const ff = new FontFace(n, `url(./fonts/${u})`, n !== "CapInter" ? { weight: "400 900" } : {}); document.fonts.add(await ff.load()); } }
+const IOROOM = PRO ? buildIOPro({ THREE, scene, world, renderer, camera, ndCardMat, NOINK, TEXTS, cast: PLAN.cast3d ? "3d" : "2d" }) : null;
 const SETS = PRO ? { update() {} } : buildSets({ THREE, P, scene, world, addW, box, cyl, sph, grp, gbox, MAT, toon, triToon, ctex, T_, winMat, signTex, signM, rnd, NOINK, glowMat, glowify });
 // ---------- sky + clouds ----------
 const skyMat = new THREE.ShaderMaterial({
@@ -169,11 +174,6 @@ const cards = new Map();
 const drawFn = { front: (p, a) => T.personFront(p, a.outfit, a.opts), side: (p, a) => T.personSide(p, a.outfit, a.opts), dog: (p, a) => T.dogSide(p, a.outfit, a.opts), elephant: (p, a) => T.elephantSide(p, a.opts) };
 const blobTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; T.fxBlob(new T.Pen(c.getContext("2d")), "#7d7f96"); return ctex(c, false); })();
 const multiply = (map) => new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.ZeroFactor, blendDst: THREE.SrcColorFactor, fog: false, polygonOffset: true, polygonOffsetFactor: -2 });
-const ndCardMat = (map, pullU, sharpU = { value: 0 }) => new THREE.ShaderMaterial({
-  uniforms: { map: { value: map }, uPull: pullU, uSharp: sharpU }, side: THREE.DoubleSide,
-  vertexShader: "uniform float uPull; varying vec2 vUv; varying float vZ; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); float d = length(mv.xyz); mv.xyz *= max(0.15, (d - uPull) / d); vZ = -mv.z; gl_Position = projectionMatrix * mv; }",
-  fragmentShader: "uniform sampler2D map; uniform float uSharp; varying vec2 vUv; varying float vZ; void main(){ if (texture2D(map, vUv).a < 0.5) discard; gl_FragColor = vec4(0.0, 0.3 * uSharp, 0.0, vZ); }",
-});
 const getCard = (id, DW, DH, sc) => {
   let c = cards.get(id);
   if (c && c.DW === DW && c.DH === DH && c.sc === sc) return c;
@@ -534,10 +534,12 @@ const drawBlurred = (f, forceIdx) => {
   actx.globalAlpha = 1; SUB = FAST = false;
 };
 // CAPTIONS (reel.yaml `cap:`): PLAN.caps = [{a, b, t, big, who}], *word* = highlight
-const drawCaps = (g, f) => { const c = (PLAN.caps || []).find((x) => f >= x.a && f < x.b); if (!c) return; const u = W / 1080, k = Math.min(1, (f - c.a + 1) / 5), e = 1 - Math.pow(1 - k, 3), px = (c.big ? 172 : 68) * u, y0 = (c.y ?? (c.big ? 1400 : 1440)) * (H / 1920);
-  g.save(); g.font = `900 ${px}px CapInter, Inter, Arial`; g.textBaseline = "middle"; g.textAlign = "left"; g.lineJoin = "round"; const sp = g.measureText(" ").width, L = [[]]; let w = 0;
+// normal captions come one to three words at a time, timed by their length inside the line; "!" captions stay whole and big
+const CAPS = ((PLAN && PLAN.caps) || []).flatMap((c) => { if (c.big) return [c]; const ch = []; for (const w of c.t.split(" ")) { const p = ch[ch.length - 1], n = (t) => t.replace(/\*/g, "").length; if (p && p.length < 3 && n(p.join(" ")) + n(w) < 13 && !/[.,?!]$/.test(p[p.length - 1])) p.push(w); else ch.push([w]); } const L = ch.map((x) => x.join(" ").replace(/\*/g, "").length + 3), S = L.reduce((x, y) => x + y, 0); let k = 0; return ch.map((x, i) => { const a = c.a + ((c.b - c.a) * k) / S; k += L[i]; return { ...c, t: x.join(" "), a: Math.round(a), b: Math.round(c.a + ((c.b - c.a) * k) / S) }; }); });
+const drawCaps = (g, f) => { const c = CAPS.find((x) => f >= x.a && f < x.b); if (!c) return; const u = W / 1080, k = Math.min(1, (f - c.a + 1) / 5), e = 1 - Math.pow(1 - k, 3), px = (c.big ? 180 : 92) * u, y0 = (c.y ?? (c.big ? 1360 : 1230)) * (H / 1920);
+  g.save(); g.font = `900 ${px}px CapMont, Inter, Arial`; g.textBaseline = "middle"; g.textAlign = "left"; g.lineJoin = "round"; const sp = g.measureText(" ").width, L = [[]]; let w = 0;
   for (const raw of c.t.split(" ")) { const hi = raw.startsWith("*"), t = raw.replace(/\*/g, ""), m = g.measureText(t).width; if (w + m > 900 * u && L[L.length - 1].length) { L.push([]); w = 0; } L[L.length - 1].push({ t, m, hi }); w += m + sp; }
-  g.globalAlpha = Math.min(1, k * 1.5); L.forEach((l, i) => { const tw = l.reduce((s, x) => s + x.m, 0) + sp * (l.length - 1); let x = W / 2 - tw / 2; const y = y0 + (i - (L.length - 1) / 2) * px * 1.18 + (1 - e) * 26 * u; for (const q of l) { g.shadowColor = "rgba(0,0,0,0.65)"; g.shadowBlur = 22 * u; g.shadowOffsetY = 5 * u; g.strokeStyle = "rgba(14,10,8,0.92)"; g.lineWidth = px * 0.13; g.strokeText(q.t, x, y); g.shadowColor = "transparent"; g.fillStyle = q.hi ? "#ffc83a" : "#fffdf6"; g.fillText(q.t, x, y); x += q.m + sp; } }); g.restore(); };
+  g.globalAlpha = Math.min(1, k * 2.5); L.forEach((l, i) => { const tw = l.reduce((s, x) => s + x.m, 0) + sp * (l.length - 1); let x = W / 2 - tw / 2; const y = y0 + (i - (L.length - 1) / 2) * px * 1.18 + (1 - e) * 26 * u; for (const q of l) { g.shadowColor = "rgba(0,0,0,0.65)"; g.shadowBlur = 22 * u; g.shadowOffsetY = 5 * u; g.strokeStyle = "rgba(14,10,8,0.92)"; g.lineWidth = px * 0.17; g.strokeText(q.t, x, y); g.shadowColor = "transparent"; g.fillStyle = q.hi ? "#ffc83a" : "#fffdf6"; g.fillText(q.t, x, y); x += q.m + sp; } }); g.restore(); };
 const tmp = document.createElement("canvas"); tmp.width = W; tmp.height = H; const tctx = tmp.getContext("2d");
 window.renderFrame = (f) => {
   actx.globalAlpha = 1; actx.clearRect(0, 0, W, H);
