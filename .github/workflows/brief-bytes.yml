@@ -3,11 +3,16 @@ name: Make Brief Bytes reels
 on:
   push:
     paths: ["briefbytes/videos/**"]
+  schedule:   # makes any reel that has no release yet; Gemini's daily limits reset around 13:30 IST
+    - cron: "25 8 * * *"
+    - cron: "25 11 * * *"
+    - cron: "25 15 * * *"
   workflow_dispatch:
     inputs:
       name: {description: "Folder name in briefbytes/videos", required: true}
 permissions:
   contents: write
+concurrency: brief-bytes
 jobs:
   make:
     runs-on: ubuntu-24.04
@@ -25,7 +30,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NAME: ${{ github.event.inputs.name }}
         run: |
-          list="$NAME"; [ -n "$list" ] || list=$(git diff --name-only HEAD~1 HEAD -- briefbytes/videos | cut -d/ -f3 | sort -u)
+          list="$NAME"
+          if [ "${{ github.event_name }}" = schedule ]; then
+            done_=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --paginate --jq '.[].tag_name')
+            list=$(ls briefbytes/videos | while read r; do echo "$done_" | grep -q "^bb-$r-" || echo "$r"; done)
+            [ -n "$list" ] || { echo "nothing left to make"; exit 0; }
+          fi
+          [ -n "$list" ] || list=$(git diff --name-only HEAD~1 HEAD -- briefbytes/videos | cut -d/ -f3 | sort -u)
           for r in $list; do
             [ -f "briefbytes/videos/$r/reel.yaml" ] || continue
             python briefbytes/make.py "briefbytes/videos/$r" || { echo "::warning title=$r::not made (voice limit or error), run it again by name"; continue; }
