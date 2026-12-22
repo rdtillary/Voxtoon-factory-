@@ -32,7 +32,7 @@ for i,l in enumerate(S['lines'],1):
     if os.path.exists(f) or time.time()-t0>900:continue
     for m in models:
         if m in bad:continue
-        try:p=trim(synth(dict(text=l['say'],tags=l.get('tag',V.get('tags','')),voice=name),m,ks,st));write(f,p);print(f,m,round(len(p)/24000,2),flush=True);break
+        try:p=trim(synth(dict(text=l['say'],tags=l.get('tag',V.get('tags','')),voice=l.get('voice',name)),m,ks,st));write(f,p);print(f,m,round(len(p)/24000,2),flush=True);break
         except Exception as e:print(f,m,repr(e)[:120],flush=True);bad.add(m)
 t1=time.time();h={};hp=o+'/heard.json'
 if os.path.exists(hp):h=json.load(open(hp))

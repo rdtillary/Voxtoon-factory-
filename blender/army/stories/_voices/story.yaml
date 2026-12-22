@@ -1,0 +1,10 @@
+# voice samples, one line per voice
+name: voices
+voice: {name: samples, tags: "", models: [gemini-2.5-flash-preview-tts, gemini-3.8-flash-lite-tts]}
+lines:
+- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान। रात का temperature, minus पचपन। पर Army ने अपने साथियों को ढूँढना नहीं छोड़ा।", voice: Rasalgethi}
+- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान। रात का temperature, minus पचपन। पर Army ने अपने साथियों को ढूँढना नहीं छोड़ा।", voice: Sadaltager}
+- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान। रात का temperature, minus पचपन। पर Army ने अपने साथियों को ढूँढना नहीं छोड़ा।", voice: Iapetus}
+- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान। रात का temperature, minus पचपन। पर Army ने अपने साथियों को ढूँढना नहीं छोड़ा।", voice: Orus}
+- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान। रात का temperature, minus पचपन। पर Army ने अपने साथियों को ढूँढना नहीं छोड़ा।", voice: Algieba}
+- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान। रात का temperature, minus पचपन। पर Army ने अपने साथियों को ढूँढना नहीं छोड़ा।", voice: Puck}
