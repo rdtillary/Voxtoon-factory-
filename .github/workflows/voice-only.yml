@@ -1,27 +1,37 @@
 name: Voice only
 
-# Speaks voice-only/<name>/lines.json with the Gemini voice (no video). Branch builds only; the wavs land in the run's artifact.
+# Speaks voice-only/<name>/lines.json with the Gemini voice (no video) and commits the wavs beside it on the same branch.
+# Lines that already have a wav are skipped: delete the wav to speak a line again.
 on:
   push:
     branches: ["claude/**"]
-    paths: ["voice-only/*/lines.json"]
+    paths: ["voice-only/*/lines.json", ".github/workflows/voice-only.yml"]
 
 permissions:
-  contents: read
+  contents: write
+  actions: read
 
 jobs:
   voice:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4   # takes already spoken by run 50984752441
+        continue-on-error: true
+        with:
+          name: voice
+          path: voice-only
+          run-id: 50984752441
+          github-token: ${{ github.token }}
       - run: pip install -q numpy
       - name: Speak
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
         run: |
-          for d in voice-only/*/; do python tools/gemini_tts.py "$d/lines.json" "out/$(basename "$d")"; done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: voice
-          path: out
-          retention-days: 3
+          for d in voice-only/*/; do
+            todo=$(jq -r '.[].id' "$d/lines.json" | while read i; do [ -f "$d/$i.wav" ] || echo "$i"; done | paste -sd,)
+            [ -z "$todo" ] || python tools/gemini_tts.py "$d/lines.json" "$d" --only "$todo"
+          done
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice-only && (git diff --cached --quiet || (git commit -m "Voice takes" && git push))
