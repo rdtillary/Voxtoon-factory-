@@ -9,14 +9,14 @@ notes: Reports differ on 25 or 30 civilians and on 4 or 6 hours in all; the Army
 lines:
 - {say: "कमर तक बर्फ। हाथों में stretcher। और उस पर एक माँ, जिसका बच्चा कभी भी आ सकता था।", cap: "*Kamar *tak *barf.|Haathon mein|stretcher.|Aur us par *ek *maa,|jiska bachcha|kabhi bhi aa sakta tha.", shots: [{block: k_carry, w: 1.2}, {block: "k_carry:b", w: 1}], big: "4 GHANTE", mood: dark, tag: "[mysterious]"}
 - {say: "चौदह January 2020। Kashmir का Dard Pora गाँव।", cap: "14 January 2020.|Kashmir ka|*Dard *Pora gaon.", shots: [k_village], big: "KASHMIR", mood: still, tag: "[mysterious]"}
-- {say: "शमीमा को labour pain शुरू हुआ। पर बर्फ ने hospital का हर रास्ता बंद कर दिया था।", cap: "*Shamima ko|labour pain shuru hua.|Par barf ne|hospital ka *har *raasta|*band kar diya tha.", shots: [k_village2], mood: danger, tag: "[ominous]"}
+- {say: "शमीमा को labour pain शुरू हुआ। पर बर्फ ने hospital का हर रास्ता बंद कर दिया था।", cap: "*Shamima ko|labour pain shuru hua.|Par barf ne|hospital ka *har *raasta|*band kar diya tha.", shots: [{block: k_village2, w: 1.2}, {block: "k_village2:b", w: 1}], mood: danger, tag: "[ominous]"}
 - {say: "पति रियाज़ मीर ने Army को phone किया।", cap: "Pati Riyaz Mir ne|*Army *ko *phone kiya.", shots: [k_night], mood: still, tag: "[whispers]"}
-- {say: "Base commander, doctor को साथ लेकर, करीब पाँच kilometre बर्फ में पैदल चले।", cap: "Base commander,|doctor ko saath lekar,|kareeb *5 *kilometre|barf mein *paidal chale.", shots: [k_march], big: "5 KM", mood: drive, tag: "[mysterious]"}
+- {say: "Base commander, doctor को साथ लेकर, करीब पाँच kilometre बर्फ में पैदल चले।", cap: "Base commander,|doctor ko saath lekar,|kareeb *5 *kilometre|barf mein *paidal chale.", shots: [{block: k_march, w: 1.2}, {block: "k_march:b", w: 1}], big: "5 KM", mood: drive, tag: "[mysterious]"}
 - {say: "फिर तीन teams बनीं। और रास्ते से बर्फ हटने लगी।", cap: "Phir *3 *teams bani.|Aur raaste se|barf hatne lagi.", shots: [k_clear], mood: drive, tag: "[determined]"}
 - {say: "सौ से ज़्यादा जवान। गाँव के तीस लोग। और चार घंटे का सफ़र।", cap: "*100 se zyada jawan.|Gaon ke *30 log.|Aur *4 *ghante|ka safar.", shots: [k_carrytop, "k_carrytop:b"], big: "100+ JAWAN", mood: drive, tag: "[determined]"}
 - {say: "फिर Army ambulance। और उसके आगे आगे, बर्फ हटाते जवान।", cap: "Phir *Army *ambulance.|Aur uske aage aage,|barf hataate *jawan.", shots: [{block: k_ambulance, w: 1.2}, {block: "k_ambulance:b", w: 1}], mood: drive, tag: "[mysterious]"}
 - {say: "Baramulla hospital। बाहर, जवान इंतज़ार करते रहे।", cap: "*Baramulla *hospital.|Bahar, jawan|*intezaar karte rahe.", shots: [k_hospital], mood: still, tag: "[whispers]"}
-- {say: "और फिर, ख़बर आई। माँ और बच्चा, दोनों ठीक हैं।", cap: "Aur phir, khabar aayi.|*Maa *aur *bachcha,|dono *theek hain.", shots: [k_window], mood: hope, tag: "[relieved]"}
+- {say: "और फिर, ख़बर आई। माँ और बच्चा, दोनों ठीक हैं।", cap: "Aur phir, khabar aayi.|*Maa *aur *bachcha,|dono *theek hain.", shots: [{block: k_window, w: 1.2}, {block: "k_window:b", w: 1}], mood: hope, tag: "[relieved]"}
 - {say: "फ़ौजी सिर्फ़ सरहद नहीं बचाते।", cap: "Fauji sirf|*sarhad nahi bachate.", shots: [{block: k_flag, w: 3}, {block: photo, w: 2}], pause: 2.0, mood: hope, tag: "[warm]"}
 - {say: "तुम भी officer बनना चाहते हो? Comment करो OFFICER, और मैं तुम्हें link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: [flagdrone], pause: 1.0, mood: call, tag: "[warm]"}
 photo: {file: photo.jpg, credit: "Photo via Twitter / Oneindia, January 2020"}
