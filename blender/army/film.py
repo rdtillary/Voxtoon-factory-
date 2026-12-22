@@ -1,7 +1,7 @@
 """Scene blocks. python film.py BLOCK OUT.blend   (env NF = frames). Each block sets its own ground, light, cast and drone move."""
 import os,sys,json
 BLOCK,_,ANG_=sys.argv[1].partition(':');sys.argv[1]=BLOCK;ANG_ and os.environ.__setitem__('ANGLE',ANG_);NFR=int(os.environ.setdefault('NF','150'))
-CFGS=dict(peaks=dict(pit=False,blocks=350),flagdrone=dict(pit=False,debris=False,blocks=0),avalanche=dict(pit=False,debris=False,blocks=0),aftermath=dict(pit=False),night=dict(pit=False,flake=1.2),march=dict(pit=False,debris=False,blocks=0),
+CFGS=dict(climb=dict(build=False),camp10=dict(pit=False,blocks=350),peaks=dict(pit=False,blocks=350),flagdrone=dict(pit=False,debris=False,blocks=0),avalanche=dict(pit=False,debris=False,blocks=0),aftermath=dict(pit=False),night=dict(pit=False,flake=1.2),march=dict(pit=False,debris=False,blocks=0),
   search=dict(pit=False,blocks=420),dig=dict(),storm=dict(blocks=300),under=dict(build=False),shaft=dict(build=False),pulse=dict(build=False),radar=dict(build=False),stretcher=dict(pit=False,debris=False,blocks=0),heli=dict(pit=False,debris=False,blocks=0),lamps=dict(pit=False,debris=False,blocks=0),salute=dict(pit=False,debris=False,blocks=0),dogs=dict(pit=False,blocks=300))
 os.environ['CFG']=json.dumps(CFGS.get(BLOCK,dict(pit=False,debris=False,blocks=0) if BLOCK[:2]=='k_' else {}))
 from cast import *
@@ -94,6 +94,77 @@ def flagdrone():
     for i,(x,y,a) in enumerate(((-1.1,.2,-8),(1.15,.25,8),(-2.2,.9,-14),(2.3,1.0,12))):
         Man(lambda t,i=i:dict(lean=-1,head=(2+1.5*math.sin(t*.8+i),3*math.sin(t*.5+i*2)),hands={k:((s*.17,.12,.93),(-s*.8,.1,-.5),(0,1,0)) for k,s in(('l',1),('r',-1))},elbow={'l':(.75,.45,1.15),'r':(-.75,.45,1.15)},feet={'l':(.17,0,0,0,10),'r':(-.17,0,0,0,-10)}),still(x,y,a),suitcol=(WHITE,OLIVE,WHITE,BEIGE)[i])
     snowfall(2000,8,(0,0,3),(-3,.6,-.3));drone(scale([(0,(-3.6,-5.2,1.0),(0,0,1.7)),(1.6,(.6,-5.0,1.25),(0,0,1.9)),(3.4,(4.6,-6.4,3.2),(0,.4,2.6)),(6,(13,-17,12),(0,6,5))]),lens=18);finish(0)
+CLIMB=lambda u:float(ss(.10,.84,u))**1.15       # share of the height reached at time u (0..1); post.py uses the same curve for the counter
+def climb():
+    """how high is it: from a green valley a height scale runs up a giant snow mountain, marker and camera climb with it (1 unit = 10 m, top = 19,600 ft)"""
+    LENS_['k']=1.0;sky('day');TOP=597.4;ft=TOP/19600;cx,cy=95.,150.
+    def H(X,Y):
+        x,y=X-cx,Y-cy;r0=np.hypot(x,y);w_=np.clip(r0/90,0,1);x=x+w_*85*fbm(X/210,Y/210,0*X+11,4);y=y+w_*85*fbm(X/210,Y/210,0*X+17,4);r=np.hypot(x,y*.88);k=np.clip(1-r/640,0,1)
+        r1=1-2*np.abs(fbm(X/210+5,Y/210,0*X+3,3));r2=1-2*np.abs(fbm(X/82,Y/82+4,0*X+6,4));r3=1-2*np.abs(fbm(X/30,Y/30,0*X+9,4));e_=np.clip(r0/45,0,1)
+        h=TOP*(.34*k+.66*k**1.85)+e_*k**.55*(95*(r1-.72)+62*(r2-.70)+22*(r3-.7));h=np.minimum(h,TOP*(1-.27*np.clip(r0/150,0,1)**1.15)+7*np.clip(r0/40,0,1)*fbm(X/24,Y/24,0*X+21,4))
+        for bx,by,bh,br in((-520,420,430,520),(640,520,470,560),(120,980,520,700),(-900,900,520,700),(1000,1000,500,700)):
+            q=np.clip(1-np.hypot(X-bx,Y-by)/br,0,1);h=np.maximum(h,bh*(.3*q+.7*q**2)*(1-.5*np.abs(fbm(X/150+bx,Y/150,0*X+7,6)))+18*np.abs(fbm(X/26,Y/26,0*X+9,5))*q**.4)
+        return h+3.5*fbm(X/60,Y/60,0*X+1,4)+2
+    U=np.sign(np.linspace(-1,1,760))*np.abs(np.linspace(-1,1,760))**1.5;v,q=grid(U*1500+cx*.5,np.concatenate([np.linspace(-640,250,620),np.linspace(252,1700,260)]),H)
+    m=mat('valley',(.2,.2,.2),.85);o=fastmesh('mount',v,q,m);n_=np.empty(len(v)*3,np.float32);o.data.vertices.foreach_get('normal',n_);nz=n_.reshape(-1,3)[:,2];X,Y,Z=v.T;w=fbm(X/38,Y/38,0*X+3,5);w2=fbm(X/9,Y/9,0*X+8,4)
+    g=np.array([.040,.075,.022]);g2=np.array([.105,.115,.040]);rk=np.array([.085,.072,.062]);rk2=np.array([.16,.145,.135]);sn=np.array([.84,.88,.93]);t=lambda a,b,x:np.clip((x-a)/(b-a),0,1)[:,None]
+    c=g+(g2-g)*t(-.2,.25,w);R_=rk+(rk2-rk)*t(-.25,.3,w2);c=c+(R_-c)*np.maximum(t(105,190,Z+70*w),t(.80,.62,nz)*t(20,60,Z));s_=t(190,275,Z+95*w)*t(.26,.50,nz+.20*w2);c=c+(sn-c)*s_
+    a=o.data.color_attributes.new('c','FLOAT_COLOR','POINT');a.data.foreach_set('color',np.concatenate([c,np.ones((len(c),1))],1).astype(np.float32).ravel());nt=m.node_tree;k=nt.nodes.new('ShaderNodeVertexColor');k.layer_name='c';nt.links.new(k.outputs[0],nt.nodes['Principled BSDF'].inputs['Base Color']);haze(m,2300,.75)
+    # forest dots and a few village roofs near the foot of the scale
+    B=bmesh.new();bmesh.ops.create_cone(B,segments=7,radius1=1,radius2=0,depth=2.6);me=bpy.data.meshes.new('fir');B.to_mesh(me);me.materials.append(mat('fir',(.020,.045,.018),.9));k=0
+    XY=np.stack([rng.normal(20,190,5000),rng.uniform(-500,-60,5000)],1);HH=H(XY[:,0],XY[:,1]);ok=(HH<120)&(fbm(XY[:,0]/50,XY[:,1]/50,0*HH+4,3)>-.02)&~((abs(XY[:,0])<14)&(XY[:,1]<-400))
+    for (x,y),h in list(zip(XY[ok],HH[ok]))[:1500]:
+        q=bpy.data.objects.new('fir',me);sc.collection.objects.link(q);z=rng.uniform(1.3,2.6);q.location=(x,y,h+z);q.scale=(z,z,z*1.3)
+    for k in range(26):
+        x,y=rng.uniform(-75,85),rng.uniform(-505,-380);z=float(H(np.array([[x]]),np.array([[y]]))[0,0]);s=rng.uniform(1.5,2.5);
+        if abs(x)<13:continue
+        q=mesh('vil',[(-s,-s*.7,-1),(s,-s*.7,-1),(s,s*.7,-1),(-s,s*.7,-1),(-s,-s*.7,s),(s,-s*.7,s),(s,s*.7,s),(-s,s*.7,s),(-s,0,s*1.7),(s,0,s*1.7)],[[0,1,5,4],[2,3,7,6],[1,2,6,9,5],[3,0,4,8,7],[4,5,9,8],[6,7,8,9]],mat('wall',(.62,.55,.45),.8),smooth=False);q.data.materials.append(mat('roofr',(.42,.09,.04),.6));q.data.polygons[4].material_index=q.data.polygons[5].material_index=1;q.location=(x,y,z);q.rotation_euler=(0,0,rng.uniform(-.5,.5))
+    # the scale
+    def em(n,col,e):
+        m=mat(n,col,.6);b=m.node_tree.nodes['Principled BSDF'];b.inputs['Emission Color'].default_value=(*col,1);b.inputs['Emission Strength'].default_value=e;m.cycles.emission_sampling='NONE';return m
+    W=em('scw',(.95,.95,.95),.55);O_=em('sco',(1,.22,.0),.35);K=em('sck',(.03,.04,.06),.0);ry=-430.;rx=-8.
+    def bx(n,x0,x1,z0,z1,m,y0=-1.,y1=1.):return mesh(n,[(rx+x,ry+y,z) for z in(z0,z1) for x,y in((x0,y0),(x1,y0),(x1,y1),(x0,y1))],[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]],m,smooth=False)
+    zg=0
+    for k in range(20):
+        z0,z1=k*1000*ft,min(19600,(k+1)*1000)*ft;bx('bar',-2.6,2.6,z0,z1,O_ if k%2 else W)
+    for k in range(0,197):
+        big=k%20==0;mid=k%10==0
+        if k%2 and not mid:continue
+        bx('tick',2.6,17 if big else 11 if mid else 6.5,k*100*ft-(.55 if mid else .22),k*100*ft+(.55 if mid else .22),W)
+    def text(s,x,z,size,mt):
+        c=bpy.data.curves.new('t','FONT');c.body=s;c.size=size;c.extrude=.35;c.align_y='CENTER';c.offset=.18;c.materials.append(mt);o=bpy.data.objects.new('t',c);sc.collection.objects.link(o);o.location=(rx+x,ry-1.2,z);o.rotation_euler=(math.pi/2,0,0)
+        c2=c.copy();c2.materials.clear();c2.materials.append(K);c2.offset=.75;c2.extrude=.1;o2=bpy.data.objects.new('ts',c2);sc.collection.objects.link(o2);o2.location=(rx+x+.35,ry+.3,z-.35);o2.rotation_euler=o.rotation_euler;return o
+    for k in range(2000,19000,2000):text(f'{k:,} FT',19,k*ft,9.5,W)
+    text('GROUND',19,3.2,9.5,W);text('19,600 FT',19,TOP,15,O_);bx('topl',-9,17,TOP-.9,TOP+.9,O_)
+    mk=mesh('mk',[(-15,-2,5),(-4,-2,0),(-15,-2,-5),(-15,2,5),(-4,2,0),(-15,2,-5)],[[0,2,1],[3,4,5],[0,1,4,3],[1,2,5,4],[2,0,3,5]],O_,smooth=False)
+    # flag on the summit
+    fz=float(H(np.array([[cx]]),np.array([[cy]]))[0,0]);cyl(.5,(cx,cy,fz-3),(cx,cy,fz+26),steel,8)
+    for i,cc in enumerate(((.05,.22,.03),(.9,.9,.9),(.95,.34,.05))):mesh('fl',[(cx+x,cy+1.5*math.sin(x*.4),fz+10+5*i+z) for x in np.linspace(0,24,13) for z in(0,5)],[[a*2,a*2+2,a*2+3,a*2+1] for a in range(12)],em('fc%d'%i,cc,.25))
+    # cloud belt the camera passes
+    pm=puffmat('cloud',(.95,.97,1),.62,.34);CL=[]
+    for k in range(5):
+        B=bmesh.new();bmesh.ops.create_icosphere(B,subdivisions=5,radius=1);V=np.array([w_.co for w_ in B.verts]);V=V*(1+.42*np.abs(fbm(V[:,0]*1.6+k*7,V[:,1]*1.6,V[:,2]*1.6,4))[:,None]);[setattr(w_,'co',c_) for w_,c_ in zip(B.verts,V)];cm=bpy.data.meshes.new('cl');B.to_mesh(cm);cm.materials.append(pm);[setattr(p,'use_smooth',True) for p in cm.polygons];CL.append(cm)
+    for k in range(34):
+        a=rng.uniform(0,6.3);r=rng.uniform(330,900);x,y=cx+r*math.cos(a),cy+r*math.sin(a);z0=rng.normal(320,30)
+        if abs(x-20)<120 and y<-150 or y<-420:continue
+        for j in range(9):
+            q=bpy.data.objects.new('cl',CL[j%5]);sc.collection.objects.link(q);u_=rng.normal(0,1,3);s=rng.uniform(16,38)*(1-.22*abs(u_[0]));s=max(s,8);q.location=(x+44*u_[0],y+26*u_[1],z0+7*u_[2]);q.scale=(s*1.35,s*1.1,s*.62);q.rotation_euler=(0,0,rng.uniform(0,6.3))
+    T=np.arange(0,N+2)/N;keys=[]
+    for f in range(-1,N+3):
+        z=TOP*CLIMB(max(0,f-1)/N);mk.location=(rx,ry,z);mk.keyframe_insert('location',frame=f)
+    for fc in human.fcurves(mk):
+        for kp in fc.keyframe_points:kp.interpolation='LINEAR'
+    for u in np.linspace(0,1,41):
+        z=TOP*CLIMB(u);p=float(ss(.86,1.,u))**1.6;a=float(ss(0,.30,u));P0=np.array([34-6*a,-556-34*math.sin(math.pi*min(1,u/.85)),7+z*.985]);L0=np.array([18+8*a,-430+0*u,(1-a)*62+a*(z+8*(1-u))+z*(1-a)]);P1=np.array([cx-10,cy-95,TOP+34]);L1=np.array([cx,cy,fz+4]);keys.append((u*D,tuple(P0*(1-p)+P1*p),tuple(L0*(1-min(1,p*2.2))+L1*min(1,p*2.2))))
+    drone(keys,lens=15,shake=.006,floor=None,bankk=.0);finish(.05)
+def camp10():
+    """fast dive out of the sky down to the post: ten jawans in front of their tents"""
+    LENS_['k']=1.0;sky('day');camp()
+    P10=[(-2.0,1.0,8),(-1.05,.55,4),(-.05,.35,0),(.95,.55,-4),(1.9,1.0,-8),(-2.5,2.3,10),(-1.5,2.0,4),(-.5,1.85,2),(.5,1.85,-3),(1.5,2.1,-6)]
+    for i,(x,y,a) in enumerate(P10):
+        Man(lambda t,i=i:dict(lean=2+1.2*math.sin(t*1.1+i),head=(-2+3*math.sin(t*.9+i*1.7),(8 if x<0 else -8)*math.sin(t*.6+i)),hands={'l':((.16,-.16,1.12),(-1,-.2,.1),(0,-.3,1)),'r':((-.10,-.19,1.06),(1,-.2,.1),(0,-.3,1))} if i%3==1 else {k:((s*.25,-.02,.86),(0,-.1,-1),(-s,0,0)) for k,s in(('l',1),('r',-1))},feet={'l':(.13,0,0,0,10),'r':(-.13,0,0,0,-10)}),still(x,y,-a),suitcol=(WHITE,OLIVE,WHITE,BEIGE,WHITE,OLIVE,WHITE,WHITE,OLIVE,BEIGE)[i],pack=i in(5,8))
+    snowfall(2200,7,(0,-3,2),(-3,.6,-.4),(.003,.008),2,4)
+    drone(scale([(0,(-60,-560,330),(0,-60,120)),(.55,(-22,-250,130),(0,-10,20)),(1.05,(-6,-85,34),(0,2,3)),(1.5,(-1.5,-17,5.4),(0,1.2,1.5)),(2.0,(.15,-5.0,1.62),(0,1,1.42)),(2.9,(.35,-3.7,1.55),(0,1,1.45))]),lens=18,bankk=.006,floor=1.1);finish(.0)
 def lamps():
     LENS_['k']=1.0;sky('blue');cl=mat('clay',(.38,.15,.07),.8);fm=mat('flame');b=fm.node_tree.nodes['Principled BSDF'];b.inputs['Emission Color'].default_value=(1,.48,.12,1);b.inputs['Emission Strength'].default_value=26;fm.cycles.emission_sampling='NONE'
     for i in range(9):

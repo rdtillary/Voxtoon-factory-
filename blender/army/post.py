@@ -44,6 +44,9 @@ for f in range(N):
         if a-.03<=t<b+.10:s=dict(cap=html(c),cs=round(.90+.10*ease((t-a+.03)/.12),2))
     if y.get('big') and k<big_end:
         s.update(big=y['big'],bo=round(min(1,max(0,(k-3)/6),max(0,(big_end-k)/8)),2),bl=round(min(k,60)/12)/2)
+    if y.get('count'):      # height counter, same curve as film.climb
+        u=(k/first['n']-.10)/.74;u=min(1,max(0,u));c=(u*u*(3-2*u))**1.15*y['count'];b0=first['n']+34
+        if k<b0:s.update(big=f"{int(round(c/10)*10 if c<y['count']-5 else y['count']):,} FEET",bo=round(min(1,k/6,(b0-k)/8),2),bs=215)
     if y.get('name') and k>8:s.update(name=y['name'],no=round(min(1,(k-8)/8,r/6),2))
     if i==len(LN)-1:
         c0=next(a for a,b,c in CAP if S.get('cta','OFFICER') in c)
@@ -82,7 +85,7 @@ def P(name,t,db,pn=0.,dur=None,fi=.02,fo=.3):
 r=np.random.default_rng(7)
 CUE=dict(peaks=[('wind',-13)],flagdrone=[('wind',-16),('flagflap',-14)],aftermath=[('wind',-11),('flagflap',-13)],night=[('storm',-11)],march=[('storm',-15),('boot*.29',-11)],search=[('wind',-15),('boot*.21',-15),('dig*.45',-17)],dogs=[('wind',-15),('boot*.18',-15)],radar=[('ping*1.05',-6)],dig=[('wind',-17),('dig*.62',-5),('dig*.81',-11)],
   storm=[('storm',-3)],under=[('breath*2.9',-6),('heart*1.15',-6)],shaft=[('wind',-20),('riser^',-9)],pulse=[('heart*.92',-1)],stretcher=[('wind',-17),('boot*.27',-10)],heli=[('rotor',-6),('wind',-16)],lamps=[('wind',-15)],salute=[('wind',-14),('flagflap',-12)],avalanche=[('wind',-14)],photo=[])
-CUE.update(k_carry=[('storm',-13),('boot*.24',-9)],k_carrytop=[('storm',-12),('boot*.2',-11)],k_village=[('wind',-11)],k_village2=[('storm',-6)],k_night=[('wind',-14),('radio^2.2',-9)],k_march=[('storm',-9),('boot*.3',-9)],k_clear=[('wind',-17),('dig*.4',-6)],k_ambulance=[('storm',-15),('dig*.5',-9),('boot*.35',-14)],k_hospital=[('wind',-17),('heart*1.2',-7)],k_window=[('wind',-18)],k_flag=[('wind',-15),('flagflap',-12)]);CUE.update({k:[tuple(c) for c in v] for k,v in (S.get('cues') or {}).items()})
+CUE.update(climb=[('wind',-12),('riser^3.6',-9)],camp10=[('wind',-13),('flagflap',-15)],k_carry=[('storm',-13),('boot*.24',-9)],k_carrytop=[('storm',-12),('boot*.2',-11)],k_village=[('wind',-11)],k_village2=[('storm',-6)],k_night=[('wind',-14),('radio^2.2',-9)],k_march=[('storm',-9),('boot*.3',-9)],k_clear=[('wind',-17),('dig*.4',-6)],k_ambulance=[('storm',-15),('dig*.5',-9),('boot*.35',-14)],k_hospital=[('wind',-17),('heart*1.2',-7)],k_window=[('wind',-18)],k_flag=[('wind',-15),('flagflap',-12)]);CUE.update({k:[tuple(c) for c in v] for k,v in (S.get('cues') or {}).items()})
 for k,s in enumerate(SH):
     a,D=s['f0']/FPS,s['n']/FPS
     if k and SH[k-1]['block']!=s['block']:P('whoosh',a-.55,-16 if ':' in s['block'] or ':' in SH[k-1]['block'] else -13 if s['block'] in('lamps','salute','photo') else -7,r.uniform(-.3,.3))
@@ -94,7 +97,12 @@ for k,s in enumerate(SH):
         else:P(c,a-.25,db,dur=D+.5,fi=.3,fo=.35)
     if s['block']=='avalanche':L_=sum(x['n'] for x in SH if x['block'].startswith('avalanche'))/FPS;P('icecrack',a+.55,2);P('icecrack',a+1.0,-3,.3);P('avalanche',a+.6,5,dur=min(8,L_+.4),fo=.8)
     if SH[k]['line']!=(SH[k-1]['line'] if k else 0) and S['lines'][s['line']-1].get('big'):P('boom',a+.08,-3)
-P('boom',0,0);P('boom',SH[-1]['f0']/FPS,-6);fx=fades(fx[:,:n].copy(),.0,.5);write_wav(W+'/sfx.wav',fx/np.abs(fx).max()*.5)
+P('boom',0,0)
+for k,s in enumerate(SH):
+    if s['block']=='climb':
+        P('boom',(s['f0']+.84*s['n'])/FPS,0)
+        for i in range(20):u=np.interp((i+1)/20,[(lambda x:(x*x*(3-2*x))**1.15)(j/200) for j in range(201)],[j/200 for j in range(201)]);P('ping',(s['f0']+(.10+.74*u)*s['n'])/FPS,-22)
+P('boom',SH[-1]['f0']/FPS,-6);fx=fades(fx[:,:n].copy(),.0,.5);write_wav(W+'/sfx.wav',fx/np.abs(fx).max()*.5)
 mu=np.zeros((2,n+SR*8));R=rng(77)
 PRG=dict(dark=[[38,45,53,57],[38,46,53,58]],still=[[38,45,50,57]],danger=[[38,45,53,56],[37,44,52,56]],drive=[[38,45,53,57],[34,46,53,58],[36,43,52,55],[33,45,52,57]],sad=[[34,46,53,62],[41,48,57,60],[36,43,55,60],[38,45,53,57]],hope=[[34,46,53,58],[41,48,53,57],[36,48,55,60],[38,50,57,62]],call=[[41,48,53,60],[36,48,55,60],[34,46,53,62],[41,48,57,60]])
 sec=[]

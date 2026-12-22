@@ -12,7 +12,7 @@
 </style><div id=big></div><div id=name></div><div id=cta></div><div id=cr></div><div id=cap></div><script>
 const $=i=>document.getElementById(i);
 function show(s){$('cap').innerHTML=s.cap||'';$('cap').style.transform=`scale(${s.cs||1})`;
- $('big').textContent=s.big||'';$('big').style.fontSize=(s.big&&s.big.length>9?190:s.big&&s.big.length>7?225:270)+'px';$('big').style.opacity=s.bo??1;$('big').style.letterSpacing=(s.bl||0)+'px';
+ $('big').textContent=s.big||'';$('big').style.fontVariantNumeric='tabular-nums';$('big').style.fontSize=(s.bs?s.bs:s.big&&s.big.length>9?190:s.big&&s.big.length>7?225:270)+'px';$('big').style.opacity=s.bo??1;$('big').style.letterSpacing=(s.bl||0)+'px';
  $('name').style.display=s.name?'block':'none';if(s.name){$('name').innerHTML=`<i>${s.name[0]}</i><u>${s.name[1].replace(' ','<br>')}</u><i>${s.name[2]}</i>`;$('name').style.opacity=s.no;}
  $('cta').innerHTML=s.cta?`<div>Comment karo</div><p>${s.cta}</p>`:'';$('cta').style.transform=`scale(${s.ck||1})`;$('cr').textContent=s.credit||''}
 </script>

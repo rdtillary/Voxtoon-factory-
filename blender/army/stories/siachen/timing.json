@@ -117,20 +117,23 @@
  ],
  "shots": [
   {
-   "block": "peaks",
-   "w": 1.75,
+   "block": "climb",
+   "id": "00",
+   "extra": true,
+   "exact": true,
+   "w": 1.5,
    "line": 1,
    "f0": 0,
-   "n": 148,
-   "id": "01"
+   "n": 139
   },
   {
-   "block": "peaks:b",
+   "block": "camp10",
+   "id": "01n",
+   "exact": true,
    "w": 1,
    "line": 1,
-   "f0": 148,
-   "n": 84,
-   "id": "01b"
+   "f0": 139,
+   "n": 93
   },
   {
    "block": "under",
