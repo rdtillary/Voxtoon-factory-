@@ -41,3 +41,60 @@ stories/siachen/vo/L13.wav gemini-3.8-flash-lite-tts 7.04
 stories/siachen/vo/L14.wav gemini-3.8-flash-lite-tts 2.98
 stories/siachen/vo/L15.wav gemini-3.8-flash-lite-tts 3.9
 stories/siachen/vo/L16.wav gemini-3.8-flash-lite-tts 4.7
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+  key #5: HTTP 429 {
+  key #6: HTTP 429 {
+  key #7: HTTP 429 {
+  key #1: HTTP 429 {
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+  key #5: HTTP 429 {
+  key #6: HTTP 429 {
+  key #7: HTTP 429 {
+  key #1: HTTP 429 {
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+  key #5: HTTP 429 {
+  key #6: HTTP 429 {
+  key #7: HTTP 429 {
+  key #1: HTTP 429 {
+stories/siachen/vo-algenib/L01.wav gemini-3.8-flash-tts RuntimeError('all keys failed')
+stories/siachen/vo-algenib/L01.wav gemini-3.8-flash-lite-tts 6.45
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+stories/siachen/vo-algenib/L02.wav gemini-3.8-flash-lite-tts 3.9
+  key #5: HTTP 429 {
+stories/siachen/vo-algenib/L03.wav gemini-3.8-flash-lite-tts 9.14
+  key #6: HTTP 429 {
+stories/siachen/vo-algenib/L04.wav gemini-3.8-flash-lite-tts 2.81
+stories/siachen/vo-algenib/L05.wav gemini-3.8-flash-lite-tts 7.88
+stories/siachen/vo-algenib/L06.wav gemini-3.8-flash-lite-tts 2.68
+stories/siachen/vo-algenib/L07.wav gemini-3.8-flash-lite-tts 9.08
+stories/siachen/vo-algenib/L08.wav gemini-3.8-flash-lite-tts 4.43
+  key #7: HTTP 429 {
+stories/siachen/vo-algenib/L09.wav gemini-3.8-flash-lite-tts 3.61
+  key #1: HTTP 429 {
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+  key #5: HTTP 429 {
+stories/siachen/vo-algenib/L10.wav gemini-3.8-flash-lite-tts 7.14
+  key #6: HTTP 429 {
+stories/siachen/vo-algenib/L11.wav gemini-3.8-flash-lite-tts 1.5
+  key #7: HTTP 429 {
+  key #1: HTTP 429 {
+  key #2: HTTP 429 {
+stories/siachen/vo-algenib/L12.wav gemini-3.8-flash-lite-tts 5.12
+  key #3: HTTP 429 {
+stories/siachen/vo-algenib/L13.wav gemini-3.8-flash-lite-tts 5.38
+  key #4: HTTP 429 {
+  key #5: HTTP 429 {
+  key #6: HTTP 429 {
+stories/siachen/vo-algenib/L14.wav gemini-3.8-flash-lite-tts 3.05
+stories/siachen/vo-algenib/L15.wav gemini-3.8-flash-lite-tts 3.69
+stories/siachen/vo-algenib/L16.wav gemini-3.8-flash-lite-tts 4.6
