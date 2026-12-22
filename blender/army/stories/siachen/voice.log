@@ -229,3 +229,35 @@ stories/siachen/vo/L02.wav gemini-3.8-flash-tts RuntimeError('all keys failed')
   key #1: HTTP 429 {
   key #2: HTTP 429 {
 stories/siachen/vo/L02.wav gemini-3.8-flash-lite-tts RuntimeError('all keys failed')
+voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+  gemini-3.8-flash-tts key 5 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-3.8-flash-tts key 6 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-3.8-flash-tts key 7 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-3.8-flash-tts key 1 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+stories/siachen/vo/L02.wav gemini-3.8-flash-tts 4.25
+  gemini-3.8-flash-tts key 2 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-3.8-flash-tts key 3 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-3.8-flash-tts key 4 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+stories/siachen/vo/L03.wav gemini-3.8-flash-tts RuntimeError('no key left')
+  gemini-3.8-flash-lite-tts key 2 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-3.8-flash-lite-tts key 3 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+stories/siachen/vo/L03.wav gemini-3.8-flash-lite-tts 8.78
+stories/siachen/vo/L04.wav gemini-3.8-flash-lite-tts 2.87
+  gemini-3.8-flash-lite-tts key 4 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+stories/siachen/vo/L05.wav gemini-3.8-flash-lite-tts 7.27
+stories/siachen/vo/L06.wav gemini-3.8-flash-lite-tts 2.98
+stories/siachen/vo/L07.wav gemini-3.8-flash-lite-tts 7.38
+  gemini-3.8-flash-lite-tts key 5 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+stories/siachen/vo/L08.wav gemini-3.8-flash-lite-tts 3.88
+stories/siachen/vo/L09.wav gemini-3.8-flash-lite-tts 2.58
+  gemini-3.8-flash-lite-tts key 6 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+stories/siachen/vo/L10.wav gemini-3.8-flash-lite-tts 5.28
+stories/siachen/vo/L11.wav gemini-3.8-flash-lite-tts 1.75
+  gemini-3.8-flash-lite-tts key 7 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+stories/siachen/vo/L12.wav gemini-3.8-flash-lite-tts 5.47
+  gemini-3.8-flash-lite-tts key 1 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+stories/siachen/vo/L13.wav gemini-3.8-flash-lite-tts RuntimeError('no key left')
+stories/siachen/vo/L13.wav gemini-2.5-flash-preview-tts 5.77
+stories/siachen/vo/L14.wav gemini-2.5-flash-preview-tts 3.4
+stories/siachen/vo/L15.wav gemini-2.5-flash-preview-tts 3.9
+stories/siachen/vo/L16.wav gemini-2.5-flash-preview-tts 5.24
