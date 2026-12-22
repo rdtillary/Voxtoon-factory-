@@ -1,0 +1,120 @@
+"""Finish a story: voice, captions, big text, photo, music, sounds -> MP4.  python post.py stories/NAME OUT_DIR
+Needs stories/NAME/{story.yaml,timing.json,vo/LNN.wav,shots/NN.mp4} (a missing shot shows as black)."""
+import sys,os,json,re,subprocess,math,glob
+import numpy as np,yaml
+H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H+'/../../audio')
+from dsp import SR,ns,rng,pan,place,fades,make_ir,convolve_st,write_wav,read_wav,lp,hp
+from instruments import m2f,pad,timpani,glock,vibes
+d=os.path.abspath(sys.argv[1]);O=os.path.abspath(sys.argv[2]);W=O+'/work';os.makedirs(W,exist_ok=True)
+S=yaml.safe_load(open(d+'/story.yaml'));T=json.load(open(d+'/timing.json'));FPS=T['fps'];N=T['frames'];LN=T['lines'];SH=T['shots'];n=ns(N/FPS)
+run=lambda *a:subprocess.run([str(x) for x in a],check=True)
+# ---------------------------------------------------------------- voice
+def clip(l):
+    a=f"{W}/{l['id']}a.wav";b=f"{W}/{l['id']}.wav";run('ffmpeg','-v','error','-y','-i',f"{d}/vo/{l['id']}.wav",'-af','apad=pad_dur=0.3','-ar',48000,'-c:a','pcm_s24le',a)
+    run(sys.executable,H+'/../../audio/declick.py',a,b);run('ffmpeg','-v','error','-y','-i',b,'-af',f"atempo={S.get('tempo',1)},highpass=f=70,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=1.5",'-ar',SR,'-ac',1,'-c:a','pcm_s24le',a);x,_=read_wav(a);return np.atleast_2d(x).mean(0)
+V=np.zeros((2,n));C={}
+for l in LN:x=clip(l);C[l['id']]=x;place(V,np.stack([x,x]),l['vo'])
+V=V[:,:n]*.7;ir=make_ir(1.1,3,hf=.8);V=V+.05*convolve_st(V,ir)[:,:n];write_wav(W+'/vo.wav',V)
+# ---------------------------------------------------------------- captions
+def words(l,cap):
+    ch=cap.split('|');x=C[l['id']];h=int(.01*SR);e=np.array([np.sqrt((x[i:i+h]**2).mean()) for i in range(0,len(x)-h,h)]);on=np.where(e>.03*e.max())[0];a,b=on[0]*.01,on[-1]*.01+.01
+    e=np.convolve(e,np.ones(3)/3,'same');q=e<.045*e.max();sil=[];i=0
+    while i<len(q):
+        if q[i]:
+            j=i
+            while j<len(q) and q[j]:j+=1
+            if j-i>=9 and i*.01>a and j*.01<b:sil.append((i*.01,j*.01))
+            i=j
+        else:i+=1
+    w=[sum(3.2 if c.isdigit() else 1 for c in k if c.isalnum())+1.5+1.2*(k[-1] in ',.?!') for k in ch];cum=np.cumsum([0]+w)/sum(w);t=a+(b-a)*cum;fix={0:a,len(ch):b};last=a
+    for k in range(1,len(ch)):
+        if ch[k-1][-1] in ',.?!':
+            c=[s for s in sil if abs((s[0]+s[1])/2-t[k])<.75 and s[1]>last+.15]
+            if c:s=max(c,key=lambda s:min(s[1]-s[0],.5)-.45*abs((s[0]+s[1])/2-t[k]));fix[k]=s[1];last=s[1]
+    K=sorted(fix);t=np.interp(range(len(ch)+1),K,[fix[k] for k in K]) if len(K)==len(ch)+1 else np.array([np.interp(cum[i],[cum[k] for k in K],[fix[k] for k in K]) for i in range(len(ch)+1)])
+    return [(l['vo']+t[i],l['vo']+t[i+1],c) for i,c in enumerate(ch)]
+html=lambda c:' '.join(f'<b>{w[1:]}</b>' if w[0]=='*' else w for w in c.split())
+CAP=[]
+for l,s in zip(LN,S['lines']):CAP+=words(l,s['cap'])
+ease=lambda u:1-(1-min(max(u,0),1))**3
+photo=[s for s in SH if s['block']=='photo'];states=[]
+for f in range(N):
+    t=f/FPS;s={};i=next(k for k,l in enumerate(LN) if l['f0']<=f<l['f0']+l['n']);l=LN[i];y=S['lines'][i];k=f-l['f0'];r=l['n']-k;first=next(q for q in SH if q['line']==i+1);big_end=min(first['f0']+first['n']-l['f0'],80)
+    for a,b,c in CAP:
+        if a-.03<=t<b+.10:s=dict(cap=html(c),cs=round(.90+.10*ease((t-a+.03)/.12),2))
+    if y.get('big') and k<big_end:
+        s.update(big=y['big'],bo=round(min(1,max(0,(k-3)/6),max(0,(big_end-k)/8)),2),bl=round(min(k,60)/12)/2)
+    if y.get('name') and k>8:s.update(name=y['name'],no=round(min(1,(k-8)/8,r/6),2))
+    if i==len(LN)-1:
+        c0=next(a for a,b,c in CAP if S.get('cta','OFFICER') in c)
+        if t>=c0:u=t-c0;s.update(cta=S.get('cta','OFFICER'),ck=round(.8+.2*ease(u/.25)+(.02*math.sin(u*5) if u>.4 else 0),2))
+    if photo and photo[0]['f0']<=f<photo[0]['f0']+photo[0]['n']:s['credit']=S['photo']['credit']
+    states.append(s)
+json.dump(states,open(W+'/states.json','w'),ensure_ascii=False)
+open(W+'/ov.cjs','w').write("""const{chromium}=require('playwright'),fs=require('fs');(async()=>{const [,,html,w]=process.argv,S=JSON.parse(fs.readFileSync(w+'/states.json'));const U=[...new Set(S.map(s=>JSON.stringify(s)))];fs.mkdirSync(w+'/ov',{recursive:true});
+const b=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{});let n=0;await Promise.all([0,1,2].map(async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+html);await p.evaluate(()=>{show({cap:'अ A',big:'A'})});await p.evaluate(()=>document.fonts.ready);
+for(;;){const i=n++;if(i>=U.length)break;await p.evaluate(s=>show(s),JSON.parse(U[i]));await p.screenshot({path:`${w}/ov/${i}.png`,omitBackground:true})}}));await b.close();
+let o='';for(let i=0;i<S.length;){let j=i;const k=JSON.stringify(S[i]);while(j<S.length&&JSON.stringify(S[j])===k)j++;for(let q=i;q<j;q++)o+=`file 'ov/${U.indexOf(k)}.png'\\nduration ${1/30}\\n`;i=j}fs.writeFileSync(w+'/ov.txt',o);console.log(U.length,'overlays')})()""")
+run('node',W+'/ov.cjs',H+'/overlay.html',W)
+# ---------------------------------------------------------------- picture
+X='1080:1920:flags=lanczos,setsar=1';parts=[]
+for s in SH:
+    o=f"{W}/{s['id']}.mp4";src=f"{d}/shots/{s['id']}.mp4";n_=s['n'];enc=['-frames:v',n_,'-r',FPS,'-c:v','libx264','-crf',12,'-preset','veryfast','-pix_fmt','yuv420p',o]
+    if s['block']=='photo':
+        run('ffmpeg','-v','error','-y','-loop',1,'-framerate',FPS,'-i',d+'/'+S['photo']['file'],'-filter_complex',f"[0]scale=-2:1920,crop=1080:1920,boxblur=40:3,eq=brightness=-.22:saturation=.7[b];[0]scale=2400:-2,zoompan=z='1+.05*on/{n_}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x608:fps={FPS}[p];[b][p]overlay=0:640,fade=in:0:8",*enc)
+    elif os.path.exists(src):run('ffmpeg','-v','error','-y','-i',src,'-vf',f'scale={X},tpad=stop_mode=clone:stop_duration=2',*enc)
+    else:print('MISSING',s['id'],s['block']);run('ffmpeg','-v','error','-y','-f','lavfi','-i',f'color=black:s=1080x1920:r={FPS}',*enc)
+    parts.append(f"file '{o}'")
+open(W+'/parts.txt','w').write('\n'.join(parts))
+# ---------------------------------------------------------------- sound
+import soundfile as sf
+def M(name,v=1):
+    f=f'{H}/masters/{name}_{v:02d}.wav';f=f if os.path.exists(f) else f'{H}/masters/{name}_01.wav';x,_=sf.read(f,always_2d=True);return x.T.astype(float)
+fx=np.zeros((2,n+SR*12));cnt={}
+def P(name,t,db,pn=0.,dur=None,fi=.02,fo=.3):
+    k=len(glob.glob(f'{H}/masters/{name}_*.wav'));cnt[name]=cnt.get(name,-1)+1;x=M(name,cnt[name]%k+1);x=pan(x[0],pn) if len(x)==1 else x
+    if dur:
+        x=np.tile(x,(1,int(ns(dur)/x.shape[1])+1))[:,:ns(dur)];x=fades(x.copy(),min(fi,dur/3),min(fo,dur/3))
+    if t<0:x=x[:,ns(-t):];t=0
+    place(fx,x,t,10**(db/20))
+r=np.random.default_rng(7)
+CUE=dict(peaks=[('wind',-13)],flagdrone=[('wind',-16),('flagflap',-14)],aftermath=[('wind',-11),('flagflap',-13)],night=[('storm',-11)],march=[('storm',-15),('boot*.29',-11)],search=[('wind',-15),('boot*.21',-15),('dig*.45',-17)],dogs=[('wind',-15),('boot*.18',-15)],radar=[('ping*1.05',-6)],dig=[('wind',-17),('dig*.62',-5),('dig*.81',-11)],
+  storm=[('storm',-3)],under=[('breath*2.9',-6),('heart*1.15',-6)],shaft=[('wind',-20),('riser^',-9)],pulse=[('heart*.92',-1)],stretcher=[('wind',-17),('boot*.27',-10)],heli=[('rotor',-6),('wind',-16)],lamps=[('wind',-15)],salute=[('wind',-14),('flagflap',-12)],avalanche=[('wind',-14)],photo=[])
+CUE.update({k:[tuple(c) for c in v] for k,v in (S.get('cues') or {}).items()})
+for k,s in enumerate(SH):
+    a,D=s['f0']/FPS,s['n']/FPS
+    if k and SH[k-1]['block']!=s['block']:P('whoosh',a-.55,-13 if s['block'] in('lamps','salute','photo') else -7,r.uniform(-.3,.3))
+    for c,db in CUE.get(s['block'],[]):
+        if '*' in c:
+            c,st=c.split('*');st=float(st);t=a+r.uniform(.1,.3)
+            while t<a+D-.12:P(c,t,db+r.uniform(-2,1),r.uniform(-.5,.5));t+=st*(1 if c in('heart','ping','breath') else r.uniform(.85,1.2))
+        elif c.endswith('^'):P(c[:-1],a+D-2.4,db)
+        else:P(c,a-.25,db,dur=D+.5,fi=.3,fo=.35)
+    if s['block']=='avalanche':P('icecrack',a+.55,2);P('icecrack',a+1.0,-3,.3);P('avalanche',a+.6,5,dur=min(8,D+.7),fo=.8)
+    if SH[k]['line']!=(SH[k-1]['line'] if k else 0) and S['lines'][s['line']-1].get('big'):P('boom',a+.08,-3)
+P('boom',0,0);P('boom',SH[-1]['f0']/FPS,-6);fx=fades(fx[:,:n].copy(),.0,.5);write_wav(W+'/sfx.wav',fx/np.abs(fx).max()*.5)
+mu=np.zeros((2,n+SR*8));R=rng(77)
+PRG=dict(dark=[[38,45,53,57],[38,46,53,58]],still=[[38,45,50,57]],danger=[[38,45,53,56],[37,44,52,56]],drive=[[38,45,53,57],[34,46,53,58],[36,43,52,55],[33,45,52,57]],sad=[[34,46,53,62],[41,48,57,60],[36,43,55,60],[38,45,53,57]],hope=[[34,46,53,58],[41,48,53,57],[36,48,55,60],[38,50,57,62]],call=[[41,48,53,60],[36,48,55,60],[34,46,53,62],[41,48,57,60]])
+sec=[]
+for l,s in zip(LN,S['lines']):
+    m=s.get('mood','dark')
+    if sec and sec[-1][0]==m:sec[-1][2]=(l['f0']+l['n'])/FPS
+    else:sec.append([m,l['f0']/FPS,(l['f0']+l['n'])/FPS])
+for m,a,b in sec:
+    bar=2.4;t=a;i=0
+    while t<b-.1:
+        ch=PRG[m][i%len(PRG[m])];L=min(bar,b-t);place(mu,pad([m2f(q) for q in ch],L+.8,.06,R,att=.5 if i else .25,rel=.9,warm=dict(dark=520,still=420,danger=800,drive=950,sad=800,hope=1300,call=1500)[m]),t,.42)
+        if m in('drive','danger'):
+            for q in range(int(L/.3)):place(mu,pan(timpani(m2f(26 if q%8<4 else 29),.35+.25*(q%4==0),R,.5),0),t+q*.3,.16 if q%4 else .28)
+        if m in('sad','hope','call'):
+            for q,x in enumerate((ch[3]+12,ch[2]+12,ch[3]+19 if m!='sad' else ch[1]+24)):
+                if q*.8<L:place(mu,pan(vibes(m2f(x),.4,R,2.2),.2*(q-1)),t+q*.8,.09)
+        t+=bar;i+=1
+x=M('drone_low');x=np.tile(x,(1,int(mu.shape[1]/x.shape[1])+1))[:,:mu.shape[1]];g=np.interp(np.arange(mu.shape[1])/SR,[p for m,a,b in sec for p in(a+.2,b-.2)],[v for m,a,b in sec for v in[dict(dark=1,still=1.2,danger=1.1,drive=.8,sad=.4,hope=.2,call=.1)[m]]*2]);mu+=x*g*.35
+mu=mu+.18*convolve_st(mu,make_ir(2.4,9,hf=.7))[:,:mu.shape[1]];mu=fades(mu[:,:n].copy(),.05,.9);write_wav(W+'/music.wav',mu/np.abs(mu).max()*.5)
+env=dict(os.environ,MUSDB=str(S.get('music_db',13)),SFXDB=str(S.get('sfx_db',8)),SFXPK='0.62',DUCK='5');A=H+'/../../audio/'
+subprocess.run([sys.executable,A+'mix.py',W+'/vo.wav',W+'/music.wav',W+'/sfx.wav',W+'/mix.wav'],check=True,env=env,cwd=A);subprocess.run([sys.executable,A+'finish_audio.py',W+'/mix.wav',W+'/final.wav'],check=True,cwd=A)
+# ---------------------------------------------------------------- join
+G="eq=contrast=1.05:saturation=1.10,vignette=PI/6,unsharp=5:5:.45"
+run('ffmpeg','-v','error','-y','-f','concat','-safe',0,'-i',W+'/parts.txt','-f','concat','-safe',0,'-i',W+'/ov.txt','-i',W+'/final.wav','-filter_complex',f"[0]{G}[v];[1]fps={FPS},format=rgba[o];[v][o]overlay=0:0:format=auto,format=yuv420p[x]",'-map','[x]','-map','2:a','-frames:v',N,'-r',FPS,'-c:v','libx264','-crf',18,'-preset','medium','-c:a','aac','-b:a','192k','-movflags','+faststart',f"{O}/{S['name']}.mp4")
+print('DONE',N/FPS,'s')

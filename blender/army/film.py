@@ -307,9 +307,11 @@ def avalanche():
         x=rng.uniform(-80,80);yy=rng.uniform(67,76);s=rng.uniform(1.6,5.2);h=rng.uniform(-2,31);o=bpy.data.objects.new('serac',slabs[i%8]);sc.collection.objects.link(o);z0=gz(x,yy)+h;o.scale=(s*.75,s*.8,s*2.0);r0=rng.uniform(-.16,.16,3);r0[2]=rng.uniform(0,6.3);o.rotation_euler=r0;go=T0*FPS+rng.uniform(0,30)+max(0,(34-h))*.35+abs(x)*.18
         vx,vy=rng.normal(0,2.4),-rng.uniform(13,24);o.location=(x,yy,z0);o.keyframe_insert('location',frame=1);o.keyframe_insert('rotation_euler',frame=1);o.keyframe_insert('location',frame=go);o.keyframe_insert('rotation_euler',frame=go);sp=rng.normal(0,2.2,3)
         for k in range(1,14):
-            t=k*.3;zz=max(z0-4.9*t*t*1.1,gz(x,yy+vy*t)+s*.35);o.location=(x+vx*t,yy+vy*t*min(1,t),zz);o.rotation_euler=r0+sp*t*.5;o.keyframe_insert('location',frame=go+t*FPS);o.keyframe_insert('rotation_euler',frame=go+t*FPS)
+            t=k*.3;zz=max(z0-4.9*t*t*1.1,gz(x,yy+vy*t)+s*.35);o.location=(x+vx*t,max(yy+vy*t*min(1,t),-7+s+.1*abs(x)),zz);o.rotation_euler=r0+sp*t*.5;o.keyframe_insert('location',frame=go+t*FPS);o.keyframe_insert('rotation_euler',frame=go+t*FPS)
     # solid slope that stays behind
     gx,gy=np.linspace(-150,150,240),np.linspace(66,190,120);v,q=grid(gx,gy,lambda X,Y:ground(X,Y)+36*ss(68,86,Y+.0012*0*X)*(1+.25*fbm(X/9,Y/9,0*X+3,5))+14*np.abs(fbm(X/5,Y/14,0*X+7,4))*ss(66,76,Y)+.55*np.maximum(Y-86,0));fastmesh('icewall',v,q,SN)
+    cam_=drone(scale([(0,(9,-17,2.6),(-1,30,13)),(1.6,(4,-13,2.2),(-1,34,12)),(3.6,(-1.0,-12.5,2.8),(0,26,11)),(5.6,(-3.0,-17,3.6),(0,14,8)),(7.4,(-4,-31,5.5),(0,4,8)),(8,(-4,-37,6.5),(0,0,8))]),lens=17,shake=.03,floor=1.0);CY=[]
+    for q_ in range(0,N+2):sc.frame_set(q_);CY.append(cam_.matrix_world.translation.y)
     pm=puffmat('powder',(.90,.93,.98),.9,.16);P=[]
     for k in range(7):
         B=bmesh.new();bmesh.ops.create_icosphere(B,subdivisions=5,radius=1);V=np.array([w.co for w in B.verts]);d=V*(1+.34*np.abs(fbm(V[:,0]*1.7+k*9,V[:,1]*1.7,V[:,2]*1.7,3))[:,None]+.16*np.abs(fbm(V[:,0]*5+k,V[:,1]*5,V[:,2]*5,3))[:,None])
@@ -319,11 +321,11 @@ def avalanche():
     for i in range(n_):
         u=(i/n_);x=rng.normal(0,34);b=T0+.25+(u/.3*.7 if u<.3 else .7+(u-.3)/.7*(D-T0-1.2))+abs(x)*.006;layer=rng.random();o=bpy.data.objects.new('puff',P[i%7]);sc.collection.objects.link(o);S_=rng.uniform(3.6,8.8)*(1.25-.5*layer);sp=rng.uniform(9.2,14.2)*(1.1-.30*layer);r0=rng.uniform(0,6.3,3);y0=rng.uniform(58,78);ds=rng.normal(0,.5,3);dr=rng.normal(0,2.5)
         for t in np.arange(0,min(D-b,7.5)+.3,.3):
-            y=y0-sp*t*(1-.022*t);z=gz(x,max(y,-60))+S_*.35+layer*(6+15*min(t,3)/3)+ (22*max(0,1-t/.8) if y>50 else 0);s=S_*(.12+.88*(1-math.exp(-t*2.2)))*(1+.11*t);o.location=(x+dr*t,y,z);o.scale=(s,s,s*.85);o.rotation_euler=r0+ds*t+np.array([-.9*t,0,0]);f=1+(b+t)*FPS
+            y=y0-sp*t*(1-.022*t);z=gz(x,max(y,-60))+S_*.35+layer*(6+15*min(t,3)/3)+ (22*max(0,1-t/.8) if y>50 else 0);s=S_*(.12+.88*(1-math.exp(-t*2.2)))*(1+.11*t);y=max(y,CY[int(min(max((b+t)*FPS,0),N))]+1.35*s+1.5+.10*abs(x));o.location=(x+dr*t,y,z);o.scale=(s,s,s*.85);o.rotation_euler=r0+ds*t+np.array([-.9*t,0,0]);f=1+(b+t)*FPS
             for q_ in('location','scale','rotation_euler'):o.keyframe_insert(q_,frame=f)
         o.scale=(.001,)*3;o.keyframe_insert('scale',frame=1+b*FPS-1)
         for fc in human.fcurves(o):
             for kp in fc.keyframe_points:kp.interpolation='LINEAR'
-    snowfall(3000,9,(0,-8,3),(1,-16,-1),(.005,.016),2,8);drone(scale([(0,(9,-17,2.6),(-1,30,13)),(1.6,(4,-13,2.2),(-1,34,12)),(3.6,(-1.0,-12.5,2.8),(0,26,11)),(5.6,(-3.0,-17,3.6),(0,14,8)),(8,(-4,-30,6),(0,0,7))]),lens=17,shake=.03,floor=1.0);finish(-.05)
+    snowfall(3000,9,(0,-8,3),(1,-16,-1),(.005,.016),2,8);finish(-.05)
 if __name__=='__main__':
     t=time.time();globals()[{'peaks':'peaks_','march':'march_'}.get(BLOCK,BLOCK)]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)

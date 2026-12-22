@@ -5,20 +5,20 @@ voice: {name: Enceladus, tags: "[mysterious]"}
 tempo: 1.06
 sources: []
 lines:
-- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान।", shots: [peaks], big: "19,600 FEET"}
-- {say: "और छह दिन बाद... एक की साँस चल रही थी।", shots: [under]}
-- {say: "तीन February 2016, सियाचिन। बर्फ की एक विशाल दीवार टूटी, और सीधा Army post पर गिरी।", shots: [avalanche], big: "3 FEB 2016"}
-- {say: "दस जवान। टनों बर्फ के नीचे।", shots: [aftermath], big: "10 जवान"}
-- {say: "रात का temperature, minus पचपन। सबने मान लिया, अब कोई ज़िंदा नहीं होगा।", shots: [night], big: "-55°C"}
-- {say: "पर Army ने अपने साथियों को ढूँढना नहीं छोड़ा।", shots: [march]}
-- {say: "डेढ़ सौ से ज़्यादा जवान। दो dogs, Dot और Misha। और बर्फ के अंदर देखने वाले radar।", shots: [{block: search, w: 2}, {block: dogs, w: 2.4}, {block: radar, w: 2.7}], big: "150+ जवान"}
-- {say: "सामने concrete से भी सख़्त बर्फ। दिन रात खुदाई।", shots: [dig]}
-- {say: "बर्फीली हवा बार बार काम रोक देती।", shots: [storm]}
-- {say: "फिर, छठे दिन... करीब तीस feet नीचे, एक जवान मिला।", shots: [shaft], big: "30 FEET नीचे"}
-- {say: "नब्ज़ चल रही थी!", shots: [pulse], min: 60}
-- {say: "Lance Naik हनुमंथप्पा कोप्पड़। Nineteen Madras Regiment.", shots: [stretcher], name: ["Lance Naik", "Hanumanthappa Koppad", "19 Madras Regiment"]}
-- {say: "पूरा देश दुआ कर रहा था। ग्यारह February को, उन्होंने आख़िरी साँस ली।", shots: [heli]}
-- {say: "उनके नौ साथी, पहले ही शहीद हो चुके थे।", shots: [lamps]}
-- {say: "छह दिन, बर्फ के नीचे, एक फ़ौजी हारा नहीं।", shots: [{block: salute, w: 3}, {block: photo, w: 2.6}], pause: 1.5}
-- {say: "तुम भी officer बनना चाहते हो? Comment करो OFFICER, और मैं तुम्हें link भेज दूँगा।", shots: [flagdrone], pause: 1.0}
+- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान।", cap: "Zameen se|*19,600 *feet upar,|barf ke neeche dabe|*10 *jawan.", shots: [peaks], big: "19,600 FEET", mood: dark}
+- {say: "और छह दिन बाद... एक की साँस चल रही थी।", cap: "Aur *6 *din baad...|*ek *ki *saans|chal rahi thi.", shots: [under], mood: still}
+- {say: "तीन February 2016, सियाचिन। बर्फ की एक विशाल दीवार टूटी, और सीधा Army post पर गिरी।", cap: "3 February 2016,|*SIACHEN.|Barf ki ek|vishaal deewar tooti,|aur seedha|*Army *post par giri.", shots: [avalanche], big: "3 FEB 2016", mood: danger}
+- {say: "दस जवान। टनों बर्फ के नीचे।", cap: "*10 *jawan.|Tonnon barf|ke neeche.", shots: [aftermath], big: "10 JAWAN", mood: still}
+- {say: "रात का temperature, minus पचपन। सबने मान लिया, अब कोई ज़िंदा नहीं होगा।", cap: "Raat ka temperature,|*minus *55.|Sabne maan liya,|ab koi zinda|nahi hoga.", shots: [night], big: "-55°C", mood: dark}
+- {say: "पर Army ने अपने साथियों को ढूँढना नहीं छोड़ा।", cap: "Par *Army ne|apne saathiyon ko|*dhoondhna *nahi *chhoda.", shots: [march], mood: drive}
+- {say: "डेढ़ सौ से ज़्यादा जवान। दो dogs, Dot और Misha। और बर्फ के अंदर देखने वाले radar।", cap: "*150 se zyada jawan.|2 dogs,|*Dot aur *Misha.|Aur barf ke andar|dekhne wale *radar.", shots: [{block: search, w: 2}, {block: dogs, w: 2.4}, {block: radar, w: 2.7}], big: "150+ JAWAN", mood: drive}
+- {say: "सामने concrete से भी सख़्त बर्फ। दिन रात खुदाई।", cap: "Saamne *concrete se bhi|sakht barf.|Din raat *khudai.", shots: [dig], mood: drive}
+- {say: "बर्फीली हवा बार बार काम रोक देती।", cap: "Barfeeli hawa|baar baar|kaam *rok deti.", shots: [storm], mood: danger}
+- {say: "फिर, छठे दिन... करीब तीस feet नीचे, एक जवान मिला।", cap: "Phir, *chhathe *din...|kareeb *30 *feet neeche,|*ek *jawan *mila.", shots: [shaft], big: "30 FEET", mood: still}
+- {say: "नब्ज़ चल रही थी!", cap: "*NABZ|*CHAL *RAHI *THI!", shots: [pulse], min: 60, mood: hope}
+- {say: "Lance Naik हनुमंथप्पा कोप्पड़। Nineteen Madras Regiment.", cap: "Lance Naik|*Hanumanthappa *Koppad.|19 Madras Regiment.", shots: [stretcher], name: ["Lance Naik", "Hanumanthappa Koppad", "19 Madras Regiment"], mood: hope}
+- {say: "पूरा देश दुआ कर रहा था। ग्यारह February को, उन्होंने आख़िरी साँस ली।", cap: "Poora desh|*dua kar raha tha.|11 February ko,|unhone aakhri|saans li.", shots: [heli], mood: sad}
+- {say: "उनके नौ साथी, पहले ही शहीद हो चुके थे।", cap: "Unke *9 *saathi,|pehle hi *shaheed|ho chuke the.", shots: [lamps], mood: sad}
+- {say: "छह दिन, बर्फ के नीचे, एक फ़ौजी हारा नहीं।", cap: "6 din,|barf ke neeche,|ek *fauji|*haara *nahi.", shots: [{block: salute, w: 3}, {block: photo, w: 2.6}], pause: 1.5, mood: hope}
+- {say: "तुम भी officer बनना चाहते हो? Comment करो OFFICER, और मैं तुम्हें link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: [flagdrone], pause: 1.0, mood: call}
 photo: {file: photo.jpg, credit: "Photo: Indian Defence Ministry / AFP, 8 Feb 2016"}

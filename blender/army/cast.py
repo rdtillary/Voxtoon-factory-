@@ -159,6 +159,9 @@ def drone(keys,lens=20,shake=.016,bankk=.028,floor=.55,maxbank=.45,clip=None):
         r=rq@Euler((j[0],j[1],bank+j[2])).to_quaternion()
         if pv and r.dot(pv)<0:r.negate()
         pv=r;co.location=p;co.rotation_quaternion=r;co.keyframe_insert('location',frame=f);co.keyframe_insert('rotation_quaternion',frame=f)
+    K=np.array([sp(1,t) for t in np.arange(0,T[-1]+.01,.04)])   # clear ice blocks the drone would fly into
+    for o in bpy.data.objects:
+        if o.data and o.data.name.startswith('blk') and np.linalg.norm(K-np.array(o.location),axis=1).min()<1.6+1.3*max(o.scale):o.hide_render=True
     return co
 def finish(exposure=-.12):
     sc.render.engine='CYCLES';c=sc.cycles;c.samples=24;c.use_adaptive_sampling=True;c.adaptive_threshold=.05;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_input_passes='RGB_ALBEDO_NORMAL'
