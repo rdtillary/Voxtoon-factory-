@@ -129,11 +129,16 @@ jobs:
           key: pw-1.63.0-${{ runner.os }}
       - name: Renderer
         run: |
+          cat > /tmp/setup.sh <<'EOF'
+          set -e
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-freefont-ttf fonts-noto-core mesa-vulkan-drivers > /dev/null
           cd "work/${{ matrix.reel }}"
           npm init -y > /dev/null && npm i --silent playwright@1.63.0
           (cd web && npm init -y > /dev/null && npm i --silent three@0.160)
           npx playwright install --with-deps chromium > /dev/null
+          EOF
+          # a download sometimes hangs for ever: give up after 5 minutes and start again
+          for i in 1 2 3; do timeout -k 10 300 bash /tmp/setup.sh && exit 0; echo "setup try $i failed"; sudo pkill apt-get || true; sleep 5; done; exit 1
       - name: Render frames ${{ matrix.a }}-${{ matrix.b }}
         env:
           # Mesa lavapipe (Vulkan on all CPU cores): ~2 s/frame on GitHub's 4-core machines, vs ~20 s with SwiftShader
