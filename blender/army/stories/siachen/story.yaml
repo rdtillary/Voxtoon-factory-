@@ -1,11 +1,11 @@
 # Siachen avalanche, February 2016. Every fact below is in the listed reports.
 name: siachen-rescue
 title: सियाचिन 2016
-voice: {name: Charon, tags: "[informative]"}
-tempo: 1.21
+voice: {name: Charon, tags: "[informative]", models: [gemini-2.5-flash-preview-tts]}   # one model for the whole reel, so the tone does not change
+tempo: 1.12
 sources: []
 lines:
-- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान।", cap: "Zameen se|*19,600 *feet upar,|barf ke neeche dabe|*10 *jawan.", shots: [{block: climb, id: "00", extra: true, exact: true, w: 1.5}, {block: camp10, id: "01n", exact: true, w: 1}], count: 19600, mood: dark, tag: "[informative]"}
+- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान।", cap: "Zameen se|*19,600 *feet upar,|barf ke neeche dabe|*10 *jawan.", shots: [{block: climb, id: "00", extra: true, exact: true, w: 1.5}, {block: camp10, id: "01n", exact: true, w: 1}], count: 19600, min: 170, mood: dark, tag: "[informative]"}
 - {say: "और छह दिन बाद... एक की साँस चल रही थी।", cap: "Aur *6 *din baad...|*ek *ki *saans|chal rahi thi.", shots: [under], mood: still, tag: "[informative]"}
 - {say: "तीन February 2016, सियाचिन। बर्फ की एक विशाल दीवार टूटी, और सीधा Army post पर गिरी।", cap: "3 February 2016,|*SIACHEN.|Barf ki ek|vishaal deewar tooti,|aur seedha|*Army *post par giri.", shots: [{block: avalanche, w: 2}, {block: "avalanche:b", w: 1, from: 80}], big: "3 FEB 2016", mood: danger, tag: "[informative]"}
 - {say: "दस जवान। टनों बर्फ के नीचे।", cap: "*10 *jawan.|Tonnon barf|ke neeche.", shots: [aftermath], big: "10 JAWAN", mood: still, tag: "[informative]"}

@@ -25,7 +25,7 @@ def synth(line,m,ks,st):
     raise RuntimeError('no key left')
 DEAD=set();ks=keys();st={'i':int(time.time())%len(ks)};models=V.get('models',['gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts']);t0=time.time();bad=set()
 try:
-    a=[x['name'].split('/')[-1] for x in json.load(urllib.request.urlopen(urllib.request.Request(API+'?pageSize=1000',headers={'x-goog-api-key':ks[0]}),timeout=30))['models']];a=[x for x in a if 'tts' in x];print('voice models:',a,flush=True);models+=[x for x in a if x not in models]
+    a=[x['name'].split('/')[-1] for x in json.load(urllib.request.urlopen(urllib.request.Request(API+'?pageSize=1000',headers={'x-goog-api-key':ks[0]}),timeout=30))['models']];a=[x for x in a if 'tts' in x];print('voice models:',a,flush=True);models+=[x for x in a if x not in models and 'models' not in V]
 except Exception as e:print('model list',repr(e)[:90],flush=True)
 for i,l in enumerate(S['lines'],1):
     f=f'{o}/L{i:02d}.wav'
