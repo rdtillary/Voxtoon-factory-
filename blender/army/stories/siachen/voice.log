@@ -317,3 +317,27 @@ L15 <HTTPError 429: 'Too Many Requests'>
 L16 <HTTPError 429: 'Too Many Requests'>
 L16 <HTTPError 429: 'Too Many Requests'>
 16 lines recorded
+voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+stories/siachen/vo/L01.wav gemini-2.5-flash-preview-tts 6.62
+  gemini-2.5-flash-preview-tts KeyError('content')
+stories/siachen/vo/L02.wav gemini-2.5-flash-preview-tts 2.36
+stories/siachen/vo/L03.wav gemini-2.5-flash-preview-tts 6.24
+stories/siachen/vo/L04.wav gemini-2.5-flash-preview-tts 4.2
+  gemini-2.5-flash-preview-tts key 5 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+stories/siachen/vo/L05.wav gemini-2.5-flash-preview-tts 6.88
+stories/siachen/vo/L06.wav gemini-2.5-flash-preview-tts 3.13
+stories/siachen/vo/L07.wav gemini-2.5-flash-preview-tts 7.95
+stories/siachen/vo/L08.wav gemini-2.5-flash-preview-tts 4.54
+  gemini-2.5-flash-preview-tts key 6 429 ['GenerateRequestsPerMinutePerProjectPerModel-FreeTier']
+stories/siachen/vo/L09.wav gemini-2.5-flash-preview-tts 3.1
+stories/siachen/vo/L10.wav gemini-2.5-flash-preview-tts 4.5
+  gemini-2.5-flash-preview-tts KeyError('content')
+  gemini-2.5-flash-preview-tts KeyError('content')
+  gemini-2.5-flash-preview-tts KeyError('content')
+stories/siachen/vo/L11.wav gemini-2.5-flash-preview-tts 1.5
+stories/siachen/vo/L12.wav gemini-2.5-flash-preview-tts 5.0
+stories/siachen/vo/L13.wav gemini-2.5-flash-preview-tts 5.79
+stories/siachen/vo/L14.wav gemini-2.5-flash-preview-tts 3.29
+stories/siachen/vo/L15.wav gemini-2.5-flash-preview-tts 4.39
+  gemini-2.5-flash-preview-tts key 3 429 ['GenerateRequestsPerMinutePerProjectPerModel-FreeTier']
+stories/siachen/vo/L16.wav gemini-2.5-flash-preview-tts 4.79
