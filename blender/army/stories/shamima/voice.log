@@ -186,3 +186,19 @@ L11 <HTTPError 429: 'Too Many Requests'>
 L12 <HTTPError 429: 'Too Many Requests'>
 L12 <HTTPError 429: 'Too Many Requests'>
 12 lines recorded
+voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+stories/shamima/vo/L01.wav gemini-2.5-flash-preview-tts 5.41
+stories/shamima/vo/L02.wav gemini-2.5-flash-preview-tts 4.32
+stories/shamima/vo/L03.wav gemini-2.5-flash-preview-tts 5.14
+stories/shamima/vo/L04.wav gemini-2.5-flash-preview-tts 2.56
+  gemini-2.5-flash-preview-tts key 7 429 ['GenerateRequestsPerMinutePerProjectPerModel-FreeTier']
+stories/shamima/vo/L05.wav gemini-2.5-flash-preview-tts 4.53
+stories/shamima/vo/L06.wav gemini-2.5-flash-preview-tts 3.32
+  gemini-2.5-flash-preview-tts key 1 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+stories/shamima/vo/L07.wav gemini-2.5-flash-preview-tts 5.06
+stories/shamima/vo/L08.wav gemini-2.5-flash-preview-tts 3.99
+stories/shamima/vo/L09.wav gemini-2.5-flash-preview-tts 3.52
+stories/shamima/vo/L10.wav gemini-2.5-flash-preview-tts 4.6
+  gemini-2.5-flash-preview-tts key 2 429 ['GenerateRequestsPerMinutePerProjectPerModel-FreeTier']
+stories/shamima/vo/L11.wav gemini-2.5-flash-preview-tts 2.13
+stories/shamima/vo/L12.wav gemini-2.5-flash-preview-tts 4.71
