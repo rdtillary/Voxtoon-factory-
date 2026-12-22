@@ -8,8 +8,8 @@ sources:
   - https://www.thequint.com/news/india/how-150-soldiers-and-two-dogs-rescued-the-siachen-survivor
   - https://en.wikipedia.org/wiki/2016_Siachen_Glacier_avalanche
 lines:
-- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर... बर्फ के नीचे दबे थे, दस जवान।", cap: "Zameen se|*19,600 *feet upar...|barf ke neeche|dabe the,|*10 *jawan.", shots: [{block: climb, id: "00", extra: true, exact: true, w: 1.5}, {block: camp10, id: "01n", exact: true, w: 1}, {block: buried, id: "01u", extra: true, w: 1.1}], count: 19600, mood: dark, tag: "[serious]"}
-- {say: "और सिर्फ़ एक की साँस चल रही थी...", cap: "Aur *sirf *ek *ki|*saans *chal *rahi *thi...", shots: [{block: "buried:b", id: "01v", extra: true, w: 1.5}, {block: under, w: 1}], mood: still, tag: "[whispers]"}
+- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर... बर्फ के नीचे दबे थे, दस जवान।", cap: "Zameen se|*19,600 *feet upar...|barf ke neeche|dabe the,|*10 *jawan.", shots: [{block: climb, id: "00", extra: true, exact: true, fast: 1.8, w: 1.5}, {block: camp10, id: "01n", exact: true, fast: 1.8, w: 1}, {block: buried, id: "01u", extra: true, w: 1.1}], count: 19600, mood: dark, tag: "[serious]"}
+- {say: "और सिर्फ़ एक की साँस चल रही थी...", cap: "Aur *sirf *ek *ki|*saans *chal *rahi *thi...", shots: [{block: "buried:b", id: "01v", extra: true, w: 1.5}, {block: under, skip: 66, w: 1}], mood: still, tag: "[whispers]"}
 - {say: "तीन February 2016, सियाचिन। बर्फ की एक विशाल दीवार टूटी, और सीधा Army post पर गिरी।", cap: "3 February 2016,|*SIACHEN.|Barf ki ek|vishaal deewar tooti,|aur seedha|*Army *post par giri.", shots: [{block: avalanche, w: 2}, {block: "avalanche:b", w: 1, from: 80}], big: "3 FEB 2016", mood: danger, tag: "[alarmed]"}
 - {say: "दस जवान। टनों बर्फ के नीचे।", cap: "*10 *jawan.|Tonnon barf|ke neeche.", shots: [aftermath], big: "10 JAWAN", mood: still, tag: "[sad]"}
 - {say: "रात का temperature, minus पचपन। सबने मान लिया, अब कोई ज़िंदा नहीं होगा।", cap: "Raat ka temperature,|*minus *55.|Sabne maan liya,|ab koi zinda|nahi hoga.", shots: [{block: night, w: 1.9}, {block: "night:b", w: 1}], big: "-55°C", mood: dark, tag: "[serious]"}

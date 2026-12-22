@@ -66,7 +66,7 @@ for s in SH:
     if s['block']=='photo':
         run('ffmpeg','-v','error','-y','-loop',1,'-framerate',FPS,'-i',d+'/'+S['photo']['file'],'-filter_complex',f"[0]scale=-2:1920,crop=1080:1920,boxblur=40:3,eq=brightness=-.22:saturation=.7[b];[0]scale=2400:-2,zoompan=z='1+.05*on/{n_}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x608:fps={FPS}[p];[b][p]overlay=0:640,fade=in:0:8",*enc)
     elif os.path.exists(src):
-        have=int(subprocess.run(['ffprobe','-v','error','-show_entries','stream=nb_frames','-of','csv=p=0',src],capture_output=True,text=True).stdout.strip());sp=min(max((have-s.get('skip',0))/n_,.9),s.get('fast',1.5))   # a longer render is played faster (max 1.5x), then cut
+        have=int(subprocess.run(['ffprobe','-v','error','-show_entries','stream=nb_frames','-of','csv=p=0',src],capture_output=True,text=True).stdout.strip());sp=min(max((have-s.get('skip',0))/n_,.85),s.get('fast',1.5))   # a longer render is played faster (max 1.5x), then cut
         run('ffmpeg','-v','error','-y','-i',src,'-vf',f"trim=start_frame={s.get('skip',0)},setpts=(PTS-STARTPTS)/{sp:.4f},fps={FPS},scale={X},tpad=stop_mode=clone:stop_duration=2",*enc)
     else:print('MISSING',s['id'],s['block']);run('ffmpeg','-v','error','-y','-f','lavfi','-i',f'color=black:s=1080x1920:r={FPS}',*enc)
     parts.append(f"file '{o}'")

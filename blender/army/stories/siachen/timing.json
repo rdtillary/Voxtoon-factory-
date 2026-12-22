@@ -121,6 +121,7 @@
    "id": "00",
    "extra": true,
    "exact": true,
+   "fast": 1.8,
    "w": 1.5,
    "line": 1,
    "f0": 0,
@@ -130,6 +131,7 @@
    "block": "camp10",
    "id": "01n",
    "exact": true,
+   "fast": 1.8,
    "w": 1,
    "line": 1,
    "f0": 82,
@@ -155,6 +157,7 @@
   },
   {
    "block": "under",
+   "skip": 66,
    "w": 1,
    "line": 2,
    "f0": 243,
