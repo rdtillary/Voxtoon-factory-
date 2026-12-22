@@ -283,3 +283,37 @@ stories/siachen/vo/L14.wav gemini-2.5-flash-preview-tts 3.23
 stories/siachen/vo/L15.wav gemini-2.5-flash-preview-tts 4.3
   gemini-2.5-flash-preview-tts key 5 429 ['GenerateRequestsPerMinutePerProjectPerModel-FreeTier']
 stories/siachen/vo/L16.wav gemini-2.5-flash-preview-tts 4.93
+voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+L01 <HTTPError 503: 'Service Unavailable'>
+L01 <HTTPError 503: 'Service Unavailable'>
+L02 <HTTPError 429: 'Too Many Requests'>
+L02 <HTTPError 429: 'Too Many Requests'>
+L03 <HTTPError 429: 'Too Many Requests'>
+L03 <HTTPError 429: 'Too Many Requests'>
+L04 <HTTPError 429: 'Too Many Requests'>
+L04 <HTTPError 429: 'Too Many Requests'>
+L05 <HTTPError 429: 'Too Many Requests'>
+L05 <HTTPError 503: 'Service Unavailable'>
+L06 <HTTPError 429: 'Too Many Requests'>
+L06 <HTTPError 429: 'Too Many Requests'>
+L07 <HTTPError 429: 'Too Many Requests'>
+L07 <HTTPError 429: 'Too Many Requests'>
+L08 <HTTPError 429: 'Too Many Requests'>
+L08 <HTTPError 429: 'Too Many Requests'>
+L09 <HTTPError 429: 'Too Many Requests'>
+L09 <HTTPError 429: 'Too Many Requests'>
+L10 <HTTPError 429: 'Too Many Requests'>
+L10 <HTTPError 429: 'Too Many Requests'>
+L11 <HTTPError 429: 'Too Many Requests'>
+L11 <HTTPError 429: 'Too Many Requests'>
+L12 <HTTPError 429: 'Too Many Requests'>
+L12 <HTTPError 429: 'Too Many Requests'>
+L13 <HTTPError 429: 'Too Many Requests'>
+L13 <HTTPError 429: 'Too Many Requests'>
+L14 <HTTPError 429: 'Too Many Requests'>
+L14 <HTTPError 429: 'Too Many Requests'>
+L15 <HTTPError 429: 'Too Many Requests'>
+L15 <HTTPError 429: 'Too Many Requests'>
+L16 <HTTPError 429: 'Too Many Requests'>
+L16 <HTTPError 429: 'Too Many Requests'>
+16 lines recorded
