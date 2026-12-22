@@ -1,0 +1,18 @@
+voice: Sadaltager
+cast:
+  io: { voice: Charon }
+  hero: { voice: Achird }
+lines:
+- { who: io, say: "पहला परम वीर चक्र किसे मिला था?" }
+- { who: hero, say: "Sir, Major सोमनाथ शर्मा।" }
+- { who: io, say: "पक्का?" }
+- { who: hero, say: "अ... जी sir." }
+- { who: io, say: "एक बार और... सोच लो।" }
+- { who: hero, say: "Sir... शायद... नायक जदुनाथ सिंह?" }
+- { say: "IO ने file बंद कर दी।" }
+- { say: "रुको! पहला जवाब बिल्कुल सही था।" }
+- { say: "IO GK check नहीं कर रहा था। वो देख रहा था, कि दबाव में तुम अपने सच पर टिकते हो... या नहीं।" }
+- { say: "और ये confidence पढ़ने से नहीं आता। Cross-question झेलने से आता है।" }
+- { say: "SSB Arena का AI IO तुम्हारी PIQ पढ़ के, ऐसे ही cross-question करता है। पहला interview free। Unlimited, सिर्फ निन्यानवे रुपये में।" }
+- { say: "तुम होते, तो जवाब बदलते? सच बताना।" }
+- { say: "AI IO से बचके दिखाओ। Comment करो PRO!" }
