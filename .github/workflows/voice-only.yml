@@ -1,0 +1,27 @@
+name: Voice only
+
+# Speaks voice-only/<name>/lines.json with the Gemini voice (no video). Branch builds only; the wavs land in the run's artifact.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["voice-only/*/lines.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy
+      - name: Speak
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
+        run: |
+          for d in voice-only/*/; do python tools/gemini_tts.py "$d/lines.json" "out/$(basename "$d")"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice
+          path: out
+          retention-days: 3
