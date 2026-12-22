@@ -1,0 +1,23 @@
+name: Blender voice (Siachen)
+on:
+  push:
+    branches: ["claude/project-thread-3g8wwc"]
+    paths: ["blender/siachen/vo/*.json"]
+permissions:
+  contents: write
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - run: pip install -q numpy
+      - env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
+        run: |
+          git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
+          for j in $(git diff --name-only HEAD~1 HEAD -- blender/siachen/vo | grep '\.json$'); do
+            o=${j%.json}; python tools/gemini_tts.py "$j" "$o" --model "$(cat blender/siachen/vo/model.txt)" || true; python blender/siachen/vo/transcribe.py "$o" || true
+          done
+          git add blender/siachen/vo; git commit -qm "Siachen voice takes"; for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 3; done; exit 1
