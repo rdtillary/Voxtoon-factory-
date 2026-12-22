@@ -86,6 +86,7 @@ const ioAt = (f, cam) => { const p = actor("io", f, cam);
     const k = f < SHUT + 13 ? smoother(clamp((f - SHUT + 16) / 15)) : 1 - smoother(clamp((f - SHUT - 26) / 18)); p.arms = mixH(p.arms, { L: g, R: p.arms.R }, k); p.ln += 7 * k; }
   return p; };
 const boardK = (f) => clamp((f - cueAt("board")) / 34);
+const rowsK = (f) => [Math.max(boardK(f), clamp((f - cueAt("row1")) / 16)), ...[2, 3, 4, 5].map((n) => clamp((f - cueAt("row" + n)) / 16))]; // row1..row5: list rows light up one by one, without the tick
 const appAt = (f) => { const k = (n, d) => Math.round(clamp((f - cueAt(n) - d) / 11) * 22) / 22, e = clamp((f - cueAt("end")) / 14); return { k1: k("app1", 0), k2: k("app1", 9), k3: k("app1", 24), k4: k("app2", 0), k5: k("app3", 0), k6: k("app4", 0), end: Math.round(e * 28) / 28 * 1.4, t: e > 0 ? Math.round(f) / 30 : 0 }; };
 const penAt = (f, p) => { const R = p.arms.R; if ((R.curl ?? 0) < 0.55 || R.to[1] < 0.87 || R.to[1] > 1.0) return { at: [IOP.file[0] + 0.03, 0.812, -0.2], rot: [Math.PI / 2, 0, 0.5] }; return { at: [IOP.io[0] - R.to[2] - 0.055, R.to[1] + 0.012, R.to[0] + 0.03], rot: [0.5, 0.3, -0.9] }; };
 
@@ -96,7 +97,7 @@ const tenseAt = (f) => { let v = 0; for (const l of LINES) { if (f < l.a) break;
 
 const SHOTS = [{ id: "pro", a: 0, b: TOTAL, fn: (f) => {
   const cam = camAt(f), io = ioAt(f, cam), hero = actor("hero", f, cam), sw = swing(f), tn = tenseAt(f), wide = clamp((cam.r - 1.6) / 1.4);
-  return { cam, L: blendL(IOPL, IOPT, tn), actors: [], fx: [], world: { iop: { t: f / 30, io, hero, file: fileK(f), board: boardK(f), app: appAt(f), pen: penAt(f, io) }, glow: [], flakes: null },
+  return { cam, L: blendL(IOPL, IOPT, tn), actors: [], fx: [], world: { iop: { t: f / 30, io, hero, file: fileK(f), board: boardK(f), rows: rowsK(f), app: appAt(f), pen: penAt(f, io) }, glow: [], flakes: null },
     dof: { focus: cam.r, cInf: lerp(20, 7, wide), cMax: 20 }, shadow: { c: V3([0.2, 0.9, 0]), r: 3.4, tight: 9 }, blur: sw > 0.012 ? { n: Math.round(clamp(sw * 240, 6, 14)), span: 0.38 } : null,
     vign: 0.24 + 0.14 * tn, look: { ink: 0.12, depth: 0.25, shade: 0, halo: 0, film: 0.55, tint: [0, 0, 0] }, kicks: [] };
 } }];

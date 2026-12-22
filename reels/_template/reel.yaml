@@ -88,5 +88,5 @@ lines:
 #   hands: { io: "desk|steeple|pen|open|chin", hero: "lap|fidget|fist|open|collar" }     gaze: { io: "lens" }  lens (at the viewer) file away no
 #   cue:   file (IO shuts the PIQ file), fileopen, board (row 1 of the honour board lights up), app1 app2 app3 app4 (phone: chat, Pakka?, FREE, price), end (COMMENT PRO)
 #   cap:   "word *yellow | next caption@0.5"   ! in front = very big       sfx: "low_boom@0.1:-3" (audio/masters name @ time : dB)      gap / maxgap: pauses in seconds
-#   texts: iop: { boardTitle, boardSub, roll: [[name, year] x5], plate, crest, app: { q1, a1, q2, freeL, free, priceL, price, end1, end2, end3 } }
+#   cue row1..row5 = light up list rows one by one (no tick).  texts: iop: { look: { wall, curtain, hero: {...}, io: {...} }, piq: [7 lines], boardTitle, boardSub, roll: [[name, year] x5], plate, crest, app: { q1, a1, q2, freeL, free, priceL, price, end1, end2, end3 } }
 # manual: true (top level) = the automatic runs skip this reel; start it by hand with its folder name.
