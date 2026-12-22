@@ -18,10 +18,10 @@ jobs:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
           TAKES: "2"
         run: |
-          # take 1 of every reel first, so a quota stop still leaves one full set
-          for t in $(seq 1 $TAKES); do for y in $(git diff --name-only HEAD~1 HEAD -- voice_jobs | grep reel.yaml$); do
-            d=$(dirname "$y"); python tools/build.py lines "$d" "/tmp/v"; python tools/gemini_tts.py /tmp/v/vo_lines.json "$d/take$t" || true
-          done; done
-      - run: |
+          # take 1 of every reel first, so a quota stop still leaves one full set; every reel is saved as soon as it is voiced
           git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
-          git add voice_jobs && git commit -qm "Voice takes" && git push
+          save() { git add voice_jobs; git diff --cached --quiet && return 0; git commit -qm "Voice takes"; for i in 1 2 3; do git pull -q --rebase && git push -q && return 0; sleep 3; done; }
+          jobs=$(git diff --name-only HEAD~1 HEAD -- voice_jobs | grep reel.yaml$)
+          for t in $(seq 1 $TAKES); do for y in $jobs; do
+            d=$(dirname "$y"); python tools/build.py lines "$d" "/tmp/v"; python tools/gemini_tts.py /tmp/v/vo_lines.json "$d/take$t" || true; save
+          done; done
