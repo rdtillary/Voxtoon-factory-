@@ -63,7 +63,12 @@ def forest(n,keep,x0=(-60,60),y0=(-10,95)):
         x,y=rng.uniform(*x0),rng.uniform(*y0)
         if not keep(x,y):pine(x,y,rng.uniform(6,13));k+=1
 CIV=[(.20,.12,.07),(.10,.10,.12),(.24,.20,.15),(.09,.13,.17)]
-def civ(pose,root,i=0,**k):return Man(pose,root,suitcol=CIV[i%4],goggles=False,trouser=(.05,.05,.06),cap=((.30,.26,.20),(.12,.10,.10))[i%2],**k)
+def civ(pose,root,i=0,**k):
+    m=Man(pose,root,suitcol=CIV[i%4],goggles=False,trouser=(.05,.05,.06),cap=((.30,.26,.20),(.12,.10,.10))[i%2],**k)
+    for o in m.S.objs:      # villagers wear no flag patch
+        a=o.data.attributes.get('armc') if o.type=='MESH' else None
+        if a:a.data.foreach_set('vector',np.full(len(a.data)*3,9.,np.float32))
+    return m
 def village(lit=.7):
     for q in((-9,9,12),(8.5,13,-16),(-11,24,28),(10,29,-8),(-3,40,4),(-24,15,40),(24,20,-30),(19,43,14),(-20,40,-12)):house(*q,lit=lit,wall=((.30,.13,.08),(.26,.20,.13),(.17,.10,.07))[int(abs(q[0]))%3])
     forest(120,lambda x,y:abs(x)<30 and y<50 or abs(x)<5)
