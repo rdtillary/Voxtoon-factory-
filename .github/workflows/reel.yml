@@ -130,15 +130,22 @@ jobs:
       - name: Renderer
         run: |
           cat > /tmp/setup.sh <<'EOF'
-          set -e
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-freefont-ttf fonts-noto-core mesa-vulkan-drivers > /dev/null
+          set -ex
+          A="-qq -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3 -o DPkg::Lock::Timeout=60"
+          sudo apt-get update $A || true
+          sudo apt-get install -y $A ffmpeg fonts-inter fonts-freefont-ttf fonts-noto-core mesa-vulkan-drivers > /dev/null
           cd "work/${{ matrix.reel }}"
           npm init -y > /dev/null && npm i --silent playwright@1.63.0
           (cd web && npm init -y > /dev/null && npm i --silent three@0.160)
-          npx playwright install --with-deps chromium > /dev/null
+          timeout 100 npx playwright install-deps chromium > /dev/null || true   # the runner image already has nearly all of these
+          npx playwright install chromium > /dev/null
           EOF
-          # a download sometimes hangs for ever: give up after 5 minutes and start again
-          for i in 1 2 3; do timeout -k 10 300 bash /tmp/setup.sh && exit 0; echo "setup try $i failed"; sudo pkill apt-get || true; sleep 5; done; exit 1
+          # a download sometimes hangs for ever: give up after 4 minutes and start again from the main Ubuntu server
+          for i in 1 2 3; do
+            timeout -k 10 240 bash /tmp/setup.sh && exit 0
+            echo "setup try $i failed"; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true
+            sudo grep -rl azure.archive.ubuntu.com /etc/apt | xargs -r sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g'; sleep 5
+          done; exit 1
       - name: Render frames ${{ matrix.a }}-${{ matrix.b }}
         env:
           # Mesa lavapipe (Vulkan on all CPU cores): ~2 s/frame on GitHub's 4-core machines, vs ~20 s with SwiftShader
@@ -198,7 +205,8 @@ jobs:
     if: always()
     runs-on: ubuntu-24.04
     steps:
-      - name: Delete this run's temporary files (keeps the free storage empty)
+      - name: Delete this run's temporary files (keeps the free storage empty; kept after a failure so "Re-run failed jobs" works)
+        if: needs.finish.result == 'success' || needs.prep.outputs.reels == '[]'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
