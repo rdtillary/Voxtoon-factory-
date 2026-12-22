@@ -6,3 +6,17 @@ stories/_voices/vo/L04.wav gemini-2.5-flash-preview-tts 11.96
 stories/_voices/vo/L05.wav gemini-2.5-flash-preview-tts 10.63
   gemini-2.5-flash-preview-tts key 4 429 ['GenerateRequestsPerMinutePerProjectPerModel-FreeTier']
 stories/_voices/vo/L06.wav gemini-2.5-flash-preview-tts 10.63
+voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+L01 TimeoutError('The read operation timed out')
+L01 <HTTPError 503: 'Service Unavailable'>
+L02 TimeoutError('The read operation timed out')
+L02 <HTTPError 503: 'Service Unavailable'>
+L03 <HTTPError 503: 'Service Unavailable'>
+L03 TimeoutError('The read operation timed out')
+L04 TimeoutError('The read operation timed out')
+L04 TimeoutError('The read operation timed out')
+L05 <HTTPError 503: 'Service Unavailable'>
+L05 <HTTPError 503: 'Service Unavailable'>
+L06 TimeoutError('The read operation timed out')
+L06 TimeoutError('The read operation timed out')
+6 lines recorded
