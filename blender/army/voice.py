@@ -2,9 +2,31 @@
 Finished lines are kept, so a second run only records what is missing."""
 import sys,os,json,base64,time,yaml,wave,urllib.request
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H+'/../../tools')
-from gemini_tts import keys,synth,trim,write
+from gemini_tts import keys,prompt,trim,write
+import numpy as np,re,urllib.error
+API='https://generativelanguage.googleapis.com/v1beta/models'
 d=sys.argv[1];S=yaml.safe_load(open(d+'/story.yaml'));V=S['voice'];name=sys.argv[2] if len(sys.argv)>2 else V['name'];o=d+'/vo' if name==V['name'] else d+'/vo-'+name.lower();os.makedirs(o,exist_ok=True)
-ks=keys();st={'i':int(time.time())%len(ks)};models=V.get('models',['gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts']);t0=time.time();bad=set()
+def synth(line,m,ks,st):
+    '''one take; every key is tried, a key whose DAILY limit is used up is not asked again for this model'''
+    b=json.dumps(dict(contents=[dict(parts=[dict(text=prompt(line))])],generationConfig=dict(responseModalities=['AUDIO'],speechConfig=dict(voiceConfig=dict(prebuiltVoiceConfig=dict(voiceName=line['voice'])))))).encode()
+    for r in range(3):
+        for j in range(len(ks)):
+            k=ks[st['i']%len(ks)]
+            if (m,k) in DEAD:st['i']+=1;continue
+            try:
+                d=json.load(urllib.request.urlopen(urllib.request.Request(f'{API}/{m}:generateContent',data=b,headers={'x-goog-api-key':k,'content-type':'application/json'}),timeout=120))
+                return np.frombuffer(base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data']),dtype=np.int16)
+            except urllib.error.HTTPError as e:
+                w=e.read().decode('utf8','ignore');q=re.findall(r'"quotaId": "(.*?)"',w);print(' ',m,'key',st['i']%len(ks)+1,e.code,q or re.sub(r'\s+',' ',w)[:160],flush=True);st['i']+=1
+                if any('PerDay' in x for x in q) or e.code in(400,403,404):DEAD.add((m,k))
+            except Exception as e:print(' ',m,repr(e)[:90],flush=True);st['i']+=1
+        if all((m,k) in DEAD for k in ks):break
+        time.sleep(20)
+    raise RuntimeError('no key left')
+DEAD=set();ks=keys();st={'i':int(time.time())%len(ks)};models=V.get('models',['gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts']);t0=time.time();bad=set()
+try:
+    a=[x['name'].split('/')[-1] for x in json.load(urllib.request.urlopen(urllib.request.Request(API+'?pageSize=1000',headers={'x-goog-api-key':ks[0]}),timeout=30))['models']];a=[x for x in a if 'tts' in x];print('voice models:',a,flush=True);models+=[x for x in a if x not in models]
+except Exception as e:print('model list',repr(e)[:90],flush=True)
 for i,l in enumerate(S['lines'],1):
     f=f'{o}/L{i:02d}.wav'
     if os.path.exists(f) or time.time()-t0>900:continue
