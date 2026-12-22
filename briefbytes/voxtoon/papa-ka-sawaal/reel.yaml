@@ -1,0 +1,76 @@
+# Brief Bytes, Voxtoon style. Rendered by .github/workflows/brief-bytes-voxtoon.yml (never sent to TR pilot).
+title: Papa ka sawaal
+voice: Sadaltager
+tempo: 1.12
+hold: 1.0
+music: ppdt
+cast:
+  hero: {look: calm, bib: 9, voice: Achird}
+  mom: {voice: Sulafat}
+  dad: {voice: Iapetus}
+texts:
+  homeLetter: THE DAILY NEWS
+  homeCal: "EXAM · 14 MARCH"
+  board: ["Sab kuch|padho", "Kaam ka|padho"]
+  stampOut: BLANK
+  stampIn: SAHI JAWAB
+  endTop: BRIEF BYTES
+  endWord: FREE
+  endLines: ["Current affairs", "apne exam ke hisaab se", "har 2 ghante naye cards"]
+  endBottom: link bio mein
+cover:
+  top: "PURA NEWSPAPER PADHA..."
+  big: "EK SAWAAL|AUR BLANK"
+  sub: "Papa ne pakad liya"
+caption: |
+  Poora newspaper padha, phir bhi blank? 😶 Problem mehnat ki nahi hai.
+
+  Brief Bytes har news ke saath batata hai ki aapke exam ke liye usmein kya zaroori hai. UPSC, SSC, Banking, Railways, NDA, CDS. Free, link bio mein.
+
+  Ab aap batao 👇 NATO ka headquarters kahan hai?
+
+  #currentaffairs #upsc #ssccgl #banking #nda #cds #gk
+lines:
+  - say: "चिंटू ने तीन घंटे newspaper पढ़ा… और एक सवाल में पकड़ा गया!"
+    shot: [home_wide, home_letter]
+    mood: tense
+  - who: dad
+    say: "इतना पढ़ लिया? तो बताओ, BRICS bank कहाँ है?"
+    shot: hface dad
+    mood: calm
+    act: {dad: squint}
+  - who: hero
+    say: "वो… papa… उसमें ये तो पढ़ा ही नहीं!"
+    shot: hface hero
+    mood: shock
+    act: {hero: scared}
+    stamp: {hero: out}
+  - say: "गलती मेहनत की नहीं थी। वो सब कुछ पढ़ रहा था, पर exam सब कुछ नहीं पूछता।"
+    shot: [home_sofa, oir_desks]
+    mood: sad
+  - say: "सब कुछ पढ़ो? गलत। काम का पढ़ो? सही।"
+    shot: blackboard
+    board: 2
+    mood: hope
+  - say: "Brief Bytes यही करता है। हर news के नीचे लिखा है, आपके exam के लिए क्या ज़रूरी है।"
+    shot: [screen, screen_close]
+    screen: true
+    mood: hope
+  - say: "काम का card? Right swipe, save. बेकार? Left swipe, delete."
+    shot: screen_close
+    screen: true
+    mood: hope
+  - who: dad
+    say: "अब बताओ, BRICS bank?"
+    shot: hface dad
+    mood: tense
+    act: {dad: squint}
+  - who: hero
+    say: "Shanghai, papa!"
+    shot: hface hero
+    mood: happy
+    act: {hero: happy}
+    stamp: {hero: in}
+  - say: "अब आपकी बारी। NATO का headquarters कहाँ है? Comment करो। App free है, link bio में।"
+    shot: end_screen
+    mood: happy

@@ -1,0 +1,88 @@
+name: Make Brief Bytes Voxtoon reels
+# The full 3D Voxtoon engine for @brief.bytes.official. Own folder, own releases (bbv-...), never sent to TR pilot.
+on:
+  push:
+    paths: ["briefbytes/voxtoon/*/reel.yaml"]
+  workflow_dispatch:
+    inputs:
+      name: {description: "Folder name in briefbytes/voxtoon", required: true}
+permissions:
+  contents: write
+env:
+  CHUNKS: 12
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    outputs:
+      name: ${{ steps.plan.outputs.name }}
+      render: ${{ steps.plan.outputs.render }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pyyaml numpy soundfile scipy
+      - uses: actions/cache@v4
+        with: {path: cache/tts, key: "bbv-tts-${{ github.run_id }}", restore-keys: "bbv-tts-"}
+      - id: plan
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
+          NAME: ${{ github.event.inputs.name }}
+        run: |
+          r="$NAME"; [ -n "$r" ] || r=$(git diff --name-only HEAD~1 HEAD -- briefbytes/voxtoon | awk -F/ 'NF>3{print $3}' | sort -u | head -1)
+          rd="briefbytes/voxtoon/$r"; w="work/$r"
+          briefbytes/tts_any_model.sh "$rd" "$w"
+          python tools/build.py voice "$rd" "$w" && python tools/build.py story "$rd" "$w"
+          sed -i 's/"SSB ARENA"/"BRIEF BYTES"/' "$w/web/sets_ssb.js"
+          python audio/factory_audio.py "$w"
+          t=$(jq .total "$w/plan.json"); render='[]'
+          for ((c = 0; c < CHUNKS; c++)); do render=$(echo "$render" | jq -c --argjson c $c --argjson a $((t * c / CHUNKS)) --argjson b $((t * (c + 1) / CHUNKS - 1)) '. + [{chunk: $c, a: $a, b: $b}]'); done
+          rm -f "$w"/out/{music,sfx,mix}.wav "$w/vo_raw.wav"
+          echo "render=$render" >> "$GITHUB_OUTPUT"; echo "name=$r" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: prep, path: work, retention-days: 1}
+  render:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.prep.outputs.render) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: work}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/ms-playwright, key: "pw-1.63.0-${{ runner.os }}"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter fonts-freefont-ttf fonts-noto-core mesa-vulkan-drivers > /dev/null
+          cd "work/${{ needs.prep.outputs.name }}"
+          npm init -y > /dev/null && npm i --silent playwright@1.63.0
+          (cd web && npm init -y > /dev/null && npm i --silent three@0.160)
+          npx playwright install --with-deps chromium > /dev/null
+      - env:
+          CHROME_ARGS: "--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist --disable-gpu-sandbox --enable-unsafe-swiftshader"
+          PROCS: "1"
+        run: tools/render_chunk.sh "work/${{ needs.prep.outputs.name }}" ${{ matrix.a }} ${{ matrix.b }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "seg-${{ matrix.chunk }}", path: "work/${{ needs.prep.outputs.name }}/seg.mp4", retention-days: 1}
+  finish:
+    needs: [prep, render]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: work}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "seg-*", path: "work/${{ needs.prep.outputs.name }}/segs"}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ needs.prep.outputs.name }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pyyaml pillow
+          tools/finish.sh "briefbytes/voxtoon/$R" "work/$R" "$R"; o="work/$R/out"
+          gh release create "bbv-$R-$(date -u +%Y%m%d-%H%M)" "$o/$R.mp4" "$o/cover.jpg" "$o/caption.txt" --title "Brief Bytes Voxtoon: $R" --notes-file "$o/caption.txt" --latest=false
