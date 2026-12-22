@@ -1,0 +1,80 @@
+title: Sahi ya Galat? Defence
+voice: Puck
+tempo: 1.18
+hold: 0.5
+rounds: 4
+head:
+- SAHI
+- GALAT?
+- ya
+lines:
+- say: Defence की तैयारी? तो ये तीन सही करके दिखाओ!
+  cap: Yeh teen sahi karke dikhao
+  gap: 0.05
+  card: jet
+- say: Rafale, Russia में बनता है।
+  cap: Rafale Russia mein banta hai?
+  gap: 0.95
+- say: गलत! Rafale France का है, Dassault का।
+  cap: France ka hai
+  verdict: galat
+  small: Rafale maker
+  big: Dassault, France
+- say: BrahMos का नाम, दो नदियों से बना है।
+  cap: 'BrahMos: do nadiyon ka naam?'
+  gap: 0.95
+  card: missile
+- say: सही! Brahmaputra और Moskva।
+  cap: Do nadiyan
+  verdict: sahi
+  small: BrahMos
+  big: Brahmaputra + Moskva
+- say: INS Vikrant, हमने बाहर से खरीदा।
+  cap: INS Vikrant bahar se kharida?
+  gap: 0.95
+  card: ship
+- say: गलत! ये Kochi में बना है।
+  cap: India mein bana
+  verdict: galat
+  small: INS Vikrant
+  big: Cochin Shipyard
+- say: Last one! Siachen वाला operation कौनसा था? A या B?
+  cap: Siachen ka operation?
+  card: pin
+  gap: 0.4
+- say: Answer comment करो। रोज़ के cards free, link bio में।
+  cap: Answer comment karo
+  end: true
+cards:
+  jet:
+    tag: Defence
+    pen: '#FFB3A6'
+    head: Rafale is made in Russia
+    art: jet
+  missile:
+    tag: Defence
+    pen: '#FFC58A'
+    head: BrahMos is named after two rivers
+    art: missile
+  ship:
+    tag: Defence
+    pen: '#9BDBFF'
+    head: INS Vikrant was bought abroad
+    art: ship
+  pin:
+    tag: Defence
+    pen: '#FFE94A'
+    head: Siachen operation, 1984?
+    options:
+    - Meghdoot
+    - Vijay
+    art: pin
+caption: '3 mein se kitne sahi? 👇 Last wale ka answer: A ya B?
+
+
+  Roz ke current affairs, aapke exam ke hisaab se. Free, link bio mein.
+
+
+  #nda #cds #afcat #ssb #currentaffairs #defence
+
+  '

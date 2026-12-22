@@ -1,0 +1,80 @@
+title: HQ kahan hai?
+voice: Puck
+tempo: 1.18
+hold: 0.5
+rounds: 4
+head:
+- HQ
+- KAHAN?
+- ''
+lines:
+- say: तीन second में headquarters बताओ!
+  cap: 3 second mein batao
+  gap: 0.05
+  card: book
+- say: UNESCO का headquarters?
+  cap: UNESCO ka HQ?
+  gap: 0.95
+- say: Paris!
+  cap: France ki rajdhani
+  verdict: ans
+  small: UNESCO HQ
+  big: Paris
+- say: NATO का headquarters?
+  cap: NATO ka HQ?
+  gap: 0.95
+  card: missile
+- say: Brussels!
+  cap: Belgium
+  verdict: ans
+  small: NATO HQ
+  big: Brussels
+- say: और WTO का headquarters?
+  cap: WTO ka HQ?
+  gap: 0.95
+  card: ship
+- say: Geneva!
+  cap: Switzerland
+  verdict: ans
+  small: WTO HQ
+  big: Geneva
+- say: अब India वाला! ISRO का headquarters, A या B?
+  cap: ISRO ka HQ?
+  card: rocket
+  gap: 0.4
+- say: Answer comment करो। रोज़ के cards free, link bio में।
+  cap: Answer comment karo
+  end: true
+cards:
+  book:
+    tag: World
+    pen: '#9BDBFF'
+    head: UNESCO
+    art: book
+  missile:
+    tag: World
+    pen: '#FFC58A'
+    head: NATO
+    art: missile
+  ship:
+    tag: World
+    pen: '#8DF0B0'
+    head: WTO
+    art: ship
+  rocket:
+    tag: Science
+    pen: '#8FE9F0'
+    head: ISRO headquarters?
+    options:
+    - Sriharikota
+    - Bengaluru
+    art: rocket
+caption: 'ISRO wala galat mat karna 👇 A ya B?
+
+
+  Roz ke current affairs, aapke exam ke hisaab se. Free, link bio mein.
+
+
+  #ssccgl #rrbntpc #upsc #currentaffairs #gk #generalknowledge
+
+  '

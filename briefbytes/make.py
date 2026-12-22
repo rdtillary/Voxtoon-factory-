@@ -11,7 +11,7 @@ for step in (["voice"] if stills else ["tts", "voice"]):
     if rc: sys.exit(rc)
 y = yaml.safe_load(open(f"{rd}/reel.yaml", encoding="utf-8")); t = json.load(open(f"{W}/timing.json"))
 assert len(t["lines"]) == len(y["lines"])
-P = {"total": t["total"], "rounds": y["rounds"], "cards": y["cards"], "lines": [{**{k: v for k, v in l.items() if k != "say"}, "a": m["a"], "b": m["b"]} for l, m in zip(y["lines"], t["lines"])]}
+P = {"total": t["total"], "rounds": y["rounds"], "title": y.get("head", ["SAVE", "DELETE?", "ya"]), "cards": y["cards"], "lines": [{**{k: v for k, v in l.items() if k != "say"}, "a": m["a"], "b": m["b"]} for l, m in zip(y["lines"], t["lines"])]}
 json.dump(P, open(f"{W}/plan.json", "w"), ensure_ascii=False)
 subprocess.run([sys.executable, f"{HERE}/audio.py", W], check=True)
 print(f"{P['total'] / 30:.1f} s", flush=True)
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); g = b.new_page(viewport={"width": 1080, "height": 1920}); g.goto("file://" + HERE + "/page.html"); g.evaluate("p=>init(p)", P)
     v = [l for l in P["lines"] if l.get("verdict")]
     if stills:
-        fs = [0, 12, P["lines"][1]["b"] + 14, v[0]["a"] + 3, v[0]["a"] + 34, v[1]["a"] - 12, v[1]["a"] + 34, v[2]["a"] - 20, v[2]["a"] + 40, v[3]["a"] - 12, v[3]["a"] + 36, P["total"] - 20]
+        fs = [0, 12, P["lines"][1]["b"] + 14, v[0]["a"] + 3, v[0]["a"] + 34, v[1]["a"] - 12, v[1]["a"] + 34, v[2]["a"] - 20, v[2]["a"] + 40, v[-1]["a"] - 12, v[-1]["a"] + 36, P["total"] - 20]
         for i, f in enumerate(fs): g.evaluate("f=>seek(f)", f); g.screenshot(path=f"{W}/s{i:02d}.jpg", type="jpeg", quality=80)
     else:
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", "30", "-c:v", "mjpeg", "-i", "-", "-i", f"{W}/audio.wav", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", f"{O}/{name}.mp4"], stdin=subprocess.PIPE)

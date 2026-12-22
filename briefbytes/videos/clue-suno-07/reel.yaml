@@ -1,0 +1,80 @@
+title: Clue suno, naam batao
+voice: Puck
+tempo: 1.18
+hold: 0.5
+rounds: 4
+head:
+- CLUE SUNO,
+- NAAM?
+- ''
+lines:
+- say: Clue सुनो, नाम बताओ! आखिरी वाला मुश्किल है।
+  cap: Clue suno, naam batao
+  gap: 0.05
+  card: gem
+- say: सत्रह elements, magnet बनाने में काम आते हैं।
+  cap: 17 elements, magnet banate hain
+  gap: 0.95
+- say: Rare earths!
+  cap: China sabse aage
+  verdict: ans
+  small: Naam
+  big: Rare earths
+- say: India का mission, जो इंसान को space ले जाएगा।
+  cap: Insaan ko space le jaayega
+  gap: 0.95
+  card: rocket
+- say: गगनयान!
+  cap: 'Rocket: LVM3'
+  verdict: ans
+  small: Naam
+  big: Gaganyaan
+- say: Yemen और Africa के बीच का strait।
+  cap: Yemen aur Africa ke beech
+  gap: 0.95
+  card: sea
+- say: Bab el-Mandeb!
+  cap: Red Sea ka gate
+  verdict: ans
+  small: Naam
+  big: Bab el-Mandeb
+- say: अब मुश्किल वाला! Rajasthan का state bird? A या B?
+  cap: Rajasthan ka state bird?
+  card: bird
+  gap: 0.4
+- say: Answer comment करो। रोज़ के cards free, link bio में।
+  cap: Answer comment karo
+  end: true
+cards:
+  gem:
+    tag: Science
+    pen: '#8FE9F0'
+    head: 17 elements, used in magnets
+    art: gem
+  rocket:
+    tag: Science
+    pen: '#9BDBFF'
+    head: India's first crewed space mission
+    art: rocket
+  sea:
+    tag: World
+    pen: '#FFC58A'
+    head: Strait between Yemen and Africa
+    art: sea
+  bird:
+    tag: Environment
+    pen: '#8DF0B0'
+    head: Rajasthan's state bird?
+    options:
+    - Peacock
+    - Great Indian Bustard
+    art: bird
+caption: 'Kitne clue pakde? 👇 State bird: A ya B?
+
+
+  Roz ke current affairs, aapke exam ke hisaab se. Free, link bio mein.
+
+
+  #ssccgl #rrbntpc #upsc #currentaffairs #gk #generalknowledge
+
+  '

@@ -1,0 +1,80 @@
+title: Sahi ya Galat? Polity
+voice: Puck
+tempo: 1.18
+hold: 0.5
+rounds: 4
+head:
+- SAHI
+- GALAT?
+- ya
+lines:
+- say: Polity में strong हो? तीन statement, सही या गलत!
+  cap: Polity strong hai?
+  gap: 0.05
+  card: sansad
+- say: Rajya Sabha को भंग कर सकते हैं।
+  cap: Rajya Sabha bhang ho sakti hai?
+  gap: 0.95
+- say: गलत! ये कभी भंग नहीं होती।
+  cap: Kabhi nahi
+  verdict: galat
+  small: Rajya Sabha
+  big: Permanent House
+- say: Supreme Court judge, पैंसठ साल पर retire होते हैं।
+  cap: SC judge 65 par retire?
+  gap: 0.95
+  card: court
+- say: सही! पैंसठ साल।
+  cap: Article 124
+  verdict: sahi
+  small: SC judge
+  big: 65 saal
+- say: Property, fundamental right है।
+  cap: Property fundamental right hai?
+  gap: 0.95
+  card: book
+- say: गलत! अब ये Article तीन सौ A में है।
+  cap: Ab nahi hai
+  verdict: galat
+  small: Right to property
+  big: Article 300A
+- say: Last one! High Court judge, कितने साल पर retire? A या B?
+  cap: High Court judge ki age?
+  card: courtz
+  gap: 0.4
+- say: Answer comment करो। रोज़ के cards free, link bio में।
+  cap: Answer comment karo
+  end: true
+cards:
+  sansad:
+    tag: Polity
+    pen: '#D9BFFF'
+    head: Rajya Sabha can be dissolved
+    art: sansad
+  court:
+    tag: Polity
+    pen: '#FFE94A'
+    head: Supreme Court judges retire at 65
+    art: court
+  book:
+    tag: Polity
+    pen: '#FFC58A'
+    head: Property is a fundamental right
+    art: book
+  courtz:
+    tag: Polity
+    pen: '#9BDBFF'
+    head: High Court judge retires at?
+    options:
+    - '62'
+    - '65'
+    art: court
+caption: 'Score batao 👇 High Court judge: A ya B?
+
+
+  Roz ke current affairs, aapke exam ke hisaab se. Free, link bio mein.
+
+
+  #upsc #upscprelims #polity #ssccgl #currentaffairs #gk
+
+  '

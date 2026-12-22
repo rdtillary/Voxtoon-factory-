@@ -1,0 +1,80 @@
+title: Save ya Delete? World
+voice: Puck
+tempo: 1.18
+hold: 0.5
+rounds: 4
+head:
+- SAVE
+- DELETE?
+- ya
+lines:
+- say: हर news मत पढ़ो! बताओ, save या delete?
+  cap: Har news mat padho
+  gap: 0.05
+  card: un
+- say: UN की नई interim chief, Catherine Pollard।
+  cap: UN ki interim chief
+  gap: 0.95
+- say: Save! पूछेंगे, किस देश से? Guyana।
+  cap: Kis desh se?
+  verdict: save
+  small: Catherine Pollard
+  big: Guyana
+- say: एक High Court ने, app पर e-services शुरू की।
+  cap: High Court ki e-services
+  gap: 0.95
+  card: court
+- say: Delete! पहले बड़ी news पढ़ो।
+  cap: Pehle badi news
+  verdict: delete
+  small: Exam ke liye
+  big: Low priority
+- say: Coast Guard को मिला नया ship, ICGS अपराजित।
+  cap: 'Naya ship: ICGS Aparajit'
+  gap: 0.95
+  card: ship
+- say: Save! बना कहाँ? Goa Shipyard।
+  cap: Bana kahan?
+  verdict: save
+  small: ICGS Aparajit
+  big: Goa Shipyard
+- say: Last one! Coast Guard Day कब होता है? A या B?
+  cap: Coast Guard Day kab?
+  card: pin
+  gap: 0.4
+- say: Answer comment करो। रोज़ के cards free, link bio में।
+  cap: Answer comment karo
+  end: true
+cards:
+  un:
+    tag: World
+    pen: '#9BDBFF'
+    head: Catherine Pollard is interim UN chief
+    art: un
+  court:
+    tag: Polity
+    pen: '#D9BFFF'
+    head: Court app launched for case updates
+    art: court
+  ship:
+    tag: Defence
+    pen: '#FFB3A6'
+    head: ICGS Aparajit joins Coast Guard
+    art: ship
+  pin:
+    tag: Defence
+    pen: '#8DF0B0'
+    head: Coast Guard Day?
+    options:
+    - 1 February
+    - 4 December
+    art: pin
+caption: 'Aap kya save karte? 👇 Coast Guard Day: A ya B?
+
+
+  Roz ke current affairs, aapke exam ke hisaab se. Free, link bio mein.
+
+
+  #nda #cds #afcat #ssb #currentaffairs #defence
+
+  '

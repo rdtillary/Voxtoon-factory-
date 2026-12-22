@@ -1,0 +1,80 @@
+title: Banaya kisne?
+voice: Puck
+tempo: 1.18
+hold: 0.5
+rounds: 4
+head:
+- BANAYA
+- KISNE?
+- ''
+lines:
+- say: नाम सब जानते हैं… पर बनाया किसने?
+  cap: Naam pata hai. Banaya kisne?
+  gap: 0.05
+  card: jet
+- say: तेजस fighter, बनाया किसने?
+  cap: Tejas?
+  gap: 0.95
+- say: HAL ने!
+  cap: 'Design: ADA'
+  verdict: ans
+  small: Tejas
+  big: HAL
+- say: कलवरी submarine, बनी कहाँ?
+  cap: Kalvari submarine?
+  gap: 0.95
+  card: sub
+- say: Mazagon Dock, Mumbai!
+  cap: Design French hai
+  verdict: ans
+  small: Kalvari class
+  big: Mazagon Dock
+- say: C one thirty J, किस company का?
+  cap: C-130J?
+  gap: 0.95
+  card: jet2
+- say: Lockheed Martin, America!
+  cap: USA
+  verdict: ans
+  small: C-130J
+  big: Lockheed Martin
+- say: Last one! INS Vikramaditya, किस देश से आया? A या B?
+  cap: INS Vikramaditya kahan se?
+  card: ship
+  gap: 0.4
+- say: Answer comment करो। रोज़ के cards free, link bio में।
+  cap: Answer comment karo
+  end: true
+cards:
+  jet:
+    tag: Defence
+    pen: '#FFB3A6'
+    head: Tejas fighter
+    art: jet
+  sub:
+    tag: Defence
+    pen: '#9BDBFF'
+    head: Kalvari class submarine
+    art: sub
+  jet2:
+    tag: Defence
+    pen: '#8DF0B0'
+    head: C-130J Super Hercules
+    art: jet
+  ship:
+    tag: Defence
+    pen: '#FFE94A'
+    head: INS Vikramaditya came from?
+    options:
+    - Russia
+    - France
+    art: ship
+caption: '4 mein se kitne? 👇 Vikramaditya: A ya B?
+
+
+  Roz ke current affairs, aapke exam ke hisaab se. Free, link bio mein.
+
+
+  #nda #cds #afcat #ssb #currentaffairs #defence
+
+  '

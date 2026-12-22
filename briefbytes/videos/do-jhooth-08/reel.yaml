@@ -1,0 +1,80 @@
+title: Do jhooth, ek sach
+voice: Puck
+tempo: 1.18
+hold: 0.5
+rounds: 4
+head:
+- SAHI
+- GALAT?
+- ya
+lines:
+- say: इन तीन में से दो झूठ हैं! पकड़ो।
+  cap: Teen mein se do jhooth
+  gap: 0.05
+  card: rupee
+- say: Repo rate, सरकार तय करती है।
+  cap: Repo rate sarkar tay karti hai?
+  gap: 0.95
+- say: झूठ! RBI की committee, MPC करती है।
+  cap: MPC karti hai
+  verdict: galat
+  small: Repo rate
+  big: RBI ki MPC
+- say: RBI, उन्नीस सौ पैंतीस में शुरू हुआ।
+  cap: RBI 1935 mein shuru hua?
+  gap: 0.95
+  card: book
+- say: सच! एक April, उन्नीस सौ पैंतीस।
+  cap: Yeh sach hai
+  verdict: sahi
+  small: RBI
+  big: 1 April 1935
+- say: GST, दो हज़ार सोलह में लागू हुआ।
+  cap: GST 2016 mein laagu hua?
+  gap: 0.95
+  card: rupee2
+- say: झूठ! एक July, दो हज़ार सत्रह।
+  cap: Ek saal baad
+  verdict: galat
+  small: GST
+  big: 1 July 2017
+- say: Last one! MPC में कितने members हैं? A या B?
+  cap: MPC mein kitne members?
+  card: rupeez
+  gap: 0.4
+- say: Answer comment करो। रोज़ के cards free, link bio में।
+  cap: Answer comment karo
+  end: true
+cards:
+  rupee:
+    tag: Economy
+    pen: '#8DF0B0'
+    head: The government sets the repo rate
+    art: rupee
+  book:
+    tag: Economy
+    pen: '#FFE94A'
+    head: RBI began in 1935
+    art: book
+  rupee2:
+    tag: Economy
+    pen: '#FFC58A'
+    head: GST began in 2016
+    art: rupee
+  rupeez:
+    tag: Economy
+    pen: '#FFA9D0'
+    head: Members in the MPC?
+    options:
+    - '5'
+    - '6'
+    art: rupee
+caption: 'Dono jhooth pakde? 👇 MPC members: A ya B?
+
+
+  Roz ke current affairs, aapke exam ke hisaab se. Free, link bio mein.
+
+
+  #bankexam #ibps #sbipo #currentaffairs #economy #gk
+
+  '

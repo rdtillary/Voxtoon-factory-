@@ -1,0 +1,80 @@
+title: Kaunsa Article?
+voice: Puck
+tempo: 1.18
+hold: 0.5
+rounds: 4
+head:
+- KAUNSA
+- ARTICLE?
+- ''
+lines:
+- say: Article number सुनते ही दिमाग blank? Test करो!
+  cap: Article number yaad hai?
+  gap: 0.05
+  card: un
+- say: Election Commission, कौनसा Article?
+  cap: Election Commission?
+  gap: 0.95
+- say: तीन सौ चौबीस!
+  cap: Yaad rakho
+  verdict: ans
+  small: Election Commission
+  big: Article 324
+- say: Finance Commission, कौनसा Article?
+  cap: Finance Commission?
+  gap: 0.95
+  card: rupee
+- say: दो सौ अस्सी!
+  cap: Har paanch saal mein
+  verdict: ans
+  small: Finance Commission
+  big: Article 280
+- say: Money Bill की definition, कौनसे Article में?
+  cap: Money Bill?
+  gap: 0.95
+  card: book
+- say: एक सौ दस!
+  cap: Speaker certify karta hai
+  verdict: ans
+  small: Money Bill
+  big: Article 110
+- say: अब trap वाला! Governor का ordinance, A या B?
+  cap: Governor ka ordinance?
+  card: sansad
+  gap: 0.4
+- say: Answer comment करो। रोज़ के cards free, link bio में।
+  cap: Answer comment karo
+  end: true
+cards:
+  un:
+    tag: Polity
+    pen: '#D9BFFF'
+    head: Election Commission
+    art: un
+  rupee:
+    tag: Economy
+    pen: '#8DF0B0'
+    head: Finance Commission
+    art: rupee
+  book:
+    tag: Polity
+    pen: '#FFE94A'
+    head: Money Bill
+    art: book
+  sansad:
+    tag: Polity
+    pen: '#FFA9D0'
+    head: Governor's ordinance?
+    options:
+    - Article 123
+    - Article 213
+    art: sansad
+caption: 'Kitne Article yaad the? 👇 Governor ka ordinance: A ya B?
+
+
+  Roz ke current affairs, aapke exam ke hisaab se. Free, link bio mein.
+
+
+  #upsc #upscprelims #polity #ssccgl #currentaffairs #gk
+
+  '

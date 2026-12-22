@@ -33,7 +33,7 @@ for i, l in enumerate(L):
         q = L[i - 1]["b"] / 30
         for j, x in enumerate(np.arange(q + .08, a - .1, .25)): put(sfx, m("clock_tick_0%d" % (j % 4 + 1)), x, .8)
         put(sfx, m("stamp_0%d" % (i % 3 + 1)), a + .06, .9)
-        put(sfx, m({"save": "ding_01", "delete": "paper_slap_01", "trap": "record_scratch_01"}[l["verdict"]]), a + (.42 if l["verdict"] == "save" else .02), .45)
+        put(sfx, m({"delete": "paper_slap_01", "galat": "paper_slap_01", "trap": "record_scratch_01"}.get(l["verdict"], "ding_01")), a + (.42 if l["verdict"] in ("save", "sahi", "ans") else .02), .45)
         if L[i]["b"] / 30 - q > 0: mus[int(q * SR):int(a * SR)] *= .25  # music drops while you think
     if l.get("end"): put(sfx, m("sparkle_01"), a, .4)
 env = np.convolve(np.abs(vo), np.ones(4800) / 4800, "same"); duck = 1 - .62 * np.clip(env / (env.max() * .25 + 1e-9), 0, 1)

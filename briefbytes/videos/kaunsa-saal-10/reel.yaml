@@ -1,0 +1,80 @@
+title: Kaunsa saal?
+voice: Puck
+tempo: 1.18
+hold: 0.5
+rounds: 4
+head:
+- KAUNSA
+- SAAL?
+- ''
+lines:
+- say: Event सुना है… पर साल याद है?
+  cap: Saal yaad hai?
+  gap: 0.05
+  card: rocket
+- say: ISRO कब बना?
+  cap: ISRO kab bana?
+  gap: 0.95
+- say: उन्नीस सौ उनहत्तर!
+  cap: 15 August
+  verdict: ans
+  small: ISRO
+  big: '1969'
+- say: Project Tiger कब शुरू हुआ?
+  cap: Project Tiger kab?
+  gap: 0.95
+  card: tiger
+- say: उन्नीस सौ तिहत्तर!
+  cap: 1 April
+  verdict: ans
+  small: Project Tiger
+  big: '1973'
+- say: Chandrayaan three, चाँद पर कब उतरा?
+  cap: Chandrayaan-3 landing?
+  gap: 0.95
+  card: rocket2
+- say: तेईस August, दो हज़ार तेईस!
+  cap: National Space Day
+  verdict: ans
+  small: Chandrayaan-3
+  big: 23 Aug 2023
+- say: Last one! NITI Aayog कब बना? A या B?
+  cap: NITI Aayog kab bana?
+  card: sansad
+  gap: 0.4
+- say: Answer comment करो। रोज़ के cards free, link bio में।
+  cap: Answer comment karo
+  end: true
+cards:
+  rocket:
+    tag: Science
+    pen: '#8FE9F0'
+    head: ISRO was founded
+    art: rocket
+  tiger:
+    tag: Environment
+    pen: '#FFC58A'
+    head: Project Tiger began
+    art: tiger
+  rocket2:
+    tag: Science
+    pen: '#9BDBFF'
+    head: Chandrayaan-3 landed
+    art: rocket
+  sansad:
+    tag: Polity
+    pen: '#D9BFFF'
+    head: NITI Aayog was set up in?
+    options:
+    - '2014'
+    - '2015'
+    art: sansad
+caption: 'Kaunsa saal bhool gaye? 👇 NITI Aayog: A ya B?
+
+
+  Roz ke current affairs, aapke exam ke hisaab se. Free, link bio mein.
+
+
+  #ssccgl #rrbntpc #upsc #currentaffairs #gk #generalknowledge
+
+  '
