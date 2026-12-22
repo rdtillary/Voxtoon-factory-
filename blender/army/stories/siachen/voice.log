@@ -98,3 +98,69 @@ stories/siachen/vo-algenib/L13.wav gemini-3.8-flash-lite-tts 5.38
 stories/siachen/vo-algenib/L14.wav gemini-3.8-flash-lite-tts 3.05
 stories/siachen/vo-algenib/L15.wav gemini-3.8-flash-lite-tts 3.69
 stories/siachen/vo-algenib/L16.wav gemini-3.8-flash-lite-tts 4.6
+L01 TimeoutError('The read operation timed out')
+L01 <HTTPError 503: 'Service Unavailable'>
+L02 <HTTPError 429: 'Too Many Requests'>
+L02 TimeoutError('The read operation timed out')
+L03 <HTTPError 429: 'Too Many Requests'>
+L03 TimeoutError('The read operation timed out')
+L04 TimeoutError('The read operation timed out')
+L04 <HTTPError 503: 'Service Unavailable'>
+L05 <HTTPError 503: 'Service Unavailable'>
+L05 <HTTPError 503: 'Service Unavailable'>
+L06 <HTTPError 503: 'Service Unavailable'>
+L06 <HTTPError 503: 'Service Unavailable'>
+L07 <HTTPError 503: 'Service Unavailable'>
+L07 <HTTPError 429: 'Too Many Requests'>
+L08 <HTTPError 503: 'Service Unavailable'>
+L08 <HTTPError 429: 'Too Many Requests'>
+L09 TimeoutError('The read operation timed out')
+L09 <HTTPError 429: 'Too Many Requests'>
+L10 <HTTPError 429: 'Too Many Requests'>
+L10 <HTTPError 429: 'Too Many Requests'>
+L11 <HTTPError 429: 'Too Many Requests'>
+L11 <HTTPError 503: 'Service Unavailable'>
+L12 <HTTPError 429: 'Too Many Requests'>
+L12 <HTTPError 429: 'Too Many Requests'>
+L13 <HTTPError 429: 'Too Many Requests'>
+L13 <HTTPError 503: 'Service Unavailable'>
+L14 <HTTPError 429: 'Too Many Requests'>
+L14 <HTTPError 503: 'Service Unavailable'>
+L15 <HTTPError 503: 'Service Unavailable'>
+L15 <HTTPError 429: 'Too Many Requests'>
+L16 <HTTPError 429: 'Too Many Requests'>
+L16 <HTTPError 429: 'Too Many Requests'>
+16 lines recorded
+L01 <HTTPError 429: 'Too Many Requests'>
+L01 <HTTPError 503: 'Service Unavailable'>
+L02 <HTTPError 429: 'Too Many Requests'>
+L02 <HTTPError 429: 'Too Many Requests'>
+L03 <HTTPError 429: 'Too Many Requests'>
+L03 <HTTPError 429: 'Too Many Requests'>
+L04 <HTTPError 429: 'Too Many Requests'>
+L04 <HTTPError 503: 'Service Unavailable'>
+L05 <HTTPError 429: 'Too Many Requests'>
+L05 <HTTPError 503: 'Service Unavailable'>
+L06 <HTTPError 429: 'Too Many Requests'>
+L06 <HTTPError 429: 'Too Many Requests'>
+L07 <HTTPError 429: 'Too Many Requests'>
+L07 <HTTPError 429: 'Too Many Requests'>
+L08 <HTTPError 429: 'Too Many Requests'>
+L08 <HTTPError 429: 'Too Many Requests'>
+L09 <HTTPError 429: 'Too Many Requests'>
+L09 <HTTPError 429: 'Too Many Requests'>
+L10 <HTTPError 429: 'Too Many Requests'>
+L10 <HTTPError 429: 'Too Many Requests'>
+L11 <HTTPError 429: 'Too Many Requests'>
+L11 <HTTPError 429: 'Too Many Requests'>
+L12 <HTTPError 429: 'Too Many Requests'>
+L12 <HTTPError 429: 'Too Many Requests'>
+L13 <HTTPError 429: 'Too Many Requests'>
+L13 <HTTPError 429: 'Too Many Requests'>
+L14 <HTTPError 429: 'Too Many Requests'>
+L14 <HTTPError 429: 'Too Many Requests'>
+L15 <HTTPError 429: 'Too Many Requests'>
+L15 <HTTPError 429: 'Too Many Requests'>
+L16 <HTTPError 429: 'Too Many Requests'>
+L16 <HTTPError 429: 'Too Many Requests'>
+16 lines recorded

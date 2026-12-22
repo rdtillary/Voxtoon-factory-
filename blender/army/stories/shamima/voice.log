@@ -125,3 +125,64 @@ stories/shamima/vo/L11.wav gemini-3.8-flash-lite-tts 2.15
   key #6: HTTP 429 {
   key #7: HTTP 429 {
 stories/shamima/vo/L12.wav gemini-3.8-flash-lite-tts RuntimeError('all keys failed')
+  key #6: HTTP 429 {
+  key #7: HTTP 429 {
+  key #1: HTTP 429 {
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+  key #5: HTTP 429 {
+  key #6: HTTP 429 {
+  key #7: HTTP 429 {
+  key #1: HTTP 429 {
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+  key #5: HTTP 429 {
+  key #6: HTTP 429 {
+  key #7: HTTP 429 {
+  key #1: HTTP 429 {
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+  key #5: HTTP 429 {
+stories/shamima/vo/L12.wav gemini-3.8-flash-tts RuntimeError('all keys failed')
+  key #6: HTTP 429 {
+  key #7: HTTP 429 {
+  key #1: HTTP 429 {
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+  key #5: HTTP 429 {
+  key #6: HTTP 429 {
+  key #7: HTTP 429 {
+  key #1: HTTP 429 {
+  key #2: HTTP 429 {
+  key #3: HTTP 429 {
+  key #4: HTTP 429 {
+stories/shamima/vo/L12.wav gemini-3.8-flash-lite-tts 4.36
+L01 <HTTPError 429: 'Too Many Requests'>
+L01 <HTTPError 429: 'Too Many Requests'>
+L02 <HTTPError 429: 'Too Many Requests'>
+L02 <HTTPError 429: 'Too Many Requests'>
+L03 <HTTPError 429: 'Too Many Requests'>
+L03 <HTTPError 503: 'Service Unavailable'>
+L04 <HTTPError 429: 'Too Many Requests'>
+L04 <HTTPError 503: 'Service Unavailable'>
+L05 <HTTPError 503: 'Service Unavailable'>
+L05 <HTTPError 429: 'Too Many Requests'>
+L06 <HTTPError 503: 'Service Unavailable'>
+L06 <HTTPError 503: 'Service Unavailable'>
+L07 <HTTPError 429: 'Too Many Requests'>
+L07 <HTTPError 429: 'Too Many Requests'>
+L08 <HTTPError 429: 'Too Many Requests'>
+L08 <HTTPError 429: 'Too Many Requests'>
+L09 <HTTPError 429: 'Too Many Requests'>
+L09 <HTTPError 429: 'Too Many Requests'>
+L10 <HTTPError 429: 'Too Many Requests'>
+L10 <HTTPError 429: 'Too Many Requests'>
+L11 <HTTPError 429: 'Too Many Requests'>
+L11 <HTTPError 429: 'Too Many Requests'>
+L12 <HTTPError 429: 'Too Many Requests'>
+L12 <HTTPError 429: 'Too Many Requests'>
+12 lines recorded
