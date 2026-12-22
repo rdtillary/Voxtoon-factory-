@@ -1,7 +1,7 @@
 # Kashmir snow rescue, 14 January 2020. Every fact below is in the listed reports.
 name: shamima-rescue
-voice: {name: Charon, tags: "[informative]"}
-tempo: 1.19
+voice: {name: Charon, tags: "[informative]", models: [gemini-2.5-flash-preview-tts]}
+tempo: 1.05
 sources:
 - https://www.oneindia.com/india/for-4-hours-hero-jawans-carry-pregnant-woman-in-waist-deep-snow-3015314.html
 - https://www.tribuneindia.com/news/modi-hails-valour-of-army-after-it-escorts-pregnant-woman-to-hospital-in-kashmir-26578
