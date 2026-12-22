@@ -1,21 +1,21 @@
 # Siachen avalanche, February 2016. Every fact below is in the listed reports.
 name: siachen-rescue
 title: सियाचिन 2016
-voice: {name: Enceladus, tags: "[mysterious]"}
+voice: {name: Charon, tags: "[informative]"}
 tempo: 1.21
 sources: []
 lines:
-- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान।", cap: "Zameen se|*19,600 *feet upar,|barf ke neeche dabe|*10 *jawan.", shots: [{block: climb, id: "00", extra: true, exact: true, w: 1.5}, {block: camp10, id: "01n", exact: true, w: 1}], count: 19600, mood: dark, tag: "[mysterious]"}
-- {say: "और छह दिन बाद... एक की साँस चल रही थी।", cap: "Aur *6 *din baad...|*ek *ki *saans|chal rahi thi.", shots: [under], mood: still, tag: "[whispers]"}
-- {say: "तीन February 2016, सियाचिन। बर्फ की एक विशाल दीवार टूटी, और सीधा Army post पर गिरी।", cap: "3 February 2016,|*SIACHEN.|Barf ki ek|vishaal deewar tooti,|aur seedha|*Army *post par giri.", shots: [{block: avalanche, w: 2}, {block: "avalanche:b", w: 1, from: 80}], big: "3 FEB 2016", mood: danger, tag: "[ominous]"}
-- {say: "दस जवान। टनों बर्फ के नीचे।", cap: "*10 *jawan.|Tonnon barf|ke neeche.", shots: [aftermath], big: "10 JAWAN", mood: still, tag: "[mysterious]"}
-- {say: "रात का temperature, minus पचपन। सबने मान लिया, अब कोई ज़िंदा नहीं होगा।", cap: "Raat ka temperature,|*minus *55.|Sabne maan liya,|ab koi zinda|nahi hoga.", shots: [{block: night, w: 1.9}, {block: "night:b", w: 1}], big: "-55°C", mood: dark, tag: "[ominous]"}
+- {say: "ज़मीन से उन्नीस हज़ार छह सौ feet ऊपर, बर्फ के नीचे दबे दस जवान।", cap: "Zameen se|*19,600 *feet upar,|barf ke neeche dabe|*10 *jawan.", shots: [{block: climb, id: "00", extra: true, exact: true, w: 1.5}, {block: camp10, id: "01n", exact: true, w: 1}], count: 19600, mood: dark, tag: "[informative]"}
+- {say: "और छह दिन बाद... एक की साँस चल रही थी।", cap: "Aur *6 *din baad...|*ek *ki *saans|chal rahi thi.", shots: [under], mood: still, tag: "[informative]"}
+- {say: "तीन February 2016, सियाचिन। बर्फ की एक विशाल दीवार टूटी, और सीधा Army post पर गिरी।", cap: "3 February 2016,|*SIACHEN.|Barf ki ek|vishaal deewar tooti,|aur seedha|*Army *post par giri.", shots: [{block: avalanche, w: 2}, {block: "avalanche:b", w: 1, from: 80}], big: "3 FEB 2016", mood: danger, tag: "[informative]"}
+- {say: "दस जवान। टनों बर्फ के नीचे।", cap: "*10 *jawan.|Tonnon barf|ke neeche.", shots: [aftermath], big: "10 JAWAN", mood: still, tag: "[informative]"}
+- {say: "रात का temperature, minus पचपन। सबने मान लिया, अब कोई ज़िंदा नहीं होगा।", cap: "Raat ka temperature,|*minus *55.|Sabne maan liya,|ab koi zinda|nahi hoga.", shots: [{block: night, w: 1.9}, {block: "night:b", w: 1}], big: "-55°C", mood: dark, tag: "[informative]"}
 - {say: "पर Army ने अपने साथियों को ढूँढना नहीं छोड़ा।", cap: "Par *Army ne|apne saathiyon ko|*dhoondhna *nahi *chhoda.", shots: [{block: march, w: 1.1}, {block: "march:b", w: 1}], mood: drive, tag: "[serious]"}
-- {say: "डेढ़ सौ से ज़्यादा जवान। दो dogs, Dot और Misha। और बर्फ के अंदर देखने वाले radar।", cap: "*150 se zyada jawan.|2 dogs,|*Dot aur *Misha.|Aur barf ke andar|dekhne wale *radar.", shots: [{block: search, w: 2}, {block: dogs, w: 2.4}, {block: radar, w: 2.7}], big: "150+ JAWAN", mood: drive, tag: "[mysterious]"}
+- {say: "डेढ़ सौ से ज़्यादा जवान। दो dogs, Dot और Misha। और बर्फ के अंदर देखने वाले radar।", cap: "*150 se zyada jawan.|2 dogs,|*Dot aur *Misha.|Aur barf ke andar|dekhne wale *radar.", shots: [{block: search, w: 2}, {block: dogs, w: 2.4}, {block: radar, w: 2.7}], big: "150+ JAWAN", mood: drive, tag: "[informative]"}
 - {say: "सामने concrete से भी सख़्त बर्फ। दिन रात खुदाई।", cap: "Saamne *concrete se bhi|sakht barf.|Din raat *khudai.", shots: [{block: dig, w: 1.2}, {block: "dig:b", w: 1}], mood: drive, tag: "[serious]"}
-- {say: "बर्फीली हवा बार बार काम रोक देती।", cap: "Barfeeli hawa|baar baar|kaam *rok deti.", shots: [{block: storm, w: 2.6}, {block: march, src: "06", skip: 62, w: 1}], mood: danger, tag: "[ominous]"}
-- {say: "फिर, छठे दिन... करीब तीस feet नीचे, एक जवान मिला।", cap: "Phir, *chhathe *din...|kareeb *30 *feet neeche,|*ek *jawan *mila.", shots: [shaft], big: "30 FEET", mood: still, tag: "[mysterious]"}
-- {say: "नब्ज़ चल रही थी!", cap: "*NABZ|*CHAL *RAHI *THI!", shots: [pulse], min: 60, mood: hope, tag: "[whispers]"}
+- {say: "बर्फीली हवा बार बार काम रोक देती।", cap: "Barfeeli hawa|baar baar|kaam *rok deti.", shots: [{block: storm, w: 2.6}, {block: march, src: "06", skip: 62, w: 1}], mood: danger, tag: "[informative]"}
+- {say: "फिर, छठे दिन... करीब तीस feet नीचे, एक जवान मिला।", cap: "Phir, *chhathe *din...|kareeb *30 *feet neeche,|*ek *jawan *mila.", shots: [shaft], big: "30 FEET", mood: still, tag: "[informative]"}
+- {say: "नब्ज़ चल रही थी!", cap: "*NABZ|*CHAL *RAHI *THI!", shots: [pulse], min: 60, mood: hope, tag: "[informative]"}
 - {say: "Lance Naik हनुमंथप्पा कोप्पड़। Nineteen Madras Regiment.", cap: "Lance Naik|*Hanumanthappa *Koppad.|19 Madras Regiment.", shots: [{block: stretcher, w: 1.2}, {block: "stretcher:b", w: 1}], name: ["Lance Naik", "Hanumanthappa Koppad", "19 Madras Regiment"], mood: hope, tag: "[serious]"}
 - {say: "पूरा देश दुआ कर रहा था। ग्यारह February को, उन्होंने आख़िरी साँस ली।", cap: "Poora desh|*dua kar raha tha.|11 February ko,|unhone aakhri|saans li.", shots: [{block: heli, w: 1.8}, {block: "heli:b", w: 1}], mood: sad, tag: "[somber]"}
 - {say: "उनके नौ साथी, पहले ही शहीद हो चुके थे।", cap: "Unke *9 *saathi,|pehle hi *shaheed|ho chuke the.", shots: [{block: lamps, w: 1}, {block: "lamps:b", w: 1}], mood: sad, tag: "[somber]"}
