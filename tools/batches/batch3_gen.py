@@ -133,7 +133,7 @@ reel("v2d-jhooth-bolte-ho", "IO: jhooth bolte ho?", [
     L("n", "IO perfect लड़का नहीं ढूँढता। सच्चा लड़का ढूँढता है।", "iop_io", "IO *perfect ladka nahi dhoondhta. *SACHCHA ladka dhoondhta hai", io="calm, knowing@0.7", hio="desk", gap=0.35),
     pro("तुम क्या जवाब देते? और practice के लिए, comment करो PRO!", "Tum kya jawab dete? | Practice ke liye comment karo *PRO@0.45", "0.6"),
 ], "IO ne bas ek sawal poocha: \"Jhooth bolte ho?\" 😳\n\n\"Kabhi nahi\" bolte hi trap band ho gaya.\n📌 IO perfect candidate nahi, sachcha candidate dhoondhta hai.\n\nTum kya jawab dete? Comment karo 👇 Practice ke liye PRO.",
-     app=("Jhooth bolte ho?", "Kabhi nahi sir!", "Library mein the?"), hero="white", io="olive", wall="plum", big="JHOOTH?", top="IO KA SABSE SEEDHA TRAP", ref="WDA Aise fanste hain candidate, 126K")
+     app=("Jhooth bolte ho?", "Kabhi nahi sir!", "Library mein the?"), hero="white", io="olive", wall="plum", big="TRAP", frame=12, top="IO KA SABSE SEEDHA", ref="WDA Aise fanste hain candidate, 126K")
 
 # 7. @ssb.arena "syllabus nahi, 5 din ka pressure test" (99K, 2,316 comments): the viewer feels the pressure
 reel("v2d-10-second-test", "10 second mein 5 khoobiyan", [
