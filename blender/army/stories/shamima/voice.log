@@ -246,3 +246,29 @@ stories/shamima/vo/L10.wav gemini-2.5-flash-preview-tts 3.59
 stories/shamima/vo/L11.wav gemini-2.5-flash-preview-tts 2.2
   gemini-2.5-flash-preview-tts key 6 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
 stories/shamima/vo/L12.wav gemini-2.5-flash-preview-tts 4.71
+voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+L01 TimeoutError('The read operation timed out')
+L01 TimeoutError('The read operation timed out')
+L02 <HTTPError 429: 'Too Many Requests'>
+L02 <HTTPError 429: 'Too Many Requests'>
+L03 <HTTPError 429: 'Too Many Requests'>
+L03 <HTTPError 429: 'Too Many Requests'>
+L04 TimeoutError('The read operation timed out')
+L04 <HTTPError 429: 'Too Many Requests'>
+L05 TimeoutError('The read operation timed out')
+L05 <HTTPError 429: 'Too Many Requests'>
+L06 TimeoutError('The read operation timed out')
+L06 TimeoutError('The read operation timed out')
+L07 TimeoutError('The read operation timed out')
+L07 TimeoutError('The read operation timed out')
+L08 TimeoutError('The read operation timed out')
+L08 <HTTPError 429: 'Too Many Requests'>
+L09 <HTTPError 429: 'Too Many Requests'>
+L09 <HTTPError 429: 'Too Many Requests'>
+L10 <HTTPError 429: 'Too Many Requests'>
+L10 <HTTPError 429: 'Too Many Requests'>
+L11 <HTTPError 429: 'Too Many Requests'>
+L11 <HTTPError 429: 'Too Many Requests'>
+L12 <HTTPError 429: 'Too Many Requests'>
+L12 <HTTPError 429: 'Too Many Requests'>
+12 lines recorded
