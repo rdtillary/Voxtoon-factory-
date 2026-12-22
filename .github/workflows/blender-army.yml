@@ -1,0 +1,64 @@
+name: Blender army story
+# Renders every 3D shot of one story on free CPU runners. Push blender/army/RENDER with STORY=<folder in stories>, SPP, RX, ONLY (shot ids or block names, empty = all).
+on:
+  push:
+    branches: ["claude/project-thread-3g8wwc"]
+    paths: ["blender/army/RENDER"]
+permissions: {contents: write}
+env:
+  APT: libxrender1 libxi6 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 libgl1 libegl1
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {m: "${{ steps.p.outputs.m }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: c
+        with: {path: ~/human, key: human-anny030-mh111}
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/human /tmp/a && pip download -q anny==0.3.0 --no-deps --python-version 3.13 --only-binary=:all: -d /tmp/a && unzip -q /tmp/a/*.whl 'anny/data/mpfb2/*' -d ~/human
+          curl -sf -o /tmp/mh.tar.bz2 http://archive.ubuntu.com/ubuntu/pool/universe/m/makehuman/makehuman_1.1.1.orig.tar.bz2 && tar xjf /tmp/mh.tar.bz2 -C ~/human makehuman-1.1.1/makehuman/data
+      - id: p
+        run: |
+          pip install -q pyyaml; cd blender/army; set -a; . ./RENDER; set +a
+          echo "m=$(python plan.py stories/$STORY matrix)" >> $GITHUB_OUTPUT
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    name: "${{ matrix.j.shot }} ${{ matrix.j.block }} ${{ matrix.j.first }}/${{ matrix.j.step }}"
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: {j: "${{ fromJSON(needs.plan.outputs.m) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/cache/restore@v4
+        with: {path: ~/human, key: human-anny030-mh111, fail-on-cache-miss: true}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq $APT && pip install -q bpy==5.3.1 numpy
+      - run: |
+          cd blender/army; set -a; . ./RENDER; set +a
+          export ANNY=$HOME/human/anny/data/mpfb2 MHD=$HOME/human/makehuman-1.1.1/makehuman/data NF=${{ matrix.j.n }}
+          python film.py ${{ matrix.j.block }} /tmp/s.blend | grep BUILT
+          mkdir -p /tmp/out; OUT=/tmp/out/${{ matrix.j.shot }}_ python r.py /tmp/s.blend $(seq -s, ${{ matrix.j.first }} ${{ matrix.j.step }} ${{ matrix.j.n }}) | grep '^RENDER'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "frames-${{ matrix.j.shot }}-${{ matrix.j.first }}", path: /tmp/out, retention-days: 2, compression-level: 0}
+  collect:
+    needs: render
+    if: always() && needs.render.result != 'skipped'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", merge-multiple: true, path: /tmp/all}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; cd blender/army; set -a; . ./RENDER; set +a
+          o=stories/$STORY/shots; mkdir -p $o
+          for s in $(ls /tmp/all | cut -d_ -f1 | sort -u); do echo $s $(ls /tmp/all/${s}_*.jpg | wc -l); ffmpeg -loglevel error -y -framerate 30 -pattern_type glob -i "/tmp/all/${s}_*.jpg" -c:v libx264 -crf 16 -preset slow -pix_fmt yuv420p $o/$s.mp4; done
+          git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
+          git add $o; git commit -qm "Rendered shots: $STORY"; for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 3; done; exit 1

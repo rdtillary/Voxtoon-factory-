@@ -1,0 +1,22 @@
+name: Blender collect frames
+# Turns the frame artifacts of one render run into an MP4 on this branch: push blender/COLLECT with "RUN=<run id>" and "OUT=<folder>".
+on:
+  push:
+    branches: ["claude/project-thread-3g8wwc"]
+    paths: ["blender/COLLECT"]
+permissions: {contents: write, actions: read}
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -a; . blender/COLLECT; set +a
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p /tmp/fr $OUT; gh run download $RUN -p 'frames-*' -D /tmp/fr
+          mkdir /tmp/all; find /tmp/fr -name '*.jpg' -exec mv {} /tmp/all/ \;; ls /tmp/all | wc -l
+          ffmpeg -loglevel error -y -framerate 30 -pattern_type glob -i '/tmp/all/*.jpg' -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p $OUT/shot.mp4
+          git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
+          git add $OUT; git commit -qm "Collected Blender shot"; for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 3; done; exit 1

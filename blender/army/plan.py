@@ -1,0 +1,22 @@
+"""story.yaml + recorded lines -> timing.json (what is on screen when) and the list of render chunks.
+python plan.py stories/NAME            write timing.json from stories/NAME/vo/LNN.wav
+python plan.py stories/NAME matrix     print the chunks as JSON for the render machines (only blocks named in env ONLY, if set)"""
+import sys,os,json,wave,yaml,math
+d=sys.argv[1];FPS=30;S=yaml.safe_load(open(d+'/story.yaml'));T=d+'/timing.json'
+if len(sys.argv)<3:
+    f=0;L=[];shots=[]
+    for i,l in enumerate(S['lines'],1):
+        w=wave.open(f"{d}/vo/L{i:02d}.wav");sec=w.getnframes()/w.getframerate()/S.get('tempo',1)
+        lead=l.get('lead',0);n=max(round((lead+sec+l.get('pause',.28))*FPS),l.get('min',0));L.append(dict(id=f'L{i:02d}',f0=f,n=n,vo=f/FPS+lead,sec=round(sec,3)))
+        sh=[s if isinstance(s,dict) else dict(block=s) for s in l['shots']];W=sum(s.get('w',1) for s in sh);g=f
+        for k,s in enumerate(sh):
+            e=f+n if k==len(sh)-1 else g+round(n*s.get('w',1)/W);shots.append(dict(s,line=i,f0=g,n=e-g,id=f'{len(shots)+1:02d}'));g=e
+        f+=n
+    json.dump(dict(fps=FPS,frames=f,lines=L,shots=shots),open(T,'w'),indent=1);print(f,'frames',round(f/FPS,1),'s');[print(s['id'],s['block'],s['n']) for s in shots]
+else:
+    only=[x for x in os.environ.get('ONLY','').split(',') if x];C=int(os.environ.get('CHUNK',28));out=[]
+    for s in json.load(open(T))['shots']:
+        if s['block']=='photo' or only and s['id'] not in only and s['block'] not in only:continue
+        k=math.ceil(s['n']/C)               # interleaved frames, so every machine of a shot has the same load
+        for j in range(k):out.append(dict(shot=s['id'],block=s['block'],n=s['n'],first=j+1,step=k))
+    print(json.dumps(out))
