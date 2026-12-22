@@ -1,0 +1,53 @@
+name: Blender shot (Siachen)
+# Renders a Blender Cycles shot on free CPU runners: build + cloth bake once, then many machines share the frames.
+on:
+  push:
+    branches: ["claude/project-thread-3g8wwc"]
+    paths: ["blender/siachen/RENDER"]
+permissions:
+  contents: read
+env:
+  BPY: bpy==5.3.1
+  APT: libxrender1 libxi6 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 libgl1 libegl1
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq $APT
+          pip install -q $BPY numpy
+          mkdir -p /tmp/a /tmp/mh && pip download -q anny==0.3.0 --no-deps -d /tmp/a && unzip -q /tmp/a/*.whl -d /tmp/a
+          curl -sf -o /tmp/mh.tar.bz2 http://archive.ubuntu.com/ubuntu/pool/universe/m/makehuman/makehuman_1.1.1.orig.tar.bz2
+          tar xjf /tmp/mh.tar.bz2 -C /tmp/mh
+      - run: |
+          mkdir -p /tmp/suits; cd blender/siachen
+          for i in 0 1 2 6; do OMP_NUM_THREADS=1 python bake.py $i /tmp/suits/suit$i.pc2 > /tmp/bake$i.log 2>&1 & done; wait; tail -qn2 /tmp/bake*.log
+          python build.py /tmp/suits/shot.blend | tail -3; ls -la /tmp/suits; test $(ls /tmp/suits/*.pc2 | wc -l) = 4
+        env: {CLOTH: "1", SUITS: /tmp/suits, ANNY: /tmp/a/anny/data/mpfb2, MHD: /tmp/mh/makehuman-1.1.1/makehuman/data}
+      - uses: actions/upload-artifact@v4
+        with: {name: blend, path: /tmp/suits, retention-days: 1, compression-level: 0}
+  render:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {m: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq $APT && pip install -q $BPY numpy
+      - uses: actions/download-artifact@v4
+        with: {name: blend, path: /tmp/suits}
+      - run: |
+          set -a; . blender/siachen/RENDER; set +a
+          mkdir -p /tmp/out && nproc && lscpu | grep 'Model name'
+          OUT=/tmp/out/f python blender/siachen/r.py /tmp/suits/shot.blend $(seq -s, $((${{ matrix.m }}+1)) 18 $FRAMES) | grep -v Saved
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "frames-${{ matrix.m }}", path: /tmp/out, retention-days: 2, compression-level: 0}
