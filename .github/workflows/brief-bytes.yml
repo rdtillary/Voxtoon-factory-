@@ -1,0 +1,34 @@
+name: Make Brief Bytes reels
+# Separate lane for @briefbytes: uses the same voices and sounds, but never touches SSB Arena reels or TR pilot.
+on:
+  push:
+    paths: ["briefbytes/videos/**"]
+  workflow_dispatch:
+    inputs:
+      name: {description: "Folder name in briefbytes/videos", required: true}
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pyyaml numpy soundfile scipy playwright && playwright install --with-deps chromium > /dev/null
+      - uses: actions/cache@v4
+        with: {path: cache/tts, key: "bb-tts-${{ github.run_id }}", restore-keys: "bb-tts-"}
+      - env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ github.event.inputs.name }}
+        run: |
+          list="$NAME"; [ -n "$list" ] || list=$(git diff --name-only HEAD~1 HEAD -- briefbytes/videos | cut -d/ -f3 | sort -u)
+          for r in $list; do
+            [ -f "briefbytes/videos/$r/reel.yaml" ] || continue
+            python briefbytes/make.py "briefbytes/videos/$r"
+            o="work/bb-$r/out"
+            gh release create "bb-$r-$(date -u +%Y%m%d-%H%M)" "$o/$r.mp4" "$o/cover.jpg" "$o/caption.txt" --title "Brief Bytes: $r" --notes-file "$o/caption.txt" --latest=false
+          done

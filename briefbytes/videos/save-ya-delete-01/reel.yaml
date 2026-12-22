@@ -1,0 +1,32 @@
+# Brief Bytes reel. Rendered by .github/workflows/brief-bytes.yml, never sent to TR pilot.
+# say = voice (Devanagari + English words), cap = on-screen caption, gap = seconds of thinking time after the line.
+title: "Save ya Delete? 22 Dec"
+voice: Puck
+tempo: 1.16
+hold: 0.5
+rounds: 5
+lines:
+  - {say: "ये news exam में आएगी… या time waste है?", cap: "Exam mein aayegi, ya time waste?", gap: 0.05, card: ipl}
+  - {say: "निकोलस पूरन, Lucknow के नए captain!", cap: "Pooran, Lucknow ke naye captain", gap: 0.95}
+  - {say: "Delete! इस पर time मत लगाओ।", cap: "Is par time mat lagao", verdict: delete, small: "Exam ke liye", big: "Low priority"}
+  - {say: "India ने BRICS की chair, China को दे दी।", cap: "India ne BRICS ki chair China ko di", gap: 0.95, card: brics}
+  - {say: "Save! BRICS bank का headquarters? Shanghai।", cap: "BRICS bank ka headquarters?", verdict: save, small: "BRICS bank HQ", big: "Shanghai"}
+  - {say: "Air Force का नया trainer aircraft, HTT forty।", cap: "Air Force ka naya trainer, HTT-40", gap: 0.95, card: jet}
+  - {say: "Save! पूछेंगे, बनाया किसने? HAL ने।", cap: "Poochhenge: banaya kisne?", verdict: save, small: "HTT-40 maker", big: "HAL, Bengaluru"}
+  - {say: "नई Parliament building, बारह सौ पचहत्तर crore की।", cap: "Nayi Parliament: 1,275 crore", gap: 0.95, card: sansad}
+  - {say: "Trap! Cost नहीं… Article उनासी याद रखो।", cap: "Cost nahi, Article yaad rakho", verdict: trap, small: "Parliament banti hai", big: "Article 79 se"}
+  - {say: "Last one! UN Secretary General को appoint कौन करता है? A या B?", cap: "UN chief ko appoint kaun karta hai?", card: un, gap: 0.5}
+  - {say: "Answer comment करो। रोज़ के cards free, link bio में।", cap: "Answer comment karo. Cards free, link bio mein", end: true}
+cards:
+  ipl: {tag: Sports, pen: "#FFE94A", head: "Pooran named Lucknow captain"}
+  brics: {tag: World, pen: "#9BDBFF", head: "India hands BRICS chair to China"}
+  jet: {tag: Defence, pen: "#FFB3A6", head: "Air Force inducts HTT-40 trainer"}
+  sansad: {tag: Polity, pen: "#D9BFFF", head: "New Parliament cost ₹1,275 crore"}
+  un: {tag: World, pen: "#8DF0B0", head: "Who appoints the UN chief?", options: ["Security Council", "General Assembly"]}
+caption: |
+  Kitne sahi kiye? 👇 Aur last wale ka answer: A ya B?
+
+  Har news exam ke liye nahi hoti. Brief Bytes har card par batata hai ki kya save karna hai aur kya chhodna hai.
+  UPSC, SSC, Banking, Railways, NDA, CDS. Free, link bio mein.
+
+  #currentaffairs #upsc #ssccgl #banking #gk #nda #cds
