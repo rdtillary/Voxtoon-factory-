@@ -1,11 +1,21 @@
 """Scene blocks. python film.py BLOCK OUT.blend   (env NF = frames). Each block sets its own ground, light, cast and drone move."""
 import os,sys,json
-BLOCK=sys.argv[1];NFR=int(os.environ.setdefault('NF','150'))
+BLOCK,_,ANG_=sys.argv[1].partition(':');sys.argv[1]=BLOCK;ANG_ and os.environ.__setitem__('ANGLE',ANG_);NFR=int(os.environ.setdefault('NF','150'))
 CFGS=dict(peaks=dict(pit=False,blocks=350),flagdrone=dict(pit=False,debris=False,blocks=0),avalanche=dict(pit=False,debris=False,blocks=0),aftermath=dict(pit=False),night=dict(pit=False,flake=1.2),march=dict(pit=False,debris=False,blocks=0),
   search=dict(pit=False,blocks=420),dig=dict(),storm=dict(blocks=300),under=dict(build=False),shaft=dict(build=False),pulse=dict(build=False),radar=dict(build=False),stretcher=dict(pit=False,debris=False,blocks=0),heli=dict(pit=False,debris=False,blocks=0),lamps=dict(pit=False,debris=False,blocks=0),salute=dict(pit=False,debris=False,blocks=0),dogs=dict(pit=False,blocks=300))
-os.environ['CFG']=json.dumps(CFGS.get(BLOCK,{}))
+os.environ['CFG']=json.dumps(CFGS.get(BLOCK,dict(pit=False,debris=False,blocks=0) if BLOCK[:2]=='k_' else {}))
 from cast import *
-D=N/FPS;WHITE=(.80,.82,.84);BEIGE=(.62,.55,.42);OLIVE=(.10,.12,.055)
+D=N/FPS;ANG=os.environ.get('ANGLE','')
+# second camera angles, for cuts inside a long line (a shot written as block:b)
+ALT=dict(peaks=[(0,(15,-30,3.4),(0,5,3.4)),(3,(4.5,-8,2.0),(-.5,6,2.4))],avalanche=[(0,(-16,-62,36),(0,40,10)),(3,(-6,-44,24),(0,30,6))],night=[(0,(-8.4,-5.0,2.0),(-1.6,3,1.0)),(3,(-6.4,-3.0,1.2),(-1.4,3,1.0))],
+  march=[(0,(1.1,-7.6,.34),(0,-2.5,.75)),(3,(.8,-8.9,.42),(0,-3.5,.9))],dig=[(0,(1.5,-1.9,.75),(-.5,.35,.05)),(3,(.35,-2.2,.55),(-.45,.35,.15))],stretcher=[(0,(1.5,-3.6,1.25),(-.1,.3,.85)),(3,(1.1,-5.6,1.45),(-.1,-1.6,.85))],
+  heli=[(0,(-6.2,-2.6,1.0),(-2.4,7,2.2)),(1.5,(-5.6,-3.0,1.0),(.6,12,5)),(3,(-5.0,-3.4,1.1),(6,24,11))],lamps=[(0,(-.25,-.62,.20),(0,.1,.06)),(3,(.35,-.66,.17),(.05,.1,.06))],salute=[(0,(-2.0,-2.6,1.55),(-1.0,-1.0,1.55)),(3,(-1.25,-2.75,1.62),(-1.0,-1.0,1.58))],
+  k_carry=[(0,(1.0,-6.4,.55),(0,-.5,.6)),(3,(-.8,-6.6,.8),(0,-1,.6))],k_ambulance=[(0,(-2.7,-7.6,.6),(-.5,3,1)),(3,(-1.9,-8.4,.9),(0,2,1))],k_carrytop=[(0,(2.5,-1.0,.7),(0,2.5,.5)),(3,(2.3,-3.0,1.0),(0,.6,.5))])
+_drone=drone
+def drone(keys,**k):
+    if ANG and BLOCK in ALT:keys=scale(ALT[BLOCK]);k['floor']=min(k.get('floor') or .5,.16)
+    return _drone(keys,**k)
+WHITE=(.80,.82,.84);BEIGE=(.62,.55,.42);OLIVE=(.10,.12,.055)
 v3=lambda *a:np.array(a,float)
 def tent(x,y,a,col=(.78,.22,.03),sq=1.):
     m=mat('tent',col,.6);dk=mat('tentd',tuple(c*.3 for c in col),.7);U=np.linspace(0,np.pi,25);V=np.linspace(-1,1,21);v=[]
@@ -327,5 +337,6 @@ def avalanche():
         for fc in human.fcurves(o):
             for kp in fc.keyframe_points:kp.interpolation='LINEAR'
     snowfall(3000,9,(0,-8,3),(1,-16,-1),(.005,.016),2,8);finish(-.05)
-if __name__=='__main__':
+if __name__=='__main__' and BLOCK[:2]=='k_':import runpy;runpy.run_path('kashmir.py',run_name='__main__')
+elif __name__=='__main__':
     t=time.time();globals()[{'peaks':'peaks_','march':'march_'}.get(BLOCK,BLOCK)]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)

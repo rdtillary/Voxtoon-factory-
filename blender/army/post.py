@@ -62,7 +62,9 @@ for s in SH:
     o=f"{W}/{s['id']}.mp4";src=f"{d}/shots/{s['id']}.mp4";n_=s['n'];enc=['-frames:v',n_,'-r',FPS,'-c:v','libx264','-crf',12,'-preset','veryfast','-pix_fmt','yuv420p',o]
     if s['block']=='photo':
         run('ffmpeg','-v','error','-y','-loop',1,'-framerate',FPS,'-i',d+'/'+S['photo']['file'],'-filter_complex',f"[0]scale=-2:1920,crop=1080:1920,boxblur=40:3,eq=brightness=-.22:saturation=.7[b];[0]scale=2400:-2,zoompan=z='1+.05*on/{n_}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x608:fps={FPS}[p];[b][p]overlay=0:640,fade=in:0:8",*enc)
-    elif os.path.exists(src):run('ffmpeg','-v','error','-y','-i',src,'-vf',f'scale={X},tpad=stop_mode=clone:stop_duration=2',*enc)
+    elif os.path.exists(src):
+        have=int(subprocess.run(['ffprobe','-v','error','-show_entries','stream=nb_frames','-of','csv=p=0',src],capture_output=True,text=True).stdout.strip());sp=min(max((have-s.get('skip',0))/n_,.9),s.get('fast',1.5))   # a longer render is played faster (max 1.5x), then cut
+        run('ffmpeg','-v','error','-y','-i',src,'-vf',f"trim=start_frame={s.get('skip',0)},setpts=(PTS-STARTPTS)/{sp:.4f},fps={FPS},scale={X},tpad=stop_mode=clone:stop_duration=2",*enc)
     else:print('MISSING',s['id'],s['block']);run('ffmpeg','-v','error','-y','-f','lavfi','-i',f'color=black:s=1080x1920:r={FPS}',*enc)
     parts.append(f"file '{o}'")
 open(W+'/parts.txt','w').write('\n'.join(parts))
@@ -80,17 +82,17 @@ def P(name,t,db,pn=0.,dur=None,fi=.02,fo=.3):
 r=np.random.default_rng(7)
 CUE=dict(peaks=[('wind',-13)],flagdrone=[('wind',-16),('flagflap',-14)],aftermath=[('wind',-11),('flagflap',-13)],night=[('storm',-11)],march=[('storm',-15),('boot*.29',-11)],search=[('wind',-15),('boot*.21',-15),('dig*.45',-17)],dogs=[('wind',-15),('boot*.18',-15)],radar=[('ping*1.05',-6)],dig=[('wind',-17),('dig*.62',-5),('dig*.81',-11)],
   storm=[('storm',-3)],under=[('breath*2.9',-6),('heart*1.15',-6)],shaft=[('wind',-20),('riser^',-9)],pulse=[('heart*.92',-1)],stretcher=[('wind',-17),('boot*.27',-10)],heli=[('rotor',-6),('wind',-16)],lamps=[('wind',-15)],salute=[('wind',-14),('flagflap',-12)],avalanche=[('wind',-14)],photo=[])
-CUE.update({k:[tuple(c) for c in v] for k,v in (S.get('cues') or {}).items()})
+CUE.update(k_carry=[('storm',-13),('boot*.24',-9)],k_carrytop=[('storm',-12),('boot*.2',-11)],k_village=[('wind',-11)],k_village2=[('storm',-6)],k_night=[('wind',-14),('radio^2.2',-9)],k_march=[('storm',-9),('boot*.3',-9)],k_clear=[('wind',-17),('dig*.4',-6)],k_ambulance=[('storm',-15),('dig*.5',-9),('boot*.35',-14)],k_hospital=[('wind',-17),('heart*1.2',-7)],k_window=[('wind',-18)],k_flag=[('wind',-15),('flagflap',-12)]);CUE.update({k:[tuple(c) for c in v] for k,v in (S.get('cues') or {}).items()})
 for k,s in enumerate(SH):
     a,D=s['f0']/FPS,s['n']/FPS
-    if k and SH[k-1]['block']!=s['block']:P('whoosh',a-.55,-13 if s['block'] in('lamps','salute','photo') else -7,r.uniform(-.3,.3))
-    for c,db in CUE.get(s['block'],[]):
+    if k and SH[k-1]['block']!=s['block']:P('whoosh',a-.55,-16 if ':' in s['block'] or ':' in SH[k-1]['block'] else -13 if s['block'] in('lamps','salute','photo') else -7,r.uniform(-.3,.3))
+    for c,db in CUE.get(s['block'].split(':')[0],[]):
         if '*' in c:
             c,st=c.split('*');st=float(st);t=a+r.uniform(.1,.3)
             while t<a+D-.12:P(c,t,db+r.uniform(-2,1),r.uniform(-.5,.5));t+=st*(1 if c in('heart','ping','breath') else r.uniform(.85,1.2))
-        elif c.endswith('^'):P(c[:-1],a+D-2.4,db)
+        elif '^' in c:P(c.split('^')[0],a+D-float(c.split('^')[1] or 2.4),db)
         else:P(c,a-.25,db,dur=D+.5,fi=.3,fo=.35)
-    if s['block']=='avalanche':P('icecrack',a+.55,2);P('icecrack',a+1.0,-3,.3);P('avalanche',a+.6,5,dur=min(8,D+.7),fo=.8)
+    if s['block']=='avalanche':L_=sum(x['n'] for x in SH if x['block'].startswith('avalanche'))/FPS;P('icecrack',a+.55,2);P('icecrack',a+1.0,-3,.3);P('avalanche',a+.6,5,dur=min(8,L_+.4),fo=.8)
     if SH[k]['line']!=(SH[k-1]['line'] if k else 0) and S['lines'][s['line']-1].get('big'):P('boom',a+.08,-3)
 P('boom',0,0);P('boom',SH[-1]['f0']/FPS,-6);fx=fades(fx[:,:n].copy(),.0,.5);write_wav(W+'/sfx.wav',fx/np.abs(fx).max()*.5)
 mu=np.zeros((2,n+SR*8));R=rng(77)

@@ -1,0 +1,23 @@
+name: Blender army voice
+# Push blender/army/VOICE with STORY=<folder> and VOICES="<voice names>" to record the lines.
+on:
+  push:
+    branches: ["claude/project-thread-3g8wwc"]
+    paths: ["blender/army/VOICE"]
+permissions: {contents: write}
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pyyaml
+      - env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
+        run: |
+          git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
+          cd blender/army; set -a; . ./VOICE; set +a
+          for v in $VOICES; do
+            timeout 1300 python voice.py stories/$STORY $v 2>&1 | tee -a stories/$STORY/voice.log || true
+            git add stories/$STORY; git commit -qm "Voice takes: $STORY $v" || true; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
+          done
