@@ -1,0 +1,6 @@
+STORY=siachen
+SPP=20
+RX=1080
+CHUNK=28
+HEAD=1.13
+ONLY=

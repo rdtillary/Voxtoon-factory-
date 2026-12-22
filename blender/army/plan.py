@@ -1,6 +1,6 @@
 """story.yaml + recorded lines -> timing.json (what is on screen when) and the list of render chunks.
 python plan.py stories/NAME            write timing.json from stories/NAME/vo/LNN.wav
-python plan.py stories/NAME matrix     print the chunks as JSON for the render machines (only blocks named in env ONLY, if set)"""
+python plan.py stories/NAME matrix     print the chunks as JSON for the render machines (only blocks named in env ONLY, if set). HEAD=1.15 renders shots 15% longer than a draft voice needs, so the final voice can still change"""
 import sys,os,json,wave,yaml,math
 d=sys.argv[1];FPS=30;S=yaml.safe_load(open(d+'/story.yaml'));T=d+'/timing.json'
 if len(sys.argv)<3:
@@ -17,6 +17,6 @@ else:
     only=[x for x in os.environ.get('ONLY','').split(',') if x];C=int(os.environ.get('CHUNK',28));out=[]
     for s in json.load(open(T))['shots']:
         if s['block']=='photo' or only and s['id'] not in only and s['block'] not in only:continue
-        k=math.ceil(s['n']/C)               # interleaved frames, so every machine of a shot has the same load
+        s['n']=math.ceil(s['n']*float(os.environ.get('HEAD',1)));k=math.ceil(s['n']/C)   # interleaved frames, so every machine of a shot has the same load
         for j in range(k):out.append(dict(shot=s['id'],block=s['block'],n=s['n'],first=j+1,step=k))
     print(json.dumps(out))
