@@ -14,7 +14,7 @@ def synth(line,m,ks,st):
             k=ks[st['i']%len(ks)]
             if (m,k) in DEAD:st['i']+=1;continue
             try:
-                d=json.load(urllib.request.urlopen(urllib.request.Request(f'{API}/{m}:generateContent',data=b,headers={'x-goog-api-key':k,'content-type':'application/json'}),timeout=120))
+                d=json.load(urllib.request.urlopen(urllib.request.Request(f'{API}/{m}:generateContent',data=b,headers={'x-goog-api-key':k,'content-type':'application/json'}),timeout=240))
                 return np.frombuffer(base64.b64decode(d['candidates'][0]['content']['parts'][0]['inlineData']['data']),dtype=np.int16)
             except urllib.error.HTTPError as e:
                 w=e.read().decode('utf8','ignore');q=re.findall(r'"quotaId": "(.*?)"',w);print(' ',m,'key',st['i']%len(ks)+1,e.code,q or re.sub(r'\s+',' ',w)[:160],flush=True);st['i']+=1
@@ -28,7 +28,7 @@ try:
     a=[x['name'].split('/')[-1] for x in json.load(urllib.request.urlopen(urllib.request.Request(API+'?pageSize=1000',headers={'x-goog-api-key':ks[0]}),timeout=30))['models']];a=[x for x in a if 'tts' in x];print('voice models:',a,flush=True);models+=[x for x in a if x not in models and 'models' not in V]
 except Exception as e:print('model list',repr(e)[:90],flush=True)
 if V.get('one'):      # the whole narration in ONE take (same narrator tone from start to end); split.py cuts it into lines
-    for k in range(1,V.get('takes',2)+1):
+    for k in range(1,V.get('takes',1)+1):
         f=f'{o}/full{k}.wav'
         if os.path.exists(f):continue
         for m in models:
