@@ -27,6 +27,14 @@ DEAD=set();ks=keys();st={'i':int(time.time())%len(ks)};models=V.get('models',['g
 try:
     a=[x['name'].split('/')[-1] for x in json.load(urllib.request.urlopen(urllib.request.Request(API+'?pageSize=1000',headers={'x-goog-api-key':ks[0]}),timeout=30))['models']];a=[x for x in a if 'tts' in x];print('voice models:',a,flush=True);models+=[x for x in a if x not in models and 'models' not in V]
 except Exception as e:print('model list',repr(e)[:90],flush=True)
+if V.get('one'):      # the whole narration in ONE take (same narrator tone from start to end); split.py cuts it into lines
+    for k in range(1,V.get('takes',2)+1):
+        f=f'{o}/full{k}.wav'
+        if os.path.exists(f):continue
+        for m in models:
+            try:p=trim(synth(dict(text='\n\n'.join(l['say'] for l in S['lines']),tags=V.get('tags',''),voice=name),m,ks,st));write(f,p);print(f,m,round(len(p)/24000,2),flush=True);break
+            except Exception as e:print(f,m,repr(e)[:120],flush=True)
+    sys.exit()
 for i,l in enumerate(S['lines'],1):
     f=f'{o}/L{i:02d}.wav'
     if os.path.exists(f) or time.time()-t0>900:continue

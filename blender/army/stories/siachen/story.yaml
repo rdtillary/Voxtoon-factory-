@@ -1,7 +1,7 @@
 # Siachen avalanche, February 2016. Every fact below is in the listed reports.
 name: siachen-rescue
 title: सियाचिन 2016
-voice: {name: Iapetus, tags: "", models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts]}   # rd picked this one (sample 3), with expressions
+voice: {name: Iapetus, tags: "[serious]", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts]}   # one take for the whole reel: rd wants one narrator voice throughout
 tempo: 1.05
 sources:
   - https://www.business-standard.com/article/pti-stories/siachen-bravehearts-over-150-soldiers-and-two-canines-116020900980_1.html
