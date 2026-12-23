@@ -272,3 +272,5 @@ L11 <HTTPError 429: 'Too Many Requests'>
 L12 <HTTPError 429: 'Too Many Requests'>
 L12 <HTTPError 429: 'Too Many Requests'>
 12 lines recorded
+voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+stories/shamima/vo/full1.wav gemini-2.5-flash-preview-tts 62.07
