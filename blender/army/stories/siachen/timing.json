@@ -301,7 +301,8 @@
   {
    "block": "stretcher",
    "id": "14",
-   "fast": 1.8,
+   "skip": 4,
+   "fast": 1.45,
    "line": 12,
    "f0": 1132,
    "n": 65
