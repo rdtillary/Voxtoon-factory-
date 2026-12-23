@@ -32,7 +32,7 @@ if V.get('one'):      # the whole narration in ONE take (same narrator tone from
         f=f'{o}/full{k}.wav'
         if os.path.exists(f):continue
         for m in models:
-            try:p=trim(synth(dict(text='\n\n'.join(l['say'] for l in S['lines']),tags=V.get('tags',''),voice=name),m,ks,st));write(f,p);print(f,m,round(len(p)/24000,2),flush=True);break
+            try:p=trim(synth(dict(text=' '.join(l['say'] for l in S['lines']),tags=V.get('tags',''),voice=name),m,ks,st));write(f,p);print(f,m,round(len(p)/24000,2),flush=True);break
             except Exception as e:print(f,m,repr(e)[:120],flush=True)
     sys.exit()
 for i,l in enumerate(S['lines'],1):
