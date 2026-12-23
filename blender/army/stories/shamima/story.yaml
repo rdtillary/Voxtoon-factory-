@@ -1,7 +1,7 @@
 # Kashmir snow rescue, 14 January 2020. Every fact below is in the listed reports.
 name: shamima-rescue
-voice: {name: Iapetus, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts]}   # one take for the whole reel, read non-stop; scenes follow the voice
-tempo: 1.05
+voice: {engine: sarvam, name: shubh, model: "bulbul:v3", pace: 1.05, temperature: 0.7, stop: 0.48, comma: 0.3, say_as: {"2020": "दो हज़ार बीस"}}   # one take for the whole reel, scenes follow the voice
+tempo: 1.0
 sources:
 - https://www.oneindia.com/india/for-4-hours-hero-jawans-carry-pregnant-woman-in-waist-deep-snow-3015314.html
 - https://www.tribuneindia.com/news/modi-hails-valour-of-army-after-it-escorts-pregnant-woman-to-hospital-in-kashmir-26578
@@ -17,6 +17,6 @@ lines:
 - {say: "फिर Army ambulance आई,|और उसके आगे आगे|जवान बर्फ हटाते रहे।", cap: "Phir *Army *ambulance aayi,|aur uske aage aage|*jawan barf hataate rahe.", shots: [k_ambulance, {block: "k_ambulance:b", at: 2}], pause: 0, mood: drive}
 - {say: "Baramulla hospital के|बाहर जवान|इंतज़ार करते रहे,", cap: "*Baramulla *hospital ke|bahar jawan|*intezaar karte rahe,", shots: [k_hospital], pause: 0, mood: still}
 - {say: "और फिर ख़बर आई,|कि माँ और बच्चा|दोनों ठीक हैं।", cap: "aur phir khabar aayi,|ki *maa *aur *bachcha|dono *theek hain.", shots: [k_window, {block: "k_window:b", at: 2}], pause: 0, mood: hope}
-- {say: "फ़ौजी सिर्फ़|सरहद नहीं बचाते।", cap: "Fauji sirf|*sarhad nahi bachate.", shots: [k_flag, {block: photo, at: 2, early: -0.1}], pause: 0.8, mood: hope}
+- {say: "फ़ौजी सिर्फ़|सरहद नहीं बचाते।", cap: "Fauji sirf|*sarhad nahi bachate.", shots: [k_flag, {block: photo, at: 2, early: -0.28}], pause: 1.0, mood: hope}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: [flagdrone], pause: 1.0, mood: call}
 photo: {file: photo.jpg, credit: "Photo via Twitter / Oneindia, January 2020"}

@@ -35,13 +35,14 @@ for j in range(len(T)):q=np.where(path==2*j+1)[0];tm[j]=q[0]*.02,(q[-1]+1)*.02;s
 own=np.array(own);score=np.array(score)
 for i,p in enumerate(P):q=own==i;p['a'],p['b'],p['ok']=float(tm[q][0,0]),float(tm[q][-1,1]),round(float(np.exp(score[q]).mean()),2)
 # pauses: silence is kept as recorded up to a limit, longer when a sentence ends, longest where the story asks (pause:)
+STOP,COMMA=V.get('stop',.40),V.get('comma',.18)      # longest pause kept after a sentence / a comma (story.yaml, voice:)
 h=int(.01*sr);e=np.array([np.sqrt((x[i:i+h]**2).mean()) for i in range(0,len(x)-h,h)]);q=np.convolve(e,np.ones(3)/3,'same')<.03*np.percentile(e,99);cut=[];i=0
 while i<len(q):
     j=i
     while j<len(q) and q[j]:j+=1
     if j-i>=8:
         a,z=i*.01,j*.01;m=(a+z)/2;nx=min(range(len(P)),key=lambda k:abs(P[k]['a']-z));pr=P[nx-1] if nx else P[0];near=abs(P[nx]['a']-z)<.35;ln=S['lines'][pr['line']-1];end=near and nx and P[nx]['line']!=pr['line']
-        lim=max(ln.get('pause',0),.40 if pr['say'].rstrip()[-1] in '।.!?' else .20) if end else .32 if near and nx and pr['say'].rstrip()[-1] in '।.!?' else .18 if near and nx and pr['say'].rstrip()[-1]==',' else .10
+        lim=max(ln.get('pause',0),STOP if pr['say'].rstrip()[-1] in '।.!?' else COMMA+.02) if end else .32 if near and nx and pr['say'].rstrip()[-1] in '।.!?' else COMMA if near and nx and pr['say'].rstrip()[-1]==',' else .10
         if a<.05:lim=.03
         if end and ln.get('pause',0)>z-a+.02:cut.append((m,m,z-a,ln['pause'],pr['cap']))      # a wished pause (real photo): add silence
         elif z-a>lim:cut.append((a+lim/2,z-lim/2,z-a,lim,pr['cap'] if near else '(inside) '+min(P,key=lambda p:abs((p['a']+p['b'])/2-m))['cap']))
