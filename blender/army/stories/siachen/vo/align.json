@@ -1,0 +1,525 @@
+{
+ "sec": 58.04825,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Zameen se",
+   "say": "ज़मीन से",
+   "a": 0.1,
+   "b": 0.56,
+   "ok": 0.85
+  },
+  {
+   "line": 1,
+   "cap": "*19,600 *feet upar,",
+   "say": "उन्नीस हज़ार छह सौ feet ऊपर,",
+   "a": 0.7,
+   "b": 2.24,
+   "ok": 0.55
+  },
+  {
+   "line": 1,
+   "cap": "barf ke neeche",
+   "say": "बर्फ के नीचे",
+   "a": 2.512,
+   "b": 3.112,
+   "ok": 0.92
+  },
+  {
+   "line": 1,
+   "cap": "*10 *jawan dabe the,",
+   "say": "दस जवान दबे थे,",
+   "a": 3.252,
+   "b": 4.092,
+   "ok": 0.88
+  },
+  {
+   "line": 2,
+   "cap": "aur unmein se",
+   "say": "और उनमें से",
+   "a": 4.444,
+   "b": 4.884,
+   "ok": 0.92
+  },
+  {
+   "line": 2,
+   "cap": "*sirf *ek *ki",
+   "say": "सिर्फ़ एक की",
+   "a": 4.984,
+   "b": 5.566,
+   "ok": 0.82
+  },
+  {
+   "line": 2,
+   "cap": "*saans chal rahi thi.",
+   "say": "साँस चल रही थी।",
+   "a": 5.666,
+   "b": 6.366,
+   "ok": 0.81
+  },
+  {
+   "line": 3,
+   "cap": "3 February 2016 ko",
+   "say": "तीन February 2016 को",
+   "a": 6.788,
+   "b": 8.228,
+   "ok": 0.62
+  },
+  {
+   "line": 3,
+   "cap": "*Siachen mein,",
+   "say": "सियाचिन में,",
+   "a": 8.328,
+   "b": 8.848,
+   "ok": 0.76
+  },
+  {
+   "line": 3,
+   "cap": "barf ki ek",
+   "say": "बर्फ की एक",
+   "a": 9.1,
+   "b": 9.56,
+   "ok": 0.91
+  },
+  {
+   "line": 3,
+   "cap": "vishaal deewar",
+   "say": "विशाल दीवार",
+   "a": 9.62,
+   "b": 10.32,
+   "ok": 0.91
+  },
+  {
+   "line": 3,
+   "cap": "tootkar seedhe",
+   "say": "टूटकर सीधे",
+   "a": 10.4,
+   "b": 11.06,
+   "ok": 0.92
+  },
+  {
+   "line": 3,
+   "cap": "*Army *post par giri,",
+   "say": "Army post पर गिरी,",
+   "a": 11.22,
+   "b": 12.06,
+   "ok": 0.89
+  },
+  {
+   "line": 4,
+   "cap": "aur *dason *jawan",
+   "say": "और दसों जवान",
+   "a": 12.372,
+   "b": 13.092,
+   "ok": 0.89
+  },
+  {
+   "line": 4,
+   "cap": "tonnon barf ke",
+   "say": "टनों बर्फ के",
+   "a": 13.212,
+   "b": 13.752,
+   "ok": 0.83
+  },
+  {
+   "line": 4,
+   "cap": "neeche dab gaye.",
+   "say": "नीचे दब गए।",
+   "a": 13.812,
+   "b": 14.352,
+   "ok": 0.9
+  },
+  {
+   "line": 5,
+   "cap": "Raat ka temperature",
+   "say": "रात का temperature",
+   "a": 15.044,
+   "b": 15.784,
+   "ok": 0.77
+  },
+  {
+   "line": 5,
+   "cap": "*minus *55 tak jaata tha,",
+   "say": "minus पचपन तक जाता था,",
+   "a": 15.864,
+   "b": 17.024,
+   "ok": 0.86
+  },
+  {
+   "line": 5,
+   "cap": "aur sabne",
+   "say": "और सबने",
+   "a": 17.316,
+   "b": 17.716,
+   "ok": 0.94
+  },
+  {
+   "line": 5,
+   "cap": "maan liya tha",
+   "say": "मान लिया था",
+   "a": 17.776,
+   "b": 18.276,
+   "ok": 0.9
+  },
+  {
+   "line": 5,
+   "cap": "ki ab koi",
+   "say": "कि अब कोई",
+   "a": 18.336,
+   "b": 18.828,
+   "ok": 0.68
+  },
+  {
+   "line": 5,
+   "cap": "*zinda nahi hoga.",
+   "say": "ज़िंदा नहीं होगा।",
+   "a": 18.908,
+   "b": 19.608,
+   "ok": 0.21
+  },
+  {
+   "line": 6,
+   "cap": "Par *Army ne",
+   "say": "पर Army ने",
+   "a": 20.03,
+   "b": 20.51,
+   "ok": 0.28
+  },
+  {
+   "line": 6,
+   "cap": "apne saathiyon ko",
+   "say": "अपने साथियों को",
+   "a": 20.57,
+   "b": 21.19,
+   "ok": 0.4
+  },
+  {
+   "line": 6,
+   "cap": "*dhoondhna *nahi *chhoda.",
+   "say": "ढूँढना नहीं छोड़ा।",
+   "a": 21.27,
+   "b": 22.03,
+   "ok": 0.29
+  },
+  {
+   "line": 7,
+   "cap": "*150 se zyada jawan,",
+   "say": "डेढ़ सौ से ज़्यादा जवान,",
+   "a": 22.522,
+   "b": 23.642,
+   "ok": 0.26
+  },
+  {
+   "line": 7,
+   "cap": "*Dot aur *Misha",
+   "say": "Dot और Misha",
+   "a": 23.914,
+   "b": 24.654,
+   "ok": 0.28
+  },
+  {
+   "line": 7,
+   "cap": "naam ke 2 dogs,",
+   "say": "नाम के दो dogs,",
+   "a": 24.734,
+   "b": 25.534,
+   "ok": 0.28
+  },
+  {
+   "line": 7,
+   "cap": "aur barf ke andar",
+   "say": "और बर्फ के अंदर",
+   "a": 25.874,
+   "b": 26.554,
+   "ok": 0.27
+  },
+  {
+   "line": 7,
+   "cap": "dekhne wale *radar,",
+   "say": "देखने वाले radar,",
+   "a": 26.614,
+   "b": 27.434,
+   "ok": 0.3
+  },
+  {
+   "line": 7,
+   "cap": "sab is search mein",
+   "say": "सब इस search में",
+   "a": 27.716,
+   "b": 28.336,
+   "ok": 0.26
+  },
+  {
+   "line": 7,
+   "cap": "lage the.",
+   "say": "लगे थे।",
+   "a": 28.376,
+   "b": 28.676,
+   "ok": 0.28
+  },
+  {
+   "line": 8,
+   "cap": "Saamne *concrete se bhi",
+   "say": "सामने concrete से भी",
+   "a": 29.178,
+   "b": 30.138,
+   "ok": 0.28
+  },
+  {
+   "line": 8,
+   "cap": "sakht barf thi,",
+   "say": "सख़्त बर्फ थी,",
+   "a": 30.238,
+   "b": 30.798,
+   "ok": 0.25
+  },
+  {
+   "line": 8,
+   "cap": "phir bhi din raat",
+   "say": "फिर भी दिन रात",
+   "a": 31.01,
+   "b": 31.67,
+   "ok": 0.24
+  },
+  {
+   "line": 8,
+   "cap": "*khudai chalti rahi,",
+   "say": "खुदाई चलती रही,",
+   "a": 31.75,
+   "b": 32.49,
+   "ok": 0.3
+  },
+  {
+   "line": 9,
+   "cap": "jabki barfeeli hawa",
+   "say": "जबकि बर्फीली हवा",
+   "a": 32.752,
+   "b": 33.592,
+   "ok": 0.31
+  },
+  {
+   "line": 9,
+   "cap": "baar baar kaam",
+   "say": "बार बार काम",
+   "a": 33.712,
+   "b": 34.252,
+   "ok": 0.29
+  },
+  {
+   "line": 9,
+   "cap": "*rok deti thi.",
+   "say": "रोक देती थी।",
+   "a": 34.332,
+   "b": 34.852,
+   "ok": 0.28
+  },
+  {
+   "line": 10,
+   "cap": "Phir *chhathe *din,",
+   "say": "फिर छठे दिन,",
+   "a": 35.274,
+   "b": 35.894,
+   "ok": 0.22
+  },
+  {
+   "line": 10,
+   "cap": "kareeb *30 *feet neeche",
+   "say": "करीब तीस feet नीचे",
+   "a": 36.126,
+   "b": 37.106,
+   "ok": 0.36
+  },
+  {
+   "line": 10,
+   "cap": "*ek *jawan *mila,",
+   "say": "एक जवान मिला,",
+   "a": 37.146,
+   "b": 37.706,
+   "ok": 0.97
+  },
+  {
+   "line": 11,
+   "cap": "aur uski *NABZ",
+   "say": "और उसकी नब्ज़",
+   "a": 37.926,
+   "b": 38.506,
+   "ok": 0.77
+  },
+  {
+   "line": 11,
+   "cap": "*CHAL *RAHI *THI!",
+   "say": "चल रही थी!",
+   "a": 38.526,
+   "b": 39.006,
+   "ok": 0.96
+  },
+  {
+   "line": 12,
+   "cap": "Ye the 19 Madras",
+   "say": "ये थे Nineteen Madras",
+   "a": 39.706,
+   "b": 40.726,
+   "ok": 0.64
+  },
+  {
+   "line": 12,
+   "cap": "Regiment ke Lance Naik",
+   "say": "Regiment के Lance Naik",
+   "a": 40.786,
+   "b": 41.886,
+   "ok": 0.84
+  },
+  {
+   "line": 12,
+   "cap": "*Hanumanthappa *Koppad.",
+   "say": "हनुमंथप्पा कोप्पड़।",
+   "a": 41.966,
+   "b": 42.926,
+   "ok": 0.71
+  },
+  {
+   "line": 13,
+   "cap": "Poora desh unke liye",
+   "say": "पूरा देश उनके लिए",
+   "a": 43.518,
+   "b": 44.378,
+   "ok": 0.97
+  },
+  {
+   "line": 13,
+   "cap": "*dua kar raha tha,",
+   "say": "दुआ कर रहा था,",
+   "a": 44.438,
+   "b": 45.098,
+   "ok": 0.95
+  },
+  {
+   "line": 13,
+   "cap": "lekin 11 February ko",
+   "say": "लेकिन ग्यारह February को",
+   "a": 45.35,
+   "b": 46.29,
+   "ok": 0.83
+  },
+  {
+   "line": 13,
+   "cap": "unhone aakhri",
+   "say": "उन्होंने आख़िरी",
+   "a": 46.37,
+   "b": 46.97,
+   "ok": 0.9
+  },
+  {
+   "line": 13,
+   "cap": "saans li.",
+   "say": "साँस ली।",
+   "a": 47.03,
+   "b": 47.37,
+   "ok": 0.81
+  },
+  {
+   "line": 14,
+   "cap": "Unke *9 *saathi",
+   "say": "उनके नौ साथी",
+   "a": 48.042,
+   "b": 48.722,
+   "ok": 0.96
+  },
+  {
+   "line": 14,
+   "cap": "pehle hi *shaheed",
+   "say": "पहले ही शहीद",
+   "a": 48.802,
+   "b": 49.442,
+   "ok": 0.94
+  },
+  {
+   "line": 14,
+   "cap": "ho chuke the.",
+   "say": "हो चुके थे।",
+   "a": 49.482,
+   "b": 49.922,
+   "ok": 0.96
+  },
+  {
+   "line": 15,
+   "cap": "6 din tak",
+   "say": "छह दिन तक",
+   "a": 50.634,
+   "b": 51.114,
+   "ok": 0.76
+  },
+  {
+   "line": 15,
+   "cap": "barf ke neeche",
+   "say": "बर्फ के नीचे",
+   "a": 51.194,
+   "b": 51.694,
+   "ok": 0.95
+  },
+  {
+   "line": 15,
+   "cap": "dabkar bhi,",
+   "say": "दबकर भी,",
+   "a": 51.774,
+   "b": 52.174,
+   "ok": 0.91
+  },
+  {
+   "line": 15,
+   "cap": "yeh *fauji",
+   "say": "यह फ़ौजी",
+   "a": 52.466,
+   "b": 52.826,
+   "ok": 0.87
+  },
+  {
+   "line": 15,
+   "cap": "*haara *nahi.",
+   "say": "हारा नहीं।",
+   "a": 52.906,
+   "b": 53.366,
+   "ok": 0.91
+  },
+  {
+   "line": 16,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 54.27,
+   "b": 54.85,
+   "ok": 0.94
+  },
+  {
+   "line": 16,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 54.91,
+   "b": 55.49,
+   "ok": 0.94
+  },
+  {
+   "line": 16,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 55.79,
+   "b": 56.65,
+   "ok": 0.91
+  },
+  {
+   "line": 16,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 56.902,
+   "b": 57.362,
+   "ok": 0.52
+  },
+  {
+   "line": 16,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 57.422,
+   "b": 57.982,
+   "ok": 0.41
+  }
+ ]
+}

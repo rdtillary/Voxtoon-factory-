@@ -12,8 +12,9 @@ run=lambda *a:subprocess.run([str(x) for x in a],check=True)
 def clip(l):
     a=f"{W}/{l['id']}a.wav";b=f"{W}/{l['id']}.wav";run('ffmpeg','-v','error','-y','-i',f"{d}/vo/{l['id']}.wav",'-af','apad=pad_dur=0.3','-ar',48000,'-c:a','pcm_s24le',a)
     run(sys.executable,H+'/../../audio/declick.py',a,b);run('ffmpeg','-v','error','-y','-i',b,'-af',f"atempo={S.get('tempo',1)},highpass=f=70,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=1.5",'-ar',SR,'-ac',1,'-c:a','pcm_s24le',a);x,_=read_wav(a);return np.atleast_2d(x).mean(0)
-V=np.zeros((2,n));C={}
-for l in LN:x=clip(l);C[l['id']]=x;place(V,np.stack([x,x]),l['vo'])
+V=np.zeros((2,n));C={};ONE=json.load(open(d+'/vo/align.json')) if os.path.exists(d+'/vo/align.json') else None
+if ONE:x=clip(dict(id='one'));place(V,np.stack([x,x]),0)      # non-stop narration, never cut
+for l in [] if ONE else LN:x=clip(l);C[l['id']]=x;place(V,np.stack([x,x]),l['vo'])
 V=V[:,:n]*.7;ir=make_ir(1.1,3,hf=.8);V=V+.05*convolve_st(V,ir)[:,:n];write_wav(W+'/vo.wav',V)
 # ---------------------------------------------------------------- captions
 def words(l,cap):
@@ -35,7 +36,10 @@ def words(l,cap):
     return [(l['vo']+t[i],l['vo']+t[i+1],c) for i,c in enumerate(ch)]
 html=lambda c:' '.join(f'<b>{w[1:]}</b>' if w[0]=='*' else w for w in c.split())
 CAP=[]
-for l,s in zip(LN,S['lines']):CAP+=words(l,s['cap'])
+if ONE:
+    Z=ONE['phrases'];tp=S.get('tempo',1);CAP=[(p['a']/tp,min(p['b']/tp+.35,Z[i+1]['a']/tp if i+1<len(Z) else 1e9),p['cap']) for i,p in enumerate(Z)]
+else:
+    for l,s in zip(LN,S['lines']):CAP+=words(l,s['cap'])
 ease=lambda u:1-(1-min(max(u,0),1))**3
 photo=[s for s in SH if s['block']=='photo'];states=[]
 for f in range(N):

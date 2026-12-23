@@ -8,14 +8,23 @@ def ident(b,shots):   # second angles (block:b) keep the number of their main sh
     return f"{len(m)+1:02d}" if ':' not in b else f"{len(m):02d}"+b.split(':')[1]
 d=sys.argv[1];FPS=30;S=yaml.safe_load(open(d+'/story.yaml'));T=d+'/timing.json'
 if len(sys.argv)<3:
-    f=0;L=[];shots=[]
-    for i,l in enumerate(S['lines'],1):
-        w=wave.open(f"{d}/vo/L{i:02d}.wav");sec=w.getnframes()/w.getframerate()/S.get('tempo',1)
-        lead=l.get('lead',0);n=max(round((lead+sec+l.get('pause',.28))*FPS),l.get('min',0));L.append(dict(id=f'L{i:02d}',f0=f,n=n,vo=f/FPS+lead,sec=round(sec,3)))
-        sh=[s if isinstance(s,dict) else dict(block=s) for s in l['shots']];W=sum(s.get('w',1) for s in sh);g=f
-        for k,s in enumerate(sh):
-            e=f+n if k==len(sh)-1 else g+round(n*s.get('w',1)/W);shots.append(dict(s,line=i,f0=g,n=e-g,id=s['src']+'r' if 'src' in s else s.get('id') or ident(s['block'],shots)));g=e
-        f+=n
+    one=d+'/vo/align.json';f=0;L=[];shots=[]
+    if os.path.exists(one):      # one non-stop narration: the voice sets the time, scenes change on its words ("at: 3" = when phrase 3 of the line starts, "early: .3" = that much sooner)
+        A=json.load(open(one));tp=S.get('tempo',1);PH=[[p for p in A['phrases'] if p['line']==i+1] for i in range(len(S['lines']))];fr=lambda p,e=.08:round((p['a']/tp-e)*FPS)
+        st=[0]+[fr(p[0]) for p in PH[1:]];st.append(round((PH[-1][-1]['b']/tp+S['lines'][-1].get('pause',1))*FPS))
+        for i,l in enumerate(S['lines'],1):
+            f,e1=st[i-1],st[i];L.append(dict(id=f'L{i:02d}',f0=f,n=e1-f,vo=PH[i-1][0]['a']/tp,sec=round((PH[i-1][-1]['b']-PH[i-1][0]['a'])/tp,3)));sh=[s if isinstance(s,dict) else dict(block=s) for s in l['shots']]
+            go=[f]+[fr(PH[i-1][s['at']-1],.08+s.get('early',0)) for s in sh[1:]]+[e1]
+            for k,s in enumerate(sh):shots.append(dict(s,line=i,f0=go[k],n=go[k+1]-go[k],id=s.get('id') or (s['src']+'r' if 'src' in s else ident(s['block'],shots))))
+        f=st[-1]
+    else:
+        for i,l in enumerate(S['lines'],1):
+            w=wave.open(f"{d}/vo/L{i:02d}.wav");sec=w.getnframes()/w.getframerate()/S.get('tempo',1)
+            lead=l.get('lead',0);n=max(round((lead+sec+l.get('pause',.28))*FPS),l.get('min',0));L.append(dict(id=f'L{i:02d}',f0=f,n=n,vo=f/FPS+lead,sec=round(sec,3)))
+            sh=[s if isinstance(s,dict) else dict(block=s) for s in l['shots']];W=sum(s.get('w',1) for s in sh);g=f
+            for k,s in enumerate(sh):
+                e=f+n if k==len(sh)-1 else g+round(n*s.get('w',1)/W);shots.append(dict(s,line=i,f0=g,n=e-g,id=s['src']+'r' if 'src' in s else s.get('id') or ident(s['block'],shots)));g=e
+            f+=n
     json.dump(dict(fps=FPS,frames=f,lines=L,shots=shots),open(T,'w'),indent=1);print(f,'frames',round(f/FPS,1),'s');[print(s['id'],s['block'],s['n']) for s in shots]
 else:
     only=[x for x in os.environ.get('ONLY','').split(',') if x];C=int(os.environ.get('CHUNK',28));out=[]

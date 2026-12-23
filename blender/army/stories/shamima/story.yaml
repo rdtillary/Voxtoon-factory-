@@ -7,16 +7,16 @@ sources:
 - https://www.tribuneindia.com/news/modi-hails-valour-of-army-after-it-escorts-pregnant-woman-to-hospital-in-kashmir-26578
 notes: Reports differ on 25 or 30 civilians and on 4 or 6 hours in all; the Army's own post says 4 hours and 30 civilians.
 lines:
-- {say: "कमर तक बर्फ में जवान एक stretcher उठाए चल रहे थे, और उस पर एक माँ थी, जिसका बच्चा कभी भी आ सकता था।", cap: "*Kamar *tak *barf mein|jawan ek stretcher|uthaaye chal rahe the,|aur us par|*ek *maa thi,|jiska bachcha|kabhi bhi aa sakta tha.", shots: [{block: k_carry, w: 1.2}, {block: "k_carry:b", w: 1}], big: "4 GHANTE", pause: 0, mood: dark}
-- {say: "यह चौदह January 2020 की बात है, Kashmir के Dard Pora गाँव की,", cap: "Yeh 14 January 2020|ki baat hai,|Kashmir ke|*Dard *Pora gaon ki,", shots: [k_village], big: "KASHMIR", pause: 0, mood: still}
-- {say: "जहाँ शमीमा को labour pain शुरू हुआ, पर बर्फ ने hospital का हर रास्ता बंद कर दिया था।", cap: "jahan *Shamima ko|labour pain shuru hua,|par barf ne|hospital ka *har *raasta|*band kar diya tha.", shots: [{block: k_village2, w: 1.2}, {block: "k_village2:b", w: 1}], pause: 0, mood: danger}
-- {say: "तब उनके पति रियाज़ मीर ने Army को phone किया,", cap: "Tab unke pati|Riyaz Mir ne|*Army *ko *phone kiya,", shots: [k_night], pause: 0, mood: still}
-- {say: "और base commander, doctor को साथ लेकर, करीब पाँच kilometre बर्फ में पैदल चले।", cap: "aur base commander,|doctor ko saath lekar,|kareeb *5 *kilometre|barf mein *paidal chale.", shots: [{block: k_march, w: 1.2}, {block: "k_march:b", w: 1}], big: "5 KM", pause: 0, mood: drive}
-- {say: "फिर तीन teams बनीं और रास्ते से बर्फ हटने लगी।", cap: "Phir *3 *teams bani|aur raaste se|barf hatne lagi.", shots: [k_clear], pause: 0, mood: drive}
-- {say: "सौ से ज़्यादा जवान और गाँव के तीस लोग, चार घंटे तक इस सफ़र में साथ चले।", cap: "*100 se zyada jawan|aur gaon ke *30 log,|*4 *ghante tak|is safar mein|saath chale.", shots: [k_carrytop, "k_carrytop:b"], big: "100+ JAWAN", pause: 0, mood: drive}
-- {say: "फिर Army ambulance आई, और उसके आगे आगे जवान बर्फ हटाते रहे।", cap: "Phir *Army *ambulance aayi,|aur uske aage aage|*jawan barf hataate rahe.", shots: [{block: k_ambulance, w: 1.2}, {block: "k_ambulance:b", w: 1}], pause: 0, mood: drive}
-- {say: "Baramulla hospital के बाहर जवान इंतज़ार करते रहे,", cap: "*Baramulla *hospital ke|bahar jawan|*intezaar karte rahe,", shots: [k_hospital], pause: 0, mood: still}
-- {say: "और फिर ख़बर आई, कि माँ और बच्चा दोनों ठीक हैं।", cap: "aur phir khabar aayi,|ki *maa *aur *bachcha|dono *theek hain.", shots: [{block: k_window, w: 1.2}, {block: "k_window:b", w: 1}], pause: 0, mood: hope}
-- {say: "फ़ौजी सिर्फ़ सरहद नहीं बचाते।", cap: "Fauji sirf|*sarhad nahi bachate.", shots: [{block: k_flag, w: 3}, {block: photo, w: 2}], pause: 0.7, mood: hope}
-- {say: "तुम भी officer बनना चाहते हो? Comment करो OFFICER, और मैं तुम्हें link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: [flagdrone], pause: 1.0, mood: call}
+- {say: "कमर तक बर्फ में|जवान एक stretcher|उठाए चल रहे थे,|और उस पर|एक माँ थी,|जिसका बच्चा|कभी भी आ सकता था।", cap: "*Kamar *tak *barf mein|jawan ek stretcher|uthaaye chal rahe the,|aur us par|*ek *maa thi,|jiska bachcha|kabhi bhi aa sakta tha.", shots: [k_carry, {block: "k_carry:b", at: 4}], big: "4 GHANTE", pause: 0, mood: dark}
+- {say: "यह चौदह January 2020|की बात है,|Kashmir के|Dard Pora गाँव की,", cap: "Yeh 14 January 2020|ki baat hai,|Kashmir ke|*Dard *Pora gaon ki,", shots: [k_village], big: "KASHMIR", pause: 0, mood: still}
+- {say: "जहाँ शमीमा को|labour pain शुरू हुआ,|पर बर्फ ने|hospital का हर रास्ता|बंद कर दिया था।", cap: "jahan *Shamima ko|labour pain shuru hua,|par barf ne|hospital ka *har *raasta|*band kar diya tha.", shots: [k_village2, {block: "k_village2:b", at: 4}], pause: 0, mood: danger}
+- {say: "तब उनके पति|रियाज़ मीर ने|Army को phone किया,", cap: "Tab unke pati|Riyaz Mir ne|*Army *ko *phone kiya,", shots: [k_night], pause: 0, mood: still}
+- {say: "और base commander,|doctor को साथ लेकर,|करीब पाँच kilometre|बर्फ में पैदल चले।", cap: "aur base commander,|doctor ko saath lekar,|kareeb *5 *kilometre|barf mein *paidal chale.", shots: [k_march, {block: "k_march:b", at: 3}], big: "5 KM", pause: 0, mood: drive}
+- {say: "फिर तीन teams बनीं|और रास्ते से|बर्फ हटने लगी।", cap: "Phir *3 *teams bani|aur raaste se|barf hatne lagi.", shots: [k_clear], pause: 0, mood: drive}
+- {say: "सौ से ज़्यादा जवान|और गाँव के तीस लोग,|चार घंटे तक|इस सफ़र में|साथ चले।", cap: "*100 se zyada jawan|aur gaon ke *30 log,|*4 *ghante tak|is safar mein|saath chale.", shots: [k_carrytop, {block: "k_carrytop:b", at: 3}], big: "100+ JAWAN", pause: 0, mood: drive}
+- {say: "फिर Army ambulance आई,|और उसके आगे आगे|जवान बर्फ हटाते रहे।", cap: "Phir *Army *ambulance aayi,|aur uske aage aage|*jawan barf hataate rahe.", shots: [k_ambulance, {block: "k_ambulance:b", at: 2}], pause: 0, mood: drive}
+- {say: "Baramulla hospital के|बाहर जवान|इंतज़ार करते रहे,", cap: "*Baramulla *hospital ke|bahar jawan|*intezaar karte rahe,", shots: [k_hospital], pause: 0, mood: still}
+- {say: "और फिर ख़बर आई,|कि माँ और बच्चा|दोनों ठीक हैं।", cap: "aur phir khabar aayi,|ki *maa *aur *bachcha|dono *theek hain.", shots: [k_window, {block: "k_window:b", at: 2}], pause: 0, mood: hope}
+- {say: "फ़ौजी सिर्फ़|सरहद नहीं बचाते।", cap: "Fauji sirf|*sarhad nahi bachate.", shots: [k_flag, {block: photo, at: 2, early: -0.25}], pause: 1.2, mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: [flagdrone], pause: 1.0, mood: call}
 photo: {file: photo.jpg, credit: "Photo via Twitter / Oneindia, January 2020"}
