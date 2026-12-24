@@ -35,6 +35,9 @@ def peaks(x,y):
     big=np.clip(fbm(wx/1500,wy/1500,0*x+2.7,4,.5,True),0,1);rid=np.clip(fbm(wx/520,wy/520,0*x+5.1,8,.46,True),0,1)
     s=fbm(x/900,y/900,0*x+.4,2)
     return m*(1-valley)*(60+640*big**1.3+330*rid*(.35+big)+150*s)*(1+.55*ss(900,3000,r))
+ENV=CFG.get('env')      # other worlds than snow: env.py brings its own ground, far hills and plants
+if ENV:
+    import env;ground,peaks=env.field(ENV);CFG['build']=False
 def grid(xs,ys,f):
     X,Y=np.meshgrid(xs,ys);Z=f(X,Y);v=np.stack([X,Y,Z],-1).reshape(-1,3);nx=len(xs);ny=len(ys)
     i=np.arange((ny-1)*nx).reshape(ny-1,nx)[:,:-1].ravel();q=np.stack([i,i+1,i+nx+1,i+nx],1);return v,q
@@ -47,13 +50,14 @@ def spaced(d0,k,R):
     a=[0.]
     while a[-1]<R:a.append(a[-1]+d0+k*a[-1])
     a=np.array(a);return np.concatenate([-a[:0:-1],a])
-HAZE=(.50,.62,.80)
+HAZE=(.50,.62,.80);HZ=[HAZE,.75]
 def haze(m,dist,strength=.75):
+    m['hz']=1
     m.cycles.emission_sampling='NONE'   # else a million triangles become lamps
     nt=m.node_tree;n=nt.nodes;L=nt.links;b=n['Principled BSDF'];out=[q for q in n if q.type=='OUTPUT_MATERIAL'][0]
     cd=n.new('ShaderNodeCameraData');d=n.new('ShaderNodeMath');d.operation='DIVIDE';d.inputs[1].default_value=-dist;L.new(cd.outputs['View Distance'],d.inputs[0])
     e=n.new('ShaderNodeMath');e.operation='EXPONENT';L.new(d.outputs[0],e.inputs[0]);s=n.new('ShaderNodeMath');s.operation='SUBTRACT';s.inputs[0].default_value=1;L.new(e.outputs[0],s.inputs[1])
-    em=n.new('ShaderNodeEmission');em.inputs[0].default_value=(*HAZE,1);em.inputs[1].default_value=strength;mx=n.new('ShaderNodeMixShader');L.new(s.outputs[0],mx.inputs[0]);L.new(b.outputs[0],mx.inputs[1]);L.new(em.outputs[0],mx.inputs[2]);L.new(mx.outputs[0],out.inputs[0])
+    em=n.new('ShaderNodeEmission');em.inputs[0].default_value=(*HZ[0],1);em.inputs[1].default_value=HZ[1];mx=n.new('ShaderNodeMixShader');L.new(s.outputs[0],mx.inputs[0]);L.new(b.outputs[0],mx.inputs[1]);L.new(em.outputs[0],mx.inputs[2]);L.new(mx.outputs[0],out.inputs[0])
 def noisetex():
     """tileable 1/f noise image; far cheaper on a CPU than procedural noise"""
     n=1024;r=np.random.default_rng(7);k=np.hypot(np.fft.fftfreq(n)[:,None],np.fft.rfftfreq(n)[None])*n;k[0,0]=1
@@ -230,3 +234,4 @@ def cast(cloth):
     L=[((-.62,.30),20,'dig',0,1.9,R),((.95,-.1),-75,'dig',.45,2.1,G),((-3.1,-.5),100,'probe',.2,2.4,R),((1.9,3.0),-20,'probe',.7,2.2,G),
        ((-4.6,5.4),40,'dig',.3,2.0,R),((5.4,2.2),-60,'dig',.62,2.2,R),((-3.0,-2.5),150,'probe',.55,2.3,G)]
     return [Actor(l,math.radians(a),k,p,d,cloth.get(i,False),h) for i,(l,a,k,p,d,h) in enumerate(L) if not LITE or i in cloth]
+if ENV:env.build(sys.modules[__name__])

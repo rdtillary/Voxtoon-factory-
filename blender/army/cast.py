@@ -119,6 +119,8 @@ def sky(kind='day'):
         'dawn':((.95,.55,.32),(.42,.42,.58),(.06,.12,.32),(1,.62,.42),.55,(-.72,.10,.40),4.0,(1,.62,.34)),
         'blue':((.16,.25,.42),(.08,.15,.32),(.02,.05,.15),(.25,.33,.48),.42,(-.55,.55,.30),.55,(.6,.75,1)),
         'night':((.045,.075,.14),(.020,.038,.085),(.004,.010,.028),(.05,.075,.12),.55,(-.50,-.22,.60),.75,(.62,.76,1)),
+        'dusty':((.86,.74,.56),(.62,.66,.70),(.16,.30,.52),(.92,.88,.80),.72,(-.62,-.30,.55),4.4,(1,.88,.70)),
+        'rain':((.50,.54,.57),(.42,.46,.50),(.30,.34,.39),(.58,.61,.64),.62,(-.4,-.3,.8),.5,(.9,.95,1)),
         'storm':((.55,.60,.66),(.50,.55,.62),(.42,.48,.56),(.62,.66,.72),.62,(-.60,-.2,.6),.8,(.9,.95,1))}[kind]
     w=bpy.data.worlds.new('w');sc.world=w;nt=w.node_tree
     if nt is None:w.use_nodes=True;nt=w.node_tree
@@ -129,12 +131,13 @@ def sky(kind='day'):
     if kind=='night':
         v=n.new('ShaderNodeTexVoronoi');v.inputs['Scale'].default_value=210;L.new(g.outputs['Generated'],v.inputs['Vector']);k=n.new('ShaderNodeMapRange');k.inputs[1].default_value=.05;k.inputs[2].default_value=.0;k.inputs[3].default_value=0;k.inputs[4].default_value=1.3;L.new(v.outputs[0],k.inputs[0]);a=n.new('ShaderNodeMix');a.data_type='RGBA';a.blend_type='ADD';a.inputs[0].default_value=1;L.new(out,a.inputs[6]);L.new(k.outputs[0],a.inputs[7]);out=a.outputs[2]
     L.new(out,bg.inputs[0]);bg.inputs[1].default_value=P_[4]
-    l=bpy.data.lights.new('sun','SUN');l.energy=P_[6];l.angle=.012 if kind in('day','dawn') else .12;l.color=P_[7];o=bpy.data.objects.new('sun',l);sc.collection.objects.link(o);o.rotation_euler=Vector(P_[5]).to_track_quat('Z','Y').to_euler()
-    hz={'day':(HAZE,.75),'dawn':((.74,.60,.58),.55),'blue':((.10,.17,.30),.5),'night':((.018,.034,.07),.5),'storm':((.56,.60,.66),.62)}[kind]
-    for k in('snow','peak','ice'):
+    l=bpy.data.lights.new('sun','SUN');l.energy=P_[6];l.angle=.012 if kind in('day','dawn','dusty') else .12;l.color=P_[7];o=bpy.data.objects.new('sun',l);sc.collection.objects.link(o);o.rotation_euler=Vector(P_[5]).to_track_quat('Z','Y').to_euler()
+    hz={'day':(HAZE,.75),'dawn':((.74,.60,.58),.55),'blue':((.10,.17,.30),.5),'night':((.018,.034,.07),.5),'storm':((.56,.60,.66),.62),'dusty':((.80,.68,.52),.62),'rain':((.47,.51,.54),.60)}[kind];HZ[:]=hz
+    for k in[m.name for m in bpy.data.materials if m.get('hz')]:
         for q in bpy.data.materials[k].node_tree.nodes:
             if q.type=='EMISSION':q.inputs[0].default_value=(*hz[0],1);q.inputs[1].default_value=hz[1]
             if q.type=='MATH' and q.operation=='DIVIDE' and kind=='storm':q.inputs[1].default_value=-14 if k!='peak' else -30
+            if q.type=='MATH' and q.operation=='DIVIDE' and kind=='rain':q.inputs[1].default_value=max(q.inputs[1].default_value,-420)
     return o
 def lamp(loc,e,col=(1,.85,.6),size=.05,typ='POINT',parent=None,rot=None,angle=.7):
     l=bpy.data.lights.new('lamp',typ);l.energy=e;l.color=col;l.shadow_soft_size=size

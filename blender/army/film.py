@@ -1,9 +1,12 @@
 """Scene blocks. python film.py BLOCK OUT.blend   (env NF = frames). Each block sets its own ground, light, cast and drone move."""
 import os,sys,json
-BLOCK,_,ANG_=sys.argv[1].partition(':');sys.argv[1]=BLOCK;ANG_ and os.environ.__setitem__('ANGLE',ANG_);NFR=int(os.environ.setdefault('NF','150'))
+BLOCK,_,ANG_=sys.argv[1].partition(':');sys.argv[1]=BLOCK;ANG_ and os.environ.__setitem__('ANGLE',ANG_)
+if '@' in BLOCK:BLOCK,_,_s=BLOCK.partition('@');sys.argv[1]=BLOCK;os.environ['SKY']=_s
+NFR=int(os.environ.setdefault('NF','150'))
 CFGS=dict(buried=dict(build=False),climb=dict(build=False),camp10=dict(pit=False,blocks=350),peaks=dict(pit=False,blocks=350),flagdrone=dict(pit=False,debris=False,blocks=0),avalanche=dict(pit=False,debris=False,blocks=0),aftermath=dict(pit=False),night=dict(pit=False,flake=1.2),march=dict(pit=False,debris=False,blocks=0),
   search=dict(pit=False,blocks=420),dig=dict(),storm=dict(blocks=300),under=dict(build=False),shaft=dict(build=False),pulse=dict(build=False),radar=dict(build=False),stretcher=dict(pit=False,debris=False,blocks=0),heli=dict(pit=False,debris=False,blocks=0),lamps=dict(pit=False,debris=False,blocks=0),salute=dict(pit=False,debris=False,blocks=0),dogs=dict(pit=False,blocks=300))
-os.environ['CFG']=json.dumps(CFGS.get(BLOCK,dict(pit=False,debris=False,blocks=0) if BLOCK[:2]=='k_' else {}))
+WCFG=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/world.json')) if BLOCK[:2]=='w_' else {}       # world blocks: w_<world>_<action>
+os.environ['CFG']=json.dumps(dict({} if BLOCK[2:7]=='snow_' else dict(env=BLOCK.split('_')[1]),**(dict(pit=False,debris=False,blocks=0) if BLOCK[2:7]=='snow_' else {}),**WCFG.get(BLOCK.split('_',2)[2],{})) if BLOCK[:2]=='w_' else CFGS.get(BLOCK,dict(pit=False,debris=False,blocks=0) if BLOCK[:2]=='k_' else {}))
 from cast import *
 D=N/FPS;ANG=os.environ.get('ANGLE','')
 # second camera angles, for cuts inside a long line (a shot written as block:b)
@@ -432,6 +435,6 @@ def avalanche():
         for fc in human.fcurves(o):
             for kp in fc.keyframe_points:kp.interpolation='LINEAR'
     snowfall(3000,9,(0,-8,3),(1,-16,-1),(.005,.016),2,8);finish(-.05)
-if __name__=='__main__' and BLOCK[:2]=='k_':import runpy;runpy.run_path('kashmir.py',run_name='__main__')
+if __name__=='__main__' and BLOCK[:2] in('k_','w_'):import runpy;runpy.run_path('kashmir.py' if BLOCK[0]=='k' else 'world.py',run_name='__main__')
 elif __name__=='__main__':
     t=time.time();globals()[{'peaks':'peaks_','march':'march_'}.get(BLOCK,BLOCK)]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)

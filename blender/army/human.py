@@ -63,7 +63,9 @@ def smoothv(v,f,it,w=.5):
     return v
 
 class Soldier:
-    def __init__(S,suitcol=(.80,.82,.84),helmet=(.62,.09,.03),cloth=True,harness=False,goggles=True,gear='cap',trouser=(.78,.80,.83),cap=(.03,.032,.036),asleep=False,pack=False):
+    def __init__(S,suitcol=(.80,.82,.84),helmet=(.62,.09,.03),cloth=True,harness=False,goggles=True,gear='cap',trouser=(.78,.80,.83),cap=(.03,.032,.036),asleep=False,pack=False,kit=None,hat=None):
+        '''kit: None = snow gear; dict(camo=[3 colours]) or dict(plain=colour, legs=colour) = summer clothes, optional vest=colour, skirt=colour; hat: helmet, beret, turban, hair, scarf, hat, none'''
+        S.kit=kit;goggles=goggles and not kit;S.tone=(kit or {}).get('tone',.5)
         S.cloth_live=cloth is True;raw,uv,faces=load_base()
         target(raw,'macrodetails/caucasian-male-young',.55);target(raw,'macrodetails/african-male-young',.15);target(raw,'macrodetails/asian-male-young',.3)
         target(raw,'macrodetails/universal-male-young-averagemuscle-averageweight',.6);target(raw,'macrodetails/universal-male-young-maxmuscle-averageweight',.4)
@@ -135,7 +137,8 @@ class Soldier:
         inf=np.full(len(u),.020);x=S.ax[ids[u]];z=T[u][:,2]
         inf+=.010*np.clip(1-abs(z-1.15)/.25,0,1)*(x<0)+.012*np.clip(1-abs(z-.55)/.35,0,1)
         v=smoothv(T[u]+n[u]*inf[:,None],FF,3)
-        ms=S.suitmat(trouser);suit=mesh('suit',v,FF,ms);S.skin(suit,ids[u])
+        if kit:u,FF=part(lambda c:c[2]>ank and c[3]<-.5 and c[2]<S.H*.60);inf=np.full(len(u),.016);x=S.ax[ids[u]];z=T[u][:,2];inf+=.012*np.clip(1-abs(z-.55)/.35,0,1)
+        v=smoothv(T[u]+n[u]*inf[:,None],FF,3);ms=S.suitmat(trouser) if not kit else S.kitmat('legs');suit=mesh('suit',v,FF,ms);S.skin(suit,ids[u])
         at=suit.data.attributes.new('armc','FLOAT_VECTOR','POINT');at.data.foreach_set('vector',S.arm3[ids[u]].astype(np.float32).ravel())
         # pin map: seams at cuffs, waist belt, shoulders; loose elsewhere
         pin=np.full(len(u),.12);pin[(x>wrist-.05)]=1;pin[z<ank+.05]=1;pin[(abs(z-1.0)<.03)&(x<0)]=1;pin[z>neckz-.05]=1;pin[(z>S.H*.79)&(x<.03)]=.7
@@ -147,17 +150,24 @@ class Soldier:
         # boots
         mb=mat('boot',(.30,.24,.16),.7);ba=fabric_bump(mb,300,.3,.5);nb=mb.node_tree;sz=nb.nodes.new('ShaderNodeSeparateXYZ');nb.links.new(ba.outputs['Vector'],sz.inputs[0]);mr=nb.nodes.new('ShaderNodeValToRGB');e=mr.color_ramp.elements;e[0].position=.0;e[0].color=(.035,.03,.027,1);e[1].position=.10;e[1].color=(*[q*.93 for q in trouser],1);mr.color_ramp.interpolation='CONSTANT';x=e.new(.018);x.color=(.27,.215,.14,1);nb.links.new(sz.outputs[2],mr.inputs[0]);nb.links.new(mr.outputs[0],nb.nodes['Principled BSDF'].inputs['Base Color'])
         u,FF=part(lambda c:c[2]<ank+.09);v=T[u]+n[u]*np.where(T[u][:,2]<.05,.012,np.where(T[u][:,2]<.10,.018,.040))[:,None];v=smoothv(v,FF,4);v[:,2]=np.maximum(v[:,2],-.022)
+        if kit:mb=mat('kboot',kit.get('boot',(.035,.03,.026)),.55);fabric_bump(mb,300,.3,.4)
         o=mesh('boots',v,FF,mb);S.skin(o,ids[u]);S.sub(o,2);S.objs.append(o)
         # gaiter above boots / glove cuffs
         # gloves
         mg=mat('glove',(.03,.03,.035),.65);fabric_bump(mg,500,.3)
-        i2,F2,_=sub(faces,body,lambda c,f:S.ax[f].mean()>wrist-.05,V);hv=V[i2];hn=normals(hv,F2);hv=smoothv(hv+hn*.006,F2,1,.3);hv+=hn*(.016*np.clip((wrist+.02-S.ax[i2])/.06,0,1))[:,None]
+        if kit:mg=mat('hand',tuple(a*(1-S.tone)+b*S.tone for a,b in zip((.46,.25,.15),(.17,.085,.05))),.5) if not kit.get('gloves') else mg
+        i2,F2,_=sub(faces,body,lambda c,f:S.ax[f].mean()>wrist-.05,V);hv=V[i2];hn=normals(hv,F2);hv=smoothv(hv+hn*(.001 if kit else .006),F2,1,.3);hv+=hn*((.0 if kit else .016)*np.clip((wrist+.02-S.ax[i2])/.06,0,1))[:,None]
         o=mesh('gloves',hv,F2,mg);S.skin(o,i2);S.sub(o,1);S.objs.append(o)
         # neck gaiter from body neck
         i3,F3,_=sub(faces,body,lambda c:S.H*.80<c[2]<S.H*.872 and abs(c[0])<.13,V);nv=V[i3];nn=normals(nv,F3)
         nv=smoothv(nv+nn*.014,F3,6);mo=mat('gaiter',(.03,.032,.036),.8);fabric_bump(mo,700,.4,.5)
-        o=mesh('gaiter',nv,F3,mo);S.skin(o,i3);S.sub(o,2);S.objs.append(o)
+        
+        if not kit:o=mesh('gaiter',nv,F3,mo);S.skin(o,i3);S.sub(o,2);S.objs.append(o)
         S.faceparts();S.gog=goggles;S.black=mat('blk',(.02,.02,.022),.5)
+        if kit:
+            S.dress(kit,hat or 'helmet')
+            if pack:S.ruck()
+            return
         if gear=='helmet': S.helmet(helmet)
         else: S.cap(cap,goggles)
         S.parka(suitcol,cloth)
@@ -196,10 +206,12 @@ class Soldier:
         def im(f):
             t=n.new('ShaderNodeTexImage');t.image=bpy.data.images.load(MH+'/skins/textures/'+f);return t
         at=n.new('ShaderNodeAttribute');at.attribute_name='rest';vm=n.new('ShaderNodeMapping');vm.vector_type='TEXTURE' if 0 else 'POINT';hb=S.V[S.col_ids];cy=hb[hb[:,2]>S.H-.12][:,1].mean()
-        fw,fz,fh=(.050,.143,.064) if goggles else (.060,.140,.082);vm.inputs['Location'].default_value=(0,-(cy-.115)/.10,-(S.H-fz)/fh);vm.inputs['Scale'].default_value=(1/fw,1/.10,1/fh);nt.links.new(at.outputs['Vector'],vm.inputs[0]);ln=n.new('ShaderNodeVectorMath');ln.operation='LENGTH';nt.links.new(vm.outputs[0],ln.inputs[0])
+        fw,fz,fh=(9,.14,9) if S.kit else (.050,.143,.064) if goggles else (.060,.140,.082);vm.inputs['Location'].default_value=(0,-(cy-.115)/.10,-(S.H-fz)/fh);vm.inputs['Scale'].default_value=(1/fw,1/.10,1/fh);vm.inputs['Scale'].default_value=(.01,.01,.01) if S.kit else vm.inputs['Scale'].default_value
+        if S.kit:vm.inputs['Location'].default_value=(0,0,0)
+        nt.links.new(at.outputs['Vector'],vm.inputs[0]);ln=n.new('ShaderNodeVectorMath');ln.operation='LENGTH';nt.links.new(vm.outputs[0],ln.inputs[0])
         rp=n.new('ShaderNodeMapRange');rp.inputs[1].default_value=.97;rp.inputs[2].default_value=1.0;nt.links.new(ln.outputs['Value'],rp.inputs[0])
         a=im('young_lightskinned_male_diffuse2.png');c=im('young_darkskinned_male_diffuse.png')
-        mx=n.new('ShaderNodeMix');mx.data_type='RGBA';mx.inputs[0].default_value=.5
+        mx=n.new('ShaderNodeMix');mx.data_type='RGBA';mx.inputs[0].default_value=S.tone
         nt.links.new(a.outputs[0],mx.inputs[6]);nt.links.new(c.outputs[0],mx.inputs[7]);m3=n.new('ShaderNodeMix');m3.data_type='RGBA';nt.links.new(rp.outputs[0],m3.inputs[0]);nt.links.new(mx.outputs[2],m3.inputs[6]);m3.inputs[7].default_value=(.025,.026,.03,1);nt.links.new(m3.outputs[2],b.inputs['Base Color'])
         rr=n.new('ShaderNodeMapRange');rr.inputs[3].default_value=.48;rr.inputs[4].default_value=.95;nt.links.new(rp.outputs[0],rr.inputs[0]);nt.links.new(rr.outputs[0],b.inputs['Roughness'])
         b.inputs['Subsurface Weight'].default_value=.0;b.inputs['Subsurface Radius'].default_value=(.012,.004,.002);b.inputs['Subsurface Scale'].default_value=1
@@ -291,6 +303,79 @@ class Soldier:
         for i in range(n-1):
             for j in range(m): fs.append([i*m+j,i*m+(j+1)%m,(i+1)*m+(j+1)%m,(i+1)*m+j])
         h=mesh('hood',vs,fs,o.data.materials[0]);S.sub(h,1);S.skinnear(h,'Spine2')
+    def kitmat(S,part):
+        """camouflage or plain cotton"""
+        k=S.kit;c=k.get(part) or k.get('camo') or k.get('plain');C=c if isinstance(c[0],(list,tuple)) else None;m=mat('kit',(C[0] if C else c),.85);nt=m.node_tree;n=nt.nodes;L=nt.links;b=n['Principled BSDF'];at=fabric_bump(m,1500,.25,.45);b.inputs['Sheen Weight'].default_value=.1
+        if not C:return m
+        prev=None
+        for i,(col,th) in enumerate(zip(C[1:],(.50,.56,.62))):
+            t=n.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=(9,12,17)[i];t.inputs['Detail'].default_value=2;t.inputs['Distortion'].default_value=1.1;mp=n.new('ShaderNodeMapping');mp.inputs['Location'].default_value=(i*3.7,i*1.3,i*5.1);mp.inputs['Scale'].default_value=(1,1,1.7);L.new(at.outputs['Vector'],mp.inputs[0]);L.new(mp.outputs[0],t.inputs['Vector'])
+            r=n.new('ShaderNodeMapRange');r.inputs[1].default_value=th-.012;r.inputs[2].default_value=th+.012;L.new(t.outputs[0],r.inputs[0]);x=n.new('ShaderNodeMix');x.data_type='RGBA';L.new(r.outputs[0],x.inputs[0]);x.inputs[7].default_value=(*col,1)
+            if prev:L.new(prev,x.inputs[6])
+            else:x.inputs[6].default_value=(*C[0],1)
+            prev=x.outputs[2]
+        L.new(prev,b.inputs['Base Color']);return m
+    def dress(S,k,hat):
+        """summer uniform or civilian clothes: loose shirt, optional vest and skirt, head cover"""
+        H=S.H;hem=H*(.50 if k.get('camo') else .47);cond=lambda c,a:(a>-.5 and a<S.wrist-(.02 if not k.get('short') else .30)) or (a<=-.5 and hem<c[2]<S.neckz-.005)
+        inf=lambda p,a:(.020+.008*max(0,1-abs(a-.28)/.2)) if a>-.5 else .022+.016*float(np.clip((H*.62-p[2])/.2,0,1))
+        o,u,x=S.shell('shirt',cond,inf,S.kitmat('top'),3);S.sub(o,2);t=o.modifiers.new('t','SOLIDIFY');t.thickness=.005;S.objs.append(o);S.suit=o
+        if k.get('vest'):
+            vm=mat('vest',k['vest'],.85);fabric_bump(vm,700,.4,.3);o,u,x=S.shell('vest',lambda c,a:a<.0 and H*.60<c[2]<H*.80 and abs(c[0])<.19,lambda p,a:.044,vm,9)
+            q=np.array([p.co for p in o.data.vertices]);mid=(q[:,1].max()+q[:,1].min())/2;fy=q[:,1].min()
+            for sgn,e in((-1,fy),(1,q[:,1].max())):        # flat plates in front and at the back instead of body curves
+                w=np.clip((q[:,1]-mid)*sgn/.05,0,1)*np.clip((.19-abs(q[:,0]))/.05,0,1);q[:,1]=q[:,1]*(1-.92*w)+.92*w*(e-sgn*(1.3*q[:,0]**2+.012))
+            o.data.vertices.foreach_set('co',q.astype(np.float32).ravel());S.sub(o,1);t=o.modifiers.new('t','SOLIDIFY');t.thickness=.018;t.offset=1;S.objs.append(o)
+            fr=S.tV[(abs(S.tV[:,2]-H*.66)<.05)&(abs(S.tV[:,0])<.12)][:,1].min()-.075
+            for i in range(-1,2):
+                c=np.array([i*.095,fr,H*.655]);s=np.array([.040,.022,.065]);q=[(c+s*np.array(e)) for e in((-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),(-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1))];o=mesh('pouch',q,[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]],vm);m=o.modifiers.new('b','BEVEL');m.width=.012;m.segments=3;S.skinnear(o,'Spine1')
+        if k.get('skirt'):
+            sm=mat('skirt',k['skirt'],.75);fabric_bump(sm,900,.2,.4);vs=[];N=72;R=14
+            for i in range(R+1):
+                q=i/R;z=H*.60*(1-q)+.05*q;r=.165+.12*q**.8
+                for j in range(N):a=2*math.pi*j/N;w=1+.07*q*math.sin(a*11+1.3*math.sin(a*2));vs.append((r*w*math.cos(a),-.02+r*w*.86*math.sin(a),z))
+            o=mesh('skirt',vs,[[i*N+j,(i+1)*N+j,(i+1)*N+(j+1)%N,i*N+(j+1)%N] for i in range(R) for j in range(N)],sm);W=np.zeros((len(vs),len(S.bones)),np.float32);ix=S.bones.index
+            for i,(x_,y_,z_) in enumerate(vs):
+                q=float(np.clip((H*.55-z_)/.5,0,1))*.75;l=float(np.clip(x_/.12*.5+.5,0,1));W[i,ix(P+'Hips')]=1-q;W[i,ix(P+'LeftUpLeg')]=q*l;W[i,ix(P+'RightUpLeg')]=q*(1-l)
+            S.weights(o,W);S.objs.append(o)
+        bv=S.V[S.col_ids];cy=bv[bv[:,2]>H-.12][:,1].mean();S.hc=c=np.array([0,cy,H-.098]);hc=k.get('hatcol',(.09,.10,.045))
+        if hat=='none':return
+        if hat=='hair':S.hair(cy);return
+        if hat=='turban':S.hair(cy,1.0);tm=mat('turban',hc,.8);fabric_bump(tm,800,.3,.3)
+        N,M=60,20;vs=[]
+        def dome(rx,ry,rz,rim,off=0,flare=0):
+            for i in range(M+1):
+                for j in range(N):
+                    a=2*math.pi*j/N;th=math.radians(rim(math.cos(a)))*i/M;e=flare*max(0,(i/M-.86)/.14)**1.5;yield (c[0]+(rx+e)*math.sin(th)*math.sin(a),c[1]+off-(ry+e)*math.sin(th)*math.cos(a),c[2]+rz*math.cos(th))
+        F=[[i*N+j,(i+1)*N+j,(i+1)*N+(j+1)%N,i*N+(j+1)%N] for i in range(M) for j in range(N)]
+        if hat=='helmet':
+            S.hair(cy);m=S.kitmat('hatmat') if k.get('camo') else mat('mh',hc,.6);v=np.array(list(dome(.122,.146,.135,lambda f:97-20*max(0,f)**2+8*max(0,-f),.004,.012)));o=mesh('mhelmet',v,F,m);t=o.modifiers.new('t','SOLIDIFY');t.thickness=.012;S.sub(o,1);S.skinnear(o,'Head')
+            bk=mat('blk',(.02,.02,.022),.5)
+            for s in(-1,1):S.tube('chin',[(s*.095,c[1]-.01,c[2]-.01),(s*.080,c[1]-.03,c[2]-.075),(s*.045,c[1]-.075,c[2]-.128),(0,c[1]-.088,c[2]-.137)],.0045,bk,'Head')
+        elif hat=='hat':     # jungle hat
+            S.hair(cy);v=np.array(list(dome(.105,.128,.128,lambda f:92-12*max(0,f),0,.055)));o=mesh('jhat',v,F,S.kitmat('hatmat'));t=o.modifiers.new('t','SOLIDIFY');t.thickness=.004;S.sub(o,1);S.skinnear(o,'Head')
+        elif hat=='beret':
+            S.hair(cy);m=mat('beret',hc,.9);v=[]
+            for i in range(M+1):
+                for j in range(N):
+                    a=2*math.pi*j/N;q=i/M;th=q*math.pi*.62;r=math.sin(th)**.75;sl=max(0,-math.sin(a))      # pulled down on the right side
+                    v.append((c[0]+(.104+.040*sl*math.sin(math.pi*q))*r*math.sin(a),c[1]-.126*r*math.cos(a),c[2]+.022+.090*math.cos(th)**1.0*(1 if q<.8 else .9)-.040*sl*r*math.sin(math.pi*min(1,q))))
+            o=mesh('beret',v,F,m);t=o.modifiers.new('t','SOLIDIFY');t.thickness=.006;S.sub(o,1);S.skinnear(o,'Head');g=mat('badge',(.75,.55,.2),.3,1);S.tube('badge',[(.03+.016*math.cos(t),c[1]-.121,c[2]+.055+.018*math.sin(t)) for t in np.linspace(0,2*np.pi,16,endpoint=False)],.005,g,'Head',True)
+        elif hat=='turban':
+            v=[]
+            for i in range(M+1):
+                for j in range(N):
+                    a=2*math.pi*j/N;q=i/M;th=q*math.pi*.60;f=math.cos(a);rr=1+.030*abs(math.sin(q*22+f*3.0*(1 if math.sin(a)>0 else -1)))*(q>.12);v.append((c[0]+.128*math.sin(th)**.8*math.sin(a)*rr,c[1]+.006-.150*math.sin(th)**.8*math.cos(a)*rr,c[2]+.030+.135*math.cos(th)+.020*max(0,f)*q))
+            o=mesh('turban',v,F,tm);S.sub(o,2);S.skinnear(o,'Head');bd=mat('beard',(.012,.010,.009),.95);fabric_bump(bd,500,1.0,.6);ids=S.col_ids;V=S.V[ids];FF=[list(p.vertices) for p in S.col.data.polygons];ok=[f for f in FF if H-.262<V[f].mean(0)[2]<H-.150-.055*float(np.clip((cy-.045-V[f].mean(0)[1])/.05,0,1)) and V[f].mean(0)[1]<cy+.005 and abs(V[f].mean(0)[0])<.085];u=sorted({i for f in ok for i in f});m={i:q for q,i in enumerate(u)};ok=[[m[i] for i in f] for f in ok];v=V[u];o=mesh('beard',smoothv(v+normals(v,ok)*.012,ok,3),ok,bd);S.sub(o,1);S.skinnear(o,'Head')
+        elif hat=='scarf':
+            S.hair(cy);m=mat('scarf',hc,.8);fabric_bump(m,900,.2,.4);v=[]
+            for i in range(M+1):
+                for j in range(N):
+                    a=2*math.pi*j/N;q=i/M;f=max(0,math.cos(a));z=H+.012-.36*q*(1-.72*f**1.5);r=.108*math.sin(min(q*2.2,1)*math.pi/2)+.095*max(0,q-.5)**1.2*(1-f);v.append((r*1.02*math.sin(a),cy+.006-r*1.18*math.cos(a),z))
+            o=mesh('scarf',v,F,m);t=o.modifiers.new('t','SOLIDIFY');t.thickness=.004;S.sub(o,1);S.skinnear(o,'Head')
+    def hair(S,cy,w=1.0):
+        ids=S.col_ids;V=S.V[ids];H=S.H;FF=[list(p.vertices) for p in S.col.data.polygons];cond=lambda c:c[2]>H-.062-.092*float(np.clip((c[1]-cy+.045)/.05,0,1)) and not(abs(c[0])>.072 and c[2]<H-.10)
+        FF=[f for f in FF if cond(V[f].mean(0))];u=sorted({i for f in FF for i in f});m={i:q for q,i in enumerate(u)};FF=[[m[i] for i in f] for f in FF];v=V[u];n=normals(v,FF);h=mat('hair',(.010,.008,.007),.75);fabric_bump(h,420,1.0,.5);o=mesh('hair',smoothv(v+n*.011,FF,3),FF,h);S.sub(o,1);S.skinnear(o,'Head')
     def knit(S,m,cy):
         nt=m.node_tree;n=nt.nodes;L=nt.links;at=n.new('ShaderNodeAttribute');at.attribute_name='rest';se=n.new('ShaderNodeSeparateXYZ');L.new(at.outputs['Vector'],se.inputs[0])
         def M(op,a,b=None):
