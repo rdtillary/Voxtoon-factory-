@@ -75,35 +75,26 @@
  ],
  "shots": [
   {
-   "block": "w_flood_winch",
+   "block": "w_flood_winch:c",
    "line": 1,
    "f0": 0,
-   "n": 61,
+   "n": 144,
+   "id": "00c"
+  },
+  {
+   "block": "w_flood_choppers",
+   "line": 2,
+   "f0": 144,
+   "n": 54,
    "id": "01"
   },
   {
-   "block": "w_flood_winch:c",
-   "at": 3,
-   "line": 1,
-   "f0": 61,
-   "n": 83,
-   "id": "01c"
-  },
-  {
-   "block": "w_flood_flood",
+   "block": "w_flood_cockpit",
    "at": 2,
    "line": 2,
-   "f0": 144,
-   "n": 74,
+   "f0": 198,
+   "n": 93,
    "id": "02"
-  },
-  {
-   "block": "w_flood_winch:b",
-   "at": 3,
-   "line": 2,
-   "f0": 218,
-   "n": 73,
-   "id": "02b"
   },
   {
    "block": "w_flood_flood",
@@ -113,12 +104,12 @@
    "id": "03"
   },
   {
-   "block": "w_flood_flood:b",
+   "block": "w_flood_street",
    "at": 3,
    "line": 3,
    "f0": 374,
    "n": 54,
-   "id": "03b"
+   "id": "04"
   },
   {
    "block": "w_flood_flood",
@@ -126,21 +117,22 @@
    "line": 4,
    "f0": 428,
    "n": 102,
-   "id": "04"
+   "id": "05"
   },
   {
-   "block": "w_flood_winch:c",
+   "block": "w_flood_stranded",
+   "at": 2,
    "line": 5,
    "f0": 530,
    "n": 92,
-   "id": "04c"
+   "id": "06"
   },
   {
    "block": "w_flood_choppers",
    "line": 6,
    "f0": 622,
    "n": 55,
-   "id": "05"
+   "id": "07"
   },
   {
    "block": "w_flood_choppers:b",
@@ -148,14 +140,14 @@
    "line": 6,
    "f0": 677,
    "n": 78,
-   "id": "05b"
+   "id": "07b"
   },
   {
-   "block": "w_flood_winch:b",
+   "block": "w_flood_cockpit:b",
    "line": 7,
    "f0": 755,
    "n": 60,
-   "id": "05bb"
+   "id": "07bb"
   },
   {
    "block": "w_flood_winch@dawn",
@@ -163,28 +155,28 @@
    "line": 7,
    "f0": 815,
    "n": 57,
-   "id": "06"
+   "id": "08"
   },
   {
    "block": "w_flood_choppers@dawn",
    "line": 8,
    "f0": 872,
    "n": 79,
-   "id": "07"
+   "id": "09"
   },
   {
    "block": "photo",
    "line": 9,
    "f0": 951,
    "n": 123,
-   "id": "08"
+   "id": "10"
   },
   {
    "block": "w_hills_flag",
    "line": 10,
    "f0": 1074,
    "n": 140,
-   "id": "09"
+   "id": "11"
   }
  ]
 }
