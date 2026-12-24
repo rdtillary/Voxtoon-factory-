@@ -4,8 +4,8 @@ B='https://';P=B+'pib.gov.in/PressReleasePage.aspx?PRID=';story=m.story
 m.ASK.update({
  'golden-arsenal':('तो उस बंद कमरे तक|मदद कैसे पहुँची?','To us *band *kamre tak|madad *kaise pahunchi?',['w_sea_hijack:c','w_sea_ship@dawn 2']),
  'msc-sky':('तो missile लगने के बाद|वो जहाज़ कैसे बचा?','To *missile lagne ke baad|wo jahaaz *kaise bacha?',['w_sea_fireship@night:c','w_sea_ship@night 2']),
- 'reini-bridge':('तो टूटा हुआ रास्ता|इतनी जल्दी कैसे जुड़ा?','To *toota hua raasta|itni jaldi *kaise juda?',['w_flood_gorge:c','w_flood_bridge 2']),
- 'teesta-bridge':('तो नदी के ऊपर|इतना लंबा पुल कैसे बना?','To *nadi ke upar|itna lamba *pul *kaise bana?',['w_flood_gorge:b','w_flood_bridge:c 2']),
+ 'reini-bridge':('तो टूटा हुआ रास्ता|इतनी जल्दी कैसे जुड़ा?','To *toota hua raasta|itni jaldi *kaise juda?',['w_valley_gorge:c','w_valley_bridge 2']),
+ 'teesta-bridge':('तो नदी के ऊपर|इतना लंबा पुल कैसे बना?','To *nadi ke upar|itna lamba *pul *kaise bana?',['w_valley_gorge:b','w_valley_bridge:c 2']),
  'sudan-c17':('तो इतना बड़ा plane|वहाँ से कैसे निकला?','To itna *bada plane|wahan se *kaise nikla?',['w_desert_landj@night','w_desert_landj@night:b 2']),
  'kalamma-dat':('तो एक छोटे से signal ने|उन्हें कैसे बचाया?','To ek chhote se *signal ne|unhe *kaise bachaya?',['w_sea_fishboat@dawn:c','w_sea_ship@storm 2']),
  'beed-flood':('तो पानी से घिरे लोग|बाहर कैसे निकले?','To *paani se ghire log|bahar *kaise nikle?',['w_flood_choppers:b','w_flood_flood 2']),
@@ -26,7 +26,7 @@ July 2026, Gulf of Aden. INS Trikand ke commando MV Golden Arsenal par chadhe, p
 Sources: PIB (Ministry of Defence), ThePrint / PTI
 Aakhri photo: Indian Navy / PIB''','#INSTrikand #IndianNavy #MARCOS #SSB #CDS','w_sea_raid@dawn',('2280434',2,'Asli photo: MV Golden Arsenal, July 2026, Indian Navy / PIB'))
 story('msc-sky','Jahaaz par missile, andar 13 Indian','INS Kolkata and MSC Sky II, 4 to 5 March 2024',[P+'2011785',B+'maritime-executive.com/article/video-indian-navy-assists-msc-ship-with-fire-after-houthi-attack'],'Attack 4 March, INS Kolkata there by 10:30 PM IST, 12 man fire team early on 5 March, EOD team, 23 crew with 13 Indians, nobody hurt.',[
-('समुद्र के बीच|एक जहाज़ पर|missile गिरी,|और उस पर|तेरह Indian थे।','Samudra ke beech|ek jahaaz par|*missile giri,|aur us par|*13 *Indian the.',['w_sea_shiphit','w_sea_fireship 3'],'danger','MISSILE'),
+('समुद्र के बीच|एक जहाज़ पर|missile गिरी,|और उस पर|तेरह Indian थे।','Samudra ke beech|ek jahaaz par|*missile giri,|aur us par|*13 *Indian the.',['w_sea_fireship@dawn:c','w_sea_fireship 3'],'danger','MISSILE'),
 ('चार March 2024,|Aden से करीब|एक सौ सत्तर kilometer दूर,|containers से भरा|MSC Sky Two।','4 March 2024,|*Aden se kareeb|*170 *kilometer door,|*containers se bhara|*MSC *Sky *II.',['w_sea_fireship:b','w_sea_fireship:c 3'],'dark','4 MARCH 2024'),
 ('धमाके के बाद|containers में आग लग गई,|और captain ने|मदद के लिए आवाज़ दी।','*Dhamake ke baad|containers mein *aag lag gayi,|aur captain ne|*madad ke liye awaaz di.',['w_sea_fireship@dawn','w_sea_fireship@dawn:b 2'],'danger'),
 ('पास में गश्त पर था|INS Kolkata,|और वो उसी रात|साढ़े दस बजे तक|वहाँ पहुँच गया।','Paas mein *gasht par tha|*INS *Kolkata,|aur wo usi *raat|saadhe *das baje tak|wahan *pahunch gaya.',['w_sea_ship@night:b','w_sea_ship@night 3'],'drive','INS KOLKATA'),
@@ -41,35 +41,35 @@ story('msc-sky','Jahaaz par missile, andar 13 Indian','INS Kolkata and MSC Sky I
 Sources: PIB (Ministry of Defence), The Maritime Executive
 Aakhri photo: Indian Navy / PIB''','#INSKolkata #IndianNavy #GulfOfAden #SSB #CDS','w_sea_fireship@night',('2011785',2,'Asli photo: MSC Sky II, March 2024, Indian Navy / PIB'))
 story('reini-bridge','Baadh pul le gayi, 13 gaon kat gaye','BRO bridge at Reini, Chamoli, February to March 2021',[P+'1702755',B+'swarajyamag.com/amp/story/insta/bro-restores-connectivity-to-13-border-villages-in-uttarakhands-chamoli-builds-200-feet-bailey-bridge-in-record-26-days'],'26 days from the flood to the opened road (PIB). More than 200 plant workers were trapped; the bridge is named for the dead: said plainly. BRO is a road force, not only soldiers: said as BRO.',[
-('एक बाढ़ आई,|नब्बे meter का पुल|बह गया,|और तेरह गाँव|दुनिया से कट गए।','Ek *baadh aayi,|*90 *meter ka pul|*beh gaya,|aur *13 *gaon|duniya se *kat gaye.',['w_flood_gorge','w_flood_gorge:b 3'],'danger','13 GAON'),
-('सात February 2021,|Uttarakhand का Chamoli,|जहाँ Rishiganga नदी में|अचानक|पहाड़ से पानी उतर आया।','7 February 2021,|Uttarakhand ka *Chamoli,|jahan *Rishiganga nadi mein|*achanak|pahaad se *paani utar aaya.',['w_flood_gorge@dawn','w_flood_gorge@dawn:b 3'],'dark','CHAMOLI'),
+('एक बाढ़ आई,|नब्बे meter का पुल|बह गया,|और तेरह गाँव|दुनिया से कट गए।','Ek *baadh aayi,|*90 *meter ka pul|*beh gaya,|aur *13 *gaon|duniya se *kat gaye.',['w_valley_gorge','w_valley_gorge:b 3'],'danger','13 GAON'),
+('सात February 2021,|Uttarakhand का Chamoli,|जहाँ Rishiganga नदी में|अचानक|पहाड़ से पानी उतर आया।','7 February 2021,|Uttarakhand ka *Chamoli,|jahan *Rishiganga nadi mein|*achanak|pahaad se *paani utar aaya.',['w_valley_gorge@dawn','w_valley_gorge@dawn:b 3'],'dark','CHAMOLI'),
 ('वहाँ बिजली घर में|दो सौ से ज़्यादा लोग|फँस गए,|और बहुत से लोग|वापस नहीं आए।','Wahan bijli ghar mein|*200 se zyada log|*phans gaye,|aur bahut se log|wapas *nahi aaye.',['w_hills_salute@dawn','w_hills_people@dawn 2'],'sad'),
-('वही एक पुल|border तक जाने का|रास्ता था,|तो BRO के|दो सौ लोग वहाँ उतरे।','Wahi ek *pul|*border tak jaane ka|raasta tha,|to *BRO ke|*200 log wahan utre.',['w_flood_gorge:c','w_hills_brief@dawn 3'],'drive','BRO'),
-('एक तरफ़ सीधी चट्टान,|दूसरी तरफ़|तीस meter तक मलबा,|और खड़े होने की|जगह भी नहीं।','Ek taraf seedhi *chattaan,|doosri taraf|*30 *meter tak *malba,|aur khade hone ki|*jagah bhi nahi.',['w_flood_bridge:b','w_flood_gorge@dawn:c 3'],'danger'),
-('दिन और रात|काम चलता रहा,|भारी मशीनें आईं,|और Air Force ने भी|सामान पहुँचाया।','*Din aur *raat|kaam chalta raha,|bhaari *machinein aayin,|aur *Air *Force ne bhi|saamaan pahunchaya.',['w_flood_bridge@night','w_hills_choppers@dawn 3'],'drive'),
-('और छब्बीस दिन बाद,|दो सौ feet का|नया पुल|खुल गया।','Aur *26 *din baad,|*200 *feet ka|naya *pul|*khul gaya.',['w_flood_bridge','w_flood_cross 2'],'hope','26 DIN'),
-('इसका नाम रखा गया|Bridge of Compassion,|उन लोगों की याद में|जो लौट नहीं पाए।','Iska naam rakha gaya|*Bridge *of *Compassion,|un logon ki *yaad mein|jo *laut nahi paaye.',['w_flood_cross:b'],'sad','UNKI YAAD MEIN')],'flood',
+('वही एक पुल|border तक जाने का|रास्ता था,|तो BRO के|दो सौ लोग वहाँ उतरे।','Wahi ek *pul|*border tak jaane ka|raasta tha,|to *BRO ke|*200 log wahan utre.',['w_valley_gorge:c','w_hills_brief@dawn 3'],'drive','BRO'),
+('एक तरफ़ सीधी चट्टान,|दूसरी तरफ़|तीस meter तक मलबा,|और खड़े होने की|जगह भी नहीं।','Ek taraf seedhi *chattaan,|doosri taraf|*30 *meter tak *malba,|aur khade hone ki|*jagah bhi nahi.',['w_valley_bridge:b','w_valley_gorge@dawn:c 3'],'danger'),
+('दिन और रात|काम चलता रहा,|भारी मशीनें आईं,|और Air Force ने भी|सामान पहुँचाया।','*Din aur *raat|kaam chalta raha,|bhaari *machinein aayin,|aur *Air *Force ne bhi|saamaan pahunchaya.',['w_valley_bridge@night','w_hills_choppers@dawn 3'],'drive'),
+('और छब्बीस दिन बाद,|दो सौ feet का|नया पुल|खुल गया।','Aur *26 *din baad,|*200 *feet ka|naya *pul|*khul gaya.',['w_valley_bridge','w_valley_cross 2'],'hope','26 DIN'),
+('इसका नाम रखा गया|Bridge of Compassion,|उन लोगों की याद में|जो लौट नहीं पाए।','Iska naam rakha gaya|*Bridge *of *Compassion,|un logon ki *yaad mein|jo *laut nahi paaye.',['w_valley_cross:b'],'sad','UNKI YAAD MEIN')],'hills',
 '''Baadh pul le gayi. 13 gaon duniya se kat gaye. 🏔️🇮🇳
 
 February 2021, Chamoli, Uttarakhand. BRO ne din raat kaam karke 26 din mein 200 feet ka naya pul khol diya, aur naam rakha Bridge of Compassion, un logon ki yaad mein jo laut nahi paaye. 🙏
 
 Sources: PIB (Ministry of Defence), Swarajya
-Aakhri photo: Border Roads Organisation / PIB''','#BRO #Chamoli #Uttarakhand #SSB #NDA','w_flood_bridge:b',('1702755',1,'Asli photo: Reini bridge, Chamoli, March 2021, BRO / PIB'))
+Aakhri photo: Border Roads Organisation / PIB''','#BRO #Chamoli #Uttarakhand #SSB #NDA','w_valley_bridge:b',('1702755',1,'Asli photo: Reini bridge, Chamoli, March 2021, BRO / PIB'))
 story('teesta-bridge','Ek raat mein raasta khatam','Chungthang bridge, North Sikkim, October to November 2023',[P+'1977289',B+'assamtribune.com/north-east/indian-army-bro-completes-chungthang-bailey-bridge-in-sikkim-1504714'],'Cut off since the night of 3 October 2023; 200 feet, about five days for the bridge itself, after BRO built the abutments. "Longest single span that can be launched" is from PIB.',[
-('एक रात में|नदी ने रास्ता मिटा दिया,|और पहाड़ के उस पार|पूरा इलाका|अकेला रह गया।','*Ek *raat mein|nadi ne *raasta *mita diya,|aur pahaad ke us paar|poora ilaaka|*akela reh gaya.',['w_flood_gorge@night','w_flood_gorge@night:b 3'],'danger','EK RAAT'),
-('तीन October 2023,|Sikkim की|Teesta नदी,|और एक जगह|Chungthang।','3 October 2023,|*Sikkim ki|*Teesta nadi,|aur ek jagah|*Chungthang.',['w_flood_gorge:b','w_flood_gorge 3'],'dark','SIKKIM 2023'),
+('एक रात में|नदी ने रास्ता मिटा दिया,|और पहाड़ के उस पार|पूरा इलाका|अकेला रह गया।','*Ek *raat mein|nadi ne *raasta *mita diya,|aur pahaad ke us paar|poora ilaaka|*akela reh gaya.',['w_valley_gorge@night','w_valley_gorge@night:b 3'],'danger','EK RAAT'),
+('तीन October 2023,|Sikkim की|Teesta नदी,|और एक जगह|Chungthang।','3 October 2023,|*Sikkim ki|*Teesta nadi,|aur ek jagah|*Chungthang.',['w_valley_gorge:b','w_valley_gorge 3'],'dark','SIKKIM 2023'),
 ('North Sikkim में|राशन पहुँचाना हो|या दवाई,|सड़क से|कोई रास्ता नहीं बचा था।','*North *Sikkim mein|*raashan pahunchana ho|ya *dawai,|sadak se|koi raasta *nahi bacha tha.',['w_hills_people','w_hills_people:b 3'],'sad'),
-('पहले BRO ने|दिन रात लगाकर|नदी के दोनों तरफ़|concrete की|नींव बनाई।','Pehle *BRO ne|*din *raat laga kar|nadi ke dono taraf|*concrete ki|*neenv banayi.',['w_flood_bridge@night:b','w_flood_bridge@dawn 3'],'drive','BRO'),
-('फिर आए Army के engineer,|जिन्हें Sapper कहते हैं,|और लोहे का पुल|टुकड़ा टुकड़ा जोड़कर|आगे बढ़ाया।','Phir aaye *Army ke engineer,|jinhe *Sapper kehte hain,|aur *lohe ka pul|*tukda *tukda jod kar|aage badhaya.',['w_flood_bridge','w_flood_bridge:c 3'],'drive','SAPPERS'),
-('नीचे तेज़ नदी थी,|और ऊपर|दो सौ feet का पुल,|जिसके बीच में|कोई खंभा नहीं।','Neeche *tez *nadi thi,|aur upar|*200 *feet ka pul,|jiske beech mein|*koi *khambha *nahi.',['w_flood_bridge:b','w_flood_gorge:c 3'],'danger','200 FEET'),
-('ये सबसे लंबा|single span|Bailey bridge था,|और Army ने इसे|करीब पाँच दिन में बना दिया।','Ye sabse *lamba|*single *span|Bailey bridge tha,|aur *Army ne ise|kareeb *5 *din mein bana diya.',['w_flood_bridge@dawn:c','w_flood_cross@dawn 3'],'hope','5 DIN'),
-('और उस रात के बाद|पहली बार,|गाड़ियाँ फिर से|उस पार गईं।','Aur us raat ke baad|*pehli *baar,|*gaadiyan phir se|*us *paar gayin.',['w_flood_cross'],'hope')],'flood',
+('पहले BRO ने|दिन रात लगाकर|नदी के दोनों तरफ़|concrete की|नींव बनाई।','Pehle *BRO ne|*din *raat laga kar|nadi ke dono taraf|*concrete ki|*neenv banayi.',['w_valley_bridge@night:b','w_valley_bridge@dawn 3'],'drive','BRO'),
+('फिर आए Army के engineer,|जिन्हें Sapper कहते हैं,|और लोहे का पुल|टुकड़ा टुकड़ा जोड़कर|आगे बढ़ाया।','Phir aaye *Army ke engineer,|jinhe *Sapper kehte hain,|aur *lohe ka pul|*tukda *tukda jod kar|aage badhaya.',['w_valley_bridge','w_valley_bridge:c 3'],'drive','SAPPERS'),
+('नीचे तेज़ नदी थी,|और ऊपर|दो सौ feet का पुल,|जिसके बीच में|कोई खंभा नहीं।','Neeche *tez *nadi thi,|aur upar|*200 *feet ka pul,|jiske beech mein|*koi *khambha *nahi.',['w_valley_bridge:b','w_valley_gorge:c 3'],'danger','200 FEET'),
+('ये सबसे लंबा|single span|Bailey bridge था,|और Army ने इसे|करीब पाँच दिन में बना दिया।','Ye sabse *lamba|*single *span|Bailey bridge tha,|aur *Army ne ise|kareeb *5 *din mein bana diya.',['w_valley_bridge@dawn:c','w_valley_cross@dawn 3'],'hope','5 DIN'),
+('और उस रात के बाद|पहली बार,|गाड़ियाँ फिर से|उस पार गईं।','Aur us raat ke baad|*pehli *baar,|*gaadiyan phir se|*us *paar gayin.',['w_valley_cross'],'hope')],'hills',
 '''Ek raat mein nadi ne raasta mita diya. 🌊🏔️
 
 October 2023, Chungthang, North Sikkim. BRO ne neenv banayi, aur Army ke Sappers ne kareeb 5 din mein 200 feet ka Bailey bridge khada kar diya.
 
 Sources: PIB (Gangtok), The Assam Tribune
-Aakhri photo: PRO Defence / PIB''','#IndianArmy #Sappers #BRO #Sikkim #SSB','w_flood_bridge',('1977289',0,'Asli photo: Chungthang bridge, Sikkim, November 2023, PRO Defence / PIB'))
+Aakhri photo: PRO Defence / PIB''','#IndianArmy #Sappers #BRO #Sikkim #SSB','w_valley_bridge',('1977289',0,'Asli photo: Chungthang bridge, Sikkim, November 2023, PRO Defence / PIB'))
 story('sudan-c17','Engine band nahi kiya, warna phans jaate','IAF C-17, Sudan, 3 to 4 May 2023',[P+'1922246',B+'swarajyamag.com/amp/story/defence/engines-were-kept-running-iaf-pulls-off-another-tactically-brilliant-rescue-mission-in-sudan-brings-back-192-indians-in-24-hour-long-operation'],'192 passengers, extra fuel from Jeddah, engines kept running on the ground, one passenger unconscious and given oxygen, Ahmedabad on 4 May, nearly 24 hours of duty.',[
 ('Plane उतरा,|लोग बैठे,|पर pilot ने engine|एक second के लिए भी|बंद नहीं किया।','*Plane utra,|log baithe,|par *pilot ne *engine|ek *second ke liye bhi|*band *nahi kiya.',['w_desert_landj@dawn','w_desert_board@dawn 3'],'danger','ENGINE CHALU'),
 ('ये है May 2023,|Sudan में|जंग चल रही थी,|और बहुत से Indian|वहाँ फँसे थे।','Ye hai *May 2023,|*Sudan mein|*jang chal rahi thi,|aur bahut se *Indian|wahan *phanse the.',['w_desert_burning','w_desert_people 3'],'dark','SUDAN 2023'),

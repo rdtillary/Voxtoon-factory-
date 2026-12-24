@@ -2,7 +2,7 @@
 import numpy as np,math
 from noise3 import fbm
 ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
-WATER=('sea','flood')
+WATER=('sea','flood','valley')      # valley: a river between high mountains, no palms (Himalaya)
 def field(e):
     """ground(x,y) near the action, peaks(x,y) = height added far away (metres)"""
     from scene import CFG;fx=CFG.get('flatx',0)      # flatx: level strip along y for runways, tanks and roads
@@ -24,10 +24,10 @@ def field(e):
         def cp(x,y):
             r=np.hypot(x,y);wx=x+90*fbm(x/500,y/500,0*x+9,3);return np.where(r>329,-210+ss(700,2600,r)*(60+420*np.clip(fbm(wx/900,y/900,0*x+2.7,5,.5,True),0,1)**1.3)+9*fbm(x/90,y/90,0*x+1,3),0)
         return cliff,cp
-    G=dict(desert=desert,plain=plain,hills=hills,rock=rock,jungle=hills,city=city,sea=water,flood=water)[e]
-    amp=dict(desert=0,plain=0,hills=.75,rock=1.05,jungle=.30,city=0,sea=0,flood=.22)[e]
+    G=dict(desert=desert,plain=plain,hills=hills,rock=rock,jungle=hills,city=city,sea=water,flood=water,valley=water)[e]
+    amp=dict(desert=0,plain=0,hills=.75,rock=1.05,jungle=.30,city=0,sea=0,flood=.22,valley=.95)[e]
     def peaks(x,y):
-        r=np.hypot(x,y);m=ss(90,900,r)
+        r=np.hypot(x,y);m=ss(90,900,r) if e!='valley' else ss(232,820,r)-.004      # valley: the slopes rise out of the water
         if not amp:return m*(26*np.clip(fbm(x/420,y/420,0*x+3,4,.45,True),0,1)**2 if e=='desert' else 0*x)
         valley=np.exp(-((x-60)/260.)**2)*ss(0,200,y)*.6;wx=x+90*fbm(x/500,y/500,0*x+9,3);wy=y+90*fbm(x/500,y/500,0*x+13,3)
         big=np.clip(fbm(wx/1500,wy/1500,0*x+2.7,4,.5,True),0,1);rid=np.clip(fbm(wx/520,wy/520,0*x+5.1,7,.46,True),0,1)
@@ -38,7 +38,7 @@ LOOK=dict(desert=((.62,.43,.25),(.50,.33,.18),(.46,.30,.17),(.60,.42,.25),(.50,.
   hills=((.085,.125,.035),(.20,.17,.09),(.21,.18,.145),(.05,.085,.030),(.24,.22,.19),.07),rock=((.27,.235,.195),(.36,.31,.25),(.20,.18,.16),(.25,.215,.18),(.80,.83,.88),.22),
   cliff=((.36,.29,.215),(.20,.19,.10),(.33,.275,.215),(.050,.085,.028),(.10,.12,.05),.20),
   jungle=((.055,.075,.022),(.14,.095,.050),(.15,.11,.07),(.030,.060,.018),(.045,.080,.028),.06),city=((.23,.22,.21),(.30,.285,.265),(.3,.3,.3),(.2,.2,.2),(.2,.2,.2),.02),
-  flood=((.1,.1,.05),(.1,.1,.05),(.2,.15,.1),(.030,.065,.020),(.060,.090,.035),.05),sea=((0,0,0),(0,0,0),(0,0,0),(0,0,0),(0,0,0),0))
+  valley=((.1,.1,.05),(.1,.1,.05),(.2,.17,.14),(.045,.075,.030),(.21,.19,.16),.05),flood=((.1,.1,.05),(.1,.1,.05),(.2,.15,.1),(.030,.065,.020),(.060,.090,.035),.05),sea=((0,0,0),(0,0,0),(0,0,0),(0,0,0),(0,0,0),0))
 def groundmat(M,name,a,b,steep,bump,size,dist):
     m=M.mat(name,a,.95);nt=m.node_tree;n=nt.nodes;L=nt.links;p=n['Principled BSDF'];g=n.new('ShaderNodeNewGeometry');p.inputs['Specular IOR Level'].default_value=.15
     t1=M.lookup(n,L,g,size*7.3);t2=M.lookup(n,L,g,size,.4);t3=M.lookup(n,L,g,size*.21,.9)
@@ -137,14 +137,14 @@ def build(M):
     else:
         xs=M.spaced(.05,.021,420);v,q=M.cached('near_'+e+str(road if c.get('sink') else '')+'_%s'%c.get('flatx',0),lambda:M.grid(xs,xs,lambda x,y:M.ground(x,y)+M.peaks(x,y)-(1.8*ss(road-.3,road-.9,np.abs(x))*(y>-60) if c.get('sink') else 0)));M.fastmesh('ground',v,q,groundmat(M,e,a,b,st,bp,dict(desert=3.,city=5.).get(e,1.6),dict(desert=1500).get(e,2200)))
     if e!='sea':
-        fm=farmat(M,lo,hi,dict(rock=560,hills=760).get(e,5000)) if e not in('desert','plain','city') else groundmat(M,'far_'+e,a,b,st,1.,60.,1500 if e!='desert' else 1900)
-        v,q=M.cached('far_'+e,lambda:M.ring(330 if e!='flood' else 230,7000,300,1100));M.fastmesh('peaks',v,q,fm).visible_shadow=False
+        fm=farmat(M,lo,hi,dict(rock=560,hills=760,valley=620).get(e,5000)) if e not in('desert','plain','city') else groundmat(M,'far_'+e,a,b,st,1.,60.,1500 if e!='desert' else 1900)
+        v,q=M.cached('far_'+e,lambda:M.ring(230 if e in('flood','valley') else 330,7000,300,1100));M.fastmesh('peaks',v,q,fm).visible_shadow=False
     bark=M.mat('bark',(.13,.09,.06),.9);tr=c.get('trees')
-    if e in('jungle','hills','plain','flood') and tr!=0:
+    if e in('jungle','hills','plain','flood','valley') and tr!=0:
         g1=leafmat(M,'leaf1',(.045,.105,.020));g2=leafmat(M,'leaf2',(.075,.120,.030));T=[broadleaf(M,r,[g1 if i%2 else g2,bark]) for i in range(4)]
         P=[palm(M,r,[g2,bark]) for _ in range(3)] if e in('flood','jungle') or c.get('palm') else []
-        n,sz,rm=dict(jungle=(210,(9,17),75),hills=(150,(5,11),150),plain=(60,(6,11),170),flood=(170,(6,12),150))[e];n=tr or n
-        scatter(M,T,n,sz,(lambda x,y:keep(x,y) or math.hypot(x,y)<c.get('treer',dict(plain=30,hills=20,flood=22,jungle=17).get(e,8))),rm,5,seed=4,power=dict(jungle=.9).get(e,.7))
+        n,sz,rm=dict(jungle=(210,(9,17),75),hills=(150,(5,11),150),plain=(60,(6,11),170),flood=(170,(6,12),150),valley=(90,(6,11),150))[e];n=tr or n
+        scatter(M,T,n,sz,(lambda x,y:keep(x,y) or math.hypot(x,y)<c.get('treer',dict(plain=30,hills=20,flood=22,valley=34,jungle=17).get(e,8))),rm,5,seed=4,power=dict(jungle=.9).get(e,.7))
         if P:scatter(M,P,n//3,(8,15),(lambda x,y:keep(x,y) or math.hypot(x,y)<c.get('treer',dict(flood=20,jungle=17).get(e,7))),rm,5,seed=9,power=.8)
     if e in('jungle','hills','plain') :
         g=leafmat(M,'grassm',dict(plain=(.17,.18,.05),hills=(.12,.17,.045),jungle=(.055,.115,.025))[e]);G=[grass(M,r,[g],h=dict(plain=.20,hills=.20,jungle=.36)[e]) for _ in range(5)];gk=lambda x,y:math.hypot(x,y)<c.get('gclear',1.2) or (road and abs(x)<road)

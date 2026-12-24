@@ -1,6 +1,6 @@
 """Scenes in every world: python film.py w_<world>_<action>[@sky][:b|:c] OUT.blend. Worlds: env.py. Vehicles and buildings: props.py. List of actions: ACT at the end."""
 from props import *
-WORLD,ACTION=BLOCK[2:].split('_',1);SKY=os.environ.get('SKY') or dict(desert='dusty',plain='day',hills='day',rock='day',jungle='day',city='dusty',sea='day',flood='rain',cliff='day',snow='day')[WORLD]
+WORLD,ACTION=BLOCK[2:].split('_',1);SKY=os.environ.get('SKY') or dict(desert='dusty',plain='day',hills='day',rock='day',jungle='day',city='dusty',sea='day',flood='rain',valley='day',cliff='day',snow='day')[WORLD]
 # ---------------------------------------------------------------- people
 GREEN=((.075,.085,.040),(.155,.135,.075),(.035,.045,.022),(.21,.19,.12));TAN=((.36,.27,.165),(.25,.17,.095),(.46,.36,.24),(.15,.12,.075));KHAKI=(.36,.28,.15);NAVY=((.045,.055,.075),(.09,.10,.13),(.02,.025,.035),(.16,.17,.19))
 UNI=dict(army=dict(camo=GREEN,vest=(.085,.095,.050)),desert=dict(camo=TAN,vest=(.30,.23,.14),hatmat=TAN),old=dict(plain=(.105,.115,.055),vest=(.16,.15,.085),hatcol=(.085,.095,.045)),khaki=dict(plain=KHAKI,vest=(.22,.18,.10),hatcol=(.20,.17,.10)),navy=dict(camo=NAVY,vest=(.03,.033,.04)),air=dict(plain=(.10,.115,.065),hatcol=(.05,.055,.05)),office=dict(camo=GREEN,hatcol=(.10,.012,.012)))
@@ -228,10 +228,10 @@ def bridge():
     for y in(-3,36):K=Kit('ab');K.box((0,0,-1.2),(9,7,3.2),slab,.05);K.e.location=(0,y,0)
     mud(4);K=bailey(11,3.6,False);held(K.e,lambda t:Matrix.Translation((0,-4.5+.35*t,.75)));put(truck(),-9,-9,40,.0) if 0 else None;v=.35
     for i in range(12):
-        s=(-1,1)[i%2];y=-3.6+(i//2)*.95;f=walk(v,1.5,i*.31,34,hands=lambda t,s=s:{'l':((.16,-.52,1.05),(0,-.6,.8),(0,1,.2)),'r':((-.16,-.52,1.05),(0,-.6,.8),(0,1,.2))});r_=lambda t,s=s,y=y:Matrix.Translation((s*3.05,y+v*t-.6,.42))@Matrix.Rotation(rad(-s*90+(180 if 0 else 0)+s*35*0),4,'Z')
+        s=(-1,1)[i%2];y=-6.3+(i//2)*.95;f=walk(v,1.5,i*.31,34,hands=lambda t,s=s:{'l':((.16,-.52,1.05),(0,-.6,.8),(0,1,.2)),'r':((-.16,-.52,1.05),(0,-.6,.8),(0,1,.2))});r_=lambda t,s=s,y=y:Matrix.Translation((s*3.05,y+v*t-.6,.42))@Matrix.Rotation(rad(-s*90+(180 if 0 else 0)+s*35*0),4,'Z')
         jawan(idle(i,(4,0),lean=22,hands=lambda t:{'l':((.16,-.48,1.10),(0,-.7,.6),(0,.8,.4)),'r':((-.16,-.48,1.10),(0,-.7,.6),(0,.8,.4))}),(lambda t,s=s,y=y:Matrix.Translation((s*2.95,y+v*t,.42))@Matrix.Rotation(rad(-s*90),4,'Z')),uni='army',hat=('helmet','hat')[i%3==0])
     if SKY in('night','blue'):[lamp((x,y,5),1500,(1,.86,.62),.4) for x,y in((-6,-5),(6,2))]
-    air();cams(a=[(0,(17,-20,13),(0,8,1)),(1.6,(7,-9,3.4),(0,2,1.2)),(3.2,(5.6,-1.8,1.9),(-1,4,1.3)),(4.8,(7,8,5),(0,2,1))],b=[(0,(5.4,-5.6,1.7),(1.5,0,1.3)),(3,(5.2,-2.4,1.8),(1.5,3,1.3))],c=[(0,(12,16,8),(0,4,1)),(3,(9,22,3),(0,6,1))],lens=17,floor=1.);end(.1)
+    air();cams(a=[(0,(17,-20,13),(0,8,1)),(1.6,(8.4,-11,3.8),(0,0,1.2)),(3.2,(6.4,-7.2,2.1),(1.2,-1.5,1.3)),(4.8,(8,-4,3.4),(1,-1,1.2))],b=[(0,(5.4,-5.6,1.7),(1.5,0,1.3)),(3,(5.2,-2.4,1.8),(1.5,3,1.3))],c=[(0,(12,16,8),(0,4,1)),(3,(9,22,3),(0,6,1))],lens=17,floor=1.);end(.1)
 def cross():
     """first vehicle over the finished bridge"""
     sky(SKY);slab=dirty('conc',(.33,.31,.28),.95)
