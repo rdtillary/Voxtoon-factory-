@@ -1,26 +1,40 @@
 name: Daily 3D story
-# One true story of the Indian Defence Forces: voice (Achird) -> 3D scenes -> finished reel in a release. It is posted to Instagram directly at 6 AM India by a scheduled task, never through TR pilot. No input needed.
+# Making: one true story of the Indian Defence Forces: voice (Achird) -> 3D scenes -> finished reel in a release.
+# Posting: at 6:00 AM India the oldest finished reel goes through TR pilot's story queue to the main Instagram profile (tools/story_post.mjs). No input needed for either.
+# GitHub's timer is often late, so posting is set several times: the first run waits for 6:00, the later ones find that today's reel is up and stop.
 # Everything lives on the branch below; the timer only works from the repository's main branch.
 # By hand: push blender/army/FACTORY with STORY=<name> UPLOAD=yes|no, or press "Run workflow".
 on:
   schedule:
     - cron: "40 18 * * *"      # 12:10 AM India
     - cron: "40 8 * * *"       # 2:10 PM India, after the free voice limit resets (only fills up the waiting reels)
+    - cron: "7 23 * * *"       # 4:37 AM, posting from here on
+    - cron: "37 23 * * *"      # 5:07
+    - cron: "7 0 * * *"        # 5:37
+    - cron: "37 0 * * *"       # 6:07
+    - cron: "17 1 * * *"       # 6:47
+    - cron: "17 2 * * *"       # 7:47
+    - cron: "47 4 * * *"       # 10:17
   workflow_dispatch:
     inputs:
       story: {description: "Story folder (empty = next one)", default: ""}
       upload: {description: "Queue it for the 6 AM post (yes/no)", default: "yes"}
+      job: {description: "make a reel, or post the next one", default: "make", type: choice, options: [make, post]}
+      dry: {description: "Posting: only show what would be posted (yes/no)", default: "yes"}
+      now: {description: "Posting: straight away instead of at 6 AM (yes/no)", default: "no"}
   push:
     branches: ["claude/project-thread-3g8wwc"]
     paths: ["blender/army/FACTORY"]
 permissions: {contents: write, actions: write}
-concurrency: {group: army-daily, cancel-in-progress: false}
+concurrency: {group: "${{ (github.event_name == 'schedule' && github.event.schedule != '40 18 * * *' && github.event.schedule != '40 8 * * *' || inputs.job == 'post') && 'army-post' || 'army-daily' }}", cancel-in-progress: false}
 env:
   BRANCH: claude/project-thread-3g8wwc
+  START: "2026-12-26"          # first day that GitHub posts by itself
   APT: libxrender1 libxi6 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 libgl1 libegl1
   ASR: sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12
 jobs:
   prep:
+    if: ${{ !(github.event_name == 'schedule' && github.event.schedule != '40 18 * * *' && github.event.schedule != '40 8 * * *' || inputs.job == 'post') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     outputs: {name: "${{ steps.p.outputs.name }}", m: "${{ steps.v.outputs.m }}", upload: "${{ steps.p.outputs.upload }}", sha: "${{ steps.v.outputs.sha }}"}
@@ -57,7 +71,9 @@ jobs:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
           NAME: ${{ steps.p.outputs.name }}
         run: |
-          cd blender/army; python factory.py voice "$NAME" ~/asr/$ASR
+          cd blender/army; git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
+          python factory.py try "$NAME"; git commit -qm "Try: $NAME" factory.json; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 4; done
+          python factory.py voice "$NAME" ~/asr/$ASR
           git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
           git add stories/$NAME/vo/one.flac stories/$NAME/vo/align.json stories/$NAME/timing.json; git commit -qm "Voice and plan: $NAME" || true
           git checkout -q -- .; ok=; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && ok=1 && break; sleep 5; done; [ -n "$ok" ] || { echo "the plan could not be saved, so the render machines would not find it"; exit 1; }
@@ -111,11 +127,34 @@ jobs:
           cd blender/army; mkdir -p covers; cp /tmp/reel/cover.jpg covers/$NAME.jpg; cp stories/$NAME/caption.txt /tmp/reel/caption.txt
           git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
           git add covers; git commit -qm "Cover: $NAME" || true; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done; echo "SHA=$(git rev-parse HEAD)" >> $GITHUB_ENV
-          gh release create "army-$NAME-$(date -u +%Y%m%d-%H%M)" /tmp/reel/$NAME.mp4 /tmp/reel/cover.jpg /tmp/reel/caption.txt --title "3D story: $NAME" --notes-file /tmp/reel/caption.txt --target "$(git rev-parse HEAD)" || true
+          TAG="army-$NAME-$(date -u +%Y%m%d-%H%M)"; echo "TAG=$TAG" >> $GITHUB_ENV; gh release create "$TAG" /tmp/reel/$NAME.mp4 /tmp/reel/cover.jpg /tmp/reel/caption.txt --title "3D story: $NAME" --notes-file /tmp/reel/caption.txt --target "$(git rev-parse HEAD)" || true
       - name: Queue it for the 6 AM post
         if: needs.prep.outputs.upload != 'no'
         run: |
-          cd blender/army; git checkout -q -- .; git pull -q --rebase; python factory.py done $NAME; git add factory.json; git commit -qm "Reel ready: $NAME"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
+          cd blender/army; git checkout -q -- .; git pull -q --rebase; python factory.py done $NAME "$TAG"; git add factory.json; git commit -qm "Reel ready: $NAME"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
       - name: Delete this run's temporary pictures
         run: |
           for p in 1 2 3; do for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '.artifacts[].id'); do gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true; done; done
+  post:
+    if: ${{ (github.event_name == 'schedule' && github.event.schedule != '40 18 * * *' && github.event.schedule != '40 8 * * *' || inputs.job == 'post') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    env: {GH_TOKEN: "${{ github.token }}", DRY: "${{ inputs.dry == 'yes' && '1' || '0' }}", TRPILOT_URL: "${{ vars.TRPILOT_URL }}", TRPILOT_PASSWORD: "${{ secrets.TRPILOT_PASSWORD }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ env.BRANCH }}"}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Post
+        run: |
+          pip install -q pyyaml; today=$(TZ=Asia/Kolkata date +%F); if [ "$DRY" = 0 ] && [[ "$today" < "$START" ]]; then echo "starts on $START"; exit 0; fi
+          cd blender/army; n=$(python factory.py next); [ -n "$n" ] || { echo "nothing to post now"; [ "$(python factory.py state)" = empty ] && exit 1 || exit 0; }
+          tag=$(python -c "import json;print(json.load(open('factory.json')).get('release',{}).get('$n',''))"); [ -n "$tag" ] || tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[]|select(.tag_name|startswith(\"army-$n-20\"))]|sort_by(.created_at)|last|.tag_name // empty"); [ -n "$tag" ] || { echo "$n has no release"; exit 1; }
+          echo "today: $n from $tag"; mkdir -p /tmp/r; gh release download "$tag" -R "$GITHUB_REPOSITORY" -D /tmp/r --clobber; [ $(stat -c%s /tmp/r/$n.mp4) -lt 95000000 ] || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; ffmpeg -v error -y -i /tmp/r/$n.mp4 -c:v libx264 -preset medium -b:v 11M -maxrate 13M -bufsize 20M -c:a copy /tmp/r/s.mp4 && mv /tmp/r/s.mp4 /tmp/r/$n.mp4; }      # TR pilot storage takes 100 MB at most
+          cp stories/$n/caption.txt /tmp/r/caption.txt
+          cover="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git rev-parse HEAD)/blender/army/covers/$n.jpg"; title=$(python -c "import yaml;print(yaml.safe_load(open('stories/$n/story.yaml'))['title'])")
+          [ "${{ inputs.now }}" = yes ] && export POST_AT=00:00; node ../../tools/story_post.mjs "$n" /tmp/r "$title" "$cover" | tee /tmp/log; ok=${PIPESTATUS[0]}; [ "$DRY" = 1 ] && exit $ok
+          git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
+          [ "$ok" = 0 ] || { python factory.py post_fail "$n"; git commit -qam "Post failed: $n"; git pull -q --rebase && git push -q origin HEAD:$BRANCH; exit 1; }
+          url=$(grep '^POSTED ' /tmp/log | cut -d' ' -f2)
+          for i in 1 2 3 4 5; do git fetch -q origin $BRANCH && git reset -q --hard origin/$BRANCH && python factory.py posted "$n" "$url" && git commit -qam "Posted: $n" && git push -q origin HEAD:$BRANCH && exit 0; sleep 6; done; echo "posted, but it could not be written down"; exit 1
