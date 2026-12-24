@@ -1,5 +1,0 @@
-                  ~~~~~~~~~~~^^
-  File "world.py", line 295, in pickup
-    for i,(a,b) in enumerate(((-.45,-.9),(.45,-.6),(0,1.4))):lifejacket(sit(a,b,.46,0,i,person,fn,i=i*2))
-                                                                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: sit() got multiple values for argument 'i'
