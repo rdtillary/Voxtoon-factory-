@@ -1,0 +1,397 @@
+{
+ "sec": 45.97345833333333,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Ek *raat mein",
+   "say": "एक रात में",
+   "a": 0.08,
+   "b": 0.6,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "nadi ne *raasta *mita diya,",
+   "say": "नदी ने रास्ता मिटा दिया,",
+   "a": 0.66,
+   "b": 1.74,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "aur pahaad ke us paar",
+   "say": "और पहाड़ के उस पार",
+   "a": 1.992,
+   "b": 3.012,
+   "ok": 0.96
+  },
+  {
+   "line": 1,
+   "cap": "poora ilaaka",
+   "say": "पूरा इलाका",
+   "a": 3.104,
+   "b": 3.784,
+   "ok": 0.79
+  },
+  {
+   "line": 1,
+   "cap": "*akela reh gaya.",
+   "say": "अकेला रह गया।",
+   "a": 3.884,
+   "b": 4.504,
+   "ok": 0.96
+  },
+  {
+   "line": 2,
+   "cap": "To *nadi ke upar",
+   "say": "तो नदी के ऊपर",
+   "a": 4.946,
+   "b": 5.746,
+   "ok": 1.0
+  },
+  {
+   "line": 2,
+   "cap": "itna lamba *pul *kaise bana?",
+   "say": "इतना लंबा पुल कैसे बना?",
+   "a": 5.866,
+   "b": 7.066,
+   "ok": 0.91
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.458,
+   "b": 8.598,
+   "ok": 0.9
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.658,
+   "b": 9.518,
+   "ok": 1.0
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.558,
+   "b": 10.438,
+   "ok": 0.87
+  },
+  {
+   "line": 3,
+   "cap": "3 October 2023,",
+   "say": "तीन October 2023,",
+   "a": 10.88,
+   "b": 12.12,
+   "ok": 0.8
+  },
+  {
+   "line": 3,
+   "cap": "*Sikkim ki",
+   "say": "Sikkim की",
+   "a": 12.402,
+   "b": 12.822,
+   "ok": 0.95
+  },
+  {
+   "line": 3,
+   "cap": "*Teesta nadi,",
+   "say": "Teesta नदी,",
+   "a": 12.902,
+   "b": 13.422,
+   "ok": 0.95
+  },
+  {
+   "line": 3,
+   "cap": "aur ek jagah",
+   "say": "और एक जगह",
+   "a": 13.664,
+   "b": 14.164,
+   "ok": 0.99
+  },
+  {
+   "line": 3,
+   "cap": "*Chungthang.",
+   "say": "Chungthang।",
+   "a": 14.284,
+   "b": 14.704,
+   "ok": 0.95
+  },
+  {
+   "line": 4,
+   "cap": "*North *Sikkim mein",
+   "say": "North Sikkim में",
+   "a": 15.166,
+   "b": 15.826,
+   "ok": 0.83
+  },
+  {
+   "line": 4,
+   "cap": "*raashan pahunchana ho",
+   "say": "राशन पहुँचाना हो",
+   "a": 15.886,
+   "b": 16.746,
+   "ok": 0.94
+  },
+  {
+   "line": 4,
+   "cap": "ya *dawai,",
+   "say": "या दवाई,",
+   "a": 16.826,
+   "b": 17.206,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "sadak se",
+   "say": "सड़क से",
+   "a": 17.468,
+   "b": 17.828,
+   "ok": 0.92
+  },
+  {
+   "line": 4,
+   "cap": "koi raasta *nahi bacha tha.",
+   "say": "कोई रास्ता नहीं बचा था।",
+   "a": 17.928,
+   "b": 18.948,
+   "ok": 0.96
+  },
+  {
+   "line": 5,
+   "cap": "Pehle *BRO ne",
+   "say": "पहले BRO ने",
+   "a": 19.37,
+   "b": 20.11,
+   "ok": 0.77
+  },
+  {
+   "line": 5,
+   "cap": "*din *raat laga kar",
+   "say": "दिन रात लगाकर",
+   "a": 20.21,
+   "b": 21.03,
+   "ok": 0.94
+  },
+  {
+   "line": 5,
+   "cap": "nadi ke dono taraf",
+   "say": "नदी के दोनों तरफ़",
+   "a": 21.314,
+   "b": 22.194,
+   "ok": 0.96
+  },
+  {
+   "line": 5,
+   "cap": "*concrete ki",
+   "say": "concrete की",
+   "a": 22.254,
+   "b": 22.694,
+   "ok": 0.95
+  },
+  {
+   "line": 5,
+   "cap": "*neenv banayi.",
+   "say": "नींव बनाई।",
+   "a": 22.774,
+   "b": 23.234,
+   "ok": 0.86
+  },
+  {
+   "line": 6,
+   "cap": "Phir aaye *Army ke engineer,",
+   "say": "फिर आए Army के engineer,",
+   "a": 23.666,
+   "b": 24.946,
+   "ok": 0.84
+  },
+  {
+   "line": 6,
+   "cap": "jinhe *Sapper kehte hain,",
+   "say": "जिन्हें Sapper कहते हैं,",
+   "a": 25.148,
+   "b": 26.148,
+   "ok": 0.94
+  },
+  {
+   "line": 6,
+   "cap": "aur *lohe ka pul",
+   "say": "और लोहे का पुल",
+   "a": 26.36,
+   "b": 27.04,
+   "ok": 0.92
+  },
+  {
+   "line": 6,
+   "cap": "*tukda *tukda jod kar",
+   "say": "टुकड़ा टुकड़ा जोड़कर",
+   "a": 27.14,
+   "b": 28.02,
+   "ok": 0.87
+  },
+  {
+   "line": 6,
+   "cap": "aage badhaya.",
+   "say": "आगे बढ़ाया।",
+   "a": 28.16,
+   "b": 28.68,
+   "ok": 0.96
+  },
+  {
+   "line": 7,
+   "cap": "Neeche *tez *nadi thi,",
+   "say": "नीचे तेज़ नदी थी,",
+   "a": 29.152,
+   "b": 30.072,
+   "ok": 0.95
+  },
+  {
+   "line": 7,
+   "cap": "aur upar",
+   "say": "और ऊपर",
+   "a": 30.364,
+   "b": 30.784,
+   "ok": 0.95
+  },
+  {
+   "line": 7,
+   "cap": "*200 *feet ka pul,",
+   "say": "दो सौ feet का पुल,",
+   "a": 30.864,
+   "b": 31.684,
+   "ok": 0.85
+  },
+  {
+   "line": 7,
+   "cap": "jiske beech mein",
+   "say": "जिसके बीच में",
+   "a": 31.906,
+   "b": 32.506,
+   "ok": 0.96
+  },
+  {
+   "line": 7,
+   "cap": "*koi *khambha *nahi.",
+   "say": "कोई खंभा नहीं।",
+   "a": 32.586,
+   "b": 33.266,
+   "ok": 0.83
+  },
+  {
+   "line": 8,
+   "cap": "Ye sabse *lamba",
+   "say": "ये सबसे लंबा",
+   "a": 33.748,
+   "b": 34.548,
+   "ok": 0.87
+  },
+  {
+   "line": 8,
+   "cap": "*single *span",
+   "say": "single span",
+   "a": 34.668,
+   "b": 35.228,
+   "ok": 0.92
+  },
+  {
+   "line": 8,
+   "cap": "Bailey bridge tha,",
+   "say": "Bailey bridge था,",
+   "a": 35.308,
+   "b": 35.888,
+   "ok": 0.93
+  },
+  {
+   "line": 8,
+   "cap": "aur *Army ne ise",
+   "say": "और Army ने इसे",
+   "a": 36.14,
+   "b": 36.78,
+   "ok": 0.95
+  },
+  {
+   "line": 8,
+   "cap": "kareeb *5 *din mein bana diya.",
+   "say": "करीब पाँच दिन में बना दिया।",
+   "a": 36.84,
+   "b": 38.012,
+   "ok": 0.92
+  },
+  {
+   "line": 9,
+   "cap": "Aur us raat ke baad",
+   "say": "और उस रात के बाद",
+   "a": 38.552,
+   "b": 39.332,
+   "ok": 0.95
+  },
+  {
+   "line": 9,
+   "cap": "*pehli *baar,",
+   "say": "पहली बार,",
+   "a": 39.412,
+   "b": 39.872,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "*gaadiyan phir se",
+   "say": "गाड़ियाँ फिर से",
+   "a": 40.292,
+   "b": 40.952,
+   "ok": 0.92
+  },
+  {
+   "line": 9,
+   "cap": "*us *paar gayin.",
+   "say": "उस पार गईं।",
+   "a": 41.052,
+   "b": 41.512,
+   "ok": 0.9
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 41.914,
+   "b": 42.494,
+   "ok": 0.9
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 42.554,
+   "b": 43.194,
+   "ok": 0.96
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 43.536,
+   "b": 44.476,
+   "ok": 0.9
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 44.698,
+   "b": 45.198,
+   "ok": 0.95
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 45.238,
+   "b": 45.858,
+   "ok": 0.83
+  }
+ ]
+}

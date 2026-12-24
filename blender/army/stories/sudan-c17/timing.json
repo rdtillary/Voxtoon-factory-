@@ -1,0 +1,213 @@
+{
+ "fps": 30,
+ "frames": 1371,
+ "lines": [
+  {
+   "id": "L01",
+   "f0": 0,
+   "n": 135,
+   "vo": 0.037037037037037035,
+   "sec": 4.161
+  },
+  {
+   "id": "L02",
+   "f0": 135,
+   "n": 158,
+   "vo": 4.588888888888889,
+   "sec": 4.761
+  },
+  {
+   "id": "L03",
+   "f0": 293,
+   "n": 144,
+   "vo": 9.86111111111111,
+   "sec": 4.3
+  },
+  {
+   "id": "L04",
+   "f0": 437,
+   "n": 135,
+   "vo": 14.662962962962963,
+   "sec": 4.03
+  },
+  {
+   "id": "L05",
+   "f0": 572,
+   "n": 146,
+   "vo": 19.137037037037036,
+   "sec": 4.437
+  },
+  {
+   "id": "L06",
+   "f0": 718,
+   "n": 124,
+   "vo": 24.0,
+   "sec": 3.687
+  },
+  {
+   "id": "L07",
+   "f0": 842,
+   "n": 143,
+   "vo": 28.14259259259259,
+   "sec": 4.309
+  },
+  {
+   "id": "L08",
+   "f0": 985,
+   "n": 116,
+   "vo": 32.925925925925924,
+   "sec": 3.465
+  },
+  {
+   "id": "L09",
+   "f0": 1101,
+   "n": 119,
+   "vo": 36.79074074074074,
+   "sec": 3.594
+  },
+  {
+   "id": "L10",
+   "f0": 1220,
+   "n": 151,
+   "vo": 40.757407407407406,
+   "sec": 3.946
+  }
+ ],
+ "shots": [
+  {
+   "block": "w_desert_landj@dawn",
+   "line": 1,
+   "f0": 0,
+   "n": 54,
+   "id": "01"
+  },
+  {
+   "block": "w_desert_board@dawn",
+   "at": 3,
+   "line": 1,
+   "f0": 54,
+   "n": 81,
+   "id": "02"
+  },
+  {
+   "block": "w_desert_landj@night:b",
+   "at": 2,
+   "line": 2,
+   "f0": 135,
+   "n": 79,
+   "id": "02b"
+  },
+  {
+   "block": "w_desert_landj@dawn:b",
+   "at": 3,
+   "line": 2,
+   "f0": 214,
+   "n": 79,
+   "id": "02bb"
+  },
+  {
+   "block": "w_desert_burning",
+   "line": 3,
+   "f0": 293,
+   "n": 60,
+   "id": "03"
+  },
+  {
+   "block": "w_desert_people",
+   "at": 3,
+   "line": 3,
+   "f0": 353,
+   "n": 84,
+   "id": "04"
+  },
+  {
+   "block": "w_desert_landj@night:b",
+   "line": 4,
+   "f0": 437,
+   "n": 54,
+   "id": "04b"
+  },
+  {
+   "block": "w_desert_landj@night",
+   "at": 3,
+   "line": 4,
+   "f0": 491,
+   "n": 81,
+   "id": "05"
+  },
+  {
+   "block": "w_desert_board@night",
+   "line": 5,
+   "f0": 572,
+   "n": 58,
+   "id": "06"
+  },
+  {
+   "block": "w_desert_board@night:b",
+   "at": 3,
+   "line": 5,
+   "f0": 630,
+   "n": 88,
+   "id": "06b"
+  },
+  {
+   "block": "w_desert_landj@dusty",
+   "line": 6,
+   "f0": 718,
+   "n": 54,
+   "id": "07"
+  },
+  {
+   "block": "w_desert_landj@dusty:b",
+   "at": 3,
+   "line": 6,
+   "f0": 772,
+   "n": 70,
+   "id": "07b"
+  },
+  {
+   "block": "w_desert_people:b",
+   "line": 7,
+   "f0": 842,
+   "n": 71,
+   "id": "07bb"
+  },
+  {
+   "block": "w_desert_board@dawn:b",
+   "at": 3,
+   "line": 7,
+   "f0": 913,
+   "n": 72,
+   "id": "07bbb"
+  },
+  {
+   "block": "w_desert_smoke@dusty",
+   "line": 8,
+   "f0": 985,
+   "n": 54,
+   "id": "08"
+  },
+  {
+   "block": "w_desert_people@dawn",
+   "at": 3,
+   "line": 8,
+   "f0": 1039,
+   "n": 62,
+   "id": "09"
+  },
+  {
+   "block": "photo",
+   "line": 9,
+   "f0": 1101,
+   "n": 119,
+   "id": "10"
+  },
+  {
+   "block": "w_desert_flag",
+   "line": 10,
+   "f0": 1220,
+   "n": 151,
+   "id": "11"
+  }
+ ]
+}
