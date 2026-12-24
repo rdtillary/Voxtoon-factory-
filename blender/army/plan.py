@@ -17,8 +17,12 @@ if len(sys.argv)<3:
         for i,l in enumerate(S['lines'],1):
             f,e1=st[i-1],st[i];L.append(dict(id=f'L{i:02d}',f0=f,n=e1-f,vo=PH[i-1][0]['a']/tp,sec=round((PH[i-1][-1]['b']-PH[i-1][0]['a'])/tp,3)));sh=[s if isinstance(s,dict) else dict(block=s) for s in l['shots']]
             go=[f]+[fr(PH[i-1][s['at']-1],.08+s.get('early',0)) for s in sh[1:]]+[e1]
-            for k in range(len(sh)-1,-1,-1):      # nobody can read a shot under 0.8 s: its time goes to the neighbour
-                if len(sh)>1 and go[k+1]-go[k]<24:del sh[k];del go[k if k else 1]
+            MIN=54      # shots under 1.8 s look hectic: a short one takes time from its neighbour, or gives way when there is none to spare
+            for k in range(len(sh)-1,-1,-1):
+                if len(sh)>1 and go[k+1]-go[k]<MIN:
+                    if k and go[k+1]-go[k-1]>=2*MIN:go[k]=go[k+1]-MIN
+                    elif k<len(sh)-1 and go[k+2]-go[k]>=2*MIN:go[k+1]=go[k]+MIN
+                    else:del sh[k];del go[k if k else 1]
             for k,s in enumerate(sh):shots.append(dict(s,line=i,f0=go[k],n=go[k+1]-go[k],id=s.get('id') or (s['src']+'r' if 'src' in s else ident(s['block'],shots))))
         f=st[-1]
     else:

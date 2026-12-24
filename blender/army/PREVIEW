@@ -1,2 +1,4 @@
-BLOCKS="w_plain_paradrop@dawn w_plain_paradrop@dawn:b w_plain_paradrop@dawn:c w_plain_paradrop@night:b w_plain_convoy@dawn w_plain_convoy@dawn:b w_plain_post@night w_plain_post@night:b w_sea_ferry:b w_desert_people w_desert_people:b w_desert_board@dawn w_desert_flight@dawn w_snow_brief@day w_snow_flag w_snow_march@dawn w_snow_march@night w_snow_march@storm:b w_snow_post@day:b w_snow_post@day:c w_snow_post@night w_snow_post@night:b w_snow_post@storm w_snow_salute@dawn w_snow_salute@dawn:b w_jungle_heliland@rain w_jungle_choppers@rain w_jungle_post:c"
-FRAMES=8,55,102
+BLOCKS="w_plain_bombed@night=54 w_plain_repair=65 w_plain_repair:c=54 w_plain_hide:b=118 w_plain_jets@night=76 w_plain_bombed@night:b=108 w_plain_brief@night=114 w_plain_village@dawn=54 w_plain_village@dawn:b=75 w_plain_repair:b=66 w_plain_repair:c=81 w_plain_hide=54 w_plain_hide:b=100 w_plain_takeoff@dawn=54 w_plain_takeoff@dawn:b=82 w_plain_village:c=127 w_plain_salute@dawn=86 w_plain_flag=145"
+STEP=3
+SPP=6
+RX=270

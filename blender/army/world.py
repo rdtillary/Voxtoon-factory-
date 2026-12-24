@@ -38,7 +38,7 @@ def sit(x,y,z,yaw,i=0,maker=None,move=None,hands=None,**k):
     h=hands or (lambda t:{'l':((.13,-.34,.95),(0,-1,-.2),(0,0,-1)),'r':((-.13,-.34,.95),(0,-1,-.2),(0,0,-1))});return (maker or jawan)(lambda t:dict(hip=(0,.05,0),lean=8+1.5*math.sin(t+i),head=(-4,8*math.sin(t*.6+i)),feet=f,hands=h(t),knee={'l':(.25,-3,1.2),'r':(-.25,-3,1.2)}),lambda t:base(t)@L,**k)
 def cams(**k):
     """k: a, b, c = lists of (seconds, position, look-at); the block's :b picks the second one"""
-    o={q:k.pop(q) for q in('a','b','c') if q in k};r=drone(scale(o.get(ANG or 'a') or o['a']),**k)
+    o={q:k.pop(q) for q in('a','b','c') if q in k};K=o.get(ANG or 'a') or o['a'];e=K[-1][0];live=k.pop('live',False) or 'base' not in k and abs(e-D)<1e-6;r=glide(K if live or abs(e-D)<1e-6 else scale(K),live=live,**k)
     if SKY=='rain':sc.camera.data.clip_start=.7      # no huge drops right in front of the lens
     return r
 def track(p0,p1,fn,n=12,up=0):
@@ -161,7 +161,7 @@ def flight():
         for o in list(bpy.data.objects):
             if o.name.split('.')[0] in('sea','waterfar'):bpy.data.objects.remove(o)
         import env;m=env.groundmat(scene_,'sea_high',(.010,.040,.058),(.020,.062,.080),(.010,.040,.058),.9,14.,5200);m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.28;mesh('seahigh',[(-9e3,-9e3,0),(9e3,-9e3,0),(9e3,9e3,0),(-9e3,9e3,0)],[[0,1,2,3]],m,smooth=False)
-    K=transport(os.environ.get('KIND','prop'));held(K.e,lambda t:Matrix.Translation((0,-60*t,400+2*math.sin(t)))@Matrix.Rotation(rad(3*math.sin(t*.9)),4,'Y'));p=lambda t,a,b,c:(a,-60*t+b,400+c);cams(a=[(0,p(0,46,-60,16),p(0,0,0,0)),(D*.5,p(D*.5,14,-44,3),p(D*.5,0,-2,0)),(D,p(D,-26,-30,8),p(D,0,2,0))],b=[(0,p(0,-34,34,9),p(0,0,0,1)),(D,p(D,-20,30,14),p(D,0,-12,0))],lens=17,floor=None);end()
+    K=transport(os.environ.get('KIND','prop'));held(K.e,lambda t:Matrix.Translation((0,-60*t,400+2*math.sin(t)))@Matrix.Rotation(rad(3*math.sin(t*.9)),4,'Y'));p=lambda t,a,b,c:(a,-60*t+b,400+c);cams(a=[(0,p(0,46,-60,16),p(0,0,0,0)),(D*.5,p(D*.5,14,-44,3),p(D*.5,0,-2,0)),(D,p(D,-26,-30,8),p(D,0,2,0))],b=[(0,p(0,-34,34,9),p(0,0,0,1)),(D,p(D,-20,30,14),p(D,0,-12,0))],lens=17,floor=None,base=lambda t:(0,-60*t,400));end()
 # ---- flood
 def fhouses(n=9,seed=2,keep=14):
     r=np.random.default_rng(seed);k=0
@@ -275,7 +275,7 @@ def raid():
         for i,(a,b) in enumerate(((-.62,-1.1),(.62,-.7),(-.62,.0),(.62,.5))):
             m=sit(a,b,.48,(-22,22)[i%2],i,jawan,fn,uni='navy',hat='helmet');R=rifle();held(R.e,lambda t,a=a,b=b,fn=fn:fn(t)@Matrix.Translation((a,b-.32,.70))@Matrix.Rotation(rad((60,-60)[a>0]),4,'Z')@Matrix.Rotation(rad(-20),4,'X'))
         sit(0,1.5,.62,0,6,jawan,fn,uni='navy',hat='helmet')
-    q=lambda t,a,b,c:(a,b+v*t-v*D*.5,c);cams(a=[(0,q(0,14,-20,7),q(0,0,6,1)),(D*.35,q(D*.35,4.2,-5.4,2.1),q(D*.35,1,8,1.4)),(D*.7,q(D*.7,-3.4,-4.2,1.8),q(D*.7,-3,16,2.5)),(D,q(D,5,-10,5),q(D,-2,8,2.5))],b=[(0,q(0,3.0,6.5,1.7),q(0,.3,2,1.0)),(D,q(D,2.4,6.8,1.6),q(D,.6,2,1.0))],lens=17,floor=1.4,shake=.05);end()
+    q=lambda t,a,b,c:(a,b+v*t-v*D*.5,c);cams(a=[(0,q(0,14,-20,7),q(0,0,6,1)),(D*.35,q(D*.35,4.2,-5.4,2.1),q(D*.35,1,8,1.4)),(D*.7,q(D*.7,-3.4,-4.2,1.8),q(D*.7,-3,16,2.5)),(D,q(D,5,-10,5),q(D,-2,8,2.5))],b=[(0,q(0,3.0,6.5,1.7),q(0,.3,2,1.0)),(D,q(D,2.4,6.8,1.6),q(D,.6,2,1.0))],lens=17,base=lambda t:(0,v*t-v*D*.5,0),floor=1.4,shake=.05);end()
 def custody():
     """men with raised hands sit on deck, commandos around them"""
     sky(SKY);K=Kit('dk');d=dirty('deck2',(.15,.09,.065),.8,.6);g=dirty('navy2',(.50,.49,.44),.6);K.box((0,6,4.9),(26,60,.2),d);[K.cyl(.035,(s*12.6,y,5),(s*12.6,y,6.1),g,6) for s in(-1,1) for y in range(-20,34,2)];[K.cyl(.03,(s*12.6,-22,z),(s*12.6,34,z),g,6) for s in(-1,1) for z in(5.55,6.08)];K.box((0,26,10),(20,8,10),g,.2);[K.box((x,21.9,z),(1.2,.2,1.0),shade('glass',(.02,.03,.045),.06,.3)) for x in np.linspace(-8,8,8) for z in(8,11.5,14)];K.box((0,13,5.8),(12,7,1.6),d,.2)
@@ -390,7 +390,7 @@ def choppers():
     """two rescue helicopters cross the flood (or the forest)"""
     sky(SKY);WORLD=='flood' and fhouses(12);v=17;up=9 if WORLD=='jungle' else 0
     for i,(x,y,z) in enumerate(((0,34,13),(-11,48,16))):h=chopper();held(h,lambda t,x=x,y=y,z=z,i=i:Matrix.Translation((x+2*math.sin(t*.7+i),y-v*t,z+up+.6*math.sin(t*1.3+i)))@Matrix.Rotation(rad(9),4,'X')@Matrix.Rotation(rad(5*math.sin(t*.9+i)),4,'Y'))
-    air();q=lambda t,a,b,c:(a,34-v*t+b,c+up);cams(a=[(0,q(0,22,-44,20),q(0,0,0,13)),(D*.4,q(D*.4,7,-15,11),q(D*.4,-1,0,13)),(D*.75,q(D*.75,-6,-13,10),q(D*.75,-1,2,13)),(D,q(D,-9,-14,15),q(D,0,-2,12))],b=[(0,q(0,7,13,17),q(0,-1,-6,12)),(D,q(D,5,11,16),q(D,-2,-10,11))],lens=17,floor=1.);end()
+    air();q=lambda t,a,b,c:(a,34-v*t+b,c+up);cams(a=[(0,q(0,22,-44,20),q(0,0,0,13)),(D*.4,q(D*.4,7,-15,11),q(D*.4,-1,0,13)),(D*.75,q(D*.75,-6,-13,10),q(D*.75,-1,2,13)),(D,q(D,-9,-14,15),q(D,0,-2,12))],b=[(0,q(0,7,13,17),q(0,-1,-6,12)),(D,q(D,5,11,16),q(D,-2,-10,11))],lens=17,base=lambda t:(0,34-v*t,0),floor=1.);end()
 def smoke():
     """a town at war seen from far away"""
     sky(SKY);r=np.random.default_rng(8)
@@ -426,7 +426,7 @@ def airlift():
         h=chopper();fn=lambda t,x=x,y=y,z=z,i=i:Matrix.Translation((x+1.4*math.sin(t*.7+i),y-v*t,z+.6*math.sin(t*1.3+i)))@Matrix.Rotation(rad(9),4,'X')@Matrix.Rotation(rad(4*math.sin(t*.9+i)),4,'Y');held(h,fn)
         if SKY in('night','blue'):
             b=ball(.13,shade_glow('nav',(1,.12,.05),30));held(b,lambda t,fn=fn:fn(t)@Matrix.Translation((0,-.3,-1.0)))
-    air();q=lambda t,a,b,c:(a,34-v*t+b,c);cams(a=[(0,q(0,24,-40,21),q(0,0,10,12)),(D*.4,q(D*.4,8,-15,9.5),q(D*.4,-1,6,13)),(D*.75,q(D*.75,-6,-13,8),q(D*.75,-1,10,13)),(D,q(D,-11,-15,15),q(D,0,10,12))],b=[(0,q(0,7,70,20),q(0,0,20,10)),(D,q(D,-4,64,15),q(D,1,0,11))],lens=17,floor=1.);end(.15)
+    air();q=lambda t,a,b,c:(a,34-v*t+b,c);cams(a=[(0,q(0,24,-40,21),q(0,0,10,12)),(D*.4,q(D*.4,8,-15,9.5),q(D*.4,-1,6,13)),(D*.75,q(D*.75,-6,-13,8),q(D*.75,-1,10,13)),(D,q(D,-11,-15,15),q(D,0,10,12))],b=[(0,q(0,7,70,20),q(0,0,20,10)),(D,q(D,-4,64,15),q(D,1,0,11))],lens=17,base=lambda t:(0,34-v*t,0),floor=1.);end(.15)
 def shade_glow(n,c,e):return glow(n,c,e)
 def ball(r,m):
     K=Kit('bl');K.ball((0,0,0),(r,r,r),m);return K.e
@@ -457,7 +457,7 @@ def mboats():
     """three missile boats race through the dark in arrowhead"""
     sky(SKY);v=15
     for j,(x,y) in enumerate(((0,0),(-19,27),(20,31))):K=missileboat();held(K.e,lambda t,x=x,y=y,j=j:Matrix.Translation((x,y-v*t+v*D*.5,.15*math.sin(t*1.9+j)-.1))@Matrix.Rotation(-.045-.03*math.sin(t*1.9+j),4,'X')@Matrix.Rotation(.035*math.sin(t*1.3+j),4,'Y'));wake(K)
-    air();q=lambda t,a,b,c:(a,b-v*t+v*D*.5,c);cams(a=[(0,q(0,46,-70,30),q(0,0,6,2)),(D*.35,q(D*.35,14,-33,6),q(D*.35,0,0,4)),(D*.7,q(D*.7,-9,-27,3.4),q(D*.7,0,4,4.5)),(D,q(D,-20,-18,9),q(D,0,10,3))],b=[(0,q(0,8.5,16,9),q(0,-1,-10,4)),(D,q(D,-8,18,11),q(D,1,-12,3.5))],lens=17,floor=1.6,shake=.04);end(.2)
+    air();q=lambda t,a,b,c:(a,b-v*t+v*D*.5,c);cams(a=[(0,q(0,46,-70,30),q(0,0,6,2)),(D*.35,q(D*.35,14,-33,6),q(D*.35,0,0,4)),(D*.7,q(D*.7,-9,-27,3.4),q(D*.7,0,4,4.5)),(D,q(D,-20,-18,9),q(D,0,10,3))],b=[(0,q(0,8.5,16,9),q(0,-1,-10,4)),(D,q(D,-8,18,11),q(D,1,-12,3.5))],lens=17,base=lambda t:(0,v*D*.5-v*t,0),floor=1.6,shake=.04);end(.2)
 def launch():
     """a missile leaves its tube, flame and smoke"""
     sky(SKY);v=5;K=missileboat();f0=lambda t:Matrix.Translation((0,-v*t,.10*math.sin(t*1.7)-.1))@Matrix.Rotation(.02*math.sin(t*1.7),4,'X')@Matrix.Rotation(.03*math.sin(t*1.2),4,'Y');held(K.e,f0);wake(K);B=missileboat();held(B.e,lambda t:Matrix.Translation((34,46-v*t,-.1)));wake(B)
@@ -471,7 +471,7 @@ def launch():
     L_=lamp((0,0,0),1,(1,.50,.18),.5)
     for f in range(1,N+3):
         t=(f-1)/FPS;o=L_ if hasattr(L_,'location') else bpy.context.object;o.location=pos(t)+Vector((0,4.4,-.1));o.data.energy=0 if t<t0 else 3500;o.keyframe_insert('location',frame=f);o.data.keyframe_insert('energy',frame=f)
-    air();cams(a=[(0,(16,-30,6),(0,-7,4)),(t0,(13,-31,4.6),(-1,-13,4.6)),(t0+.8,(10,-34,4.2),(-2.6,-26,6)),(t0+1.5,(7,-37,4.6),(-2.6,-52,9)),(max(D,t0+1.9),(5,-39,5.4),(-2.6,-84,13))],b=[(0,(-7.5,16,7.5),(1.6,-12,5)),(D,(-6,12,8.5),(2.4,-60,14))],lens=17,floor=1.6,shake=.06);end(.2)
+    air();cams(a=[(0,(16,-30,6),(0,-7,4)),(t0,(13,-31,4.6),(-1,-13,4.6)),(t0+.8,(10,-34,4.2),(-2.6,-26,6)),(t0+1.5,(7,-37,4.6),(-2.6,-52,9)),(max(D,t0+1.9),(5,-39,5.4),(-2.6,-84,13))],b=[(0,(-7.5,16,7.5),(1.6,-12,5)),(D,(-6,12,8.5),(2.4,-60,14))],lens=17,live=True,floor=1.6,shake=.06);end(.2)
 def shiphit():
     """an enemy warship burns at night"""
     sky(SKY);K=warship(120,'');e=put(K,0,0,64,-.6);e.rotation_euler=(rad(1.5),rad(5),rad(64));bpy.context.view_layer.update();w=e.matrix_world

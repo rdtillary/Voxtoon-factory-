@@ -82,114 +82,107 @@
  ],
  "shots": [
   {
-   "block": "w_flood_winch",
-   "line": 1,
-   "f0": 0,
-   "n": 28,
-   "id": "01"
-  },
-  {
    "block": "w_flood_winch:c",
    "at": 2,
    "line": 1,
-   "f0": 28,
-   "n": 74,
-   "id": "01c"
+   "f0": 0,
+   "n": 102,
+   "id": "00c"
   },
   {
    "block": "w_flood_flood",
    "at": 2,
    "line": 2,
    "f0": 102,
-   "n": 57,
-   "id": "02"
+   "n": 75,
+   "id": "01"
   },
   {
    "block": "w_flood_winch",
    "at": 3,
    "line": 2,
-   "f0": 159,
-   "n": 94,
-   "id": "03"
+   "f0": 177,
+   "n": 76,
+   "id": "02"
   },
   {
    "block": "w_flood_flood",
    "line": 3,
    "f0": 253,
-   "n": 30,
-   "id": "04"
+   "n": 54,
+   "id": "03"
   },
   {
    "block": "w_flood_flood:b",
    "at": 2,
    "line": 3,
-   "f0": 283,
-   "n": 111,
-   "id": "04b"
+   "f0": 307,
+   "n": 87,
+   "id": "03b"
   },
   {
    "block": "w_flood_winch:c",
    "line": 4,
    "f0": 394,
    "n": 135,
-   "id": "04c"
+   "id": "03c"
   },
   {
    "block": "w_flood_choppers",
    "line": 5,
    "f0": 529,
    "n": 135,
-   "id": "05"
+   "id": "04"
   },
   {
    "block": "w_flood_winch:b",
    "line": 6,
    "f0": 664,
    "n": 127,
-   "id": "05b"
+   "id": "04b"
   },
   {
    "block": "w_flood_choppers:b",
    "line": 7,
    "f0": 791,
-   "n": 24,
-   "id": "05bb"
+   "n": 54,
+   "id": "04bb"
   },
   {
    "block": "w_flood_winch",
    "at": 2,
    "line": 7,
-   "f0": 815,
-   "n": 126,
-   "id": "06"
+   "f0": 845,
+   "n": 96,
+   "id": "05"
   },
   {
    "block": "w_flood_winch@day:b",
    "line": 8,
    "f0": 941,
    "n": 64,
-   "id": "06b"
+   "id": "05b"
   },
   {
    "block": "w_hills_hospital",
    "line": 9,
    "f0": 1005,
    "n": 73,
-   "id": "07"
+   "id": "06"
   },
   {
    "block": "w_flood_thanks@day",
    "line": 10,
    "f0": 1078,
    "n": 111,
-   "id": "08"
+   "id": "07"
   },
   {
    "block": "w_hills_flag",
    "line": 11,
    "f0": 1189,
    "n": 139,
-   "id": "09"
+   "id": "08"
   }
  ]
 }

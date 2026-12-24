@@ -1,4 +1,5 @@
 name: Blender army preview
+# STEP=2 with BLOCKS="block=frames ..." gives a small moving clip of each shot instead.
 # Push blender/army/PREVIEW with BLOCKS="w_desert_tanks w_desert_tanks:b ..." to get three small pictures of every scene (committed to blender/army/previews).
 on:
   push:
@@ -30,7 +31,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq $APT && pip install -q bpy==5.3.1 numpy
       - run: |
           cd blender/army; . ./PREVIEW; export ANNY=$HOME/human/anny/data/mpfb2 MHD=$HOME/human/makehuman-1.1.1/makehuman/data NF=${NF:-110} MB=0; mkdir -p /tmp/out
-          for b in ${{ matrix.b }}; do n=$(echo $b | tr ':@' '__'); python film.py $b /tmp/$n.blend > /tmp/$n.log 2>&1 && SPP=${SPP:-10} RX=${RX:-270} OUT=/tmp/out/${n}_ python r.py /tmp/$n.blend ${FRAMES:-8,55,102} >> /tmp/$n.log 2>&1 || tail -5 /tmp/$n.log > /tmp/out/$n.txt; grep -h 'BUILT\|^RENDER' /tmp/$n.log || true; done
+          for x in ${{ matrix.b }}; do b=${x%%=*}; n=$(echo $b | tr ':@' '__'); [ "$x" = "$b" ] || export NF=${x#*=}; [ -z "$STEP" ] || FRAMES=$(seq -s, 1 $STEP $NF); python film.py $b /tmp/$n.blend > /tmp/$n.log 2>&1 && SPP=${SPP:-10} RX=${RX:-270} OUT=/tmp/out/${n}_ python r.py /tmp/$n.blend ${FRAMES:-8,55,102} >> /tmp/$n.log 2>&1 || tail -5 /tmp/$n.log > /tmp/out/$n.txt; grep -h 'BUILT\|^RENDER' /tmp/$n.log || true; done
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "look-${{ strategy.job-index }}", path: /tmp/out, retention-days: 1, compression-level: 0}
@@ -43,6 +44,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "look-*", merge-multiple: true, path: /tmp/all}
       - run: |
-          rm -rf blender/army/previews; mkdir -p blender/army/previews; cp /tmp/all/* blender/army/previews/
+          rm -rf blender/army/previews; mkdir -p blender/army/previews; . blender/army/PREVIEW
+          if [ -n "$STEP" ]; then sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; cp /tmp/all/*.txt blender/army/previews/ 2>/dev/null || true; for n in $(ls /tmp/all/*.jpg | sed 's/_[0-9]*.jpg$//' | sort -u); do ffmpeg -v error -y -framerate $((30/STEP)) -pattern_type glob -i "${n}_*.jpg" -c:v libx264 -crf 24 -pix_fmt yuv420p -vf "crop=trunc(iw/2)*2:trunc(ih/2)*2" blender/army/previews/$(basename $n).mp4; done; else cp /tmp/all/* blender/army/previews/; fi
           git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
           git add -A blender/army/previews; git commit -qm "Scene previews"; for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 3; done; exit 1

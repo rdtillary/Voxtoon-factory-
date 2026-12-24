@@ -166,6 +166,34 @@ def drone(keys,lens=20,shake=.016,bankk=.028,floor=.55,maxbank=.45,clip=None):
     for o in bpy.data.objects:
         if o.data and o.data.name.startswith('blk') and np.linalg.norm(K-np.array(o.location),axis=1).min()<1.6+1.3*max(o.scale):o.hide_render=True
     return co
+def glide(keys,lens=20,shake=.016,floor=.55,maxbank=.45,base=None,live=False,rate=.25):
+    """calm drone move for the daily stories. keys as in drone(), but they only describe the route: the part next to the subject is flown at one steady speed,
+    as much of it as fits (rate = how fast the picture may change per second). base(t) = what the camera travels with; live = keys follow something fast, so their timing stays"""
+    T=np.array([k[0] for k in keys],float);b=(lambda t:np.array(base(t),float)) if base else (lambda t:np.zeros(3));cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;co.rotation_mode='QUATERNION'
+    cam.lens=lens*LENS_.get('k',1.3);cam.sensor_fit='HORIZONTAL';cam.sensor_width=20;cam.clip_end=30000;cam.clip_start=.03
+    P,Q=(np.array([np.array(k[j],float)-b(k[0]) for k in keys]) for j in(1,2));low=lambda p:float(ground(np.array(p[0]),np.array(p[1])))+(float(peaks(np.array(p[0]),np.array(p[1]))) if np.hypot(*p[:2])>100 else 0)
+    def soft(A,s):      # rounds every corner; the ends go on straight
+        n=int(s*3)+1;a=np.vstack([A[0]-(A[1]-A[0])*np.arange(n,0,-1)[:,None],A,A[-1]+(A[-1]-A[-2])*np.arange(1,n+1)[:,None]]);w=np.exp(-.5*(np.arange(-n,n+1)/s)**2);w/=w.sum();return np.stack([np.convolve(a[:,i],w,'valid') for i in range(A.shape[1])],1)
+    F=np.arange(N+2);tf=np.maximum(F-1,0)/FPS
+    if live:p=np.stack([np.interp(tf,T,P[:,i]) for i in range(3)],1);q=np.stack([np.interp(tf,T,Q[:,i]) for i in range(3)],1)
+    else:
+        u=np.linspace(T[0],T[-1],600);p=soft(np.stack([np.interp(u,T,P[:,i]) for i in range(3)],1),45);q=soft(np.stack([np.interp(u,T,Q[:,i]) for i in range(3)],1),45)
+        v=q-p;r=np.linalg.norm(v,axis=1);n=v/r[:,None];h=p[:,2]-np.array([low(x) if base is None else 0 for x in p]);near=np.minimum(r,2.5*np.maximum(h,.4)+2.5) if floor is not None else r      # ground close below runs past faster than the subject
+        dc=np.linalg.norm(np.diff(p,axis=0),axis=1)/((near[1:]+near[:-1])/2)+np.arccos(np.clip((n[1:]*n[:-1]).sum(1),-1,1));c=np.r_[0,np.cumsum(dc)];B=rate*D
+        if c[-1]>B:e=min(c[-1],max(B,c[int(np.argmin(r))]+.25*B));g=np.linspace(e-B,e,len(F))      # arrive at the subject and drift a little past it
+        else:g=np.linspace(0,c[-1],len(F))
+        p=np.stack([np.interp(g,c,p[:,i]) for i in range(3)],1);q=np.stack([np.interp(g,c,q[:,i]) for i in range(3)],1)
+    O=np.array([b(t) for t in tf]);p=p+O;q=q+O
+    if floor is not None:p[:,2]=np.maximum(p[:,2],[low(x)+floor for x in p])
+    p=soft(p,7);q=soft(q,7 if not live else 3);r=np.linalg.norm(q-p,axis=1)[:,None];n=(q-p)/r;m=n;w=6
+    while w<4*len(F) and np.degrees(np.arccos(np.clip((m[1:]*m[:-1]).sum(1),-1,1))).max()*FPS>24:m=soft(n,w);m/=np.linalg.norm(m,axis=1)[:,None];w*=1.35      # a jet flashes past: the camera turns early and calmly instead of whipping after it
+    q=p+m*r;a=soft(np.gradient(np.gradient(p-O,axis=0),axis=0)*FPS*FPS,10);pv=None
+    for f in F:
+        t=tf[f];rq=Vector(q[f]-p[f]).to_track_quat('-Z','Y');bank=float(np.clip(-np.dot(a[f],rq@Vector((1,0,0)))*.02,-.07,.07));j=np.array([float(fbm(np.array(t*.5),np.array(k*7.),np.array(.5),2)) for k in range(3)])*shake*.3
+        r=rq@Euler((j[0],j[1],bank+j[2])).to_quaternion()
+        if pv and r.dot(pv)<0:r.negate()
+        pv=r;co.location=p[f];co.rotation_quaternion=r;co.keyframe_insert('location',frame=int(f));co.keyframe_insert('rotation_quaternion',frame=int(f))
+    return co
 def finish(exposure=-.12):
     sc.render.engine='CYCLES';c=sc.cycles;c.samples=24;c.use_adaptive_sampling=True;c.adaptive_threshold=.05;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_input_passes='RGB_ALBEDO_NORMAL'
     c.use_light_tree=False;c.max_bounces=4;c.diffuse_bounces=2;c.glossy_bounces=2;c.transparent_max_bounces=10;c.caustics_reflective=False;c.caustics_refractive=False;c.sample_clamp_indirect=4
