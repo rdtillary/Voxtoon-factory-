@@ -38,7 +38,7 @@ def sit(x,y,z,yaw,i=0,maker=None,move=None,hands=None,**k):
     h=hands or (lambda t:{'l':((.13,-.34,.95),(0,-1,-.2),(0,0,-1)),'r':((-.13,-.34,.95),(0,-1,-.2),(0,0,-1))});return (maker or jawan)(lambda t:dict(hip=(0,.05,0),lean=8+1.5*math.sin(t+i),head=(-4,8*math.sin(t*.6+i)),feet=f,hands=h(t),knee={'l':(.25,-3,1.2),'r':(-.25,-3,1.2)}),lambda t:base(t)@L,**k)
 def cams(**k):
     """k: a, b, c = lists of (seconds, position, look-at); the block's :b picks the second one"""
-    o={q:k.pop(q) for q in('a','b','c') if q in k};K=o.get(ANG or 'a') or o['a'];e=K[-1][0];live=k.pop('live',False) or 'base' not in k and abs(e-D)<1e-6;r=glide(K if live or abs(e-D)<1e-6 else scale(K),live=live,**k)
+    o={q:k.pop(q) for q in('a','b','c') if q in k};K=o.get(ANG or 'a') or o['a'];e=K[-1][0];live=k.pop('live',False) or not k.get('base') and abs(e-D)<1e-6;r=glide(K if live or abs(e-D)<1e-6 else scale(K),live=live,**k)
     if SKY=='rain':sc.camera.data.clip_start=.7      # no huge drops right in front of the lens
     return r
 def track(p0,p1,fn,n=12,up=0):
@@ -116,7 +116,7 @@ def burning():
     for i,(x,y,a) in enumerate(((0,3,35),(-9,13,-60),(9,17,100),(-4,30,15),(17,36,-30),(-19,34,75))):
         K=tank(tuple(c*.45 for c in SAND) if i<3 else SAND,turret=(40,-70,120)[i%3],gun=-3);put(K,x,y,a);puff_smoke(x,y+.4,1.3,20,1.7,3.6,(1.6,.3),fire=i<3,seed=i+2)
     movers(((-3.2,-4,150),(3.4,-5.2,165)),.9,uni='old',hat='helmet');air()
-    cams(a=[(0,(-16,-22,9),(0,10,3)),(1.6,(-5,-9,2.0),(0,4,1.8)),(3.2,(3.6,-6.4,1.6),(-1,8,2.2)),(4.8,(12,-10,8),(0,20,3))],b=[(0,(4.8,-4.4,1.2),(0,3,1.8)),(3,(3.4,-6.2,1.6),(0,4,2.4))],lens=17);end()
+    cams(a=[(0,(-16,-22,9),(0,10,3)),(1.6,(-5,-9,2.0),(0,4,1.8)),(3.2,(3.6,-6.4,1.6),(-1,8,2.2)),(4.8,(12,-10,8),(0,20,3))],b=[(0,(.6,-6.2,1.2),(0,3,1.8)),(3,(.2,-8.6,1.6),(0,4,2.4))],lens=17);end()
 # ---- airfield
 def bombed():
     """craters on the runway, smoke at night"""
@@ -148,9 +148,9 @@ def takeoff():
     air(500);cams(a=ride(J,(9.5,-18,.4),(6.5,-14.5,.1),(0,1.5,.3),(0,1,.3)),b=ride(J,(-8,21,3.2),(-5,17,2.6),(0,-6,.2),(0,-6,.4)),lens=17,base=J);end()
 def land():
     """transport plane lands on a dark strip"""
-    sky(SKY);strip();K=transport(os.environ.get('KIND','prop'));held(K.e,lambda t:Matrix.Translation((0,175-52*t,K.ground+.1+max(0,D*.62-t)*5.0))@Matrix.Rotation(-rad(5*max(0,min(1,(D*.75-t)/.8))),4,'X'));puff_smoke(-6,60,0,10,2.4,1.4,(.4,2),(.45,.36,.24),False,.3,3.);air()
+    sky(SKY);strip();K=transport(os.environ.get('KIND','prop'));held(K.e,lambda t:Matrix.Translation((0,175-52*t,K.ground+.1+max(0,D*.62-t)*5.0))@Matrix.Rotation(-rad(5*max(0,min(1,(D*.75-t)/.8))),4,'X'));air()
     if SKY=='night':lamp((-9,-4,5),900,(.55,.75,1),2.)
-    cams(a=[(0,(-13,-46,3.0),(0,140,18)),(D*.6,(-12,-44,2.6),(0,40,5)),(D,(-10,-43,2.2),(0,-4,3.4))],b=[(0,(24,40,9),(0,120,12)),(D,(16,-34,6),(0,-20,4))],lens=17,maxbank=.2);end(.25)
+    k=1.35 if os.environ.get('KIND')=='jet' else 1.;m=lambda *q:tuple(k*x for x in q);B=lambda t:(0,175-52*t,K.ground+max(0,D*.62-t)*5.0);cams(a=ride(B,m(19,-40,2),m(14,-33,1),m(0,0,2),m(0,0,2)),b=ride(B,m(-21,40,8),m(-15,33,6),m(0,-8,2),m(0,-8,2)),lens=17,floor=1.,base=B);end(.25)
 def board():
     """people hurry to the open ramp, commandos on guard, propellers turning"""
     sky(SKY);strip();K=transport();put(K,0,-15,0,K.ground+.09);K.box((0,9.2,-1.75),(3.0,5.6,.14),dirty('trpprop',(.24,.27,.29)),0,(rad(-17),0,0));K.box((0,7.6,-.35),(3.1,.1,2.7),glow('hold',(1,.62,.30),2.2));lamp((0,-6.0,2.4),500,(1,.70,.40),.4)
@@ -474,7 +474,7 @@ def launch():
     L_=lamp((0,0,0),1,(1,.50,.18),.5)
     for f in range(1,N+3):
         t=(f-1)/FPS;o=L_ if hasattr(L_,'location') else bpy.context.object;o.location=pos(t)+Vector((0,4.4,-.1));o.data.energy=0 if t<t0 else 3500;o.keyframe_insert('location',frame=f);o.data.keyframe_insert('energy',frame=f)
-    air();cams(a=[(0,(16,-30,6),(0,-7,4)),(t0,(13,-31,4.6),(-1,-13,4.6)),(t0+.8,(10,-34,4.2),(-2.6,-26,6)),(t0+1.5,(7,-37,4.6),(-2.6,-52,9)),(max(D,t0+1.9),(5,-39,5.4),(-2.6,-84,13))],b=[(0,(-7.5,16,7.5),(1.6,-12,5)),(D,(-6,12,8.5),(2.4,-60,14))],lens=17,live=True,floor=1.6,shake=.06);end(.2)
+    air();boat=lambda t:(0,-v*t,0);cams(a=ride(boat,(17,-33,6.5),(13,-29,5),(0,-6,4.5),(0,-7,5.5)),b=[(0,(-7.5,16,7.5),(1.6,-12,5)),(D,(-6,12,8.5),(2.4,-60,14))],lens=17,base=boat if ANG!='b' else None,live=ANG=='b',floor=1.6,shake=.06);end(.2)
 def shiphit():
     """an enemy warship burns at night"""
     sky(SKY);K=warship(120,'');e=put(K,0,0,64,-.6);e.rotation_euler=(rad(1.5),rad(5),rad(64));bpy.context.view_layer.update();w=e.matrix_world

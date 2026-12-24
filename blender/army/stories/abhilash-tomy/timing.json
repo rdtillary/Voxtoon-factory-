@@ -85,15 +85,15 @@
    "block": "w_sea_wreck:c",
    "line": 1,
    "f0": 0,
-   "n": 26,
+   "n": 54,
    "id": "00c"
   },
   {
    "block": "w_sea_wreck:b",
    "at": 2,
    "line": 1,
-   "f0": 26,
-   "n": 112,
+   "f0": 54,
+   "n": 84,
    "id": "00b"
   },
   {
@@ -101,30 +101,30 @@
    "at": 2,
    "line": 2,
    "f0": 138,
-   "n": 53,
+   "n": 76,
    "id": "01"
   },
   {
    "block": "w_sea_wreck:b",
    "at": 3,
    "line": 2,
-   "f0": 191,
-   "n": 98,
+   "f0": 214,
+   "n": 75,
    "id": "01b"
   },
   {
    "block": "w_sea_yacht",
    "line": 3,
    "f0": 289,
-   "n": 49,
+   "n": 54,
    "id": "02"
   },
   {
    "block": "w_sea_yacht:b",
    "at": 3,
    "line": 3,
-   "f0": 338,
-   "n": 77,
+   "f0": 343,
+   "n": 72,
    "id": "02b"
   },
   {
@@ -146,15 +146,15 @@
    "block": "w_sea_wreck@rain",
    "line": 5,
    "f0": 587,
-   "n": 35,
+   "n": 54,
    "id": "04"
   },
   {
    "block": "w_sea_wreck@rain:b",
    "at": 2,
    "line": 5,
-   "f0": 622,
-   "n": 110,
+   "f0": 641,
+   "n": 91,
    "id": "04b"
   },
   {
@@ -168,15 +168,15 @@
    "block": "w_sea_wreck@night:b",
    "line": 7,
    "f0": 830,
-   "n": 45,
+   "n": 54,
    "id": "04bb"
   },
   {
    "block": "w_sea_wreck@dawn",
    "at": 3,
    "line": 7,
-   "f0": 875,
-   "n": 87,
+   "f0": 884,
+   "n": 78,
    "id": "05"
   },
   {
@@ -190,31 +190,38 @@
    "block": "w_sea_pickup",
    "line": 9,
    "f0": 1027,
-   "n": 33,
+   "n": 54,
    "id": "07"
   },
   {
    "block": "w_sea_pickup:b",
    "at": 2,
    "line": 9,
-   "f0": 1060,
-   "n": 114,
+   "f0": 1081,
+   "n": 93,
    "id": "07b"
+  },
+  {
+   "block": "w_sea_yacht@dawn",
+   "line": 10,
+   "f0": 1174,
+   "n": 54,
+   "id": "08"
   },
   {
    "block": "w_sea_yacht@dawn:b",
    "at": 2,
    "line": 10,
-   "f0": 1174,
-   "n": 115,
-   "id": "07bb"
+   "f0": 1228,
+   "n": 61,
+   "id": "08b"
   },
   {
    "block": "w_sea_flag",
    "line": 11,
    "f0": 1289,
    "n": 137,
-   "id": "08"
+   "id": "09"
   }
  ]
 }

@@ -75,87 +75,102 @@
  ],
  "shots": [
   {
+   "block": "w_desert_smoke@dawn",
+   "line": 1,
+   "f0": 0,
+   "n": 54,
+   "id": "01"
+  },
+  {
    "block": "w_desert_brief@night:b",
    "at": 2,
    "line": 1,
-   "f0": 0,
-   "n": 135,
-   "id": "00b"
-  },
-  {
-   "block": "w_sea_flightj@night:b",
-   "line": 2,
-   "f0": 135,
-   "n": 25,
-   "id": "00bb"
+   "f0": 54,
+   "n": 81,
+   "id": "01b"
   },
   {
    "block": "w_desert_landj@night:b",
    "at": 2,
    "line": 2,
-   "f0": 160,
-   "n": 150,
-   "id": "00bbb"
+   "f0": 135,
+   "n": 83,
+   "id": "01bb"
+  },
+  {
+   "block": "w_desert_smoke@dawn:b",
+   "at": 4,
+   "line": 2,
+   "f0": 218,
+   "n": 92,
+   "id": "01bbb"
   },
   {
    "block": "w_sea_raid@dawn",
    "line": 3,
    "f0": 310,
-   "n": 46,
-   "id": "01"
+   "n": 54,
+   "id": "02"
   },
   {
    "block": "w_desert_smoke@dawn:b",
    "at": 2,
    "line": 3,
-   "f0": 356,
-   "n": 96,
-   "id": "01b"
+   "f0": 364,
+   "n": 88,
+   "id": "02b"
   },
   {
    "block": "w_plain_brief@night",
    "line": 4,
    "f0": 452,
    "n": 124,
-   "id": "02"
+   "id": "03"
+  },
+  {
+   "block": "w_sea_flightj@dawn",
+   "line": 5,
+   "f0": 576,
+   "n": 54,
+   "id": "04"
   },
   {
    "block": "w_sea_flightj@night:b",
    "at": 2,
    "line": 5,
-   "f0": 576,
-   "n": 124,
-   "id": "02b"
+   "f0": 630,
+   "n": 70,
+   "id": "04b"
   },
   {
    "block": "w_desert_landj@night:b",
    "line": 6,
    "f0": 700,
    "n": 107,
-   "id": "02bb"
+   "id": "04bb"
   },
   {
    "block": "w_desert_landj@night",
    "line": 7,
    "f0": 807,
    "n": 138,
-   "id": "03"
+   "id": "05"
   },
   {
    "block": "w_sea_raid@night",
    "at": 1,
    "line": 8,
    "f0": 945,
-   "n": 33,
-   "id": "04"
+   "n": 54,
+   "id": "06"
   },
   {
    "block": "w_desert_salute@night:b",
    "at": 2,
    "line": 8,
-   "f0": 978,
-   "n": 102,
-   "id": "04b"
+   "f0": 999,
+   "n": 81,
+   "id": "06b"
   },
   {
    "block": "w_sea_custody",
@@ -163,14 +178,14 @@
    "line": 9,
    "f0": 1080,
    "n": 105,
-   "id": "05"
+   "id": "07"
   },
   {
    "block": "w_desert_flag",
    "line": 10,
    "f0": 1185,
    "n": 132,
-   "id": "06"
+   "id": "08"
   }
  ]
 }

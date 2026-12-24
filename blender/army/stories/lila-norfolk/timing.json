@@ -68,65 +68,87 @@
  ],
  "shots": [
   {
+   "block": "w_sea_hijack",
+   "line": 1,
+   "f0": 0,
+   "n": 54,
+   "id": "01"
+  },
+  {
    "block": "w_sea_hijack:b",
    "at": 2,
    "line": 1,
-   "f0": 0,
-   "n": 119,
-   "id": "00b"
+   "f0": 54,
+   "n": 65,
+   "id": "01b"
   },
   {
    "block": "w_sea_raid",
    "at": 1,
    "line": 2,
    "f0": 119,
-   "n": 140,
-   "id": "01"
+   "n": 54,
+   "id": "02"
+  },
+  {
+   "block": "w_sea_hijack:b",
+   "at": 3,
+   "line": 2,
+   "f0": 173,
+   "n": 86,
+   "id": "02b"
   },
   {
    "block": "w_sea_raid:b",
    "line": 3,
    "f0": 259,
-   "n": 46,
-   "id": "01b"
+   "n": 54,
+   "id": "02bb"
   },
   {
    "block": "w_sea_hijack",
    "at": 2,
    "line": 3,
-   "f0": 305,
-   "n": 136,
-   "id": "02"
+   "f0": 313,
+   "n": 128,
+   "id": "03"
   },
   {
    "block": "w_sea_hijack:c",
    "line": 4,
    "f0": 441,
    "n": 150,
-   "id": "02c"
+   "id": "03c"
+  },
+  {
+   "block": "w_sea_shipheli",
+   "line": 5,
+   "f0": 591,
+   "n": 54,
+   "id": "04"
   },
   {
    "block": "w_sea_shipheli:b",
    "at": 2,
    "line": 5,
-   "f0": 591,
-   "n": 121,
-   "id": "02b"
+   "f0": 645,
+   "n": 67,
+   "id": "04b"
   },
   {
    "block": "w_sea_flight@dawn",
    "line": 6,
    "f0": 712,
-   "n": 30,
-   "id": "03"
+   "n": 54,
+   "id": "05"
   },
   {
    "block": "w_sea_flight@dawn:b",
    "at": 2,
    "line": 6,
-   "f0": 742,
-   "n": 97,
-   "id": "03b"
+   "f0": 766,
+   "n": 73,
+   "id": "05b"
   },
   {
    "block": "w_sea_raid:b",
@@ -134,29 +156,29 @@
    "line": 7,
    "f0": 839,
    "n": 105,
-   "id": "03bb"
+   "id": "05bb"
   },
   {
    "block": "w_sea_salute@dawn",
    "line": 8,
    "f0": 944,
-   "n": 26,
-   "id": "04"
+   "n": 54,
+   "id": "06"
   },
   {
    "block": "w_sea_shipheli@dawn:b",
    "at": 2,
    "line": 8,
-   "f0": 970,
-   "n": 98,
-   "id": "04b"
+   "f0": 998,
+   "n": 70,
+   "id": "06b"
   },
   {
    "block": "w_sea_flag",
    "line": 9,
    "f0": 1068,
    "n": 136,
-   "id": "05"
+   "id": "07"
   }
  ]
 }

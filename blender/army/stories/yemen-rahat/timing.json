@@ -75,34 +75,35 @@
  ],
  "shots": [
   {
-   "block": "w_desert_smoke",
-   "line": 1,
-   "f0": 0,
-   "n": 42,
-   "id": "01"
-  },
-  {
    "block": "w_desert_people",
    "at": 2,
    "line": 1,
-   "f0": 42,
-   "n": 58,
-   "id": "02"
+   "f0": 0,
+   "n": 100,
+   "id": "01"
   },
   {
    "block": "w_sea_shipheli@dawn",
    "at": 1,
    "line": 2,
    "f0": 100,
-   "n": 151,
-   "id": "03"
+   "n": 58,
+   "id": "02"
+  },
+  {
+   "block": "w_desert_smoke:b",
+   "at": 3,
+   "line": 2,
+   "f0": 158,
+   "n": 93,
+   "id": "02b"
   },
   {
    "block": "w_desert_smoke@dawn",
    "line": 3,
    "f0": 251,
    "n": 66,
-   "id": "04"
+   "id": "03"
   },
   {
    "block": "w_desert_smoke:b",
@@ -110,37 +111,37 @@
    "line": 3,
    "f0": 317,
    "n": 85,
-   "id": "04b"
+   "id": "03b"
   },
   {
    "block": "w_sea_shipheli@dawn",
    "line": 4,
    "f0": 402,
    "n": 98,
-   "id": "05"
-  },
-  {
-   "block": "w_sea_ferry",
-   "line": 5,
-   "f0": 500,
-   "n": 26,
-   "id": "06"
+   "id": "04"
   },
   {
    "block": "w_desert_people:b",
    "at": 2,
    "line": 5,
-   "f0": 526,
-   "n": 69,
-   "id": "06b"
+   "f0": 500,
+   "n": 95,
+   "id": "04b"
+  },
+  {
+   "block": "w_sea_shipheli",
+   "line": 6,
+   "f0": 595,
+   "n": 54,
+   "id": "05"
   },
   {
    "block": "w_desert_smoke:b",
    "at": 2,
    "line": 6,
-   "f0": 595,
-   "n": 134,
-   "id": "06bb"
+   "f0": 649,
+   "n": 80,
+   "id": "05b"
   },
   {
    "block": "w_sea_ferry",
@@ -148,36 +149,36 @@
    "line": 7,
    "f0": 729,
    "n": 86,
-   "id": "07"
+   "id": "06"
   },
   {
    "block": "w_desert_board@dawn",
    "line": 8,
    "f0": 815,
-   "n": 38,
-   "id": "08"
+   "n": 54,
+   "id": "07"
   },
   {
    "block": "w_desert_board@dawn:b",
    "at": 2,
    "line": 8,
-   "f0": 853,
-   "n": 85,
-   "id": "08b"
+   "f0": 869,
+   "n": 69,
+   "id": "07b"
   },
   {
    "block": "w_desert_flight@dawn",
    "line": 9,
    "f0": 938,
    "n": 130,
-   "id": "09"
+   "id": "08"
   },
   {
    "block": "w_sea_flag",
    "line": 10,
    "f0": 1068,
    "n": 137,
-   "id": "10"
+   "id": "09"
   }
  ]
 }

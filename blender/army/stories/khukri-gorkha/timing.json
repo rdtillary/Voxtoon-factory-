@@ -78,15 +78,15 @@
    "block": "w_jungle_post",
    "line": 1,
    "f0": 0,
-   "n": 34,
+   "n": 54,
    "id": "01"
   },
   {
    "block": "w_jungle_march:b",
    "at": 2,
    "line": 1,
-   "f0": 34,
-   "n": 103,
+   "f0": 54,
+   "n": 83,
    "id": "01b"
   },
   {
@@ -94,37 +94,45 @@
    "at": 1,
    "line": 2,
    "f0": 137,
-   "n": 154,
+   "n": 54,
    "id": "02"
+  },
+  {
+   "block": "w_jungle_post:b",
+   "at": 3,
+   "line": 2,
+   "f0": 191,
+   "n": 100,
+   "id": "02b"
   },
   {
    "block": "w_jungle_convoy",
    "line": 3,
    "f0": 291,
-   "n": 29,
+   "n": 54,
    "id": "03"
   },
   {
    "block": "w_jungle_convoy:b",
    "at": 2,
    "line": 3,
-   "f0": 320,
-   "n": 130,
+   "f0": 345,
+   "n": 105,
    "id": "03b"
   },
   {
    "block": "w_jungle_post:b",
    "line": 4,
    "f0": 450,
-   "n": 28,
+   "n": 54,
    "id": "03bb"
   },
   {
    "block": "w_jungle_post:c",
    "at": 2,
    "line": 4,
-   "f0": 478,
-   "n": 125,
+   "f0": 504,
+   "n": 99,
    "id": "03c"
   },
   {
@@ -135,48 +143,55 @@
    "id": "04"
   },
   {
+   "block": "w_jungle_choppers@rain",
+   "line": 6,
+   "f0": 699,
+   "n": 54,
+   "id": "05"
+  },
+  {
    "block": "w_jungle_march@rain",
    "at": 1,
    "line": 6,
-   "f0": 699,
-   "n": 110,
-   "id": "05"
+   "f0": 753,
+   "n": 56,
+   "id": "06"
   },
   {
    "block": "w_jungle_heliland@rain",
    "line": 7,
    "f0": 809,
-   "n": 40,
-   "id": "06"
+   "n": 54,
+   "id": "07"
   },
   {
    "block": "w_jungle_march@rain:b",
    "at": 2,
    "line": 7,
-   "f0": 849,
-   "n": 82,
-   "id": "06b"
+   "f0": 863,
+   "n": 68,
+   "id": "07b"
   },
   {
    "block": "w_jungle_convoy:b",
    "line": 8,
    "f0": 931,
    "n": 86,
-   "id": "06bb"
+   "id": "07bb"
   },
   {
    "block": "w_jungle_salute",
    "line": 9,
    "f0": 1017,
    "n": 134,
-   "id": "07"
+   "id": "08"
   },
   {
    "block": "w_jungle_flag",
    "line": 10,
    "f0": 1151,
    "n": 145,
-   "id": "08"
+   "id": "09"
   }
  ]
 }

@@ -78,38 +78,31 @@
    "block": "w_sea_mboats@night",
    "line": 1,
    "f0": 0,
-   "n": 39,
+   "n": 54,
    "id": "01"
   },
   {
    "block": "w_sea_shiphit@night:b",
    "at": 2,
    "line": 1,
-   "f0": 39,
-   "n": 81,
+   "f0": 54,
+   "n": 66,
    "id": "01b"
-  },
-  {
-   "block": "w_sea_mboats@night:b",
-   "line": 2,
-   "f0": 120,
-   "n": 35,
-   "id": "01bb"
   },
   {
    "block": "w_sea_shiphit@night",
    "at": 2,
    "line": 2,
-   "f0": 155,
-   "n": 46,
+   "f0": 120,
+   "n": 89,
    "id": "02"
   },
   {
    "block": "w_sea_mboats@night",
    "at": 4,
    "line": 2,
-   "f0": 201,
-   "n": 88,
+   "f0": 209,
+   "n": 80,
    "id": "03"
   },
   {
@@ -123,15 +116,15 @@
    "block": "w_sea_mboats@night",
    "line": 4,
    "f0": 438,
-   "n": 38,
+   "n": 54,
    "id": "04"
   },
   {
    "block": "w_sea_mboats@night:b",
    "at": 3,
    "line": 4,
-   "f0": 476,
-   "n": 131,
+   "f0": 492,
+   "n": 115,
    "id": "04b"
   },
   {
@@ -145,30 +138,30 @@
    "block": "w_sea_launch@night",
    "line": 6,
    "f0": 725,
-   "n": 39,
+   "n": 54,
    "id": "05"
   },
   {
    "block": "w_sea_shiphit@night",
    "at": 2,
    "line": 6,
-   "f0": 764,
-   "n": 114,
+   "f0": 779,
+   "n": 99,
    "id": "06"
   },
   {
    "block": "w_sea_launch@night:b",
    "line": 7,
    "f0": 878,
-   "n": 28,
+   "n": 54,
    "id": "06b"
   },
   {
    "block": "w_plain_oil@night",
    "at": 2,
    "line": 7,
-   "f0": 906,
-   "n": 80,
+   "f0": 932,
+   "n": 54,
    "id": "07"
   },
   {
