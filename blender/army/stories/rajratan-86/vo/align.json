@@ -1,0 +1,357 @@
+{
+ "sec": 40.458083333333335,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Ek boat",
+   "say": "एक boat",
+   "a": 0.06,
+   "b": 0.54,
+   "ok": 0.97
+  },
+  {
+   "line": 1,
+   "cap": "*andhere mein *bhaag rahi thi,",
+   "say": "अँधेरे में भाग रही थी,",
+   "a": 0.72,
+   "b": 1.74,
+   "ok": 0.92
+  },
+  {
+   "line": 1,
+   "cap": "aur usme tha",
+   "say": "और उसमें था",
+   "a": 1.992,
+   "b": 2.652,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*600 *crore ka",
+   "say": "छह सौ करोड़ का",
+   "a": 2.852,
+   "b": 3.772,
+   "ok": 0.97
+  },
+  {
+   "line": 1,
+   "cap": "maal.",
+   "say": "माल।",
+   "a": 3.812,
+   "b": 3.992,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "To wo boat",
+   "say": "तो वो boat",
+   "a": 4.332,
+   "b": 4.992,
+   "ok": 0.83
+  },
+  {
+   "line": 2,
+   "cap": "*bach kar *kyun *nahi nikal paayi?",
+   "say": "बचकर क्यों नहीं निकल पाई?",
+   "a": 5.072,
+   "b": 6.252,
+   "ok": 0.97
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.654,
+   "b": 7.714,
+   "ok": 0.89
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 7.754,
+   "b": 8.574,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 8.654,
+   "b": 9.514,
+   "ok": 0.87
+  },
+  {
+   "line": 3,
+   "cap": "*April 2024,",
+   "say": "April 2024,",
+   "a": 10.006,
+   "b": 10.886,
+   "ok": 0.38
+  },
+  {
+   "line": 3,
+   "cap": "Gujarat ke *Porbandar se door",
+   "say": "Gujarat के Porbandar से दूर",
+   "a": 11.238,
+   "b": 12.578,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "*Arabian *Sea,",
+   "say": "Arabian Sea,",
+   "a": 12.738,
+   "b": 13.238,
+   "ok": 0.92
+  },
+  {
+   "line": 3,
+   "cap": "aur ek *khabar",
+   "say": "और एक ख़बर",
+   "a": 13.52,
+   "b": 14.12,
+   "ok": 0.91
+  },
+  {
+   "line": 3,
+   "cap": "jo pehle hi mil chuki thi.",
+   "say": "जो पहले ही मिल चुकी थी।",
+   "a": 14.2,
+   "b": 15.24,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "Khabar thi",
+   "say": "ख़बर थी",
+   "a": 15.682,
+   "b": 16.062,
+   "ok": 0.88
+  },
+  {
+   "line": 4,
+   "cap": "ki *Pakistan ki ek boat",
+   "say": "कि Pakistan की एक boat",
+   "a": 16.122,
+   "b": 17.242,
+   "ok": 0.93
+  },
+  {
+   "line": 4,
+   "cap": "*drugs lekar",
+   "say": "drugs लेकर",
+   "a": 17.434,
+   "b": 17.954,
+   "ok": 0.89
+  },
+  {
+   "line": 4,
+   "cap": "aane wali hai.",
+   "say": "आने वाली है।",
+   "a": 18.034,
+   "b": 18.494,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "To *Coast *Guard ke jahaaz",
+   "say": "तो Coast Guard के जहाज़",
+   "a": 18.934,
+   "b": 19.974,
+   "ok": 0.8
+  },
+  {
+   "line": 5,
+   "cap": "*Rajratan par",
+   "say": "Rajratan पर",
+   "a": 20.054,
+   "b": 20.634,
+   "ok": 0.85
+  },
+  {
+   "line": 5,
+   "cap": "*ATS aur *NCB ke officers bhi",
+   "say": "ATS और NCB के officers भी",
+   "a": 20.776,
+   "b": 22.256,
+   "ok": 0.67
+  },
+  {
+   "line": 5,
+   "cap": "saath nikle.",
+   "say": "साथ निकले।",
+   "a": 22.336,
+   "b": 22.796,
+   "ok": 0.87
+  },
+  {
+   "line": 6,
+   "cap": "Boat ne *bachne ki",
+   "say": "Boat ने बचने की",
+   "a": 23.376,
+   "b": 24.096,
+   "ok": 0.88
+  },
+  {
+   "line": 6,
+   "cap": "poori *koshish ki,",
+   "say": "पूरी कोशिश की,",
+   "a": 24.176,
+   "b": 24.796,
+   "ok": 0.89
+  },
+  {
+   "line": 6,
+   "cap": "par upar *plane the,",
+   "say": "पर ऊपर plane थे,",
+   "a": 24.998,
+   "b": 25.858,
+   "ok": 0.9
+  },
+  {
+   "line": 6,
+   "cap": "aur *chaaron *taraf",
+   "say": "और चारों तरफ़",
+   "a": 26.11,
+   "b": 26.77,
+   "ok": 0.9
+  },
+  {
+   "line": 6,
+   "cap": "jahaaz.",
+   "say": "जहाज़।",
+   "a": 26.83,
+   "b": 27.11,
+   "ok": 0.9
+  },
+  {
+   "line": 7,
+   "cap": "Team boat par *chadhi,",
+   "say": "टीम boat पर चढ़ी,",
+   "a": 27.532,
+   "b": 28.352,
+   "ok": 0.88
+  },
+  {
+   "line": 7,
+   "cap": "*talaashi li,",
+   "say": "तलाशी ली,",
+   "a": 28.564,
+   "b": 29.064,
+   "ok": 0.84
+  },
+  {
+   "line": 7,
+   "cap": "aur mile",
+   "say": "और मिले",
+   "a": 29.316,
+   "b": 29.636,
+   "ok": 0.81
+  },
+  {
+   "line": 7,
+   "cap": "*86 *kilo",
+   "say": "छियासी kilo",
+   "a": 29.756,
+   "b": 30.376,
+   "ok": 0.66
+  },
+  {
+   "line": 7,
+   "cap": "*drugs.",
+   "say": "drugs।",
+   "a": 30.456,
+   "b": 30.716,
+   "ok": 0.7
+  },
+  {
+   "line": 8,
+   "cap": "*14 *log pakde gaye,",
+   "say": "चौदह लोग पकड़े गए,",
+   "a": 31.196,
+   "b": 32.096,
+   "ok": 0.8
+  },
+  {
+   "line": 8,
+   "cap": "aur boat ko",
+   "say": "और boat को",
+   "a": 32.348,
+   "b": 32.808,
+   "ok": 0.88
+  },
+  {
+   "line": 8,
+   "cap": "*Porbandar laaya gaya.",
+   "say": "Porbandar लाया गया।",
+   "a": 32.908,
+   "b": 33.688,
+   "ok": 0.9
+  },
+  {
+   "line": 9,
+   "cap": "*Teen *saal mein",
+   "say": "तीन साल में",
+   "a": 34.13,
+   "b": 34.69,
+   "ok": 0.88
+  },
+  {
+   "line": 9,
+   "cap": "ye aisa",
+   "say": "ये ऐसा",
+   "a": 34.77,
+   "b": 35.09,
+   "ok": 0.65
+  },
+  {
+   "line": 9,
+   "cap": "*gyarahvaan *operation tha.",
+   "say": "ग्यारहवाँ operation था।",
+   "a": 35.19,
+   "b": 36.09,
+   "ok": 0.74
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 36.512,
+   "b": 37.132,
+   "ok": 0.71
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 37.192,
+   "b": 37.772,
+   "ok": 0.91
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 38.112,
+   "b": 39.012,
+   "ok": 0.73
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 39.214,
+   "b": 39.734,
+   "ok": 0.89
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 39.774,
+   "b": 40.354,
+   "ok": 0.78
+  }
+ ]
+}

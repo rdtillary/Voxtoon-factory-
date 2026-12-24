@@ -1,0 +1,405 @@
+{
+ "sec": 47.83475,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*12000 *feet upar,",
+   "say": "बारह हज़ार feet ऊपर,",
+   "a": 0.16,
+   "b": 1.32,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "*glacier ke paas",
+   "say": "glacier के पास",
+   "a": 1.562,
+   "b": 2.322,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "ek *ghayal trekker,",
+   "say": "एक घायल trekker,",
+   "a": 2.422,
+   "b": 3.202,
+   "ok": 0.91
+  },
+  {
+   "line": 1,
+   "cap": "aur helicopter utaarne ki",
+   "say": "और helicopter उतारने की",
+   "a": 3.394,
+   "b": 4.534,
+   "ok": 0.92
+  },
+  {
+   "line": 1,
+   "cap": "*koi *jagah *nahi.",
+   "say": "कोई जगह नहीं।",
+   "a": 4.594,
+   "b": 5.234,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "To *helicopter wahan",
+   "say": "तो helicopter वहाँ",
+   "a": 5.646,
+   "b": 6.426,
+   "ok": 0.89
+  },
+  {
+   "line": 2,
+   "cap": "*utra *kaise?",
+   "say": "उतरा कैसे?",
+   "a": 6.486,
+   "b": 7.006,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.428,
+   "b": 8.54,
+   "ok": 0.88
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.62,
+   "b": 9.46,
+   "ok": 1.0
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.52,
+   "b": 10.32,
+   "ok": 0.91
+  },
+  {
+   "line": 3,
+   "cap": "*September 2018,",
+   "say": "September 2018,",
+   "a": 10.812,
+   "b": 12.072,
+   "ok": 0.73
+  },
+  {
+   "line": 3,
+   "cap": "*Kashmir ka",
+   "say": "Kashmir का",
+   "a": 12.294,
+   "b": 12.754,
+   "ok": 1.0
+  },
+  {
+   "line": 3,
+   "cap": "*Kolahoi *glacier,",
+   "say": "Kolahoi glacier,",
+   "a": 12.854,
+   "b": 13.674,
+   "ok": 0.93
+  },
+  {
+   "line": 3,
+   "cap": "jahan kuch *dost",
+   "say": "जहाँ कुछ दोस्त",
+   "a": 13.906,
+   "b": 14.586,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "trekking par nikle the.",
+   "say": "trekking पर निकले थे।",
+   "a": 14.646,
+   "b": 15.486,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "Wo *baraf ki",
+   "say": "वो बर्फ़ की",
+   "a": 15.978,
+   "b": 16.458,
+   "ok": 0.88
+  },
+  {
+   "line": 4,
+   "cap": "ek gehri *daraar mein gir gaye,",
+   "say": "एक गहरी दरार में गिर गए,",
+   "a": 16.538,
+   "b": 17.698,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "*do doston ki jaan chali gayi,",
+   "say": "दो दोस्तों की जान चली गई,",
+   "a": 17.98,
+   "b": 19.24,
+   "ok": 1.0
+  },
+  {
+   "line": 4,
+   "cap": "aur *Hazik",
+   "say": "और Hazik",
+   "a": 19.462,
+   "b": 19.902,
+   "ok": 0.85
+  },
+  {
+   "line": 4,
+   "cap": "buri tarah *ghayal tha.",
+   "say": "बुरी तरह घायल था।",
+   "a": 19.962,
+   "b": 20.862,
+   "ok": 0.93
+  },
+  {
+   "line": 5,
+   "cap": "*Air *Force ke",
+   "say": "Air Force के",
+   "a": 21.344,
+   "b": 21.864,
+   "ok": 0.89
+  },
+  {
+   "line": 5,
+   "cap": "*do chhote helicopter",
+   "say": "दो छोटे helicopter",
+   "a": 21.944,
+   "b": 22.904,
+   "ok": 0.91
+  },
+  {
+   "line": 5,
+   "cap": "*Cheetah",
+   "say": "Cheetah",
+   "a": 22.984,
+   "b": 23.204,
+   "ok": 0.83
+  },
+  {
+   "line": 5,
+   "cap": "turant nikle,",
+   "say": "तुरंत निकले,",
+   "a": 23.304,
+   "b": 23.864,
+   "ok": 0.97
+  },
+  {
+   "line": 5,
+   "cap": "par *mausam kharaab tha.",
+   "say": "पर मौसम ख़राब था।",
+   "a": 24.066,
+   "b": 24.966,
+   "ok": 0.92
+  },
+  {
+   "line": 6,
+   "cap": "Plan tha",
+   "say": "Plan था",
+   "a": 25.398,
+   "b": 25.758,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "ki use *rassi se kheenchenge,",
+   "say": "कि उसे रस्सी से खींचेंगे,",
+   "a": 25.838,
+   "b": 26.958,
+   "ok": 0.93
+  },
+  {
+   "line": 6,
+   "cap": "par uski *chot",
+   "say": "पर उसकी चोट",
+   "a": 27.18,
+   "b": 27.76,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "itni *gehri thi",
+   "say": "इतनी गहरी थी",
+   "a": 27.82,
+   "b": 28.44,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "ki ye *nahi ho sakta tha.",
+   "say": "कि ये नहीं हो सकता था।",
+   "a": 28.52,
+   "b": 29.5,
+   "ok": 0.88
+  },
+  {
+   "line": 7,
+   "cap": "To *pilot wapas gaye,",
+   "say": "तो pilot वापस गए,",
+   "a": 29.942,
+   "b": 30.822,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "helicopter ke *darwaze hataaye,",
+   "say": "helicopter के दरवाज़े हटाए,",
+   "a": 31.034,
+   "b": 32.294,
+   "ok": 0.91
+  },
+  {
+   "line": 7,
+   "cap": "ek *guide ko saath liya,",
+   "say": "एक guide को साथ लिया,",
+   "a": 32.496,
+   "b": 33.476,
+   "ok": 0.82
+  },
+  {
+   "line": 7,
+   "cap": "aur phir",
+   "say": "और फिर",
+   "a": 33.616,
+   "b": 33.896,
+   "ok": 0.98
+  },
+  {
+   "line": 7,
+   "cap": "*laut kar aaye.",
+   "say": "लौटकर आए।",
+   "a": 33.956,
+   "b": 34.416,
+   "ok": 0.94
+  },
+  {
+   "line": 8,
+   "cap": "Wing Commander *Vishal *Mehta ne",
+   "say": "Wing Commander Vishal Mehta ने",
+   "a": 34.868,
+   "b": 36.128,
+   "ok": 0.95
+  },
+  {
+   "line": 8,
+   "cap": "ek *chhoti si",
+   "say": "एक छोटी सी",
+   "a": 36.168,
+   "b": 36.688,
+   "ok": 0.88
+  },
+  {
+   "line": 8,
+   "cap": "samtal *jagah dhoondhi,",
+   "say": "समतल जगह ढूँढी,",
+   "a": 36.768,
+   "b": 37.608,
+   "ok": 0.78
+  },
+  {
+   "line": 8,
+   "cap": "aur helicopter",
+   "say": "और helicopter",
+   "a": 37.86,
+   "b": 38.42,
+   "ok": 0.9
+  },
+  {
+   "line": 8,
+   "cap": "*wahin *utaar *diya.",
+   "say": "वहीं उतार दिया।",
+   "a": 38.48,
+   "b": 39.12,
+   "ok": 0.91
+  },
+  {
+   "line": 9,
+   "cap": "*Hazik *bach gaya,",
+   "say": "Hazik बच गया,",
+   "a": 39.562,
+   "b": 40.242,
+   "ok": 0.85
+  },
+  {
+   "line": 9,
+   "cap": "aur pilot ne kaha,",
+   "say": "और pilot ने कहा,",
+   "a": 40.464,
+   "b": 41.224,
+   "ok": 1.0
+  },
+  {
+   "line": 9,
+   "cap": "mera saara *tajurba",
+   "say": "मेरा सारा तजुर्बा",
+   "a": 41.456,
+   "b": 42.316,
+   "ok": 0.91
+  },
+  {
+   "line": 9,
+   "cap": "us ek *landing mein",
+   "say": "उस एक landing में",
+   "a": 42.376,
+   "b": 43.056,
+   "ok": 0.86
+  },
+  {
+   "line": 9,
+   "cap": "lag gaya.",
+   "say": "लग गया।",
+   "a": 43.116,
+   "b": 43.396,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 43.838,
+   "b": 44.438,
+   "ok": 0.86
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 44.498,
+   "b": 45.118,
+   "ok": 0.96
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 45.48,
+   "b": 46.36,
+   "ok": 0.89
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 46.542,
+   "b": 47.022,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 47.082,
+   "b": 47.722,
+   "ok": 0.91
+  }
+ ]
+}
