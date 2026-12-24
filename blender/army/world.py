@@ -477,7 +477,26 @@ def shiphit():
     for i,(y,z,s_) in enumerate(((-14,9,3.6),(8,7,4.2),(26,5,3.0),(-30,5,2.4))):
         p=w@Vector((0,y,z));puff_smoke(p.x,p.y,p.z,22,s_,6.,(2.6,.8),fire=True,seed=i+5);lamp((p.x,p.y-2,p.z+5),16000,(1,.42,.12),2.)
     air();cams(a=[(0,(74,-128,44),(0,0,10)),(1.6,(28,-66,12),(0,0,12)),(3.4,(-10,-46,7),(0,0,14)),(4.8,(-40,-60,20),(0,0,16))],b=[(0,(30,-36,4),(0,0,14)),(3,(18,-42,5),(-4,0,16))],lens=17,floor=2.);end()
+def paradrop():
+    """planes overhead, the sky full of parachutes, first men already on the ground"""
+    sky(SKY);r=np.random.default_rng(7)
+    for j,(x,y,z) in enumerate(((-30,60,120),(28,130,128),(-60,190,134))):K=transport('prop',(.36,.38,.39));held(K.e,lambda t,x=x,y=y,z=z:Matrix.Translation((x,y-42*t,z)))
+    for i in range(20):
+        x,y,z=r.uniform(-30,30),2+i*4.2+r.uniform(-3,3),9+i*3.1+r.uniform(-3,3)
+        if abs(x)<4 and i<5:x+=7
+        C=chute(((.30,.31,.24),(.20,.24,.13),(.44,.42,.34))[i%3]);fn=lambda t,x=x,y=y,z=z,i=i:Matrix.Translation((x+.9*t,y-1.0*t,max(gz(x,y)+.1,z-4.4*t)))@Matrix.Rotation(.09*math.sin(t*1.3+i),4,'X')@Matrix.Rotation(.09*math.sin(t*1.1+i*2),4,'Y')@Matrix.Rotation(i*1.1,4,'Z');held(C.e,fn)
+        if i<13:jawan(lambda t:dict(lean=4,head=(14,0),hands={'l':((.22,-.06,1.86),(0,0,1),(-1,0,0)),'r':((-.22,-.06,1.86),(0,0,1),(1,0,0))},feet={'l':(.10,-.12,.1,25,0),'r':(-.10,.05,.02,30,0)}),fn,pack=True)
+    for i,(x,y,a) in enumerate(((-2.6,1,-14),(1.8,3,10),(-.6,6,-4),(4.4,7,16))):armed(run_(2.7,i*.27),march(x,y,a,2.7),hold='low',pack=i%2==0)
+    kneel(3.6,-3.4,24);air(500);cams(a=[(0,(30,-46,50),(0,34,38)),(1.6,(12,-20,24),(0,26,26)),(3.2,(-4,-10,5),(0,18,15)),(4.6,(-7,-9,2),(0,20,10))],b=[(0,(1.6,-7.4,1.0),(0,8,8)),(3,(-1.2,-8.6,1.3),(0,8,7))],c=[(0,(-16,-16,40),(4,34,36)),(3,(-11,-10,27),(4,34,25))],lens=16);end()
+def ferry():
+    """small boats bring families to the waiting warship"""
+    sky(SKY);W=warship(130);put(W,-34,60,62,0);v=3.2
+    for j,(x,y,c) in enumerate(((0,3,(.32,.06,.02)),(7.5,17,(.05,.05,.05)),(-9,24,(.32,.06,.02)))):
+        K=rboat(c);fn=lambda t,x=x,y=y,j=j:Matrix.Translation((x,y+v*t-v*D*.5,.35+.12*math.sin(t*2.1+j)))@Matrix.Rotation(rad(180+(14,24,6)[j]),4,'Z')@Matrix.Rotation(-.04-.04*math.sin(t*2.1+j+.9),4,'X')@Matrix.Rotation(.03*math.sin(t*1.7+j),4,'Y');held(K.e,fn);wake(K)
+        for i,(a,b) in enumerate(((-.45,-1.1),(.45,-.9),(-.45,.05),(.45,.25))):lifejacket(sit(a,b,.46,(-16,16)[i%2],i+j,lambda *q,i=i,j=j,**w:person(*q,i*2+j,woman=i%2==(j%2),child=.68 if i==2 and j!=1 else 1.,**w),fn))
+        sit(0,1.5,.60,0,6,jawan,fn,uni='navy',hat='beret')
+    air();cams(a=[(0,(24,-34,17),(-4,10,2)),(1.6,(7,-9,3.2),(0,2,1.1)),(3.2,(-4,-7.4,2.2),(0,4,1.3)),(4.6,(-9,-12,6),(-6,16,3))],b=[(0,(3.0,7.6,2.0),(.2,2,.9)),(3,(2.2,7.4,1.9),(.2,3,.9))],lens=17,floor=1.4,shake=.03);end()
 import env as env_,scene as scene_
-ACT=dict(landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
+ACT=dict(paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
 if __name__=='__main__':
     t=time.time();ACT[ACTION]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)

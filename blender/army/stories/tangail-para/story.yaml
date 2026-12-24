@@ -1,0 +1,21 @@
+# Tangail Airdrop, 11 December 1971. Every fact below is in the listed reports.
+name: tangail-para
+title: "Dushman ke peeche aasmaan se utre 750 jawan"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://en.wikipedia.org/wiki/Tangail_Airdrop
+- https://www.tribuneindia.com/news/features/lt-col-pannu-maha-vir-of-2-para-297878
+notes: "750 men of 2 Para (Wikipedia); ThePrint says nearly 1000 with supporting units, so \"more than 700\"."
+cover: w_plain_paradrop@dawn
+lines:
+- {say: "आसमान से|सात सौ से ज़्यादा जवान|दुश्मन के पीछे|उतर रहे थे।", cap: "*Aasmaan se|*700 *se *zyada jawan|dushman ke *peeche|*utar rahe the.", shots: ["w_plain_paradrop@dawn", {block: "w_plain_paradrop@dawn:b", at: 2}], mood: danger, big: "700+ JAWAN"}
+- {say: "तो इतने जवान|दुश्मन के पीछे|कैसे पहुँचे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itne *jawan|*dushman ke *peeche|*kaise pahunche?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_paradrop@dawn:c", {block: "w_plain_paradrop@dawn:b", at: 1}], mood: danger, big: "KAISE?"}
+- {say: "ग्यारह December 1971,|हमारी Army को|जल्दी से जल्दी|Dhaka पहुँचना था।", cap: "11 December 1971,|hamari *Army ko|*jaldi *se *jaldi|*Dhaka pahunchna tha.", shots: ["w_hills_march@dawn", {block: "w_plain_convoy@dawn", at: 1}], mood: dark, big: "1971"}
+- {say: "और दुश्मन की एक पूरी brigade|पीछे हटकर|Dhaka को बचाने|जा रही थी।", cap: "Aur *dushman ki ek poori *brigade|peeche hat kar|*Dhaka ko bachane|jaa rahi thi.", shots: ["w_plain_convoy@dawn:b"], mood: danger}
+- {say: "उनका रास्ता|Poongli नाम के|एक पुल से जाता था,|और वही पुल|हमें चाहिए था।", cap: "Unka raasta|*Poongli naam ke|ek *pul se jaata tha,|aur wahi *pul|hamein *chahiye tha.", shots: ["w_plain_brief@dawn:b"], mood: dark, big: "POONGLI PUL"}
+- {say: "शाम को plane आए,|और Lieutenant Colonel Pannu के साथ|2 Para के जवान|एक के बाद एक|कूद गए।", cap: "*Shaam ko plane aaye,|aur Lieutenant Colonel *Pannu ke saath|*2 *Para ke jawan|ek ke baad ek|*kood gaye.", shots: ["w_plain_paradrop@dawn:c", {block: "w_plain_paradrop@dawn", at: 2}], mood: drive, big: "2 PARA"}
+- {say: "कुछ तोपें|तालाब में जा गिरीं,|फिर भी रात आठ बजे तक|पुल हमारा था।", cap: "Kuch *topein|*talaab mein jaa giri,|phir bhi raat *8 baje tak|pul *hamara tha.", shots: ["w_plain_paradrop@night:b", {block: "w_plain_march@night", at: 1}], mood: drive, big: "8 BAJE"}
+- {say: "रात भर|दुश्मन ने हमले किए,|पर जवानों ने|पुल नहीं छोड़ा।", cap: "*Raat bhar|dushman ne *hamle kiye,|par jawanon ne|pul *nahi *chhoda.", shots: ["w_plain_post@night", {block: "w_plain_post@night:b", at: 2}], mood: danger}
+- {say: "पाँच दिन बाद|Dhaka में|Pakistan की सेना ने|हथियार डाल दिए।", cap: "*5 din baad|*Dhaka mein|Pakistan ki sena ne|*hathiyaar daal diye.", shots: ["w_plain_salute@dawn"], mood: hope, big: "16 DECEMBER"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
