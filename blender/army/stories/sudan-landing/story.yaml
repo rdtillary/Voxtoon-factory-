@@ -1,0 +1,21 @@
+# IAF C-130J at Wadi Seidna, Sudan, 27-28 April 2023. Every fact below is in the listed reports.
+name: sudan-landing
+title: "Andhera runway, night vision, 121 zindagiyan"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://theprint.in/defence/unlit-runway-degraded-airstrip-a-daring-midnight-rescue-operation-by-iaf-in-sudan/1545196
+- https://www.tribuneindia.com/news/nation/iaf-pilots-land-aircraft-on-unlit-runway-to-rescue-121-502918
+notes: "All facts in both reports."
+cover: w_desert_board@night
+lines:
+- {say: "रात का अँधेरा,|runway पर|एक भी light नहीं,|और pilot को|यहीं उतरना था।", cap: "Raat ka *andhera,|runway par|*ek *bhi *light *nahi,|aur pilot ko|*yahin utarna tha.", shots: ["w_desert_land@night", {block: "w_desert_land@night:b", at: 3}], mood: danger}
+- {say: "April 2023,|Sudan में लड़ाई छिड़ी हुई थी,|और कई Indians|राजधानी के पास फँसे थे।", cap: "April 2023,|*Sudan mein ladai chhidi hui thi,|aur kai *Indians|rajdhani ke paas *phanse the.", shots: ["w_desert_smoke@dusty"], mood: sad, big: "SUDAN 2023"}
+- {say: "उनमें बीमार लोग थे,|एक गर्भवती औरत थी,|और बंदरगाह वहाँ से|साढ़े आठ सौ kilometre दूर था।", cap: "Unme *beemaar log the,|ek *garbhvati aurat thi,|aur bandargaah wahan se|*850 kilometre door tha.", shots: ["w_desert_people", {block: "w_desert_people:b", at: 2}], mood: sad, big: "850 KM"}
+- {say: "तब Air Force ने चुनी|Wadi Seidna की|एक छोटी सी पट्टी,|जिसकी सतह ख़राब थी,|और जहाँ fuel तक नहीं था।", cap: "Tab *Air *Force ne chuni|Wadi Seidna ki|ek chhoti si patti,|jiski satah *kharaab thi,|aur jahan *fuel tak nahi tha.", shots: ["w_desert_brief@night", {block: "w_desert_flight@night", at: 2}], mood: dark}
+- {say: "सत्ताईस April की रात,|pilot ने|night vision goggles पहने,|sensor से देखा|कि रास्ता साफ़ है,|और plane उतार दिया।", cap: "27 April ki raat,|pilot ne|*night *vision *goggles pehne,|sensor se dekha|ki raasta saaf hai,|aur plane *utaar diya.", shots: ["w_desert_flight@night:b", {block: "w_desert_land@night", at: 3}], mood: drive, big: "NO LIGHTS"}
+- {say: "Engine बंद नहीं किया,|क्योंकि हर second|ख़तरा था।", cap: "Engine *band *nahi kiya,|kyunki har second|*khatra tha.", shots: ["w_desert_board@night:b"], mood: danger}
+- {say: "आठ Garud commando|बाहर निकले,|और एक एक करके|सबको अंदर बैठाया।", cap: "*8 *Garud *commando|bahar nikle,|aur ek ek karke|sabko andar bithaya.", shots: ["w_desert_board@night"], mood: drive, big: "GARUD"}
+- {say: "फिर उसी अँधेरे में|plane वापस उड़ा,|और एक सौ इक्कीस लोग|सुरक्षित निकल आए।", cap: "Phir usi andhere mein|plane *wapas uda,|aur *121 *log|*surakshit nikal aaye.", shots: ["w_desert_flight@night", {block: "w_desert_flight@dawn", at: 2}], mood: hope, big: "121 LOG"}
+- {say: "जहाँ रौशनी नहीं होती,|वहाँ भी|हमारे pilot पहुँचते हैं।", cap: "Jahan *roshni nahi hoti,|wahan bhi|hamare *pilot pahunchte hain.", shots: ["w_desert_salute@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_desert_flag"], mood: call}

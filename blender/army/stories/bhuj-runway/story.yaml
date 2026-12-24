@@ -1,0 +1,21 @@
+# Bhuj airstrip, December 1971. Every fact below is in the listed reports.
+name: bhuj-runway
+title: "300 auraton ne 72 ghante mein runway bana diya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://thebetterindia.com/173795/iaf-indo-pak-war-bhuj-history-vijay-karnik/
+- https://theprint.in/india/in-bhuj-clouds-of-war-brought-back-1971-memories-when-hundreds-of-women-rebuilt-iaf-runway-by-hand/2623651
+notes: "Reports differ on the number and kind of bombs (14 napalm / 64 bombs), so no number is given. Cow dung camouflage is in the first report only."
+cover: w_plain_repair:b
+lines:
+- {say: "Runway पर बम गिरे,|और उसे ठीक करने|निकलीं गाँव की|तीन सौ औरतें।", cap: "*Runway par *bam gire,|aur use theek karne|nikli gaon ki|*300 *auratein.", shots: ["w_plain_bombed@night", {block: "w_plain_repair", at: 2}], mood: dark, big: "300 AURATEIN"}
+- {say: "यह आठ December 1971|की रात है,|जब Pakistan के हमले ने|Bhuj airbase का runway|बेकार कर दिया।", cap: "Yeh 8 December 1971|ki raat hai,|jab Pakistan ke hamle ne|*Bhuj airbase ka runway|*bekaar kar diya.", shots: ["w_plain_jets@night", {block: "w_plain_bombed@night:b", at: 3}], mood: danger, big: "1971"}
+- {say: "अब fighter plane|उड़ नहीं सकते थे,|और ठीक करने वाले लोग|बहुत कम थे।", cap: "Ab *fighter *plane|ud nahi sakte the,|aur theek karne wale log|*bahut *kam the.", shots: ["w_plain_brief@night"], mood: dark}
+- {say: "तब पास के Madhapar गाँव से|करीब तीन सौ लोग आए,|जिनमें ज़्यादातर|औरतें थीं।", cap: "Tab paas ke *Madhapar gaon se|kareeb *300 log aaye,|jinme zyadatar|*auratein thi.", shots: ["w_plain_village@dawn", {block: "w_plain_village@dawn:b", at: 2}], mood: hope}
+- {say: "Squadron Leader Vijay Karnik|की देखरेख में,|सुबह से शाम तक|वे हाथों से|गड्ढे भरती रहीं।", cap: "Squadron Leader *Vijay *Karnik|ki dekhrekh mein,|subah se shaam tak|ve *haathon *se|gaddhe bharti rahi.", shots: ["w_plain_repair:b", {block: "w_plain_repair:c", at: 3}], mood: drive, big: "3 DIN"}
+- {say: "Siren बजता,|तो भागकर|झाड़ियों में छिप जातीं,|और दुश्मन को दिखें नहीं,|इसलिए हरी साड़ियाँ पहनीं।", cap: "*Siren bajta,|to bhaag kar|jhaadiyon mein *chhip jaati,|aur dushman ko dikhe nahi,|isliye *hari *saadiyan pehni.", shots: ["w_plain_hide", {block: "w_plain_hide:b", at: 3}], mood: danger}
+- {say: "और सिर्फ़ बहत्तर घंटे में|runway फिर से तैयार था,|और हमारे fighter plane|फिर से उड़े।", cap: "Aur sirf *72 *ghante mein|runway phir se *taiyaar tha,|aur hamare fighter plane|*phir *se *ude.", shots: ["w_plain_takeoff@dawn", {block: "w_plain_takeoff@dawn:b", at: 2}], mood: hope, big: "72 GHANTE"}
+- {say: "सरकार ने पचास हज़ार रुपये|का इनाम दिया,|तो वो भी उन्होंने|गाँव के लिए दे दिया।", cap: "Sarkar ne *50 *hazaar rupaye|ka inaam diya,|to wo bhi unhone|*gaon ke liye de diya.", shots: ["w_plain_village:c"], mood: hope}
+- {say: "वर्दी नहीं थी उनके पास,|पर हौसला|फ़ौजी वाला था।", cap: "*Vardi nahi thi unke paas,|par *hausla|*fauji wala tha.", shots: ["w_plain_salute@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}

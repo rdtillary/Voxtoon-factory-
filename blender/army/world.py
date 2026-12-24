@@ -4,14 +4,14 @@ WORLD,ACTION=BLOCK[2:].split('_',1);SKY=os.environ.get('SKY') or dict(desert='du
 # ---------------------------------------------------------------- people
 GREEN=((.075,.085,.040),(.155,.135,.075),(.035,.045,.022),(.21,.19,.12));TAN=((.36,.27,.165),(.25,.17,.095),(.46,.36,.24),(.15,.12,.075));KHAKI=(.36,.28,.15);NAVY=((.045,.055,.075),(.09,.10,.13),(.02,.025,.035),(.16,.17,.19))
 UNI=dict(army=dict(camo=GREEN,vest=(.085,.095,.050)),desert=dict(camo=TAN,vest=(.30,.23,.14),hatmat=TAN),old=dict(plain=(.105,.115,.055),vest=(.16,.15,.085),hatcol=(.085,.095,.045)),khaki=dict(plain=KHAKI,vest=(.22,.18,.10),hatcol=(.20,.17,.10)),navy=dict(camo=NAVY,vest=(.03,.033,.04)),air=dict(plain=(.10,.115,.065),hatcol=(.05,.055,.05)),office=dict(camo=GREEN,hatcol=(.10,.012,.012)))
-SHIRT=((.62,.60,.55),(.20,.30,.42),(.42,.14,.10),(.55,.45,.25),(.16,.26,.18),(.35,.35,.38));SARI=((.55,.05,.06),(.62,.33,.03),(.06,.22,.30),(.38,.05,.22),(.10,.28,.10),(.55,.42,.06))
+SHIRT=((.62,.60,.55),(.20,.30,.42),(.42,.14,.10),(.55,.45,.25),(.16,.26,.18),(.35,.35,.38));SARI_=[(.55,.05,.06),(.62,.33,.03),(.06,.22,.30),(.38,.05,.22),(.10,.28,.10),(.55,.42,.06)]
 def jawan(pose,root,uni=None,hat='helmet',**k):
     u=uni or ('desert' if WORLD=='desert' else 'army')
     if WORLD=='snow':return Man(pose,root,suitcol=(WHITE,OLIVE,BEIGE)[rng.integers(3)],**k)
     return Man(pose,root,kit=dict(UNI[u],tone=float(rng.uniform(.40,.68))),hat=hat,**k)
 def person(pose,root,i=0,woman=False,child=1.,**k):
     if WORLD=='snow':return Man(pose,root,suitcol=((.45,.06,.05),(.06,.12,.30),(.10,.10,.12),(.40,.28,.05))[i%4],goggles=False,trouser=(.05,.05,.06),cap=((.30,.26,.20),(.12,.10,.10))[i%2],**k)
-    kit=dict(plain=SARI[i%6],legs=SARI[i%6],skirt=SARI[i%6],top=tuple(c*.55 for c in SARI[(i+2)%6]),hatcol=SARI[i%6],boot=(.17,.09,.05),tone=.55) if woman else dict(plain=SHIRT[i%6],legs=((.07,.07,.09),(.16,.13,.10),(.10,.11,.14))[i%3],short=i%2==0,boot=(.05,.04,.035),tone=.5)
+    kit=dict(plain=SARI_[i%6],legs=SARI_[i%6],skirt=SARI_[i%6],top=tuple(c*.55 for c in SARI_[(i+2)%6]),hatcol=SARI_[i%6],boot=(.17,.09,.05),tone=.55) if woman else dict(plain=SHIRT[i%6],legs=((.07,.07,.09),(.16,.13,.10),(.10,.11,.14))[i%3],short=i%2==0,boot=(.05,.04,.035),tone=.5)
     r=root
     if child!=1:r=lambda t:root(t)@Matrix.Scale(child,4)
     return Man(pose,r,kit=kit,hat='scarf' if woman else 'hair',curl=.4,**k)
@@ -92,7 +92,7 @@ def post():
     j=jeep(gun=True);put(j,3.0,6.0,-12);armed(idle(3,(0,10)),still(.4,3.2,10),uni='old',hat='turban');f=flag(-2.6,5.6,gz(-2.6,5.6),4.4,1.9,1.0)
     if SKY in('night','blue'):
         flash(-1.45,-1.55,1.05,[D*.2,D*.45,D*.7],350,(1,.65,.3),.10);flash(1.25,-1.55,1.05,[D*.3,D*.55,D*.85],350,(1,.65,.3),.10);flash(2.7,3.6,1.6,[D*.4],2500);tracers(26,(0,-2,1.2),(0,-160,3),3.5);flash(-14,-60,2,[D*.25,D*.75],60000,size=3);flash(18,-75,2,[D*.5],60000,size=3);lamp((0,2.2,1.4),60,(1,.6,.28),.2)
-    air();cams(a=[(0,(-9,-13,4.4),(0,0,1)),(1.5,(-2.6,-4.6,1.35),(0,.4,1.0)),(3,(2.6,-4.2,1.3),(.2,.6,1.05)),(4.4,(7,-5,3.6),(0,2,1))],b=[(0,(2.6,3.4,2.4),(-.6,-3,1.0)),(3,(-1.8,3.0,2.1),(.8,-8,1.0))],lens=17);end(.1)
+    air();cams(a=[(0,(-9,-13,4.4),(0,0,1)),(1.5,(-2.6,-4.6,1.35),(0,.4,1.0)),(3,(2.6,-4.2,1.3),(.2,.6,1.05)),(4.4,(7,-5,3.6),(0,2,1))],b=[(0,(2.6,3.4,2.4),(-.6,-3,1.0)),(3,(-1.8,3.0,2.1),(.8,-8,1.0))],c=[(0,(4.8,2.0,1.9),(2.8,6,1.5)),(3,(5.6,3.6,1.7),(2.6,6.4,1.5))],lens=17);end(.1)
 def jets():
     """two fighters come in low"""
     sky(SKY);v=95
@@ -114,10 +114,12 @@ def bombed():
     sky(SKY);C=((-1,3,3.6),(4,15,3.0),(-5,27,3.4),(2,42,4));strip(craters=C)
     for x,y,r in C[:3]:puff_smoke(x,y,-1.0,16,1.9,3.4,(1.3,.5),fire=True,seed=int(y))
     air();cams(a=[(0,(10,-60,34),(0,20,0)),(1.6,(5,-22,10),(0,8,0)),(3.4,(3.4,-7,2.4),(-1,5,.3)),(4.8,(-5,-3,5),(0,18,0))],b=[(0,(-6,-3.6,1.5),(-1,4,.2)),(3,(-4,-4.4,2),(0,8,.6))],lens=17);end()
+def greens():
+    for i,c in enumerate(((.05,.17,.05),(.09,.22,.08),(.04,.13,.06),(.12,.20,.05),(.06,.19,.10),(.10,.16,.04))):SARI_[i]=c
 def repair():
     """villagers, mostly women, fill the craters by hand"""
-    sky(SKY);strip(craters=((0,3,2.7),(-3,17,3.0),(4,30,3.2)));L=[((-1.9,.1),30,'dig',0,1.9,WHITE),((2.6,1.4),-60,'dig',.45,2.1,OLIVE)];K_=0
-    for i,(x,y,a,b) in enumerate(((-2.9,2.0,70,1),(-2.4,4.9,120,1),(.2,-1.0,185,0),(2.9,4.3,-110,1),(1.2,6.3,190,1),(-.9,6.6,170,1),(3.1,.2,-150,1))):
+    sky(SKY);greens();strip(craters=((0,3,2.7),(-3,17,3.0),(4,30,3.2)));L=[((-1.9,.1),30,'dig',0,1.9,WHITE),((2.6,1.4),-60,'dig',.45,2.1,OLIVE)];K_=0
+    for i,(x,y,a,b) in enumerate(((-2.9,2.0,70,1),(-2.4,4.9,120,1),(-3.3,-.2,130,0),(2.9,4.3,-110,1),(1.2,6.3,190,1),(-.9,6.6,170,1),(3.1,.2,-150,1))):
         def p(t,i=i):u=.5-.5*math.cos(t*2.4+i*1.3);return dict(hip=(0,.04,-.16*u),lean=18+34*u,head=(-8,0),hands={'l':((.13,-.52+.05*u,.98-.52*u),(0,-.8,-.6),(-1,0,0)),'r':((-.13,-.52+.05*u,.98-.52*u),(0,-.8,-.6),(1,0,0))},knee={'l':(.3,-2.4,.6),'r':(-.3,-2.4,.6)})
         person(p,still(x,y,a),i,woman=b)
         bk=Kit('bk');bk.cyl(.13,(0,0,-.09),(0,0,.05),dirty('basket',(.30,.20,.09)),16,.21);bk.cyl(.18,(0,0,.03),(0,0,.085),dirty('soil',(.17,.115,.07),.95),14,.10);r=still(x,y,a);held(bk.e,lambda t,r=r,i=i:r(t)@Matrix.Translation((0,-.62,.92-.56*(.5-.5*math.cos(t*2.4+i*1.3)))))
@@ -125,7 +127,7 @@ def repair():
     air(500);cams(a=[(0,(9,-24,11),(0,8,0)),(1.6,(3.4,-6.4,2.2),(0,3,.6)),(3.2,(-3.6,-3.4,1.5),(0,4,.7)),(4.8,(-8,-6,6),(0,14,0))],b=[(0,(1.6,-3.4,1.35),(-.4,3,.6)),(3,(-.8,-3.8,1.6),(0,5,.7))],c=[(0,(0,-6,22),(0,10,0)),(3,(0,2,13),(0,16,0))],lens=17);end()
 def hide():
     """crouching in the scrub while a bomber passes"""
-    sky(SKY)
+    sky(SKY);greens()
     for i,(x,y,a) in enumerate(((-1.0,0,15),(0,.5,-5),(1.0,.1,-20),(-1.9,.9,30),(1.9,1.0,-30),(.4,1.6,5))):person(lambda t,i=i:dict(hip=(0,.12,-.52),lean=38,head=(-26+6*math.sin(t+i),10*math.sin(t*.7+i)),hands={'l':((.12,-.36,.62),(-.5,-.4,.7),(0,.9,.3)),'r':((-.12,-.36,.62),(.5,-.4,.7),(0,.9,.3))},feet={'l':(.13,-.22,0,0,8),'r':(-.13,.16,.05,35,-8)},knee={'l':(.35,-2.5,.7),'r':(-.35,-2.5,.5)}),still(x,y,a),i,woman=i!=4)
     r=np.random.default_rng(3);bark=mat('bark2',(.13,.09,.06),.9);B=[env_.bush(scene_,r,[env_.leafmat(scene_,'hideb',(.075,.10,.035)),bark],520,False) for _ in range(3)]
     for i,(x,y) in enumerate(((-2.8,-.4),(2.8,-.3),(-1.6,2.6),(1.4,2.9),(3.4,2.2),(-3.7,1.8),(0,3.8),(-.2,-1.1))):o=bpy.data.objects.new('b',B[i%3]);sc.collection.objects.link(o);s=1.9 if i<7 else .75;o.location=(x,y,gz(x,y));o.scale=(s,s,s);o.rotation_euler=(0,0,i)
@@ -197,7 +199,7 @@ def gorge():
     for y,a in((-2,0),(36,0)):K=Kit('ab');K.box((0,0,-1.2),(7,5,3.2),slab,.05);K.e.location=(0,y,0)
     for i,(x,y,r_) in enumerate(((-3,8,.5),(2,15,-.4),(-1,24,.35))):K=Kit('sl');K.box((0,0,0),(5.5,5.5,.5),slab,.05);K.e.rotation_mode='XYZ';K.e.rotation_euler=(r_,.3*r_,i);K.e.location=(x,y,-.2)
     mud(3);crowd(((-1.3,-1.6,175),(.2,-1.3,185),(1.6,-1.8,190)),uni='army',hat='hat');[person(idle(i),at(-2+i*.9,35.2,.4,0),i,woman=i%2==0) for i in range(5)]
-    air();cams(a=[(0,(16,-34,17),(0,18,0)),(1.6,(5,-12,5.4),(0,14,0)),(3.2,(-2.8,-5.4,2.3),(0,12,.6)),(4.6,(-1,3,3.4),(0,34,1))],b=[(0,(12,4,3),(0,16,0)),(3,(9,12,4),(-2,20,0))],lens=16,floor=1.);end()
+    air();cams(a=[(0,(16,-34,17),(0,18,0)),(1.6,(5,-12,5.4),(0,14,0)),(3.2,(-2.8,-5.4,2.3),(0,12,.6)),(4.6,(-1,3,3.4),(0,34,1))],b=[(0,(12,4,3),(0,16,0)),(3,(9,12,4),(-2,20,0))],c=[(0,(3,2,24),(0,14,0)),(3,(-3,6,17),(0,19,0))],lens=16,floor=1.);end()
 def mud(seed=3,n=200):
     """boulders, tree trunks and broken wood in the water"""
     r=np.random.default_rng(seed);st=[env_.stone(scene_,r,dirty('mudst',(.20,.15,.10),.9)) for _ in range(5)];bk=mat('log',(.12,.08,.05),.9)
@@ -215,7 +217,7 @@ def bridge():
         s=(-1,1)[i%2];y=-3.6+(i//2)*.95;f=walk(v,1.5,i*.31,34,hands=lambda t,s=s:{'l':((.16,-.52,1.05),(0,-.6,.8),(0,1,.2)),'r':((-.16,-.52,1.05),(0,-.6,.8),(0,1,.2))});r_=lambda t,s=s,y=y:Matrix.Translation((s*3.05,y+v*t-.6,.42))@Matrix.Rotation(rad(-s*90+(180 if 0 else 0)+s*35*0),4,'Z')
         jawan(idle(i,(4,0),lean=22,hands=lambda t:{'l':((.16,-.48,1.10),(0,-.7,.6),(0,.8,.4)),'r':((-.16,-.48,1.10),(0,-.7,.6),(0,.8,.4))}),(lambda t,s=s,y=y:Matrix.Translation((s*2.95,y+v*t,.42))@Matrix.Rotation(rad(-s*90),4,'Z')),uni='army',hat=('helmet','hat')[i%3==0])
     if SKY in('night','blue'):[lamp((x,y,5),1500,(1,.86,.62),.4) for x,y in((-6,-5),(6,2))]
-    air();cams(a=[(0,(17,-20,13),(0,8,1)),(1.6,(7,-9,3.4),(0,2,1.2)),(3.2,(5.6,-1.8,1.9),(-1,4,1.3)),(4.8,(7,8,5),(0,2,1))],b=[(0,(5.4,-5.6,1.7),(1.5,0,1.3)),(3,(5.2,-2.4,1.8),(1.5,3,1.3))],lens=17,floor=1.);end(.1)
+    air();cams(a=[(0,(17,-20,13),(0,8,1)),(1.6,(7,-9,3.4),(0,2,1.2)),(3.2,(5.6,-1.8,1.9),(-1,4,1.3)),(4.8,(7,8,5),(0,2,1))],b=[(0,(5.4,-5.6,1.7),(1.5,0,1.3)),(3,(5.2,-2.4,1.8),(1.5,3,1.3))],c=[(0,(12,16,8),(0,4,1)),(3,(9,22,3),(0,6,1))],lens=17,floor=1.);end(.1)
 def cross():
     """first vehicle over the finished bridge"""
     sky(SKY);slab=dirty('conc',(.33,.31,.28),.95)
@@ -245,7 +247,7 @@ def hijack():
     sky(SKY);K=merchant();drive(K,0,0,0,4,0,rock=.004);wake(K)
     for i,(x,y) in enumerate(((-8,-56),(-3,-60),(6,-52),(9,-44),(-10,-40),(3,-66))):
         r=lambda t,x=x,y=y,i=i:K.e.matrix_world@Matrix.Identity(4) if 0 else Matrix.Translation((x,y-4*t,K.D*(1+.55*max(0,(.45-(y+90)/180)/.45)**1.7)))@Matrix.Rotation(rad((60,-40,10,-80,90,0)[i]),4,'Z');m=person(idle(i),r,i);
-    air();cams(a=[(0,(130,-220,60),(0,0,10)),(1.7,(48,-128,24),(0,-30,14)),(3.4,(16,-88,17.5),(0,-54,15)),(5,(-14,-100,24),(0,-40,14))],b=[(0,(60,-30,10),(0,-20,14)),(3,(52,-60,14),(0,-30,14))],lens=17,floor=2.);end()
+    air();cams(a=[(0,(130,-220,60),(0,0,10)),(1.7,(48,-128,24),(0,-30,14)),(3.4,(16,-88,17.5),(0,-54,15)),(5,(-14,-100,24),(0,-40,14))],b=[(0,(60,-30,10),(0,-20,14)),(3,(52,-60,14),(0,-30,14))],c=[(0,(-3,-78,22),(0,-55,14)),(3,(5,-74,18),(0,-55,14))],lens=17,floor=2.);end()
 def drop():
     """commandos and boats float down under parachutes next to the ship"""
     sky(SKY);K=transport('jet',(.36,.39,.41));held(K.e,lambda t:Matrix.Translation((40-8*t,150-55*t,150)));r=np.random.default_rng(5);S_=warship(120);put(S_,-75,130,30,0)
@@ -367,8 +369,38 @@ def village2():
     sky(SKY)
     for i,(x,y,a) in enumerate(((-9,10,12),(9,13,-14),(-12,26,30),(11,30,-8),(-3,42,4),(24,20,-30))):put(pukka(7+i%3,6,1+(i%4==0),HOUSE[i%4],.5 if SKY in('blue','night') else 0,roof=('flat','tile')[i%2]),x,y,a)
     for i in range(9):x=(-1.3,-.2,1.0)[i%3];person(walk(1.0,1.1,i*.37,5),march(x+.2*(i%2),i*1.0-2,0,1.0),i,woman=i%4!=3)
-    air(500);cams(a=[(0,(12,-30,13),(0,8,2)),(1.6,(4,-12,2.6),(0,2,1.3)),(3.2,(-2.2,-9.2,1.5),(0,-1,1.2)),(4.6,(-5,-9,5),(0,10,1.5))],b=[(0,(1.8,-6.4,1.3),(0,0,1.2)),(3,(1.6,-9.2,1.4),(0,-3,1.2))],lens=17);end()
+    air(500);cams(a=[(0,(12,-30,13),(0,8,2)),(1.6,(4,-12,2.6),(0,2,1.3)),(3.2,(-2.2,-9.2,1.5),(0,-1,1.2)),(4.6,(-5,-9,5),(0,10,1.5))],b=[(0,(1.8,-6.4,1.3),(0,0,1.2)),(3,(1.6,-9.2,1.4),(0,-3,1.2))],c=[(0,(-1.8,-7.4,1.1),(0,-1,1.2)),(3,(-3.4,-8,2.6),(0,2,1.4))],lens=17);end()
+def choppers():
+    """two rescue helicopters cross the flood"""
+    sky(SKY);fhouses(12);v=17
+    for i,(x,y,z) in enumerate(((0,34,13),(-11,48,16))):h=chopper();held(h,lambda t,x=x,y=y,z=z,i=i:Matrix.Translation((x+2*math.sin(t*.7+i),y-v*t,z+.6*math.sin(t*1.3+i)))@Matrix.Rotation(rad(9),4,'X')@Matrix.Rotation(rad(5*math.sin(t*.9+i)),4,'Y'))
+    air();q=lambda t,a,b,c:(a,34-v*t+b,c);cams(a=[(0,q(0,22,-44,20),q(0,0,0,13)),(D*.4,q(D*.4,7,-15,11),q(D*.4,-1,0,13)),(D*.75,q(D*.75,-6,-13,10),q(D*.75,-1,2,13)),(D,q(D,-13,4,17),q(D,0,-16,11))],b=[(0,q(0,7,13,17),q(0,-1,-6,12)),(D,q(D,5,11,16),q(D,-2,-10,11))],lens=17,floor=1.);end()
+def smoke():
+    """a town at war seen from far away"""
+    sky(SKY);r=np.random.default_rng(8)
+    for i in range(46):
+        x,y=r.uniform(-70,70),r.uniform(8,120)
+        if abs(x)<6:continue
+        put(pukka(r.uniform(7,12),r.uniform(6,9),int(r.integers(1,4)),HOUSE[(0,2)[i%2]]),x,y,float(r.integers(0,4)*90+r.normal(0,6)))
+    for x,y,s_ in((-22,46,3.2),(26,70,4),(-4,96,4.4),(48,40,3)):puff_smoke(x,y,3,20,s_,5,(2.2,.4),fire=s_<4,seed=int(y))
+    air();cams(a=[(0,(20,-60,34),(0,40,2)),(1.6,(6,-24,12),(0,40,4)),(3.2,(0,-4,5),(-6,46,8)),(4.8,(-2,14,9),(4,70,12))],b=[(0,(0,-14,2),(-6,40,7)),(3,(0,-4,2.4),(4,50,9))],lens=17);end()
+def people():
+    """ordinary people; desert: tired families with bags, elsewhere friends on a hill walk"""
+    sky(SKY)
+    if WORLD=='desert':
+        for i,(x,y,a) in enumerate(((-1.5,0,20),(-.6,.8,5),(.4,.2,-10),(1.4,.9,-20),(-2.3,1.3,25),(2.3,.3,-30),(.1,1.9,0),(1.1,2.2,-8),(-1.3,2.4,10))):person(idle(i,(12,0),5),still(x,y,a),i,woman=i%3==1,child=.66 if i==5 else 1.)
+        for i,(x,y) in enumerate(((-1.0,-.6),(.8,-.5),(1.9,.0),(-2.0,.5),(2.9,.9))):K=Kit('bag');K.box((0,0,.2),(.55,.3,.38),dirty('bag%d'%(i%3),((.10,.12,.20),(.25,.06,.05),(.20,.16,.09))[i%3],.8),.08);put(K,x,y,i*37)
+        put(pukka(9,7,1,HOUSE[0]),-9,12,20);put(pukka(8,7,2,HOUSE[2]),9,15,-15)
+        cams(a=[(0,(8,-13,5),(0,1,1)),(1.6,(2.6,-4.6,1.6),(0,.8,1.2)),(3.2,(-2.2,-3.6,1.5),(0,.8,1.2)),(4.4,(-5,-5,3),(0,2,1))],b=[(0,(-1.9,-2.7,1.5),(.3,.6,1.3)),(3,(.6,-2.9,1.5),(-.2,.7,1.3))],lens=17)
+    else:
+        v=.95
+        for i,(x,y) in enumerate(((0,0),(-.8,1.3),(.7,2.2),(-.2,3.4))):person(walk(v,1.15,i*.37,14,head=(-8,(12,-10)[i%2])),march(x,y,0,v),(1,3,2,5)[i])
+        cams(a=[(0,(9,-16,6),(0,0,1)),(1.6,(2.8,-6.2,1.5),(0,-.6,1.1)),(3.2,(-2.4,-6,1.4),(0,-2,1.1)),(4.4,(-6,-7,5),(0,0,1))],b=[(0,(1.3,-5.2,1.2),(0,-.6,1.2)),(3,(.9,-7,1.3),(0,-2.6,1.2))],lens=17)
+    air(500);end()
+def flightj():
+    """heavy jet transport high over the sea"""
+    os.environ['KIND']='jet';flight()
 import env as env_,scene as scene_
-ACT=dict(line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,village=village2)
+ACT=dict(line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
 if __name__=='__main__':
     t=time.time();ACT[ACTION]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)

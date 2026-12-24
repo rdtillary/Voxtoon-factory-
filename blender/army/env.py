@@ -134,7 +134,7 @@ def build(M):
     keep=lambda x,y:math.hypot(x,y)<R or (road and abs(x)<road) or (-c.get('lane',2.2)<x<c.get('lane',2.2) and -30<y<c.get('laney',12))
     if e in WATER:water(M,e)
     else:
-        xs=M.spaced(.05,.021,420);v,q=M.cached('near_'+e,lambda:M.grid(xs,xs,lambda x,y:M.ground(x,y)+M.peaks(x,y)));M.fastmesh('ground',v,q,groundmat(M,e,a,b,st,bp,dict(desert=3.,city=5.).get(e,1.6),dict(desert=1500).get(e,2200)))
+        xs=M.spaced(.05,.021,420);v,q=M.cached('near_'+e+str(road if c.get('sink') else ''),lambda:M.grid(xs,xs,lambda x,y:M.ground(x,y)+M.peaks(x,y)-(1.8*ss(road-.3,road-.9,np.abs(x))*(y>-60) if c.get('sink') else 0)));M.fastmesh('ground',v,q,groundmat(M,e,a,b,st,bp,dict(desert=3.,city=5.).get(e,1.6),dict(desert=1500).get(e,2200)))
     if e!='sea':
         fm=farmat(M,lo,hi,dict(rock=560,hills=760).get(e,5000)) if e not in('desert','plain','city') else groundmat(M,'far_'+e,a,b,st,1.,60.,1500 if e!='desert' else 1900)
         v,q=M.cached('far_'+e,lambda:M.ring(330 if e!='flood' else 230,7000,300,1100));M.fastmesh('peaks',v,q,fm).visible_shadow=False

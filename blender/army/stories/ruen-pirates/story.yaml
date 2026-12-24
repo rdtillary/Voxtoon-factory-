@@ -1,0 +1,22 @@
+# INS Kolkata and MV Ruen, 15-16 March 2024. Every fact below is in the listed reports.
+name: ruen-pirates
+title: "35 pirates, 17 bandhak, 40 ghante"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://news.usni.org/2024/03/18/indian-navy-commandos-take-control-of-pirate-ship-in-airborne-raid
+- https://theprint.in/defence/all-about-dramatic-ops-by-india-on-high-seas-that-led-to-arrest-of-35-pirates-rescue-of-17-hostages/2004192
+- https://www.newsonair.gov.in/indian-navy-rescues-17-crew-members-of-hijacked-cargo-vessel-mv-ruen-captures-35-pirates-after-40-hour-operation
+notes: "All numbers are in at least two of the reports."
+cover: w_sea_drop
+lines:
+- {say: "एक जहाज़,|पैंतीस समुद्री लुटेरे,|सत्रह बंधक,|और India से दूरी|छब्बीस सौ kilometre।", cap: "Ek jahaaz,|*35 samudri *lutere,|*17 *bandhak,|aur India se doori|*2600 kilometre.", shots: ["w_sea_hijack", {block: "w_sea_hijack:b", at: 3}], mood: danger, big: "2600 KM"}
+- {say: "December 2023 में|लुटेरों ने MV Ruen नाम का|cargo जहाज़ कब्ज़े में लिया,|और उसी से|दूसरे जहाज़ों पर|हमले की तैयारी करने लगे।", cap: "December 2023 mein|luteron ne *MV *Ruen naam ka|cargo jahaaz *kabze mein liya,|aur usi se|doosre jahaazon par|*hamle ki taiyaari karne lage.", shots: ["w_sea_hijack@dusty", {block: "w_sea_hijack:c", at: 3}], mood: dark}
+- {say: "March 2024,|Indian Navy का warship|INS Kolkata|उसके सामने आकर|खड़ा हो गया।", cap: "March 2024,|Indian Navy ka warship|*INS *Kolkata|uske *saamne aakar|khada ho gaya.", shots: ["w_sea_ship", {block: "w_sea_ship:b", at: 3}], mood: drive, big: "INS KOLKATA"}
+- {say: "Navy ने ऊपर drone भेजा,|तो लुटेरों ने|उसे गोली मारकर|गिरा दिया।", cap: "Navy ne upar *drone bheja,|to luteron ne|use *goli maar kar|gira diya.", shots: ["w_sea_shipheli:b"], mood: danger}
+- {say: "तब Air Force का|C-17 plane|करीब दस घंटे उड़कर|वहाँ पहुँचा,|और बीच समुद्र में|commando उतार दिए।", cap: "Tab Air Force ka|*C-17 plane|kareeb *10 *ghante ud kar|wahan pahuncha,|aur beech samudra mein|*commando utaar diye.", shots: ["w_sea_flightj", {block: "w_sea_drop", at: 3}], mood: drive, big: "10 GHANTE"}
+- {say: "ये थे MARCOS,|Navy के सबसे ख़तरनाक जवान,|जो अपनी नाव के साथ|parachute से कूदे थे।", cap: "Ye the *MARCOS,|Navy ke sabse *khatarnaak jawan,|jo apni naav ke saath|*parachute se koode the.", shots: ["w_sea_raid:b", {block: "w_sea_drop:b", at: 2}], mood: drive, big: "MARCOS"}
+- {say: "चालीस घंटे के दबाव के बाद|सभी पैंतीस लुटेरों ने|हथियार डाल दिए।", cap: "*40 *ghante ke dabaav ke baad|sabhi *35 luteron ne|*hathiyaar *daal *diye.", shots: ["w_sea_raid", {block: "w_sea_custody", at: 1}], mood: hope, big: "40 GHANTE"}
+- {say: "और सभी सत्रह बंधक|सुरक्षित बाहर आए,|और किसी को चोट नहीं आई।", cap: "Aur sabhi *17 *bandhak|*surakshit bahar aaye,|aur kisi ko *chot *nahi aayi.", shots: ["w_sea_custody:b"], mood: hope}
+- {say: "समुद्र कितना भी दूर हो,|Navy पहुँच ही जाती है।", cap: "Samudra kitna bhi *door ho,|Navy *pahunch hi jaati hai.", shots: ["w_sea_shipheli"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}

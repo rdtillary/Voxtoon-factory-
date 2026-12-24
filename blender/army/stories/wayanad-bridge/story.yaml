@@ -1,0 +1,22 @@
+# Wayanad landslide bridge, 31 July to 1 August 2024. Every fact below is in the listed reports.
+name: wayanad-bridge
+title: "190 feet ka pul, Major Sita Shelke ki team"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://www.thenewsminute.com/kerala/wayanad-landslides-all-you-need-to-know-about-how-the-bailey-bridge-was-built
+- https://www.onmanorama.com/news/kerala/2024/08/02/bailey-bridge-woman-army-officer-wayanad-landslide.html
+- https://theprint.in/india/indian-army-constructs-190-ft-long-bailey-bridge-at-wayanad-to-connect-landslide-affected-areas/2203482
+notes: "Reports count 20 to 33 hours for the work, so the script gives only the day it was finished."
+cover: w_flood_bridge
+lines:
+- {say: "पुल बह चुका था,|और नदी के उस पार|लोग मदद का|इंतज़ार कर रहे थे।", cap: "*Pul beh chuka tha,|aur nadi ke *us *paar|log madad ka|*intezaar kar rahe the.", shots: ["w_flood_gorge", {block: "w_flood_gorge:b", at: 2}], mood: danger}
+- {say: "तीस July 2024,|Kerala के Wayanad में|पहाड़ टूटकर गिरा,|और गाँव के गाँव|मलबे में दब गए।", cap: "30 July 2024,|Kerala ke *Wayanad mein|*pahaad toot kar gira,|aur gaon ke gaon|*malbe mein dab gaye.", shots: ["w_flood_flood", {block: "w_flood_gorge:c", at: 3}], mood: sad, big: "WAYANAD"}
+- {say: "मलबा हटाने वाली machine|और ambulance के लिए|एक मज़बूत पुल चाहिए था,|और वो भी जल्दी।", cap: "Malba hatane wali *machine|aur *ambulance ke liye|ek *mazboot *pul chahiye tha,|aur wo bhi jaldi.", shots: ["w_hills_brief@rain"], mood: dark}
+- {say: "तब Army के|Madras Engineer Group को बुलाया गया,|और team की कमान थी|Major Sita Shelke के हाथ में।", cap: "Tab Army ke|*Madras *Engineer *Group ko bulaya gaya,|aur team ki kamaan thi|*Major *Sita *Shelke ke haath mein.", shots: ["w_hills_convoy@rain", {block: "w_hills_brief@rain:b", at: 2}], mood: drive}
+- {say: "बारिश में,|कीचड़ में,|दिन और रात,|एक सौ चवालीस जवान|लोहे का पुल जोड़ते रहे।", cap: "*Baarish mein,|*keechad mein,|din aur raat,|*144 *jawan|lohe ka pul jodte rahe.", shots: ["w_flood_bridge", {block: "w_flood_bridge@night", at: 2}], mood: drive, big: "144 JAWAN"}
+- {say: "आराम के लिए|मुश्किल से|तीन minute मिलते थे।", cap: "Aaram ke liye|mushkil se|*3 *minute milte the.", shots: ["w_flood_bridge@night:b"], mood: still}
+- {say: "और एक August की शाम,|एक सौ नब्बे feet लंबा|पुल तैयार था,|जो चौबीस ton का वज़न|उठा सकता था।", cap: "Aur 1 August ki shaam,|*190 *feet lamba|pul *taiyaar tha,|jo *24 *ton ka wazan|utha sakta tha.", shots: ["w_flood_cross:b", {block: "w_flood_bridge:c", at: 3}], mood: hope, big: "190 FEET"}
+- {say: "सबसे पहले Army की गाड़ी|उस पर से गुज़री,|और फिर मदद|उस पार पहुँचने लगी।", cap: "Sabse pehle *Army ki gaadi|us par se guzri,|aur phir *madad|us paar pahunchne lagi.", shots: ["w_flood_cross"], mood: hope}
+- {say: "जानते हो,|Major Sita ने SSB|तीसरी कोशिश में|clear किया था।", cap: "Jaante ho,|Major Sita ne *SSB|*teesri *koshish mein|clear kiya tha.", shots: ["w_hills_salute"], mood: hope, big: "3RD ATTEMPT"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}

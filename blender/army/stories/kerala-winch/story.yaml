@@ -1,0 +1,22 @@
+# Kerala floods, 17 August 2018. Every fact below is in the listed reports.
+name: kerala-winch
+title: "Chhat par garbhvati maa, upar Navy helicopter"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://www.thenewsminute.com/kerala/toughest-rescue-op-navy-commander-who-airlifted-pregnant-woman-kerala-floods-87067
+- https://www.onmanorama.com/news/kerala/2018/08/20/thanks-to-navy-pregnant-woman.html
+- https://www.thebetterindia.com/156398/navy-pilot-kerala-floods-rescue-mission-news/
+notes: "Same rescue in all three reports. Name spelled Sajitha / Sajida / Sajita Jabil."
+cover: w_flood_winch
+lines:
+- {say: "चारों तरफ़ पानी,|छत पर एक माँ,|और बच्चा|कभी भी आ सकता था।", cap: "Chaaron taraf *paani,|chhat par ek *maa,|aur *bachcha|kabhi bhi aa sakta tha.", shots: ["w_flood_winch", {block: "w_flood_winch:c", at: 2}], mood: danger}
+- {say: "August 2018,|Kerala में ऐसी बाढ़ आई|कि सड़कें और railway track|सब पानी में डूब गए।", cap: "August 2018,|*Kerala mein aisi *baadh aayi|ki sadkein aur railway track|sab *paani mein doob gaye.", shots: ["w_flood_flood", {block: "w_flood_flood:b", at: 2}], mood: sad, big: "KERALA 2018"}
+- {say: "Kochi airport के पास|Sajitha Jabil|एक घर में फँसी थीं,|और उन्हें तुरंत doctor चाहिए था।", cap: "Kochi airport ke paas|*Sajitha *Jabil|ek ghar mein *phansi thi,|aur unhe turant *doctor chahiye tha.", shots: ["w_flood_winch:c"], mood: sad}
+- {say: "Navy के Commander Vijay Varma|अभी एक rescue से लौटे थे,|पर ख़बर मिलते ही|वे तुरंत उड़ गए।", cap: "Navy ke Commander *Vijay *Varma|abhi ek rescue se laute the,|par khabar milte hi|ve *turant ud gaye.", shots: ["w_flood_choppers"], mood: drive}
+- {say: "पहले एक doctor को|रस्सी से नीचे उतारा गया,|और उन्होंने कहा,|इन्हें अभी hospital ले चलो।", cap: "Pehle ek *doctor ko|rassi se *neeche utaara gaya,|aur unhone kaha,|inhe *abhi hospital le chalo.", shots: ["w_flood_winch:b"], mood: still}
+- {say: "तेज़ हवा थी,|आसपास पेड़ और मकान थे,|और helicopter को|करीब तीस minute|एक ही जगह रोकना था।", cap: "*Tez *hawa thi,|aas paas ped aur makaan the,|aur helicopter ko|kareeb *30 *minute|*ek hi jagah rokna tha.", shots: ["w_flood_choppers:b", {block: "w_flood_winch", at: 2}], mood: danger, big: "30 MINUTE"}
+- {say: "और धीरे धीरे|वे सुरक्षित ऊपर आ गईं।", cap: "Aur dheere dheere|ve *surakshit upar aa gayi.", shots: ["w_flood_winch@day:b"], mood: hope}
+- {say: "Hospital पहुँचते ही|उन्होंने एक बेटे को|जन्म दिया।", cap: "Hospital pahunchte hi|unhone ek *bete ko|*janm diya.", shots: ["w_flood_hospital@day"], mood: hope}
+- {say: "और कुछ दिन बाद|उस घर की छत पर|किसी ने बड़े अक्षरों में|लिख दिया, THANKS.", cap: "Aur kuch din baad|us ghar ki *chhat par|kisi ne bade aksharon mein|likh diya, *THANKS.", shots: ["w_flood_thanks@day"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_flood_flag"], mood: call}

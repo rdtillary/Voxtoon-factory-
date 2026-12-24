@@ -1,0 +1,22 @@
+# Battle of Longewala, 4-5 December 1971. Every fact below is in the listed reports.
+name: longewala
+title: "120 jawan vs tanks: Longewala ki raat"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://en.wikipedia.org/wiki/Battle_of_Longewala
+- https://www.tribuneindia.com/news/features/maj-chandpuri-the-longewala-maha-vir-309946
+- https://www.bharat-rakshak.com/IAF/history/1971war/longewala-saga/
+notes: "Sources give 40 or 45 tanks and 20+, 36 or 37 destroyed, so the script says \"about forty\" and \"more than twenty\". Army and Air Force both get credit."
+cover: w_desert_tanks@night
+lines:
+- {say: "सामने से चालीस tank|आ रहे थे,|और इस तरफ़ थे|सिर्फ़ एक सौ बीस जवान।", cap: "Saamne se *40 *tank|aa rahe the,|aur is taraf the|sirf *120 *jawan.", shots: ["w_desert_tanks@night", {block: "w_desert_post@night:b", at: 2}], mood: danger, big: "120 vs 40"}
+- {say: "चार December 1971 की रात,|Rajasthan के रेगिस्तान में|Longewala post पर|Major Kuldip Singh Chandpuri|और उनकी company तैनात थी।", cap: "4 December 1971 ki raat,|Rajasthan ke registan mein|*Longewala *post par|Major *Kuldip *Singh *Chandpuri|aur unki company tainaat thi.", shots: ["w_desert_post@night", {block: "w_desert_brief@night", at: 3}], mood: dark, big: "LONGEWALA"}
+- {say: "उनके पास दो रास्ते थे,|पीछे हट जाओ,|या वहीं रुककर लड़ो।", cap: "Unke paas *do *raaste the,|peeche hat jao,|ya wahin ruk kar *lado.", shots: ["w_desert_brief@night:b"], mood: still}
+- {say: "पर Major ने|वहीं डटकर लड़ना चुना।", cap: "Par Major ne|wahin *dat *kar *ladna chuna.", shots: ["w_desert_salute@night:b"], mood: drive}
+- {say: "रात साढ़े बारह बजे|हमला शुरू हुआ,|और jeep पर लगी|एक तोप ने|tank को आग लगा दी।", cap: "Raat *12:30 baje|hamla shuru hua,|aur jeep par lagi|ek *top ne|*tank ko aag laga di.", shots: ["w_desert_post@night:c", {block: "w_desert_burning@night", at: 3}], mood: danger}
+- {say: "रात में हमारे|fighter plane उड़ नहीं सकते थे,|इसलिए जवानों को|सुबह तक रोकना था।", cap: "Raat mein hamare|fighter plane ud nahi sakte the,|isliye jawanon ko|*subah *tak rokna tha.", shots: ["w_desert_post@night"], mood: dark, big: "SUBAH TAK"}
+- {say: "और फिर सूरज निकला,|और Jaisalmer से|Hunter plane आ गए।", cap: "Aur phir *sooraj nikla,|aur Jaisalmer se|*Hunter *plane aa gaye.", shots: ["w_desert_jets@dawn", {block: "w_desert_jets@dawn:b", at: 2}], mood: drive}
+- {say: "खुले रेगिस्तान में|tank छिप नहीं पाए,|और बीस से ज़्यादा tank|वहीं तबाह हो गए।", cap: "Khule registan mein|tank *chhip *nahi paaye,|aur *20 *se *zyada tank|wahin *tabaah ho gaye.", shots: ["w_desert_burning", {block: "w_desert_burning:b", at: 2}], mood: drive, big: "20+ TANK"}
+- {say: "Major Chandpuri को मिला|महावीर चक्र,|और देश को मिली|एक ऐसी कहानी|जो आज भी सुनाई जाती है।", cap: "Major Chandpuri ko mila|*Maha *Vir *Chakra,|aur desh ko mili|ek aisi *kahani|jo aaj bhi sunayi jaati hai.", shots: ["w_desert_salute@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_desert_flag"], mood: call}

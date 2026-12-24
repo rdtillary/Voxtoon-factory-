@@ -1,0 +1,23 @@
+# Cdr Abhilash Tomy, Golden Globe Race, September 2018. Every fact below is in the listed reports.
+name: abhilash-tomy
+title: "Beech samudra mein akela Navy officer"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://www.yachtingworld.com/news/golden-globe-skipper-recovering-hospital-dramatic-southern-ocean-rescue-116337
+- https://www.onmanorama.com/news/kerala/2018/12/03/abhilash-tomy-recounts-struggle.html
+- https://www.aljazeera.com/sports/2018/9/24/stranded-indian-sailor-abhilash-tomy-rescued-after-three-days
+- https://www.yachtingmonthly.com/boat-events/golden-globe-race/abhilash-tomy-takes-second-place-in-the-2022-golden-globe-race-93914
+notes: "Storm: 70 knots, about 130 km/h, waves 14 m, in the first report (150 km/h in the second), so the script gives only the waves."
+cover: w_sea_yacht@storm
+lines:
+- {say: "बीच समुद्र में|एक टूटी हुई नाव,|और अंदर एक Navy officer|जो हिल भी नहीं सकता था।", cap: "Beech *samudra mein|ek *tooti hui *naav,|aur andar ek *Navy *officer|jo *hil bhi nahi sakta tha.", shots: ["w_sea_wreck:c", {block: "w_sea_wreck:b", at: 2}], mood: danger}
+- {say: "ये थे|Commander Abhilash Tomy,|जो अकेले|पूरी दुनिया का चक्कर|लगाने निकले थे।", cap: "Ye the|Commander *Abhilash *Tomy,|jo *akele|poori *duniya ka chakkar|lagane nikle the.", shots: ["w_sea_yacht", {block: "w_sea_yacht:b", at: 3}], mood: still, big: "AKELE"}
+- {say: "इक्कीस September 2018,|South Indian Ocean में|तूफ़ान आया,|और चौदह metre ऊँची लहरों ने|नाव को पलट दिया।", cap: "21 September 2018,|South Indian Ocean mein|*toofaan aaya,|aur *14 *metre oonchi lehron ne|naav ko *palat diya.", shots: ["w_sea_yacht@storm", {block: "w_sea_yacht@storm:b", at: 3}], mood: danger, big: "14 METRE"}
+- {say: "नाव का mast टूट गया,|कमर में गहरी चोट लगी,|और उन्होंने message भेजा,|मैं उठ नहीं सकता।", cap: "Naav ka *mast toot gaya,|*kamar mein gehri chot lagi,|aur unhone message bheja,|main *uth *nahi *sakta.", shots: ["w_sea_wreck@storm", {block: "w_sea_wreck@storm:b", at: 2}], mood: sad, big: "CANNOT GET UP"}
+- {say: "Australia का शहर Perth भी|तीन हज़ार kilometre से|ज़्यादा दूर था।", cap: "Australia ka shehar Perth bhi|*3000 *kilometre se|zyada door tha.", shots: ["w_sea_wreck@blue:c"], mood: dark}
+- {say: "तीन दिन तक|वो नाव में लेटे रहे,|उल्टियाँ होती रहीं,|और पीने को थी|बस थोड़ी सी iced tea।", cap: "*Teen *din tak|wo naav mein *lete rahe,|ultiyaan hoti rahi,|aur peene ko thi|bas thodi si *iced *tea.", shots: ["w_sea_wreck@night:b", {block: "w_sea_wreck@dawn", at: 3}], mood: sad, big: "3 DIN"}
+- {say: "फिर Indian Navy के plane ने|उनकी नाव ढूँढ ली।", cap: "Phir *Indian Navy ke *plane ne|unki naav *dhoondh li.", shots: ["w_sea_patrol"], mood: drive}
+- {say: "और चौबीस September को|French जहाज़ Osiris की team|उन तक पहुँची,|और stretcher पर|उन्हें बाहर निकाला।", cap: "Aur 24 September ko|French jahaaz *Osiris ki team|un tak *pahunchi,|aur *stretcher par|unhe bahar nikala.", shots: ["w_sea_pickup", {block: "w_sea_pickup:b", at: 2}], mood: hope}
+- {say: "और जानते हो,|चार साल बाद|वो फिर उसी race में उतरे,|और दूसरे नंबर पर आए।", cap: "Aur jaante ho,|*4 *saal baad|wo phir usi race mein utre,|aur *doosre *number par aaye.", shots: ["w_sea_yacht@dawn", {block: "w_sea_yacht@dawn:b", at: 2}], mood: hope, big: "HAAR NAHI MAANI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
