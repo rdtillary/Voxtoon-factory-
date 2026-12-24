@@ -1,0 +1,365 @@
+{
+ "sec": 44.77070833333333,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Aasmaan se",
+   "say": "आसमान से",
+   "a": 0.102,
+   "b": 0.682,
+   "ok": 0.61
+  },
+  {
+   "line": 1,
+   "cap": "*700 *se *zyada jawan",
+   "say": "सात सौ से ज़्यादा जवान",
+   "a": 0.842,
+   "b": 2.122,
+   "ok": 0.53
+  },
+  {
+   "line": 1,
+   "cap": "dushman ke *peeche",
+   "say": "दुश्मन के पीछे",
+   "a": 2.382,
+   "b": 3.162,
+   "ok": 0.56
+  },
+  {
+   "line": 1,
+   "cap": "*utar rahe the.",
+   "say": "उतर रहे थे।",
+   "a": 3.242,
+   "b": 3.762,
+   "ok": 0.66
+  },
+  {
+   "line": 2,
+   "cap": "To itne *jawan",
+   "say": "तो इतने जवान",
+   "a": 4.184,
+   "b": 4.944,
+   "ok": 0.61
+  },
+  {
+   "line": 2,
+   "cap": "*dushman ke *peeche",
+   "say": "दुश्मन के पीछे",
+   "a": 5.144,
+   "b": 5.844,
+   "ok": 0.57
+  },
+  {
+   "line": 2,
+   "cap": "*kaise pahunche?",
+   "say": "कैसे पहुँचे?",
+   "a": 5.924,
+   "b": 6.464,
+   "ok": 0.57
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.936,
+   "b": 8.098,
+   "ok": 0.54
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.178,
+   "b": 9.058,
+   "ok": 0.62
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.18,
+   "b": 10.02,
+   "ok": 0.44
+  },
+  {
+   "line": 3,
+   "cap": "11 December 1971,",
+   "say": "ग्यारह December 1971,",
+   "a": 10.74,
+   "b": 12.34,
+   "ok": 0.37
+  },
+  {
+   "line": 3,
+   "cap": "hamari *Army ko",
+   "say": "हमारी Army को",
+   "a": 12.542,
+   "b": 13.382,
+   "ok": 0.64
+  },
+  {
+   "line": 3,
+   "cap": "*jaldi *se *jaldi",
+   "say": "जल्दी से जल्दी",
+   "a": 13.542,
+   "b": 14.222,
+   "ok": 0.62
+  },
+  {
+   "line": 3,
+   "cap": "*Dhaka pahunchna tha.",
+   "say": "Dhaka पहुँचना था।",
+   "a": 14.302,
+   "b": 15.122,
+   "ok": 0.63
+  },
+  {
+   "line": 4,
+   "cap": "Aur *dushman ki ek poori *brigade",
+   "say": "और दुश्मन की एक पूरी brigade",
+   "a": 15.584,
+   "b": 16.984,
+   "ok": 0.62
+  },
+  {
+   "line": 4,
+   "cap": "peeche hat kar",
+   "say": "पीछे हटकर",
+   "a": 17.086,
+   "b": 17.686,
+   "ok": 0.53
+  },
+  {
+   "line": 4,
+   "cap": "*Dhaka ko bachane",
+   "say": "Dhaka को बचाने",
+   "a": 17.746,
+   "b": 18.506,
+   "ok": 0.56
+  },
+  {
+   "line": 4,
+   "cap": "jaa rahi thi.",
+   "say": "जा रही थी।",
+   "a": 18.586,
+   "b": 19.006,
+   "ok": 0.63
+  },
+  {
+   "line": 5,
+   "cap": "Unka raasta",
+   "say": "उनका रास्ता",
+   "a": 19.488,
+   "b": 20.068,
+   "ok": 0.62
+  },
+  {
+   "line": 5,
+   "cap": "*Poongli naam ke",
+   "say": "Poongli नाम के",
+   "a": 20.21,
+   "b": 20.83,
+   "ok": 0.52
+  },
+  {
+   "line": 5,
+   "cap": "ek *pul se jaata tha,",
+   "say": "एक पुल से जाता था,",
+   "a": 20.87,
+   "b": 21.672,
+   "ok": 0.61
+  },
+  {
+   "line": 5,
+   "cap": "aur wahi *pul",
+   "say": "और वही पुल",
+   "a": 21.894,
+   "b": 22.494,
+   "ok": 0.52
+  },
+  {
+   "line": 5,
+   "cap": "hamein *chahiye tha.",
+   "say": "हमें चाहिए था।",
+   "a": 22.634,
+   "b": 23.294,
+   "ok": 0.6
+  },
+  {
+   "line": 6,
+   "cap": "*Shaam ko plane aaye,",
+   "say": "शाम को plane आए,",
+   "a": 23.914,
+   "b": 24.854,
+   "ok": 0.58
+  },
+  {
+   "line": 6,
+   "cap": "aur Lieutenant Colonel *Pannu ke saath",
+   "say": "और Lieutenant Colonel Pannu के साथ",
+   "a": 25.096,
+   "b": 26.676,
+   "ok": 0.48
+  },
+  {
+   "line": 6,
+   "cap": "*2 *Para ke jawan",
+   "say": "2 Para के जवान",
+   "a": 26.728,
+   "b": 27.628,
+   "ok": 0.55
+  },
+  {
+   "line": 6,
+   "cap": "ek ke baad ek",
+   "say": "एक के बाद एक",
+   "a": 27.848,
+   "b": 28.428,
+   "ok": 0.49
+  },
+  {
+   "line": 6,
+   "cap": "*kood gaye.",
+   "say": "कूद गए।",
+   "a": 28.488,
+   "b": 28.828,
+   "ok": 0.45
+  },
+  {
+   "line": 7,
+   "cap": "Kuch *topein",
+   "say": "कुछ तोपें",
+   "a": 29.368,
+   "b": 29.868,
+   "ok": 0.55
+  },
+  {
+   "line": 7,
+   "cap": "*talaab mein jaa giri,",
+   "say": "तालाब में जा गिरीं,",
+   "a": 29.948,
+   "b": 30.87,
+   "ok": 0.57
+  },
+  {
+   "line": 7,
+   "cap": "phir bhi raat *8 baje tak",
+   "say": "फिर भी रात आठ बजे तक",
+   "a": 30.91,
+   "b": 32.31,
+   "ok": 0.49
+  },
+  {
+   "line": 7,
+   "cap": "pul *hamara tha.",
+   "say": "पुल हमारा था।",
+   "a": 32.352,
+   "b": 33.032,
+   "ok": 0.48
+  },
+  {
+   "line": 8,
+   "cap": "*Raat bhar",
+   "say": "रात भर",
+   "a": 33.552,
+   "b": 33.932,
+   "ok": 0.49
+  },
+  {
+   "line": 8,
+   "cap": "dushman ne *hamle kiye,",
+   "say": "दुश्मन ने हमले किए,",
+   "a": 34.032,
+   "b": 34.892,
+   "ok": 0.43
+  },
+  {
+   "line": 8,
+   "cap": "par jawanon ne",
+   "say": "पर जवानों ने",
+   "a": 35.072,
+   "b": 35.692,
+   "ok": 0.58
+  },
+  {
+   "line": 8,
+   "cap": "pul *nahi *chhoda.",
+   "say": "पुल नहीं छोड़ा।",
+   "a": 35.792,
+   "b": 36.452,
+   "ok": 0.61
+  },
+  {
+   "line": 9,
+   "cap": "*5 din baad",
+   "say": "पाँच दिन बाद",
+   "a": 36.952,
+   "b": 37.652,
+   "ok": 0.48
+  },
+  {
+   "line": 9,
+   "cap": "*Dhaka mein",
+   "say": "Dhaka में",
+   "a": 37.804,
+   "b": 38.204,
+   "ok": 0.58
+  },
+  {
+   "line": 9,
+   "cap": "Pakistan ki sena ne",
+   "say": "Pakistan की सेना ने",
+   "a": 38.284,
+   "b": 39.244,
+   "ok": 0.56
+  },
+  {
+   "line": 9,
+   "cap": "*hathiyaar daal diye.",
+   "say": "हथियार डाल दिए।",
+   "a": 39.344,
+   "b": 40.064,
+   "ok": 0.46
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 40.584,
+   "b": 41.204,
+   "ok": 0.38
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 41.264,
+   "b": 41.884,
+   "ok": 0.63
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 42.216,
+   "b": 43.196,
+   "ok": 0.48
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 43.396,
+   "b": 43.896,
+   "ok": 0.56
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 43.976,
+   "b": 44.656,
+   "ok": 0.45
+  }
+ ]
+}
