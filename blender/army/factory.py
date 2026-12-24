@@ -12,7 +12,7 @@ python factory.py posted NAME URL -> remembers that the reel is on Instagram, so
 import sys,os,json,yaml,subprocess,glob,re,time
 H=os.path.dirname(os.path.abspath(__file__));os.chdir(H);cmd=sys.argv[1];name=sys.argv[2] if len(sys.argv)>2 else '';d=f'stories/{name}';py=sys.executable
 STATE=json.load(open('factory.json'));order=open('stories/ORDER.txt').read().split()
-wait=[s for s in STATE['made'] if s not in STATE.setdefault('posted',{})];n_=lambda k,s:STATE.get(k,{}).get(s,0);wait.sort(key=lambda s:n_('post_fails',s)//3);today=time.strftime('%Y-%m-%d',time.gmtime(time.time()+19800))      # India
+wait=[s for s in STATE['made'] if s not in STATE.setdefault('posted',{}) and s not in STATE.get('hold',[])];n_=lambda k,s:STATE.get(k,{}).get(s,0);wait.sort(key=lambda s:n_('post_fails',s)//3);today=time.strftime('%Y-%m-%d',time.gmtime(time.time()+19800))      # India
 story=lambda:yaml.safe_load(open(d+'/story.yaml'))
 def out(*a,**k):return subprocess.run([str(x) for x in a],capture_output=True,text=True,**k)
 if cmd=='pick':

@@ -3,5 +3,9 @@
   "bhuj-runway": "2026-12-24",
   "kerala-winch": "2026-12-24"
  },
- "posted": {}
+ "posted": {},
+ "hold": [
+  "bhuj-runway",
+  "kerala-winch"
+ ]
 }
