@@ -1,0 +1,21 @@
+# Operation Trident, 4 December 1971. Every fact below is in the listed reports.
+name: karachi-trident
+title: "3 chhoti boats, aur Karachi port mein aag"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://en.wikipedia.org/wiki/Operation_Trident_(1971)
+- https://www.thebetterindia.com/122592/operation-trident-indian-navy-1971-karachi-pakistan
+notes: "Reports differ on some hits, so the script names only what both give: PNS Khaibar sunk, Muhafiz, Venus Challenger, the fuel tanks, no Indian loss."
+cover: w_sea_launch@night
+lines:
+- {say: "सिर्फ़ तीन छोटी boats,|और एक ही रात में|Karachi का समुद्र|जल उठा।", cap: "Sirf *3 *chhoti *boats,|aur ek hi raat mein|*Karachi ka samudra|*jal *utha.", shots: ["w_sea_mboats@night", {block: "w_sea_shiphit@night:b", at: 2}], mood: danger, big: "3 BOATS"}
+- {say: "तो तीन छोटी boats ने|इतना बड़ा हमला|कैसे कर दिया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *3 *chhoti boats ne|itna bada *hamla|*kaise kar diya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_mboats@night:b", {block: "w_sea_shiphit@night", at: 2}], mood: danger, big: "KAISE?"}
+- {say: "चार December 1971,|जंग शुरू हो चुकी थी,|और Indian Navy ने|एक ख़तरनाक plan बनाया।", cap: "4 December 1971,|*jung shuru ho chuki thi,|aur *Indian *Navy ne|ek khatarnaak *plan banaya.", shots: ["w_plain_brief@night:b"], mood: dark, big: "1971"}
+- {say: "Plan ये था|कि missile boats|रात के अँधेरे में|Karachi के पास जाएँगी,|क्योंकि रात में Pakistan के plane|हमला नहीं कर सकते थे।", cap: "Plan ye tha|ki *missile *boats|raat ke *andhere mein|*Karachi ke paas jayengi,|kyunki raat mein Pakistan ke plane|hamla *nahi kar sakte the.", shots: ["w_sea_mboats@night", {block: "w_sea_mboats@night:b", at: 3}], mood: danger}
+- {say: "तीन boats थीं,|Nipat, Nirghat और Veer,|और हर एक पर|चार missile लगी थीं।", cap: "Teen boats thi,|*Nipat, *Nirghat aur *Veer,|aur har ek par|*4 *missile lagi thi.", shots: ["w_sea_launch@night:b"], mood: drive}
+- {say: "रात करीब पौने ग्यारह बजे|Nirghat ने पहली missile छोड़ी,|और Pakistan का जहाज़ Khaibar|समुद्र में डूब गया।", cap: "Raat kareeb *10:45 baje|Nirghat ne *pehli *missile chhodi,|aur Pakistan ka jahaaz *Khaibar|samudra mein *doob gaya.", shots: ["w_sea_launch@night", {block: "w_sea_shiphit@night", at: 2}], mood: danger, big: "10:45 PM"}
+- {say: "फिर एक के बाद एक|और missile चलीं,|और Karachi के तेल के tank|जलने लगे।", cap: "Phir ek ke baad ek|aur *missile chali,|aur Karachi ke *tel *ke *tank|*jalne lage.", shots: ["w_sea_launch@night:b", {block: "w_plain_oil@night", at: 2}], mood: drive}
+- {say: "और हमारी तीनों boats|वापस लौट आईं,|एक भी जवान|खोए बिना।", cap: "Aur hamari teeno boats|*wapas laut aayi,|*ek *bhi *jawan|*khoye *bina.", shots: ["w_sea_mboats@dawn:b"], mood: hope, big: "0 NUKSAN"}
+- {say: "इसीलिए हर साल|चार December को|हम Navy Day मनाते हैं।", cap: "Isiliye har saal|*4 *December ko|hum *Navy *Day manate hain.", shots: ["w_sea_salute@dawn"], mood: hope, big: "NAVY DAY"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}

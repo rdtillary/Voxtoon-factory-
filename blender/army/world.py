@@ -366,9 +366,11 @@ def mapmat():
     if m:return m
     m=mat('map',(.6,.55,.4),.8);n=m.node_tree.nodes;L=m.node_tree.links;g=n.new('ShaderNodeNewGeometry');t=n.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=2.2;t.inputs['Detail'].default_value=4;L.new(g.outputs['Position'],t.inputs['Vector']);k=n.new('ShaderNodeMath');k.operation='PINGPONG';k.inputs[1].default_value=.03;L.new(t.outputs[0],k.inputs[0]);r=n.new('ShaderNodeValToRGB');e=r.color_ramp.elements;e[0].position=.0;e[0].color=(.28,.16,.07,1);e[1].position=.007;e[1].color=(.62,.57,.42,1);r.color_ramp.interpolation='LINEAR';L.new(k.outputs[0],r.inputs[0]);L.new(r.outputs[0],n['Principled BSDF'].inputs['Base Color']);return m
 def salute2():
-    sky(SKY);z=gz(0,0);flag(0,0,z,5.2,2.4,1.1);H={'r':((-.235,-.135,1.565),(.80,-.10,.55),(.10,-.75,-.60)),'l':((.235,-.02,.80),(0,-.05,-1),(-1,0,0))}
-    for i,(x,y,a) in enumerate(((-1.2,-1.0,-14),(-2.1,-.3,-18),(1.1,-.9,12),(2.0,-.2,16))):jawan(lambda t,i=i:dict(lean=-2,head=(3+math.sin(t+i),0),hands=H,elbow={'r':(-.9,-.05,1.35)},feet={'l':(.07,0,0,0,8),'r':(-.07,0,0,0,-8)}),still(x,y,a),uni='office' if WORLD!='sea' else 'navy',hat='beret',curl=.12)
-    air(500);cams(a=[(0,(-2.4,-4.2,1.2),(-1.0,-1.0,1.5)),(1.5,(-.1,-4.4,1.35),(-.5,-.9,1.6)),(3.2,(2.9,-4.2,2.2),(0,-.5,2.1)),(5.4,(8,-9,6.4),(0,0,2.8))],b=[(0,(-2.2,-2.9,1.55),(-1.2,-1.0,1.55)),(3,(-1.4,-3.1,1.6),(-1.2,-1.0,1.58))],lens=18);end()
+    sky(SKY);h=0
+    if WORLD=='sea':K=warship();put(K,0,-.415*K.L,0,0);h=K.D+.09
+    flag(0,0,h or gz(0,0),5.2,2.4,1.1);H={'r':((-.235,-.135,1.565),(.80,-.10,.55),(.10,-.75,-.60)),'l':((.235,-.02,.80),(0,-.05,-1),(-1,0,0))}
+    for i,(x,y,a) in enumerate(((-1.2,-1.0,-14),(-2.1,-.3,-18),(1.1,-.9,12),(2.0,-.2,16))):jawan(lambda t,i=i:dict(lean=-2,head=(3+math.sin(t+i),0),hands=H,elbow={'r':(-.9,-.05,1.35)},feet={'l':(.07,0,0,0,8),'r':(-.07,0,0,0,-8)}),at(x,y,h,a) if h else still(x,y,a),uni='office' if WORLD!='sea' else 'navy',hat='beret',curl=.12)
+    U=lambda k:[(t,(p[0],p[1],p[2]+h),(q[0],q[1],q[2]+h)) for t,p,q in k];air(500);cams(a=U([(0,(-2.4,-4.2,1.2),(-1.0,-1.0,1.5)),(1.5,(-.1,-4.4,1.35),(-.5,-.9,1.6)),(3.2,(2.9,-4.2,2.2),(0,-.5,2.1)),(5.4,(8,-9,6.4),(0,0,2.8))]),b=U([(0,(-2.2,-2.9,1.55),(-1.2,-1.0,1.55)),(3,(-1.4,-3.1,1.6),(-1.2,-1.0,1.58))]),lens=18);end()
 def flag2():
     """closing shot, empty space on top for the comment text"""
     sky(SKY);h=0
@@ -413,7 +415,69 @@ def people():
 def flightj():
     """heavy jet transport high over the sea"""
     os.environ['KIND']='jet';flight()
+def landj():
+    """heavy jet transport lands on the dark strip"""
+    os.environ['KIND']='jet';land()
+def airlift():
+    """a line of army helicopters low over the river"""
+    sky(SKY);v=19
+    for i,(x,y,z) in enumerate(((0,34,12),(-10,47,14),(8,60,13),(-5,78,16),(11,96,15))):
+        h=chopper();fn=lambda t,x=x,y=y,z=z,i=i:Matrix.Translation((x+1.4*math.sin(t*.7+i),y-v*t,z+.6*math.sin(t*1.3+i)))@Matrix.Rotation(rad(9),4,'X')@Matrix.Rotation(rad(4*math.sin(t*.9+i)),4,'Y');held(h,fn)
+        if SKY in('night','blue'):
+            b=ball(.13,shade_glow('nav',(1,.12,.05),30));held(b,lambda t,fn=fn:fn(t)@Matrix.Translation((0,-.3,-1.0)))
+    air();q=lambda t,a,b,c:(a,34-v*t+b,c);cams(a=[(0,q(0,24,-40,21),q(0,0,10,12)),(D*.4,q(D*.4,8,-15,9.5),q(D*.4,-1,6,13)),(D*.75,q(D*.75,-6,-13,8),q(D*.75,-1,10,13)),(D,q(D,-11,-15,15),q(D,0,10,12))],b=[(0,q(0,7,70,20),q(0,0,20,10)),(D,q(D,-4,64,15),q(D,1,0,11))],lens=17,floor=1.);end(.15)
+def shade_glow(n,c,e):return glow(n,c,e)
+def ball(r,m):
+    K=Kit('bl');K.ball((0,0,0),(r,r,r),m);return K.e
+def heliland():
+    """helicopters land in a marked field, soldiers jump out and run"""
+    sky(SKY);night=SKY in('night','blue')
+    for k,(x,y,dy) in enumerate(((0,4,0),(-13,17,1.1),(12,24,2.0))):
+        h=chopper();gx=gz(x,y);held(h,lambda t,x=x,y=y,g=gx,dy=dy,k=k:Matrix.Translation((x+.15*math.sin(t),y+4*max(0,1-(t+.9)/(2.0+dy))**1.5,g+1.40+(9*max(0,1-(t+.9)/(2.0+dy))**1.5 if k else 0)))@Matrix.Rotation(rad((0,14,-10)[k]),4,'Z')@Matrix.Rotation(rad(-7*max(0,1-t/2.2) if k else 0),4,'X'))
+    for i in range(8):
+        s=(-1,1)[i%2];a=(-26,22,-12,34,-40,10,-20,30)[i];x,y=s*(1.6+.9*(i//2)),3.6-.5*(i//2);armed(run_(3.0,i*.23),march(x,y,a,3.0),hold='low',pack=i%3==0)
+    for x,y,a in((-3.4,-3.6,-30),(3.6,-4.4,30)):kneel(x,y,a)
+    f=glow('torch',(1,.62,.25),30 if night else 4)
+    for x,y in((-5,-2),(5,-2),(-5,9),(5,9),(-18,12),(-8,12),(-18,22),(-8,22),(7,19),(17,19),(7,29),(17,29)):
+        K=Kit('tc');K.cyl(.03,(0,0,0),(0,0,.42),shade('chass',(.03,.03,.032),.6),6);K.ball((0,0,.46),(.055,.055,.07),f);put(K,x,y)
+        if night and y<13:lamp((x,y,gz(x,y)+.55),26,(1,.62,.28),.06)
+    if night:lamp((-7,-9,9),1500,(.62,.78,1),2.5)
+    air(500)
+    cams(a=[(0,(15,-24,11),(0,6,1)),(1.6,(5,-9.5,2.4),(-.6,3,1.3)),(3.2,(-3.4,-7.6,1.6),(0,4,1.6)),(4.6,(-9,-10,5),(-3,12,2))],b=[(0,(2.6,-6.4,.8),(0,3,1.6)),(3,(.6,-7.6,.9),(-1,4,1.8))],c=[(0,(-24,-4,9),(-8,14,3)),(3,(-19,-3,5),(-6,14,2.5))],lens=17);end(.25)
+def oil():
+    """fuel tanks at the harbour on fire"""
+    sky(SKY);m=dirty('oilt',(.55,.55,.52),.6,.3);k=shade('chass',(.03,.03,.032),.6)
+    for i,(x,y) in enumerate(((0,18),(-19,24),(19,26),(-9,42),(11,46),(-30,46),(31,50),(0,68),(-20,72),(22,74))):
+        K=Kit('ot');K.cyl(7.4,(0,0,0),(0,0,8.4),m,48);K.cyl(7.55,(0,0,8.2),(0,0,8.5),k,48);[K.cyl(7.46,(0,0,z),(0,0,z+.12),k,48) for z in(2.8,5.6)];[K.box((7.5*math.cos(a),7.5*math.sin(a),4.2),(.5,.08,8.4),k,0,(0,0,a)) for a in(-1.9,)];put(K,x,y)
+        if i<5:puff_smoke(x,y,8.2,22,4.0,6.,(3.2,.8),fire=True,seed=i+3);SKY in('night','blue') and lamp((x,y-1,gz(x,y)+13),26000,(1,.42,.12),3.)
+    air();cams(a=[(0,(34,-70,30),(0,30,8)),(1.6,(11,-26,9),(0,24,9)),(3.2,(-7,-15,3),(0,22,11)),(4.8,(-22,-22,14),(0,34,12))],b=[(0,(8,-6,2.2),(-2,20,11)),(3,(4,-11,2.4),(0,22,13))],lens=17);end()
+# ---- navy strike
+def mboats():
+    """three missile boats race through the dark in arrowhead"""
+    sky(SKY);v=15
+    for j,(x,y) in enumerate(((0,0),(-19,27),(20,31))):K=missileboat();held(K.e,lambda t,x=x,y=y,j=j:Matrix.Translation((x,y-v*t+v*D*.5,.15*math.sin(t*1.9+j)-.1))@Matrix.Rotation(-.045-.03*math.sin(t*1.9+j),4,'X')@Matrix.Rotation(.035*math.sin(t*1.3+j),4,'Y'));wake(K)
+    air();q=lambda t,a,b,c:(a,b-v*t+v*D*.5,c);cams(a=[(0,q(0,46,-70,30),q(0,0,6,2)),(D*.35,q(D*.35,14,-33,6),q(D*.35,0,0,4)),(D*.7,q(D*.7,-9,-27,3.4),q(D*.7,0,4,4.5)),(D,q(D,-20,-18,9),q(D,0,10,3))],b=[(0,q(0,8.5,16,9),q(0,-1,-10,4)),(D,q(D,-8,18,11),q(D,1,-12,3.5))],lens=17,floor=1.6,shake=.04);end(.2)
+def launch():
+    """a missile leaves its tube, flame and smoke"""
+    sky(SKY);v=5;K=missileboat();f0=lambda t:Matrix.Translation((0,-v*t,.10*math.sin(t*1.7)-.1))@Matrix.Rotation(.02*math.sin(t*1.7),4,'X')@Matrix.Rotation(.03*math.sin(t*1.2),4,'Y');held(K.e,f0);wake(K);B=missileboat();held(B.e,lambda t:Matrix.Translation((34,46-v*t,-.1)));wake(B)
+    a=Vector(K.tubes[0]);t0=min(.9,D*.28);el=rad(9);pos=lambda t:(lambda u:a+Vector((0,-v*t0-(6*u+13*u*u) if u else -v*t+3.2,(6*u+13*u*u)*.16+.5*u*u if u else -.5)))(max(0,t-t0));M_=missile();held(M_.e,lambda t:Matrix.Translation(pos(t))@Matrix.Rotation(-el,4,'X'),step=1)
+    r=np.random.default_rng(4);P=smoke_shapes(soft('trail',(.55,.53,.50),.55,.02 if SKY in('night','blue') else .12))
+    for i in range(70):
+        tb=t0+.012+i*.026*(1-.004*i);p=pos(tb)+Vector((r.normal(0,.12),4.6+r.uniform(-.5,.5),r.normal(0,.12)));o=bpy.data.objects.new('tr',P[i%len(P)]);sc.collection.objects.link(o);g=r.uniform(.8,1.3);dr=Vector((r.normal(0,.3),r.uniform(1.,3.4) if i<14 else 0,.35))
+        for f in range(1,N+4,3):
+            u=(f-1)/FPS-tb;s=.001 if u<=0 else g*(.35+1.5*min(u,2.4)**.6);o.location=p+dr*max(u,0);o.scale=(s,)*3;o.rotation_euler=(i,i*.7,i*1.3+.3*max(u,0));o.keyframe_insert('location',frame=f);o.keyframe_insert('scale',frame=f);o.keyframe_insert('rotation_euler',frame=f)
+        linear(o)
+    L_=lamp((0,0,0),1,(1,.50,.18),.5)
+    for f in range(1,N+3):
+        t=(f-1)/FPS;o=L_ if hasattr(L_,'location') else bpy.context.object;o.location=pos(t)+Vector((0,4.4,-.1));o.data.energy=0 if t<t0 else 3500;o.keyframe_insert('location',frame=f);o.data.keyframe_insert('energy',frame=f)
+    air();cams(a=[(0,(16,-30,6),(0,-7,4)),(t0,(13,-31,4.6),(-1,-13,4.6)),(t0+.8,(10,-34,4.2),(-2.6,-26,6)),(t0+1.5,(7,-37,4.6),(-2.6,-52,9)),(max(D,t0+1.9),(5,-39,5.4),(-2.6,-84,13))],b=[(0,(-7.5,16,7.5),(1.6,-12,5)),(D,(-6,12,8.5),(2.4,-60,14))],lens=17,floor=1.6,shake=.06);end(.2)
+def shiphit():
+    """an enemy warship burns at night"""
+    sky(SKY);K=warship(120,'');e=put(K,0,0,64,-.6);e.rotation_euler=(rad(1.5),rad(5),rad(64));bpy.context.view_layer.update();w=e.matrix_world
+    for i,(y,z,s_) in enumerate(((-14,9,3.6),(8,7,4.2),(26,5,3.0),(-30,5,2.4))):
+        p=w@Vector((0,y,z));puff_smoke(p.x,p.y,p.z,22,s_,6.,(2.6,.8),fire=True,seed=i+5);lamp((p.x,p.y-2,p.z+5),16000,(1,.42,.12),2.)
+    air();cams(a=[(0,(74,-128,44),(0,0,10)),(1.6,(28,-66,12),(0,0,12)),(3.4,(-10,-46,7),(0,0,14)),(4.8,(-40,-60,20),(0,0,16))],b=[(0,(30,-36,4),(0,0,14)),(3,(18,-42,5),(-4,0,16))],lens=17,floor=2.);end()
 import env as env_,scene as scene_
-ACT=dict(line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
+ACT=dict(landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
 if __name__=='__main__':
     t=time.time();ACT[ACTION]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)

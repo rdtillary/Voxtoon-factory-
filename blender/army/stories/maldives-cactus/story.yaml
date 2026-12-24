@@ -1,0 +1,21 @@
+# Operation Cactus, Maldives, 3-4 November 1988. Every fact below is in the listed reports.
+name: maldives-cactus
+title: "Madad maangi, aur usi raat jawan utar gaye"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://migflug.com/afterburner/operation-cactus-1988-iaf-il-76-maldives-hulhule-night-landing/
+- https://en.wikipedia.org/wiki/1988_Maldives_coup_attempt
+notes: "Attackers 80 to 200 in the reports, so no number is given. Some hostages died at sea; the script does not claim that all were saved."
+cover: w_desert_landj@night
+lines:
+- {say: "एक देश पर|हमला हुआ,|राष्ट्रपति छिपे हुए थे,|और मदद की पुकार|India तक पहुँची।", cap: "Ek *desh par|*hamla hua,|rashtrapati *chhipe hue the,|aur *madad ki pukaar|*India tak pahunchi.", shots: ["w_desert_smoke@dawn", {block: "w_desert_brief@night:b", at: 2}], mood: danger, big: "MADAD"}
+- {say: "तो हमारे जवान|इतनी दूर, इतनी जल्दी|कैसे पहुँचे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To hamare *jawan|itni *door, itni *jaldi|*kaise pahunche?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_flightj@night:b", {block: "w_desert_landj@night:b", at: 2}], mood: danger, big: "KAISE?"}
+- {say: "तीन November 1988,|Maldives की राजधानी में|हथियारबंद लोग|समुद्र के रास्ते घुस आए।", cap: "3 November 1988,|*Maldives ki rajdhani mein|*hathiyaarband log|*samudra ke raaste ghus aaye.", shots: ["w_sea_raid@dawn", {block: "w_desert_smoke@dawn:b", at: 2}], mood: danger, big: "MALDIVES"}
+- {say: "राष्ट्रपति Gayoom ने|कई देशों से मदद माँगी,|और India ने|कुछ ही घंटों में हाँ कर दी।", cap: "Rashtrapati *Gayoom ne|kai *deshon se madad maangi,|aur *India ne|kuch hi ghanton mein *haan kar di.", shots: ["w_plain_brief@night"], mood: dark}
+- {say: "शाम छह बजे|Agra से दो बड़े plane उड़े,|जिनमें तीन सौ से ज़्यादा|Para के जवान थे।", cap: "Shaam *6 baje|*Agra se do bade plane ude,|jinme *300 se zyada|*Para ke jawan the.", shots: ["w_sea_flightj@dawn", {block: "w_sea_flightj@night:b", at: 2}], mood: drive, big: "AGRA SE"}
+- {say: "पर runway पर|अँधेरा था,|और किसी को नहीं पता था|कि नीचे दुश्मन है|या दोस्त।", cap: "Par *runway par|*andhera tha,|aur kisi ko *nahi pata tha|ki neeche *dushman hai|ya *dost.", shots: ["w_desert_landj@night:b"], mood: danger}
+- {say: "Pilot के कहने पर|runway की lights|बस कुछ second के लिए जलीं,|और रात नौ अड़तालीस पर|plane उतर गया।", cap: "Pilot ke kehne par|runway ki *lights|bas *kuch *second ke liye jali,|aur raat *9:48 par|plane *utar gaya.", shots: ["w_desert_landj@night"], mood: drive, big: "9:48 PM"}
+- {say: "जवानों ने airport लिया,|boats से राजधानी पहुँचे,|और रात सवा दो बजे|राष्ट्रपति सुरक्षित थे।", cap: "Jawanon ne *airport liya,|*boats se rajdhani pahunche,|aur raat *2:15 baje|rashtrapati *surakshit the.", shots: ["w_desert_march@night", {block: "w_sea_raid@night", at: 1}, {block: "w_desert_salute@night:b", at: 2}], mood: hope, big: "SURAKSHIT"}
+- {say: "जो हमलावर|जहाज़ लेकर भागे,|उन्हें Indian Navy ने|समुद्र में ही पकड़ लिया।", cap: "Jo hamlawar|*jahaaz lekar bhaage,|unhe *Indian *Navy ne|samudra mein hi *pakad liya.", shots: ["w_sea_shipheli@dawn", {block: "w_sea_custody", at: 2}], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_desert_flag"], mood: call}

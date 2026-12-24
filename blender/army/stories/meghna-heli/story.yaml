@@ -1,0 +1,21 @@
+# Meghna Heli Bridge, 9-12 December 1971. Every fact below is in the listed reports.
+name: meghna-heli
+title: "Pul toota, to Army ud kar nadi paar kar gayi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://en.wikipedia.org/wiki/Meghna_Heli_Bridge
+- https://theprint.in/defence/tangail-drop-meghna-heli-lift-iaf-ops-that-gave-india-edge-over-pakistan-in-1971-bangladesh-war/2404438
+notes: "Helicopters: 14 or 12 Mi-4 in the reports, so the script says \"about a dozen\". River 4000 yards = about 3.6 km at the narrowest point."
+cover: w_flood_airlift
+lines:
+- {say: "सामने चौड़ी नदी,|पुल उड़ा दिया गया,|और Dhaka|उस पार था।", cap: "Saamne *chaudi *nadi,|*pul uda diya gaya,|aur *Dhaka|*us *paar tha.", shots: ["w_flood_gorge", {block: "w_flood_gorge:b", at: 1}], mood: danger, big: "PUL TOOTA"}
+- {say: "तो Army ने बिना पुल के|इतनी चौड़ी नदी|कैसे पार की?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To Army ne *bina *pul ke|itni *chaudi *nadi|*kaise paar ki?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_airlift:b", {block: "w_plain_heliland@night", at: 2}], mood: danger, big: "KAISE?"}
+- {say: "December 1971,|हमारी Army|Dhaka की तरफ़ बढ़ रही थी,|पर बीच में थी Meghna नदी,|जो तीन kilometre से भी|ज़्यादा चौड़ी थी।", cap: "December 1971,|hamari *Army|*Dhaka ki taraf badh rahi thi,|par beech mein thi *Meghna nadi,|jo *3 *kilometre se bhi|zyada chaudi thi.", shots: ["w_hills_march@dawn", {block: "w_flood_airlift", at: 3}], mood: dark, big: "MEGHNA"}
+- {say: "दुश्मन ने जाते जाते|पुल तोड़ दिया था,|ताकि हमारी सेना|यहीं रुक जाए।", cap: "*Dushman ne jaate jaate|*pul *tod diya tha,|taaki hamari sena|yahin *ruk jaye.", shots: ["w_flood_gorge:c"], mood: sad}
+- {say: "तब Lieutenant General Sagat Singh का plan था,|पुल नहीं है,|तो हम उड़कर जाएँगे।", cap: "Tab Lieutenant General *Sagat *Singh ka plan tha,|*pul nahi hai,|to hum *ud *kar jayenge.", shots: ["w_plain_brief@night:b"], mood: drive, big: "UD KAR"}
+- {say: "नौ December की रात,|करीब एक दर्जन helicopter|जवानों को लेकर|नदी के ऊपर से उड़े।", cap: "9 December ki raat,|kareeb *ek *darjan helicopter|jawanon ko lekar|*nadi ke upar se ude.", shots: ["w_flood_airlift@night", {block: "w_flood_airlift@night:b", at: 2}], mood: drive}
+- {say: "उस पार|न कोई light थी, न runway,|बस खेतों में|torch जलाकर|उतरने की जगह बनाई गई।", cap: "Us paar|na koi *light thi, na *runway,|bas *kheton mein|*torch jala kar|utarne ki jagah banayi gayi.", shots: ["w_plain_heliland@night", {block: "w_plain_heliland@night:c", at: 2}], mood: danger, big: "TORCH"}
+- {say: "Helicopter बार बार|आते और जाते रहे,|और कुछ ही दिनों में|पूरी brigade|नदी पार कर चुकी थी।", cap: "Helicopter *baar *baar|aate aur jaate rahe,|aur kuch hi dinon mein|*poori *brigade|nadi *paar kar chuki thi.", shots: ["w_flood_airlift@dawn:b", {block: "w_plain_heliland@dawn:b", at: 2}], mood: hope, big: "POORI BRIGADE"}
+- {say: "और सोलह December को|Dhaka में Pakistan की सेना ने|हथियार डाल दिए।", cap: "Aur *16 *December ko|Dhaka mein Pakistan ki sena ne|*hathiyaar daal diye.", shots: ["w_plain_salute@dawn"], mood: hope, big: "16 DECEMBER"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}

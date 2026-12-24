@@ -1,0 +1,21 @@
+# Operation Khukri, Sierra Leone, July 2000. Every fact below is in the listed reports.
+name: khukri-gorkha
+title: "Jungle mein ghire 223 jawan"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://en.wikipedia.org/wiki/Operation_Khukri
+- https://www.tribuneindia.com/news/himachal/indias-peacekeeping-triumph-operation-khukri-turns-25
+notes: "223 (Wikipedia) or 234 (Tribune) men, so \"more than 220\". One Indian soldier died: Havaldar Krishan Kumar. He is named in the script."
+cover: w_jungle_post
+lines:
+- {say: "Africa के जंगल में|दो सौ बीस से ज़्यादा|Indian जवान|दुश्मनों से घिरे हुए थे।", cap: "*Africa ke jungle mein|*220 *se *zyada|Indian jawan|dushmanon se *ghire hue the.", shots: ["w_jungle_post", {block: "w_jungle_march:b", at: 2}], mood: danger, big: "GHIRE HUE"}
+- {say: "तो वो वहाँ से|बाहर कैसे निकले?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To wo wahan se|*bahar *kaise nikle?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_jungle_march", {block: "w_jungle_heliland@rain", at: 1}], mood: danger, big: "KAISE?"}
+- {say: "साल 2000,|देश Sierra Leone,|जहाँ हमारे जवान|UN के लिए|शांति बनाए रखने गए थे।", cap: "Saal *2000,|desh *Sierra *Leone,|jahan hamare jawan|*UN ke liye|*shaanti banaye rakhne gaye the.", shots: ["w_jungle_convoy", {block: "w_jungle_convoy:b", at: 2}], mood: still, big: "SIERRA LEONE"}
+- {say: "पर Kailahun में|बाग़ियों ने|Gorkha Rifles की|दो company को घेर लिया,|और बाहर का रास्ता बंद था।", cap: "Par *Kailahun mein|baagiyon ne|*Gorkha *Rifles ki|do company ko *gher liya,|aur bahar ka *raasta *band tha.", shots: ["w_jungle_post:b", {block: "w_jungle_post:c", at: 2}], mood: danger}
+- {say: "करीब दो महीने तक|वो वहीं घिरे रहे,|पर हिम्मत नहीं हारी।", cap: "Kareeb *2 *mahine tak|wo wahin ghire rahe,|par *himmat *nahi *haari.", shots: ["w_jungle_brief"], mood: drive, big: "2 MAHINE"}
+- {say: "फिर पंद्रह July की सुबह,|तेज़ बारिश में|Operation Khukri शुरू हुआ।", cap: "Phir *15 *July ki subah,|tez *baarish mein|*Operation *Khukri shuru hua.", shots: ["w_jungle_choppers@rain", {block: "w_jungle_march@rain", at: 1}], mood: drive, big: "KHUKRI"}
+- {say: "आसमान से helicopter आए,|और घिरे हुए जवान|रास्ता बनाते हुए|बाहर निकल पड़े।", cap: "Aasmaan se *helicopter aaye,|aur ghire hue jawan|*raasta banate hue|*bahar nikal pade.", shots: ["w_jungle_heliland@rain", {block: "w_jungle_march@rain:b", at: 2}], mood: drive}
+- {say: "अगले दिन शाम तक|सारी company|अपने base पर वापस थीं।", cap: "Agle din *shaam tak|saari company|apne base par *wapas thi.", shots: ["w_jungle_convoy:b"], mood: hope, big: "WAPAS"}
+- {say: "इस operation में|Havaldar Krishan Kumar|शहीद हुए,|और उनका नाम|हमें याद रखना चाहिए।", cap: "Is operation mein|Havaldar *Krishan *Kumar|*shaheed hue,|aur unka *naam|hamein yaad rakhna chahiye.", shots: ["w_jungle_salute"], mood: sad}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_jungle_flag"], mood: call}

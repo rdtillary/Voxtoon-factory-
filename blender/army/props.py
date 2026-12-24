@@ -22,6 +22,9 @@ class Kit:
         if bev:q=o.modifiers.new('b','BEVEL');q.width=bev;q.segments=3
         return K.add(o)
     def cyl(K,r,a,b,m,v=16,r2=None):return K.add(cyl(r,a,b,m,v,r2))
+    def ball(K,c,r,m,n=16,k=9):
+        """ellipsoid, r = three radii"""
+        vs=[(c[0]+r[0]*math.sin(math.pi*i/k)*math.cos(2*math.pi*j/n),c[1]+r[1]*math.sin(math.pi*i/k)*math.sin(2*math.pi*j/n),c[2]+r[2]*math.cos(math.pi*i/k)) for i in range(k+1) for j in range(n)];return K.add(mesh('ball',vs,[[i*n+j,(i+1)*n+j,(i+1)*n+(j+1)%n,i*n+(j+1)%n] for i in range(k) for j in range(n)],m))
     def pris(K,prof,w,m,bev=.03,x=0,w2=None):
         """side outline (y,z) pulled to width w; w2 = width per point"""
         k=len(prof);W=w2 or [w]*k;o=mesh('pris',[(x+s*W[i]/2,y,z) for s in(-1,1) for i,(y,z) in enumerate(prof)],[list(range(k)),list(range(k,2*k))[::-1]]+[[i,i+k,(i+1)%k+k,(i+1)%k] for i in range(k)],m,smooth=False)
@@ -156,6 +159,26 @@ def merchant(L=180,col=(.16,.03,.025)):
     K.cyl(2.6,(0,L*.46,D+10),(0,L*.465,D+23),h,18)
     for i in range(5):K.box((0,-L*.33+i*L*.13,D+1.2),(B*(.62 if i else .32),L*.095,2.0),d,.2);K.cyl(.45,(0,-L*.265+i*L*.13,D),(0,-L*.265+i*L*.13,D+15),w,10);K.cyl(.3,(0,-L*.265+i*L*.13,D+4),(B*.22,-L*.32+i*L*.13,D+14),w,8)
     K.D=D;K.L=L;K.B=B;return K
+def missileboat(number='K89'):
+    """small fast attack boat, two missile tubes on each side; K.tubes = nose of every tube"""
+    L=38.6;K=Kit('mb');g=dirty('navy',GREY,.55,.09);dk=dirty('deck',(.11,.12,.125),.85);k=shade('chass',(.03,.03,.032),.6);w=shade('glass',(.02,.03,.045),.06,.3);B=7.6;D=2.5;hullmesh(K,L,B,D,g,shade('antif',(.10,.02,.018),.7))
+    K.pris([(-8.5,D),(-7.2,D+2.5),(6,D+2.3),(8,D)],3.6,g,.12,w2=[3.6,3.0,3.0,3.6]);K.box((0,-7.75,D+1.75),(2.5,.3,.55),w,0,(rad(-28),0,0));K.box((0,-5.4,D+3.1),(2.2,2.4,1.1),g,.08)
+    K.cyl(.16,(0,-3,D+2),(0,-2.4,D+9),g,8,.07);[K.box((0,-2.8,D+z),(b,.10,.08),g) for z,b in((5.6,2.2),(7.4,1.4))];K.box((0,-2.9,D+6.4),(2.0,.4,.7),k,.05);K.cyl(.75,(0,4.2,D+2),(0,4.2,D+4),g,14);K.ball((0,4.2,D+4.3),(.95,.95,.85),g)
+    for y in(-13.2,14.6):K.cyl(.85,(0,y,D+.3),(0,y,D+1.0),g,16);K.ball((0,y,D+1.1),(.95,1.1,.75),g);[K.cyl(.05,(s*.22,y+(-.6 if y<0 else .6),D+1.35),(s*.22,y+(-2.3 if y<0 else 2.3),D+1.75),k,8) for s in(-1,1)]
+    K.tubes=[]
+    for s in(-1,1):
+        for y0 in(-2.2,7.4):
+            a=(s*2.75,y0-3.6,D+2.55);b=(s*2.55,y0+3.4,D+1.45);K.cyl(.98,b,a,g,18);K.cyl(1.05,(a[0],a[1]+.25,a[2]-.04),a,g,18);K.cyl(.86,(a[0],a[1]-.02,a[2]),(a[0],a[1]-.05,a[2]+.01),k,18);K.box((s*2.7,y0-1.2,D+.75),(1.3,.35,1.5),g,.05);K.box((s*2.6,y0+2.2,D+.4),(1.3,.35,.9),g,.05);K.tubes.append(a)
+    for s in(-1,1):
+        for i in range(22):y=-L*.40+i*1.45;u=(y+L/2)/L;ww=B/2*(min(1,u/.38)**.62 if u<.38 else 1)*.97;zz=D*(1+.55*max(0,(.45-u)/.45)**1.7);K.cyl(.02,(s*ww,y,zz),(s*ww,y,zz+.9),g,5)
+        for z in(.5,.9):K.cyl(.012,(s*B*.48,-2,D+z),(s*B*.48,L*.42,D+z),g,5)
+    K.D=D;K.L=L;K.B=B;return K
+def missile():
+    """winged cruise missile, nose at -y"""
+    K=Kit('ms');w=dirty('msl',(.50,.50,.47),.45,.15);r=shade('msn',(.35,.05,.03),.4);K.loft([(-3.2,.02,.02,0),(-2.9,.22,.22,0),(-2.3,.36,.36,0),(2.4,.38,.38,0),(3.0,.26,.26,0)],w,18)
+    for s in(-1,1):K.box((s*.85,.4,0),(1.2,1.5,.05),w)
+    for a in(90,215,325):K.box((.62*math.cos(rad(a)),2.4,.62*math.sin(rad(a))),(.06,.9,.7),w,0,(0,rad(90-a),0))
+    K.cyl(.24,(0,.6,-.5),(0,2.9,-.62),w,12);f=glow('msf',(1,.36,.07),9);K.loft([(2.9,.24,.24,-.1),(3.6,.34,.34,-.1),(5.2,.2,.2,-.1),(6.6,.02,.02,-.1)],f,12);return K
 def jet(col=(.30,.33,.33)):
     """Hunter style single seat fighter"""
     K=Kit('jet');b=dirty('jetp',col,.45,.5);g=shade('glass',(.02,.03,.045),.06,.3);K.loft([(-6.9,.06,.06,-.1),(-6.2,.34,.34,-.05),(-4.6,.62,.68,.0),(-2.5,.72,.80,.05),(0,.78,.82,.05),(3,.72,.74,.05),(5.5,.55,.58,.1),(6.8,.42,.44,.12)],b);K.loft([(-4.7,.06,.06,.62),(-4.0,.34,.36,.68),(-3.1,.38,.42,.70),(-2.2,.24,.24,.72),(-1.2,.05,.05,.74)],g,18);K.cyl(.36,(0,6.7,.12),(0,7.0,.12),glow('burn',(1,.35,.08),5),20)
