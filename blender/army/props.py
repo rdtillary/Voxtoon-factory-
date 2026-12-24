@@ -154,7 +154,7 @@ def merchant(L=180,col=(.16,.03,.025)):
     for i in range(5):
         for x in np.linspace(-B*.34,B*.34,7):K.box((x,L*.354,D+2.5+i*2.8),(1.1,.2,1.1),shade('glass',(.02,.03,.045),.06,.3))
     K.cyl(2.6,(0,L*.46,D+10),(0,L*.465,D+23),h,18)
-    for i in range(5):K.box((0,-L*.33+i*L*.13,D+1.2),(B*.62,L*.095,2.0),d,.2);K.cyl(.45,(0,-L*.265+i*L*.13,D),(0,-L*.265+i*L*.13,D+15),w,10);K.cyl(.3,(0,-L*.265+i*L*.13,D+4),(B*.22,-L*.32+i*L*.13,D+14),w,8)
+    for i in range(5):K.box((0,-L*.33+i*L*.13,D+1.2),(B*(.62 if i else .32),L*.095,2.0),d,.2);K.cyl(.45,(0,-L*.265+i*L*.13,D),(0,-L*.265+i*L*.13,D+15),w,10);K.cyl(.3,(0,-L*.265+i*L*.13,D+4),(B*.22,-L*.32+i*L*.13,D+14),w,8)
     K.D=D;K.L=L;K.B=B;return K
 def jet(col=(.30,.33,.33)):
     """Hunter style single seat fighter"""
@@ -269,12 +269,13 @@ def soft(name,col,dens,em,edge=.8):
     for q in m.node_tree.nodes:
         if q.type=='MAP_RANGE' and abs(q.inputs[1].default_value-1)<.01:q.inputs[2].default_value=edge*.8
     return m
+NIGHT=os.environ.get('SKY')=='night'
 def flamemat():
     """see-through flame: yellow core, orange rim"""
-    m=soft('flame',(1,.22,.02),.7,3.2,.9);n=m.node_tree.nodes;L=m.node_tree.links;w=n.new('ShaderNodeLayerWeight');w.inputs[0].default_value=.45;c=n.new('ShaderNodeValToRGB');e=c.color_ramp.elements;e[0].position=.0;e[0].color=(1,.46,.09,1);e[1].position=.6;e[1].color=(.95,.10,.005,1);L.new(w.outputs[1],c.inputs[0]);L.new(c.outputs[0],n['Principled BSDF'].inputs['Emission Color']);n['Principled BSDF'].inputs['Base Color'].default_value=(0,0,0,1);return m
+    m=soft('flame',(1,.22,.02),.42,.55 if NIGHT else 1.5,1.1);n=m.node_tree.nodes;L=m.node_tree.links;w=n.new('ShaderNodeLayerWeight');w.inputs[0].default_value=.45;c=n.new('ShaderNodeValToRGB');e=c.color_ramp.elements;e[0].position=.0;e[0].color=(1,.30,.02,1);e[1].position=.6;e[1].color=(.85,.045,.001,1);L.new(w.outputs[1],c.inputs[0]);L.new(c.outputs[0],n['Principled BSDF'].inputs['Emission Color']);n['Principled BSDF'].inputs['Base Color'].default_value=(0,0,0,1);return m
 def puff_smoke(x,y,z=0,n=26,size=1.6,rise=3.2,drift=(1.2,.4),col=(.045,.042,.04),fire=True,dens=.7,life=6.,seed=1):
     """column of smoke, always already standing at the first frame"""
-    pm=bpy.data.materials.get('smk%d'%int(col[0]*1000)) or soft('smk%d'%int(col[0]*1000),col,dens,.03 if col[0]<.2 else .10);n=int(n*1.7);r=np.random.default_rng(seed);P=smoke_shapes(pm)
+    pm=bpy.data.materials.get('smk%d'%int(col[0]*1000)) or soft('smk%d'%int(col[0]*1000),col,dens,.03 if col[0]<.2 else .004 if NIGHT else .10);n=int(n*1.7);r=np.random.default_rng(seed);P=smoke_shapes(pm)
     for i in range(n):
         o=bpy.data.objects.new('smk',P[i%len(P)]);sc.collection.objects.link(o);ph=i/n*life;r0=r.uniform(0,6.3,3);sp=r.normal(0,.35,3);dx,dy=r.normal(0,.35,2)*size
         for f in range(-1,N+8,6):
@@ -284,8 +285,8 @@ def puff_smoke(x,y,z=0,n=26,size=1.6,rise=3.2,drift=(1.2,.4),col=(.045,.042,.04)
         linear(o)
     if fire:      # small tongues that rise, shrink and vanish
         fm=bpy.data.materials.get('flame') or flamemat();FP=smoke_shapes(fm,'fl')
-        for i in range(26):
-            o=bpy.data.objects.new('flm',FP[i%len(FP)]);sc.collection.objects.link(o);a=r.uniform(0,6.3);d=r.uniform(0,.75)*size;lf=r.uniform(.45,.8);ph=r.random();b=r.uniform(.14,.30)*size;r0=r.uniform(0,6.3)
+        for i in range(60):
+            o=bpy.data.objects.new('flm',FP[i%len(FP)]);sc.collection.objects.link(o);a=r.uniform(0,6.3);d=r.uniform(0,.75)*size;lf=r.uniform(.35,.7);ph=r.random();b=r.uniform(.07,.20)*size;r0=r.uniform(0,6.3)
             for f in range(-1,N+4,2):u=(f/FPS/lf+ph)%1;s=b*min(1,u*6)*(1-u)**.7;s=max(s,.001);o.location=(x+d*math.cos(a)*(1-.4*u)+.12*size*math.sin(u*7+r0),y+d*math.sin(a)*(1-.4*u),z+gz(x,y)+size*(.05+.95*u));o.scale=(s*.75,s*.75,s*1.7);o.rotation_euler=(0,0,r0+u*3);[o.keyframe_insert(q,frame=f) for q in('location','scale','rotation_euler')]
             linear(o)
         l=lamp((x,y,z+gz(x,y)+size*1.2),420*size*size,(1,.45,.14),.6)

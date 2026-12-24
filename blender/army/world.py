@@ -50,8 +50,8 @@ def air(n=1200):
     if SKY=='rain':rainfall()
     elif WORLD=='desert':dustfall(n)
     elif WORLD=='snow':snowfall(2600,8,(0,0,3),(-3,.6,-.3))
-EXPO=dict(day=0,dawn=.05,dusty=-.05,rain=.6,night=1.0,blue=.65,storm=.2)
-def end(e=0):finish(EXPO.get(SKY,0)+dict(jungle=1.5).get(WORLD,0)+e)
+EXPO=dict(day=0,dawn=.05,dusty=-.05,rain=.6,night=1.25,blue=.65,storm=.2)
+def end(e=0):finish(EXPO.get(SKY,0)+dict(jungle=1.5).get(WORLD,0)+(.45 if WORLD=='hills' and SKY=='night' else 0)+e)
 # ---------------------------------------------------------------- scenes
 def lineup():
     """test picture of the clothes"""
@@ -155,7 +155,12 @@ def board():
     air(500);cams(a=[(0,(11,20,5.6),(0,-2,2)),(1.6,(4.6,10,1.9),(0,-3,1.8)),(3.2,(-2.6,6.5,1.5),(0,-6,1.8)),(4.4,(-8,10,4),(0,-8,2))],b=[(0,(-2.4,-3.4,1.5),(.4,6,1.2)),(3,(-1.8,-4.6,1.9),(.6,8,1.1))],lens=17,shake=.03);end(.35)
 def flight():
     """transport plane over the clouds or the dark land"""
-    sky(SKY);K=transport(os.environ.get('KIND','prop'));held(K.e,lambda t:Matrix.Translation((0,-60*t,400+2*math.sin(t)))@Matrix.Rotation(rad(3*math.sin(t*.9)),4,'Y'));p=lambda t,a,b,c:(a,-60*t+b,400+c);cams(a=[(0,p(0,46,-60,16),p(0,0,0,0)),(D*.5,p(D*.5,14,-44,3),p(D*.5,0,-2,0)),(D,p(D,-26,-30,8),p(D,0,2,0))],b=[(0,p(0,-34,34,9),p(0,0,0,1)),(D,p(D,-20,30,14),p(D,0,-12,0))],lens=17,floor=None);end()
+    sky(SKY)
+    if WORLD=='sea':
+        for o in list(bpy.data.objects):
+            if o.name.split('.')[0] in('sea','waterfar'):bpy.data.objects.remove(o)
+        import env;m=env.groundmat(scene_,'sea_high',(.010,.040,.058),(.020,.062,.080),(.010,.040,.058),.9,14.,5200);m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.28;mesh('seahigh',[(-9e3,-9e3,0),(9e3,-9e3,0),(9e3,9e3,0),(-9e3,9e3,0)],[[0,1,2,3]],m,smooth=False)
+    K=transport(os.environ.get('KIND','prop'));held(K.e,lambda t:Matrix.Translation((0,-60*t,400+2*math.sin(t)))@Matrix.Rotation(rad(3*math.sin(t*.9)),4,'Y'));p=lambda t,a,b,c:(a,-60*t+b,400+c);cams(a=[(0,p(0,46,-60,16),p(0,0,0,0)),(D*.5,p(D*.5,14,-44,3),p(D*.5,0,-2,0)),(D,p(D,-26,-30,8),p(D,0,2,0))],b=[(0,p(0,-34,34,9),p(0,0,0,1)),(D,p(D,-20,30,14),p(D,0,-12,0))],lens=17,floor=None);end()
 # ---- flood
 def fhouses(n=9,seed=2,keep=14):
     r=np.random.default_rng(seed);k=0
@@ -269,7 +274,7 @@ def raid():
         for i,(a,b) in enumerate(((-.62,-1.1),(.62,-.7),(-.62,.0),(.62,.5))):
             m=sit(a,b,.48,(-22,22)[i%2],i,jawan,fn,uni='navy',hat='helmet');R=rifle();held(R.e,lambda t,a=a,b=b,fn=fn:fn(t)@Matrix.Translation((a,b-.32,.70))@Matrix.Rotation(rad((60,-60)[a>0]),4,'Z')@Matrix.Rotation(rad(-20),4,'X'))
         sit(0,1.5,.62,0,6,jawan,fn,uni='navy',hat='helmet')
-    q=lambda t,a,b,c:(a,b+v*t-v*D*.5,c);cams(a=[(0,q(0,14,-20,7),q(0,0,6,1)),(D*.35,q(D*.35,4.2,-5.4,2.1),q(D*.35,1,8,1.4)),(D*.7,q(D*.7,-3.4,-4.2,1.8),q(D*.7,-3,16,2.5)),(D,q(D,-5,-8,5),q(D,-12,30,5))],b=[(0,q(0,3.0,6.5,1.7),q(0,.3,2,1.0)),(D,q(D,2.4,6.8,1.6),q(D,.6,2,1.0))],lens=17,floor=1.4,shake=.05);end()
+    q=lambda t,a,b,c:(a,b+v*t-v*D*.5,c);cams(a=[(0,q(0,14,-20,7),q(0,0,6,1)),(D*.35,q(D*.35,4.2,-5.4,2.1),q(D*.35,1,8,1.4)),(D*.7,q(D*.7,-3.4,-4.2,1.8),q(D*.7,-3,16,2.5)),(D,q(D,5,-10,5),q(D,-2,8,2.5))],b=[(0,q(0,3.0,6.5,1.7),q(0,.3,2,1.0)),(D,q(D,2.4,6.8,1.6),q(D,.6,2,1.0))],lens=17,floor=1.4,shake=.05);end()
 def custody():
     """men with raised hands sit on deck, commandos around them"""
     sky(SKY);K=Kit('dk');d=dirty('deck2',(.15,.09,.065),.8,.6);g=dirty('navy2',(.50,.49,.44),.6);K.box((0,6,4.9),(26,60,.2),d);[K.cyl(.035,(s*12.6,y,5),(s*12.6,y,6.1),g,6) for s in(-1,1) for y in range(-20,34,2)];[K.cyl(.03,(s*12.6,-22,z),(s*12.6,34,z),g,6) for s in(-1,1) for z in(5.55,6.08)];K.box((0,26,10),(20,8,10),g,.2);[K.box((x,21.9,z),(1.2,.2,1.0),shade('glass',(.02,.03,.045),.06,.3)) for x in np.linspace(-8,8,8) for z in(8,11.5,14)];K.box((0,13,5.8),(12,7,1.6),d,.2)
@@ -286,13 +291,10 @@ def spray(bad):
 def wreck():
     """the mast is gone, the boat drifts"""
     sky(SKY);bad=SKY in('storm','blue','night','rain');K=sailboat(True);fn=lambda t:Matrix.Translation((0,0,(.8 if bad else .25)*math.sin(t*1.3)-.1))@Matrix.Rotation((.18 if bad else .06)*math.sin(t*1.3+1),4,'X')@Matrix.Rotation(.22+(.20 if bad else .07)*math.sin(t*1.05),4,'Y');held(K.e,fn);spray(bad)
-    S=human.Soldier(cloth=False,kit=dict(plain=(.62,.14,.03),legs=(.05,.06,.09),boot=(.05,.04,.035)),hat='hair',asleep=True);S.rig.parent=K.e;S.rig.matrix_basis=Matrix.Translation((.15,3.75,1.20))@Matrix.Rotation(rad(-90),4,'X')@Matrix.Rotation(rad(180),4,'Z') if 0 else Matrix.Translation((.1,2.0,1.17))@Matrix.Rotation(rad(-90),4,'X')
-    armsdown(S);cams(a=[(0,(20,-30,18),(0,0,1)),(1.8,(6,-9,6),(0,1,1)),(3.6,(-3.4,-2,4.6),(.2,2.4,1)),(5,(-2.2,3.6,5.6),(.2,2.6,1))],b=[(0,(-1.8,6.3,2.9),(.1,2.7,1.2)),(3,(-1.3,5.7,2.7),(.1,2.6,1.2))],c=[(0,(0,-30,70),(0,0,0)),(3,(0,-14,34),(0,1,0))],lens=17,floor=1.2,shake=.03);end()
-def armsdown(S):
-    """arms along the body for a lying person"""
-    pb=S.rig.pose.bones
-    for s,q in(('Left',1),('Right',-1)):
-        b=pb[P+s+'Arm'];b.rotation_mode='QUATERNION';r=S.rest[P+s+'Arm'].to_3x3();b.rotation_quaternion=(r.inverted()@Matrix.Rotation(rad(q*68),3,'Y')@r).to_quaternion()
+    lying(fn);cams(a=[(0,(20,-30,18),(0,0,1)),(1.8,(6,-9,6),(0,1,1)),(3.6,(-3.4,-2,4.6),(.2,2.4,1)),(5,(-2.2,3.6,5.6),(.2,2.6,1))],b=[(0,(-2.3,5.6,3.0),(.0,2.8,1.1)),(3,(-1.9,4.9,2.9),(.0,2.9,1.1))],c=[(0,(0,-30,70),(0,0,0)),(3,(0,-14,34),(0,1,0))],lens=17,floor=1.2,shake=.03);end()
+def lying(fn):
+    """a hurt man on his back on the deck hatch, moving only his head"""
+    L=Matrix.Translation((.0,2.05,1.20))@Matrix.Rotation(rad(-90),4,'X');lifejacket(person(lambda t:dict(lean=0,head=(6,14*math.sin(t*.9)),hands={'l':((.27,-.03,.82),(0,-.1,-1),(-1,0,0)),'r':((-.10,-.20,1.12),(.6,-.1,.2),(0,1,0))},feet={'l':(.12,-.02,0,-20,10),'r':(-.12,-.02,0,-20,-10)}),lambda t:fn(t)@L,1),(.75,.12,.01))
 def patrol():
     """search aircraft low over the empty ocean, small wreck below"""
     sky(SKY);K=transport();held(K.e,lambda t:Matrix.Translation((8,70-38*t,26))@Matrix.Rotation(rad(-9),4,'Y'));B=sailboat(True);put(B,-8,-30,40,-.1);cams(a=[(0,(-16,-64,30),(4,30,20)),(1.6,(-20,-52,14),(4,14,16)),(3.2,(-16,-44,5),(-4,-18,8)),(4.6,(-11,-40,4),(-8,-30,3))],b=[(0,(40,100,44),(6,20,20)),(3,(30,20,40),(-2,-30,6))],lens=17,floor=1.5);end()
@@ -300,7 +302,7 @@ def pickup():
     """rubber boat reaches the drifting yacht"""
     sky(SKY);K=sailboat(True);f0=lambda t:Matrix.Translation((0,0,.2*math.sin(t*1.3)-.1))@Matrix.Rotation(.06*math.sin(t*1.3+1),4,'X')@Matrix.Rotation(.16+.06*math.sin(t*1.05),4,'Y');held(K.e,f0);W=warship(90,'');put(W,-46,85,60,0);B=rboat((.32,.06,.02));fn=lambda t:Matrix.Translation((-3.2-2.2*max(0,1-t/D/.6),1.5+5*max(0,1-t/D/.6),.12*math.sin(t*1.7)))@Matrix.Rotation(rad(-24+0*t),4,'Z')@Matrix.Rotation(.05*math.sin(t*1.7),4,'X');held(B.e,fn)
     for i,(a,b) in enumerate(((-.45,-.9),(.45,-.6),(0,1.4))):lifejacket(sit(a,b,.46,0,i,lambda *q,i=i,**w:person(*q,i*2,**w),fn))
-    S=human.Soldier(cloth=False,kit=dict(plain=(.62,.14,.03),legs=(.05,.06,.09),boot=(.05,.04,.035)),hat='hair',asleep=True);S.rig.parent=K.e;S.rig.matrix_basis=Matrix.Translation((.1,2.0,1.17))@Matrix.Rotation(rad(-90),4,'X');armsdown(S)
+    lying(f0)
     cams(a=[(0,(-22,-24,12),(0,2,1)),(1.6,(-8,-7,3.4),(-1,2,1)),(3.2,(-6.5,-2.4,2.6),(-1,2,1)),(4.6,(-8,-8,7),(0,4,1))],b=[(0,(3.6,6.6,4.2),(-1.6,1.8,.9)),(3,(2.4,6.4,3.8),(-1.8,1.6,.9))],lens=17,floor=1.2);end()
 def shipheli():
     """helicopter over the warship deck"""
@@ -314,7 +316,7 @@ def rocksky():
     if SKY in('day','dawn'):o.rotation_euler=Vector((-.52,-.70,.55)).to_track_quat('Z','Y').to_euler()
 def cliffman():
     """a man alone on a tiny ledge, the valley far below"""
-    rocksky();r=still(0,.10,0);k=ANG=='c';person(lambda t:dict(hip=(0,.10,-.60),lean=10,head=(-4+5*math.sin(t*.8),16*math.sin(t*.5)),hands={'l':((.20,-.36,.72),(0,-.8,-.4),(0,0,-1)),'r':((-.32,-.18,1.40+.10*math.sin(t*5)),(-.2,-.1,1),(0,-1,0))} if not k else {'l':((.20,-.36,.72),(0,-.8,-.4),(0,0,-1)),'r':((-.20,-.36,.72),(0,-.8,-.4),(0,0,-1))},feet={'l':(.13,-.44,0,0,10),'r':(-.13,-.38,0,0,-10)},knee={'l':(.35,-1.6,1.5),'r':(-.35,-1.6,1.5)}),r,1)
+    rocksky();r=still(0,.10,0);k=ANG=='c';person(lambda t:dict(hip=(0,.10,-.77),lean=10,head=(-4+5*math.sin(t*.8),16*math.sin(t*.5)),hands={'l':((.20,-.36,.72),(0,-.8,-.4),(0,0,-1)),'r':((-.32,-.18,1.40+.10*math.sin(t*5)),(-.2,-.1,1),(0,-1,0))} if not k else {'l':((.20,-.36,.72),(0,-.8,-.4),(0,0,-1)),'r':((-.20,-.36,.72),(0,-.8,-.4),(0,0,-1))},feet={'l':(.13,-.54,0,0,10),'r':(-.13,-.47,0,0,-10)},knee={'l':(.35,-1.6,1.5),'r':(-.35,-1.6,1.5)}),r,1)
     air();cams(a=[(0,(60,-230,-60),(0,0,20)),(1.3,(12,-40,-6),(0,0,2)),(2.4,(3,-9,1.4),(0,0,.8)),(4.4,(-1.2,-3.4,1.4),(0,.1,.6))],b=[(0,(-1.2,-3.0,1.3),(0,.1,.62)),(3,(1.2,-3.2,1.6),(0,.1,.6))],c=[(0,(1.0,1.6,6.2),(0,-1.2,-3)),(3,(.4,1.9,8.2),(0,-2.5,-8))],lens=16,floor=.7);end()
 def rope():
     """soldier comes down the rock on a rope"""
@@ -324,7 +326,7 @@ def rope():
         F={}
         for k,sg,o in(('l',1,0),('r',-1,.5)):u=(t/1.3+o)%1;F[k]=(sg*.15,-.36+.05*math.sin(6.28*u),.16+.10*max(0,math.sin(6.28*u)),-34,sg*6)
         return dict(hip=(0,.16,-.12),lean=6,head=(10,24*math.sin(t*.9)),feet=F,hands={'l':((.06,-.40,1.42),(0,-.2,1),(-1,0,0)),'r':((-.22,-.02,.86),(0,-.5,-1),(1,0,0))})
-    jawan(pose,base,uni='army',hat='helmet',pack=True);m=shade('ropem',(.75,.30,.03),.7);top=(0,22,gz(0,22)+.3);cyl(.013,(0,y0-.35,gz(0,y0)+1.5),top,m,6);cyl(.013,(.05,1.0,gz(0,1.0)+.3),(0,y0-.35,gz(0,y0)+1.5),m,6);person(lambda t:dict(hip=(0,.10,-.60),lean=4,head=(-26,8*math.sin(t)),hands={'l':((.20,-.36,.72),(0,-.8,-.4),(0,0,-1)),'r':((-.20,-.36,.72),(0,-.8,-.4),(0,0,-1))},feet={'l':(.13,-.44,0,0,10),'r':(-.13,-.38,0,0,-10)},knee={'l':(.35,-1.6,1.5),'r':(-.35,-1.6,1.5)}),still(0,.10,0),1)
+    jawan(pose,base,uni='army',hat='helmet',pack=True);m=shade('ropem',(.75,.30,.03),.7);top=(0,22,gz(0,22)+.3);cyl(.013,(0,y0-.35,gz(0,y0)+1.5),top,m,6);cyl(.013,(.05,1.0,gz(0,1.0)+.3),(0,y0-.35,gz(0,y0)+1.5),m,6);person(lambda t:dict(hip=(0,.10,-.77),lean=4,head=(-26,8*math.sin(t)),hands={'l':((.20,-.36,.72),(0,-.8,-.4),(0,0,-1)),'r':((-.20,-.36,.72),(0,-.8,-.4),(0,0,-1))},feet={'l':(.13,-.54,0,0,10),'r':(-.13,-.47,0,0,-10)},knee={'l':(.35,-1.6,1.5),'r':(-.35,-1.6,1.5)}),still(0,.10,0),1)
     air();cams(a=[(0,(26,-60,34),(0,3,9)),(1.3,(5,-7,13),(0,3,10)),(3,(-4,-4.2,12.4),(0,3,10)),(4.4,(-3.2,-1.6,17),(0,2.4,7))],b=[(0,(2.4,-.6,12.6),(0,3.2,11)),(3,(2.2,-1.6,11),(0,2.8,9.6))],lens=17,floor=.8);end()
 def cliffup():
     """both go up on one rope"""
@@ -342,7 +344,7 @@ def pull():
     z=gz(0,4);cyl(.014,(0,-9,gz(0,-9)+.35),(0,1.0,gz(0,1)+1.0),shade('ropem',(.75,.30,.03),.7),6);cyl(.014,(0,1.0,gz(0,1)+1.0),(0,9,gz(0,9)+.9),shade('ropem',(.75,.30,.03),.7),6);air();cams(a=[(0,(9,-15,5),(0,3,1)),(1.6,(3.0,-3.4,1.6),(0,3,1)),(3.2,(-2.4,-1.6,1.5),(0,4,1)),(4.6,(-5,-3,4),(0,5,1))],b=[(0,(1.7,-1.2,1.3),(0,3,1.05)),(3,(1.9,1.4,1.4),(0,5,1.05))],lens=17);end()
 def cliffheli():
     """helicopter cannot get close to the rock"""
-    rocksky();h=chopper();held(h,lambda t:Matrix.Translation((5+2.0*math.sin(t*.8),-20+1.6*math.sin(t*1.3),8+1.4*math.sin(t*1.7)))@Matrix.Rotation(rad(200),4,'Z')@Matrix.Rotation(rad(9*math.sin(t*1.9)),4,'Y')@Matrix.Rotation(rad(6*math.sin(t*1.4)),4,'X'));person(lambda t:dict(hip=(0,.10,-.60),lean=4,head=(-16,0),hands={'l':((.20,-.36,.72),(0,-.8,-.4),(0,0,-1)),'r':((-.34,-.18,1.46+.1*math.sin(t*6)),(-.2,-.1,1),(0,-1,0))},feet={'l':(.13,-.44,0,0,10),'r':(-.13,-.38,0,0,-10)},knee={'l':(.35,-1.6,1.5),'r':(-.35,-1.6,1.5)}),still(0,.10,0),1)
+    rocksky();h=chopper();held(h,lambda t:Matrix.Translation((5+2.0*math.sin(t*.8),-20+1.6*math.sin(t*1.3),8+1.4*math.sin(t*1.7)))@Matrix.Rotation(rad(200),4,'Z')@Matrix.Rotation(rad(9*math.sin(t*1.9)),4,'Y')@Matrix.Rotation(rad(6*math.sin(t*1.4)),4,'X'));person(lambda t:dict(hip=(0,.10,-.77),lean=4,head=(-16,0),hands={'l':((.20,-.36,.72),(0,-.8,-.4),(0,0,-1)),'r':((-.34,-.18,1.46+.1*math.sin(t*6)),(-.2,-.1,1),(0,-1,0))},feet={'l':(.13,-.54,0,0,10),'r':(-.13,-.47,0,0,-10)},knee={'l':(.35,-1.6,1.5),'r':(-.35,-1.6,1.5)}),still(0,.10,0),1)
     air();cams(a=[(0,(34,-74,26),(3,-12,6)),(1.6,(13,-37,12),(3,-14,6)),(3.4,(-9,-31,7),(3,-14,6)),(4.6,(-13,-25,5),(2,-8,4))],b=[(0,(-1.5,-1.5,2.6),(4,-20,7.4)),(3,(1.3,-1.4,2.8),(5,-20,8))],lens=17,floor=.9);end()
 # ---- everywhere
 def march2():
@@ -352,7 +354,7 @@ def march2():
 def convoy():
     sky(SKY);v=6
     for i in range(5):drive(truck() if i else jeep(),.6*math.sin(i*1.3),4+i*12,0,v);i<4 and puff_smoke(0,14+i*12,0,8,1.6,.7,(.2,2.),(.42,.35,.25),False,.22,3.,i)
-    air();cams(a=[(0,(20,-44,16),(0,4,1)),(1.6,(6,-24,3),(0,-6,1.5)),(3.2,(6.5,-32,2.0),(0,-14,1.5)),(4.6,(10,-38,6),(0,-14,1))],b=[(0,(-3.4,-20,.9),(0,0,1.5)),(3,(-3.2,-26,1.1),(0,-8,1.6))],lens=17);end()
+    air();cams(a=[(0,(20,-44,16),(0,4,1)),(1.6,(6,-24,3),(0,-6,1.5)),(3.2,(6.5,-28,2.0),(0,-12,1.5)),(4.6,(9,-29,6),(0,-12,1))],b=[(0,(-3.4,-20,.9),(0,0,1.5)),(3,(-3.2,-26,1.1),(0,-8,1.6))],lens=17);end()
 def brief():
     """officer and men round a map"""
     sky(SKY);K=Kit('tb');w=dirty('wood3',(.24,.15,.08),.7);K.box((0,0,.84),(1.7,1.05,.05),w,.01);[K.box((x,y,.42),(.06,.06,.82),w) for x in(-.75,.75) for y in(-.45,.45)];K.box((0,0,.872),(1.35,.85,.008),mapmat());K.cyl(.012,(.2,.1,.88),(.2,.1,1.02),shade('redp',(.7,.03,.02),.4));put(K,0,0)
@@ -369,9 +371,12 @@ def salute2():
     air(500);cams(a=[(0,(-2.4,-4.2,1.2),(-1.0,-1.0,1.5)),(1.5,(-.1,-4.4,1.35),(-.5,-.9,1.6)),(3.2,(2.9,-4.2,2.2),(0,-.5,2.1)),(5.4,(8,-9,6.4),(0,0,2.8))],b=[(0,(-2.2,-2.9,1.55),(-1.2,-1.0,1.55)),(3,(-1.4,-3.1,1.6),(-1.2,-1.0,1.58))],lens=18);end()
 def flag2():
     """closing shot, empty space on top for the comment text"""
-    sky(SKY);flag(0,0,gz(0,0),4.6,2.2,1.0)
-    for i,(x,y,a) in enumerate(((-1.1,.2,-8),(1.15,.25,8),(-2.2,.9,-14),(2.3,1.0,12))):jawan(idle(i,hands=ATEASE),still(x,y,a),hat=('beret','helmet','hat','beret')[i])
-    air(500);cams(a=[(0,(-3.6,-5.2,1.0),(0,0,1.7)),(1.6,(.6,-5.0,1.25),(0,0,1.9)),(3.4,(4.6,-6.4,3.2),(0,.4,2.6)),(6,(13,-17,12),(0,6,5))],lens=18);end()
+    sky(SKY);h=0
+    if WORLD=='sea':      # on the helicopter deck of a warship
+        K=warship();put(K,0,-.415*K.L,0,0);h=K.D+.09
+    flag(0,0,h or gz(0,0),4.6,2.2,1.0)
+    for i,(x,y,a) in enumerate(((-1.1,.2,-8),(1.15,.25,8),(-2.2,.9,-14),(2.3,1.0,12))):jawan(idle(i,hands=ATEASE),at(x,y,h,a) if h else still(x,y,a),hat=('beret','helmet','hat','beret')[i],**(dict(uni='navy') if h else {}))
+    U=lambda k:[(t,(p[0],p[1],p[2]+h),(q[0],q[1],q[2]+h)) for t,p,q in k];air(500);cams(a=U([(0,(-3.6,-5.2,1.0),(0,0,1.7)),(1.6,(.6,-5.0,1.25),(0,0,1.9)),(3.4,(4.6,-6.4,3.2),(0,.4,2.6)),(6,(13,-17,12),(0,6,5))]),lens=18);end()
 def village2():
     """quiet village in the plains, women on their way"""
     sky(SKY)
@@ -382,7 +387,7 @@ def choppers():
     """two rescue helicopters cross the flood"""
     sky(SKY);fhouses(12);v=17
     for i,(x,y,z) in enumerate(((0,34,13),(-11,48,16))):h=chopper();held(h,lambda t,x=x,y=y,z=z,i=i:Matrix.Translation((x+2*math.sin(t*.7+i),y-v*t,z+.6*math.sin(t*1.3+i)))@Matrix.Rotation(rad(9),4,'X')@Matrix.Rotation(rad(5*math.sin(t*.9+i)),4,'Y'))
-    air();q=lambda t,a,b,c:(a,34-v*t+b,c);cams(a=[(0,q(0,22,-44,20),q(0,0,0,13)),(D*.4,q(D*.4,7,-15,11),q(D*.4,-1,0,13)),(D*.75,q(D*.75,-6,-13,10),q(D*.75,-1,2,13)),(D,q(D,-13,4,17),q(D,0,-16,11))],b=[(0,q(0,7,13,17),q(0,-1,-6,12)),(D,q(D,5,11,16),q(D,-2,-10,11))],lens=17,floor=1.);end()
+    air();q=lambda t,a,b,c:(a,34-v*t+b,c);cams(a=[(0,q(0,22,-44,20),q(0,0,0,13)),(D*.4,q(D*.4,7,-15,11),q(D*.4,-1,0,13)),(D*.75,q(D*.75,-6,-13,10),q(D*.75,-1,2,13)),(D,q(D,-9,-14,15),q(D,0,-2,12))],b=[(0,q(0,7,13,17),q(0,-1,-6,12)),(D,q(D,5,11,16),q(D,-2,-10,11))],lens=17,floor=1.);end()
 def smoke():
     """a town at war seen from far away"""
     sky(SKY);r=np.random.default_rng(8)

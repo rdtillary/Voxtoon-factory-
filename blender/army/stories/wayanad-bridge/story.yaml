@@ -11,6 +11,7 @@ notes: "Reports count 20 to 33 hours for the work, so the script gives only the 
 cover: w_flood_bridge
 lines:
 - {say: "पुल बह चुका था,|और नदी के उस पार|लोग मदद का|इंतज़ार कर रहे थे।", cap: "*Pul beh chuka tha,|aur nadi ke *us *paar|log madad ka|*intezaar kar rahe the.", shots: ["w_flood_gorge", {block: "w_flood_gorge:b", at: 2}], mood: danger}
+- {say: "तो Army ने इतनी जल्दी|नया पुल कैसे बना दिया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Army ne itni jaldi|naya *pul *kaise bana diya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_gorge:c", {block: "w_flood_bridge", at: 2}], mood: danger, big: "KAISE?"}
 - {say: "तीस July 2024,|Kerala के Wayanad में|पहाड़ टूटकर गिरा,|और गाँव के गाँव|मलबे में दब गए।", cap: "30 July 2024,|Kerala ke *Wayanad mein|*pahaad toot kar gira,|aur gaon ke gaon|*malbe mein dab gaye.", shots: ["w_flood_flood", {block: "w_flood_gorge:c", at: 3}], mood: sad, big: "WAYANAD"}
 - {say: "मलबा हटाने वाली machine|और ambulance के लिए|एक मज़बूत पुल चाहिए था,|और वो भी जल्दी।", cap: "Malba hatane wali *machine|aur *ambulance ke liye|ek *mazboot *pul chahiye tha,|aur wo bhi jaldi.", shots: ["w_hills_brief@rain"], mood: dark}
 - {say: "तब Army के|Madras Engineer Group को बुलाया गया,|और team की कमान थी|Major Sita Shelke के हाथ में।", cap: "Tab Army ke|*Madras *Engineer *Group ko bulaya gaya,|aur team ki kamaan thi|*Major *Sita *Shelke ke haath mein.", shots: ["w_hills_convoy@rain", {block: "w_hills_brief@rain:b", at: 2}], mood: drive}

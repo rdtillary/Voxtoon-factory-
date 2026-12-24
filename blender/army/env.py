@@ -19,10 +19,10 @@ def field(e):
     def water(x,y,fine=True):return 0.*x
     def cliff(x,y,fine=True):      # steep hill face with a small ledge at the origin, valley 210 m below
         r=np.hypot(x,y);u=y+3.5*fbm(x/26,y/40,0*x+3,4);h=3.*np.clip(u,-70,62)+5*fbm(x/19,y/19,0*x+5,4)*ss(3,16,r)+1.5*np.abs(fbm(x/4.5,y/3,0*x+8,4))*ss(1.5,6,r);led=ss(1.55,.75,np.hypot(x/1.5,y));h=h*(1-led)+led*(.04*fbm(x*2,y*2,0*x,2));h=h+(.10*fbm(x/.7,y/.5,0*x+2,3)*ss(1.,3,r) if fine else 0)
-        k=ss(90,325,r);return np.where(r>330,0,h*(1-k)-210*k)
+        k=ss(90,325,r);return np.where(r>329,0,h*(1-k)-210*k)
     if e=='cliff':
         def cp(x,y):
-            r=np.hypot(x,y);wx=x+90*fbm(x/500,y/500,0*x+9,3);return np.where(r>330,-210+ss(700,2600,r)*(60+420*np.clip(fbm(wx/900,y/900,0*x+2.7,5,.5,True),0,1)**1.3)+9*fbm(x/90,y/90,0*x+1,3),0)
+            r=np.hypot(x,y);wx=x+90*fbm(x/500,y/500,0*x+9,3);return np.where(r>329,-210+ss(700,2600,r)*(60+420*np.clip(fbm(wx/900,y/900,0*x+2.7,5,.5,True),0,1)**1.3)+9*fbm(x/90,y/90,0*x+1,3),0)
         return cliff,cp
     G=dict(desert=desert,plain=plain,hills=hills,rock=rock,jungle=hills,city=city,sea=water,flood=water)[e]
     amp=dict(desert=0,plain=0,hills=.75,rock=1.05,jungle=.30,city=0,sea=0,flood=.22)[e]

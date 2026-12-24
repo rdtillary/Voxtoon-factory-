@@ -10,6 +10,7 @@ notes: "Reports differ on the number and kind of bombs (14 napalm / 64 bombs), s
 cover: w_plain_repair:b
 lines:
 - {say: "Runway पर बम गिरे,|और उसे ठीक करने|निकलीं गाँव की|तीन सौ औरतें।", cap: "*Runway par *bam gire,|aur use theek karne|nikli gaon ki|*300 *auratein.", shots: ["w_plain_bombed@night", {block: "w_plain_repair", at: 2}], mood: dark, big: "300 AURATEIN"}
+- {say: "पर गाँव की औरतों ने|ये कैसे कर दिखाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "Par gaon ki auraton ne|ye *kaise kar dikhaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_repair:c", {block: "w_plain_hide:b", at: 2}], mood: danger, big: "KAISE?"}
 - {say: "यह आठ December 1971|की रात है,|जब Pakistan के हमले ने|Bhuj airbase का runway|बेकार कर दिया।", cap: "Yeh 8 December 1971|ki raat hai,|jab Pakistan ke hamle ne|*Bhuj airbase ka runway|*bekaar kar diya.", shots: ["w_plain_jets@night", {block: "w_plain_bombed@night:b", at: 3}], mood: danger, big: "1971"}
 - {say: "अब fighter plane|उड़ नहीं सकते थे,|और ठीक करने वाले लोग|बहुत कम थे।", cap: "Ab *fighter *plane|ud nahi sakte the,|aur theek karne wale log|*bahut *kam the.", shots: ["w_plain_brief@night"], mood: dark}
 - {say: "तब पास के Madhapar गाँव से|करीब तीन सौ लोग आए,|जिनमें ज़्यादातर|औरतें थीं।", cap: "Tab paas ke *Madhapar gaon se|kareeb *300 log aaye,|jinme zyadatar|*auratein thi.", shots: ["w_plain_village@dawn", {block: "w_plain_village@dawn:b", at: 2}], mood: hope}

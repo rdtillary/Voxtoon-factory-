@@ -18,6 +18,7 @@ if cmd=='pick':
     if q<int(os.environ.get('KEEP',10)) and left:print(left[0])
 elif cmd=='voice':
     f=d+'/vo/full1.wav';M=sys.argv[3];again=os.path.exists(d+'/vo/one.flac') and os.path.exists(d+'/vo/align.json')      # recorded by an earlier run
+    if not again and os.path.exists(f[:-3]+'flac'):subprocess.run(['ffmpeg','-v','error','-y','-i',f[:-3]+'flac',f])      # a take recorded before
     for k in [] if again else range(4):
         if not os.path.exists(f):subprocess.run([py,'voice.py',d])
         if not os.path.exists(f):sys.exit('no voice today: the free Google AI Studio limit is used up, the next run tries again')
@@ -26,7 +27,7 @@ elif cmd=='voice':
             ok=[float(x) for x in re.findall(r'^ *\d+ +[\d.]+- *[\d.]+ ([\d.]+) ',r.stdout,re.M)];sec=json.load(open(d+'/vo/align.json'))['sec']/story().get('tempo',1);bad=sum(x<.30 for x in ok);print('match',round(sum(ok)/len(ok),2),'weak phrases',bad,'length',round(sec,1))
             if sum(ok)/len(ok)>.62 and bad<=2 and 30<sec<75:break
         elif 'roman.txt' in r.stderr:sys.exit(r.stderr[-200:])
-        os.remove(f)
+        os.remove(f);os.path.exists(f[:-3]+'flac') and os.remove(f[:-3]+'flac')
     else:
         if not again:sys.exit('four takes did not match the script')
     if not again:subprocess.run(['ffmpeg','-v','error','-y','-i',d+'/vo/one.wav',d+'/vo/one.flac'],check=True)      # small enough to keep in the repository

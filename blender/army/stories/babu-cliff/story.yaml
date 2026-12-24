@@ -11,6 +11,7 @@ notes: "Reports say 40 to 48 hours, so the script says about two days. The heigh
 cover: w_cliff_cliffman
 lines:
 - {say: "एक लड़का|सीधी चट्टान के बीच|फँसा था,|दो दिन से,|बिना खाना और पानी के।", cap: "Ek ladka|*seedhi *chattan ke beech|*phansa tha,|*do *din se,|bina khana aur paani ke.", shots: ["w_cliff_cliffman", {block: "w_cliff_cliffman:c", at: 3}], mood: danger, big: "2 DIN"}
+- {say: "तो उसे वहाँ से|ज़िंदा कैसे निकाला गया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To use wahan se|*zinda *kaise nikala gaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_cliff_cliffman:b", {block: "w_cliff_cliffheli", at: 2}], mood: danger, big: "KAISE?"}
 - {say: "सात February 2022,|Kerala के Palakkad में|तेईस साल का Babu|दोस्तों के साथ|पहाड़ चढ़ने गया था।", cap: "7 February 2022,|Kerala ke *Palakkad mein|*23 *saal ka *Babu|doston ke saath|*pahaad chadhne gaya tha.", shots: ["w_hills_people", {block: "w_cliff_cliffman@dawn", at: 3}], mood: still, big: "BABU, 23"}
 - {say: "उसका पैर फिसला,|और वो चट्टान की|एक छोटी सी दरार में|जा गिरा।", cap: "Uska *pair *phisla,|aur wo chattan ki|ek chhoti si *daraar mein|ja gira.", shots: ["w_cliff_cliffman:b"], mood: danger}
 - {say: "दोस्तों ने कोशिश की,|police और fire brigade ने|कोशिश की,|helicopter भी आया,|पर कोई उस तक|पहुँच नहीं पाया।", cap: "Doston ne koshish ki,|police aur fire brigade ne|koshish ki,|*helicopter bhi aaya,|par *koi us tak|*pahunch nahi paya.", shots: ["w_cliff_cliffheli", {block: "w_cliff_cliffheli:b", at: 3}], mood: sad}

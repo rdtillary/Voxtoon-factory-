@@ -11,6 +11,7 @@ notes: "All numbers are in at least two of the reports."
 cover: w_sea_drop
 lines:
 - {say: "एक जहाज़,|पैंतीस समुद्री लुटेरे,|सत्रह बंधक,|और India से दूरी|छब्बीस सौ kilometre।", cap: "Ek jahaaz,|*35 samudri *lutere,|*17 *bandhak,|aur India se doori|*2600 kilometre.", shots: ["w_sea_hijack", {block: "w_sea_hijack:b", at: 3}], mood: danger, big: "2600 KM"}
+- {say: "तो Navy ने ये जहाज़|कैसे छुड़ाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Navy ne ye jahaaz|*kaise chhudaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_hijack:c", {block: "w_sea_drop", at: 2}], mood: danger, big: "KAISE?"}
 - {say: "December 2023 में|लुटेरों ने MV Ruen नाम का|cargo जहाज़ कब्ज़े में लिया,|और उसी से|दूसरे जहाज़ों पर|हमले की तैयारी करने लगे।", cap: "December 2023 mein|luteron ne *MV *Ruen naam ka|cargo jahaaz *kabze mein liya,|aur usi se|doosre jahaazon par|*hamle ki taiyaari karne lage.", shots: ["w_sea_hijack@dusty", {block: "w_sea_hijack:c", at: 3}], mood: dark}
 - {say: "March 2024,|Indian Navy का warship|INS Kolkata|उसके सामने आकर|खड़ा हो गया।", cap: "March 2024,|Indian Navy ka warship|*INS *Kolkata|uske *saamne aakar|khada ho gaya.", shots: ["w_sea_ship", {block: "w_sea_ship:b", at: 3}], mood: drive, big: "INS KOLKATA"}
 - {say: "Navy ने ऊपर drone भेजा,|तो लुटेरों ने|उसे गोली मारकर|गिरा दिया।", cap: "Navy ne upar *drone bheja,|to luteron ne|use *goli maar kar|gira diya.", shots: ["w_sea_shipheli:b"], mood: danger}

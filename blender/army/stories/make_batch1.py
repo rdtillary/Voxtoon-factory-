@@ -2,9 +2,19 @@
 import json,os,sys
 Q=lambda s:json.dumps(s,ensure_ascii=False)
 CTA=("तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।","Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.")
+AAO=("आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।","Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.")      # rd, 24 Dec 2026: after the hook comes one question and this line
+ASK={'bhuj-runway':('पर गाँव की औरतों ने|ये कैसे कर दिखाया?','Par gaon ki auraton ne|ye *kaise kar dikhaya?',['w_plain_repair:c','w_plain_hide:b 2']),
+ 'longewala':('तो एक सौ बीस जवानों ने|चालीस tank कैसे रोके?','To *120 jawanon ne|*40 *tank *kaise roke?',['w_desert_post@night:c','w_desert_burning 2']),
+ 'kerala-winch':('तो Navy ने उन्हें|वहाँ से कैसे निकाला?','To *Navy ne unhe|wahan se *kaise nikala?',['w_flood_winch:b','w_flood_flood 2']),
+ 'wayanad-bridge':('तो Army ने इतनी जल्दी|नया पुल कैसे बना दिया?','To *Army ne itni jaldi|naya *pul *kaise bana diya?',['w_flood_gorge:c','w_flood_bridge 2']),
+ 'ruen-pirates':('तो Navy ने ये जहाज़|कैसे छुड़ाया?','To *Navy ne ye jahaaz|*kaise chhudaya?',['w_sea_hijack:c','w_sea_drop 2']),
+ 'sudan-landing':('तो pilot ने अँधेरे में|plane कैसे उतारा?','To *pilot ne andhere mein|plane *kaise utaara?',['w_desert_flight@night','w_desert_land@night:b 2']),
+ 'babu-cliff':('तो उसे वहाँ से|ज़िंदा कैसे निकाला गया?','To use wahan se|*zinda *kaise nikala gaya?',['w_cliff_cliffman:b','w_cliff_cliffheli 2']),
+ 'abhilash-tomy':('तो उन्हें इतनी दूर|कैसे ढूँढा गया?','To unhe itni *door|*kaise dhoondha gaya?',['w_sea_wreck@dawn','w_sea_patrol 2'])}
 def story(name,title,head,src,notes,lines,world,cap,tags,cover):
     d=f'stories/{name}';os.makedirs(d,exist_ok=True);o=[f'# {head}. Every fact below is in the listed reports.',f'name: {name}',f'title: {Q(title)}','voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice','tempo: 1.08','sources:']+[f'- {s}' for s in src]+[f'notes: {Q(notes)}',f'cover: {cover}','lines:']
-    for l in lines+[(CTA[0],CTA[1],[f'w_{world}_flag'],'call')]:
+    q=ASK[name];lines=lines[:1]+[(q[0]+'|'+AAO[0],q[1]+'|'+AAO[1],q[2],'danger','KAISE?')]+lines[1:]
+    for l in lines+[(CTA[0],CTA[1],[f'w_{ {'flood':'hills'}.get(world,world)}_flag'],'call')]:
         say,cp,shots,mood=l[:4];assert say.count('|')==cp.count('|'),(name,cp);sh=[]
         for s in shots:b,_,a=s.partition(' ');sh.append(f'{{block: {Q(b)}, at: {a}}}' if a else Q(b))
         o.append(f'- {{say: {Q(say)}, cap: {Q(cp)}, shots: [{", ".join(sh)}], mood: {mood}'+(f', big: {Q(l[4])}' if len(l)>4 else '')+'}')
