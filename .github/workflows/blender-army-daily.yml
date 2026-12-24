@@ -131,7 +131,7 @@ jobs:
       - name: Queue it for the 6 AM post
         if: needs.prep.outputs.upload != 'no'
         run: |
-          cd blender/army; git checkout -q -- .; git pull -q --rebase; python factory.py done $NAME "$TAG"; git add factory.json; git commit -qm "Reel ready: $NAME"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
+          cd blender/army; git checkout -q -- .; git pull -q --rebase; python factory.py done $NAME "$TAG"; git add factory.json; git diff --cached --quiet || git commit -qm "Reel ready: $NAME"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
       - name: Delete this run's temporary pictures
         run: |
           for p in 1 2 3; do for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '.artifacts[].id'); do gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true; done; done
@@ -150,7 +150,7 @@ jobs:
           pip install -q pyyaml; today=$(TZ=Asia/Kolkata date +%F); if [ "$DRY" = 0 ] && [[ "$today" < "$START" ]]; then echo "starts on $START"; exit 0; fi
           cd blender/army; n=$(python factory.py next); [ -n "$n" ] || { echo "nothing to post now"; [ "$(python factory.py state)" = empty ] && exit 1 || exit 0; }
           tag=$(python -c "import json;print(json.load(open('factory.json')).get('release',{}).get('$n',''))"); [ -n "$tag" ] || tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[]|select(.tag_name|startswith(\"army-$n-20\"))]|sort_by(.created_at)|last|.tag_name // empty"); [ -n "$tag" ] || { echo "$n has no release"; exit 1; }
-          echo "today: $n from $tag"; mkdir -p /tmp/r; gh release download "$tag" -R "$GITHUB_REPOSITORY" -D /tmp/r --clobber; [ $(stat -c%s /tmp/r/$n.mp4) -lt 95000000 ] || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; ffmpeg -v error -y -i /tmp/r/$n.mp4 -c:v libx264 -preset medium -b:v 11M -maxrate 13M -bufsize 20M -c:a copy /tmp/r/s.mp4 && mv /tmp/r/s.mp4 /tmp/r/$n.mp4; }      # TR pilot storage takes 100 MB at most
+          echo "today: $n from $tag"; mkdir -p /tmp/r; gh release download "$tag" -R "$GITHUB_REPOSITORY" -D /tmp/r --clobber; link=$(awk -v n="$n" '$1==n{print $2}' covers/links.txt); [ -z "$link" ] || { curl -sf --retry 4 -o /tmp/r/l.mp4 "$link" && mv /tmp/r/l.mp4 /tmp/r/$n.mp4 && echo "newer file from links.txt"; } || true; [ $(stat -c%s /tmp/r/$n.mp4) -lt 95000000 ] || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; ffmpeg -v error -y -i /tmp/r/$n.mp4 -c:v libx264 -preset medium -b:v 11M -maxrate 13M -bufsize 20M -c:a copy /tmp/r/s.mp4 && mv /tmp/r/s.mp4 /tmp/r/$n.mp4; }      # TR pilot storage takes 100 MB at most
           cp stories/$n/caption.txt /tmp/r/caption.txt
           cover="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git rev-parse HEAD)/blender/army/covers/$n.jpg"; title=$(python -c "import yaml;print(yaml.safe_load(open('stories/$n/story.yaml'))['title'])")
           [ "${{ inputs.now }}" = yes ] && export POST_AT=00:00; node ../../tools/story_post.mjs "$n" /tmp/r "$title" "$cover" | tee /tmp/log; ok=${PIPESTATUS[0]}; [ "$DRY" = 1 ] && exit $ok
