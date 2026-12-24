@@ -1,0 +1,22 @@
+# INS Tarkash, Western Indian Ocean, 31 March 2025. Every fact below is in the listed reports.
+name: tarkash-dhow
+title: "Boat ke andar 2,500 kilo drugs"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2117629
+- https://www.tribuneindia.com/news/india/navys-tarkash-seizes-2500-kg-narcotics-in-anti-smuggling-raid
+notes: "P-8I tips on 31 March, helicopter overhead, marine commandos on board, 2,386 kg hashish and 121 kg heroin in cargo holds."
+cover: w_sea_raid
+lines:
+- {say: "देखने में|एक आम सी boat,|और उसके अंदर|पच्चीस सौ kilo|drugs।", cap: "Dekhne mein|ek *aam si *boat,|aur uske andar|*2500 *kilo|*drugs.", shots: ["w_sea_fishboat@dawn:c", {block: "w_sea_custody", at: 3}], mood: danger, big: "2500 KILO"}
+- {say: "तो इतने बड़े समुद्र में|वो boat कैसे पकड़ी गई?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itne *bade samudra mein|wo boat *kaise pakdi gayi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_patrol", {block: "w_sea_ship", at: 2}, {block: "w_sea_fishboat@dawn:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "इकतीस March 2025,|भारत से दूर|Indian Ocean,|और गश्त पर|INS Tarkash।", cap: "31 March 2025,|Bharat se door|*Indian *Ocean,|aur gasht par|*INS *Tarkash.", shots: ["w_sea_ship@dawn", {block: "w_sea_ship@dawn:b", at: 3}], mood: dark, big: "INS TARKASH"}
+- {say: "ऊपर उड़ रहा था|Navy का P-8I plane,|जिसने नीचे|कुछ अजीब boats|देखीं।", cap: "Upar ud raha tha|Navy ka *P-8I plane,|jisne neeche|kuch *ajeeb boats|dekhin.", shots: ["w_sea_patrol", {block: "w_sea_fishboat@dusty", at: 3}], mood: still}
+- {say: "ख़बर मिलते ही|Tarkash ने रास्ता बदला,|और एक एक boat से|पूछताछ शुरू की।", cap: "Khabar milte hi|Tarkash ne *raasta badla,|aur *ek *ek boat se|*poochhtaachh shuru ki.", shots: ["w_sea_ship:b", {block: "w_sea_fishnavy", at: 3}], mood: drive}
+- {say: "फिर एक dhow पर|शक गहरा हुआ,|तो helicopter|उसके ऊपर|मँडराने लगा।", cap: "Phir ek *dhow par|*shak gehra hua,|to *helicopter|uske upar|*mandrane laga.", shots: ["w_sea_shipheli", {block: "w_sea_shipheli:b", at: 3}], mood: danger, big: "SHAK"}
+- {say: "Marine commando|उस पर चढ़े,|और cargo के नीचे से|packet पर packet|निकलने लगे।", cap: "*Marine *commando|us par *chadhe,|aur *cargo ke neeche se|*packet par *packet|nikalne lage.", shots: ["w_sea_raid", {block: "w_sea_raid:b", at: 3}], mood: drive, big: "MARCOS"}
+- {say: "तेईस सौ छियासी kilo hashish,|और एक सौ इक्कीस kilo|heroin।", cap: "*2386 kilo hashish,|aur *121 kilo|*heroin.", shots: ["w_sea_custody:b"], mood: danger, big: "121 KILO HEROIN"}
+- {say: "ये ज़हर|किसी के घर तक|पहुँचता,|उससे पहले Navy|पहुँच गई।", cap: "Ye *zeher|kisi ke *ghar tak|pahunchta,|usse pehle *Navy|*pahunch gayi.", shots: ["w_sea_ship@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INS Tarkash operation, March 2025, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2117629

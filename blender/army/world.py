@@ -286,9 +286,15 @@ def custody():
         x,y=-3.0+(i%4)*2.0,1.5+(i//4)*1.7;person(lambda t,i=i:dict(hip=(0,.05,-.79),lean=10,head=(16,0),hands={'l':((.17,-.02,1.02),(-.5,.3,.8),(0,-1,0)),'r':((-.17,-.02,1.02),(.5,.3,.8),(0,-1,0))},elbow={'l':(.75,-.1,.95),'r':(-.75,-.1,.95)},feet={'l':(.14,-.46,0,0,10),'r':(-.14,-.42,0,0,-10)},knee={'l':(.4,-1.6,1.6),'r':(-.4,-1.6,1.6)}),at(x,y,5.0,0),i)
     for i,(x,y,a) in enumerate(((-5.4,.2,-70),(5.4,.4,70),(-5.8,4,-95),(5.8,4.4,95),(0,-1.6,180),(-2.5,7.8,-10),(2.8,7.9,10))):armed(idle(i),at(x,y,5.0,a),uni='navy')
     cams(a=[(0,(16,-22,17),(0,3,5)),(1.6,(5.4,-7.4,7.4),(0,2,5.6)),(3.2,(-3.4,-5.4,6.7),(0,3,5.7)),(4.6,(-9,-9,10),(0,5,5.5))],b=[(0,(3.4,-3.6,6.5),(-.6,2.4,5.8)),(3,(1.8,-4.4,6.6),(-.6,2.6,5.8))],lens=17,floor=5.6);end()
-def yacht():
+def crew2(pose,root,i=0,**k):
+    """sailors in foul-weather jackets"""
+    return Man(pose,root,kit=dict(plain=((.62,.44,.03),(.45,.05,.04))[i%2],legs=(.05,.06,.09),hatcol=(.05,.07,.16),boot=(.05,.05,.05),tone=.55),hat='scarf',curl=.4,**k)
+def tarini():
+    """two women officers on a white sail boat"""
+    yacht(True)
+def yacht(two=False):
     """one man on a small sailing boat"""
-    sky(SKY);bad=SKY in('storm','blue','night','rain');K=sailboat();fn=lambda t:Matrix.Translation((0,-2.2*t,(1.1 if bad else .15)*math.sin(t*1.5)-.1))@Matrix.Rotation((.26 if bad else .05)*math.sin(t*1.5+1),4,'X')@Matrix.Rotation((-.34 if bad else -.14)+(.24 if bad else .04)*math.sin(t*1.1),4,'Y');held(K.e,fn);wake(K);lifejacket(sit(.35,3.2,1.42,20,1,person,fn),(.75,.12,.01));spray(bad);air()
+    sky(SKY);bad=SKY in('storm','blue','night','rain');K=sailboat(white=two);fn=lambda t:Matrix.Translation((0,-2.2*t,(1.1 if bad else .15)*math.sin(t*1.5)-.1))@Matrix.Rotation((.26 if bad else .05)*math.sin(t*1.5+1),4,'X')@Matrix.Rotation((-.34 if bad else -.14)+(.24 if bad else .04)*math.sin(t*1.1),4,'Y');held(K.e,fn);wake(K);lifejacket(sit(.35,3.2,1.42,20,1,person,fn),(.75,.12,.01)) if not two else (sit(.55,3.2,1.42,25,0,crew2,fn),sit(-.55,2.5,1.42,-20,1,crew2,fn));spray(bad);air()
     cams(a=[(0,(26,-34,13),(0,0,4)),(1.6,(9,-13,3.6),(0,-1,3.4)),(3.2,(-6,-12,2.4),(0,-3,3.6)),(4.8,(-13,-16,8),(0,-6,3))],b=[(0,(3.4,8.4,3.2),(0,-1,2.2)),(3,(2.4,7.0,3.0),(0,-4,2.4))],lens=17,floor=1.4 if not bad else 2.4,shake=.05 if bad else .02);end()
 def spray(bad):
     if bad:snowfall(5200,9,(0,-3,3),(-13,3,-1.2),(.004,.014),2,8)
@@ -582,6 +588,6 @@ def snowcars():
         else:person(walk(v,1.2,i*.31,12,head=(8,0)),march(x,y,0,v),i,child=.68 if i in(4,7) else 1.)
     air();cams(a=[(0,(11,-20,11),(0,6,1)),(1.6,(4.6,-10.5,3.2),(0,1,1.1)),(3.2,(1.4,-9.4,1.9),(0,0,1.1)),(4.6,(-5,-10,5),(0,6,1))],b=[(0,(1.5,-7.0,1.35),(0,0,1.0)),(3,(1.0,-8.2,1.35),(0,-1.4,1.0))],c=[(0,(-9,-4,13),(0,12,0)),(3,(-7,-8,10),(0,10,0))],lens=17);end()
 import env as env_,scene as scene_
-ACT=dict(fishboat=fishboat,fishaid=fishaid,fishnavy=fishaid,fireship=fireship,firehose=firehose,shipwinch=shipwinch,overboard=overboard,ropeway=ropeway,snowcars=snowcars,paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
+ACT=dict(tarini=tarini,fishboat=fishboat,fishaid=fishaid,fishnavy=fishaid,fireship=fireship,firehose=firehose,shipwinch=shipwinch,overboard=overboard,ropeway=ropeway,snowcars=snowcars,paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
 if __name__=='__main__':
     t=time.time();ACT[ACTION]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)

@@ -1,0 +1,22 @@
+# ICGS Rajratan, off Porbandar, 28 April 2024. Every fact below is in the listed reports.
+name: rajratan-86
+title: "Bhaagti boat, 600 crore ka maal"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2019051
+- https://www.tribuneindia.com/news/india/pak-boat-carrying-rs-600-cr-drugs-seized-off-gujarat-coast-14-held-615705
+notes: "86 kg, valued at Rs 600 crore, 14 crew, ICG with ATS Gujarat and NCB; the boat tried to evade. No firing is claimed. Nationality is said once, as in the reports."
+cover: w_sea_fishboat@night:b
+lines:
+- {say: "एक boat|अँधेरे में भाग रही थी,|और उसमें था|छह सौ करोड़ का|माल।", cap: "Ek boat|*andhere mein *bhaag rahi thi,|aur usme tha|*600 *crore ka|maal.", shots: ["w_sea_fishboat@night", {block: "w_sea_ship@night", at: 3}], mood: danger, big: "600 CRORE"}
+- {say: "तो वो boat|बचकर क्यों नहीं निकल पाई?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To wo boat|*bach kar *kyun *nahi nikal paayi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_ship@night", {block: "w_sea_raid@night", at: 2}, {block: "w_sea_fishboat@night:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "April 2024,|Gujarat के Porbandar से दूर|Arabian Sea,|और एक ख़बर|जो पहले ही मिल चुकी थी।", cap: "*April 2024,|Gujarat ke *Porbandar se door|*Arabian *Sea,|aur ek *khabar|jo pehle hi mil chuki thi.", shots: ["w_sea_patrol@dawn", {block: "w_sea_fishboat@blue", at: 3}], mood: dark, big: "PORBANDAR"}
+- {say: "ख़बर थी|कि Pakistan की एक boat|drugs लेकर|आने वाली है।", cap: "Khabar thi|ki *Pakistan ki ek boat|*drugs lekar|aane wali hai.", shots: ["w_sea_fishboat@dusty", {block: "w_sea_fishboat@dusty:c", at: 3}], mood: still}
+- {say: "तो Coast Guard के जहाज़|Rajratan पर|ATS और NCB के officers भी|साथ निकले।", cap: "To *Coast *Guard ke jahaaz|*Rajratan par|*ATS aur *NCB ke officers bhi|saath nikle.", shots: ["w_sea_ship@blue", {block: "w_sea_ship@blue:b", at: 3}], mood: drive, big: "RAJRATAN"}
+- {say: "Boat ने बचने की|पूरी कोशिश की,|पर ऊपर plane थे,|और चारों तरफ़|जहाज़।", cap: "Boat ne *bachne ki|poori *koshish ki,|par upar *plane the,|aur *chaaron *taraf|jahaaz.", shots: ["w_sea_patrol", {block: "w_sea_ship@dawn:b", at: 3}], mood: danger, big: "CHAARON TARAF"}
+- {say: "टीम boat पर चढ़ी,|तलाशी ली,|और मिले|छियासी kilo|drugs।", cap: "Team boat par *chadhi,|*talaashi li,|aur mile|*86 *kilo|*drugs.", shots: ["w_sea_raid@dawn", {block: "w_sea_raid@dawn:b", at: 3}], mood: drive, big: "86 KILO"}
+- {say: "चौदह लोग पकड़े गए,|और boat को|Porbandar लाया गया।", cap: "*14 *log pakde gaye,|aur boat ko|*Porbandar laaya gaya.", shots: ["w_sea_custody@dawn"], mood: hope, big: "14 PAKDE GAYE"}
+- {say: "तीन साल में|ये ऐसा|ग्यारहवाँ operation था।", cap: "*Teen *saal mein|ye aisa|*gyarahvaan *operation tha.", shots: ["w_sea_ship@dawn"], mood: hope, big: "11 OPERATION"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Rajratan operation, April 2024, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2019051

@@ -223,9 +223,9 @@ def chute(col=(.16,.19,.10)):
     K.add(mesh('canopy',vs,[[i*N_+j,(i+1)*N_+j,(i+1)*N_+(j+1)%N_,i*N_+(j+1)%N_] for i in range(M) for j in range(N_)],m));k=shade('chass',(.03,.03,.032),.6)
     for j in range(0,24):a=2*math.pi*j/24;K.cyl(.008,(R*1.0*math.cos(a),R*1.0*math.sin(a),7.95),(.18*np.sign(math.cos(a)),0,1.55),k,4)
     return K
-def sailboat(broken=False):
-    """32 foot wooden yacht"""
-    K=Kit('yacht');w=dirty('wood2',(.40,.20,.08),.5);h=dirty('yh',(.55,.10,.05),.45);s_=shade('sail',(.72,.68,.58),.85);r=shade('wline',(.8,.8,.8),.7);hullmesh(K,9.8,3.1,.95,h,shade('antif',(.10,.02,.018),.7),n=24);K.pris([(-1.6,.9),(-1.3,1.45),(1.6,1.45),(1.9,.9)],1.6,w,.08);K.cyl(.05,(0,-4.9,1.45),(0,-6.6,1.75),w,10);K.box((0,3.0,1.0),(1.4,1.6,.08),shade('dark',(.05,.035,.02),.8))
+def sailboat(broken=False,white=False):
+    """32 foot wooden yacht; white = modern naval sail boat"""
+    K=Kit('yacht');w=dirty('wood2',(.40,.20,.08),.5) if not white else shade('ydeck',(.60,.60,.58),.5);h=dirty('yh',(.55,.10,.05),.45) if not white else shade('yhw',(.70,.72,.74),.35);s_=shade('sail',(.72,.68,.58) if not white else (.82,.83,.84),.85);r=shade('wline',(.8,.8,.8),.7);hullmesh(K,9.8,3.1,.95,h,shade('antif',(.10,.02,.018) if not white else (.02,.06,.20),.7),n=24);K.pris([(-1.6,.9),(-1.3,1.45),(1.6,1.45),(1.9,.9)],1.6,w,.08);K.cyl(.05,(0,-4.9,1.45),(0,-6.6,1.75),w,10);K.box((0,3.0,1.0),(1.4,1.6,.08),shade('dark',(.05,.035,.02),.8))
     if broken:
         K.cyl(.075,(0,-.9,1.4),(.05,-.85,3.0),w,10);K.cyl(.07,(.05,-.85,2.9),(2.6,1.6,.25),w,10);K.cyl(.05,(.4,2.6,1.0),(-2.4,4.6,.1),w,10);vs=[];
         for i in range(15):

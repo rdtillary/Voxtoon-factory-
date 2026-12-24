@@ -1,0 +1,23 @@
+# INSV Tarini, Navika Sagar Parikrama II, October 2024 to May 2025. Every fact below is in the listed reports.
+name: tarini-two
+title: "Do officers, ek naav, poori duniya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2117120
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2104466
+- https://www.onmanorama.com/news/india/2025/05/30/indian-navy-women-officers-return-sailboat-goa-insv-tarini.html
+notes: "238 days, more than 25,600 nautical miles (47,000 km), three cyclones on the third leg, waves up to 7 m, winds over 50 knots (93 km/h), three hour navigation blackout, Point Nemo on 30 January 2025."
+cover: w_sea_tarini
+lines:
+- {say: "दो women officers,|एक छोटी सी नाव,|और सामने|पूरी दुनिया का|चक्कर।", cap: "*Do *women officers,|ek chhoti si *naav,|aur saamne|*poori *duniya ka|chakkar.", shots: ["w_sea_tarini", {block: "w_sea_tarini:b", at: 3}], mood: drive, big: "2 OFFICERS"}
+- {say: "तो दो officers ने|ये सफ़र कैसे पूरा किया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *do officers ne|ye *safar *kaise poora kiya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_tarini:b", {block: "w_sea_tarini@storm", at: 2}, {block: "w_sea_tarini", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "ये हैं Navy की|Lieutenant Commander Dilna|और Lieutenant Commander Roopa,|और उनकी नाव|Tarini।", cap: "Ye hain *Navy ki|Lieutenant Commander *Dilna|aur Lieutenant Commander *Roopa,|aur unki naav|*Tarini.", shots: ["w_sea_tarini@dawn", {block: "w_sea_tarini@dawn:b", at: 3}], mood: still, big: "DILNA, ROOPA"}
+- {say: "October 2024 में|वो Goa से निकलीं,|बिना engine के सहारे,|सिर्फ़ हवा|और पाल के साथ।", cap: "*October 2024 mein|wo *Goa se niklin,|*bina *engine ke sahaare,|sirf *hawa|aur *paal ke saath.", shots: ["w_sea_tarini@dusty", {block: "w_sea_tarini@dusty:b", at: 3}], mood: drive}
+- {say: "रास्ते में|तीन cyclone आए,|सात meter ऊँची लहरें,|और तिरानवे kilometer की|रफ़्तार वाली हवा।", cap: "Raaste mein|*3 *cyclone aaye,|*7 *meter oonchi lehren,|aur *93 *kilometer ki|raftaar wali hawa.", shots: ["w_sea_tarini@storm", {block: "w_sea_tarini@night", at: 3}], mood: danger, big: "3 CYCLONE"}
+- {say: "एक रात|navigation भी बंद हो गया,|और तीन घंटे तक|उन्हें पता नहीं था|कि रास्ता कहाँ है।", cap: "Ek raat|*navigation bhi band ho gaya,|aur *3 *ghante tak|unhe pata *nahi tha|ki *raasta kahan hai.", shots: ["w_sea_tarini@night:b", {block: "w_sea_tarini@blue", at: 3}], mood: danger, big: "3 GHANTE"}
+- {say: "वो Point Nemo से गुज़रीं,|जो ज़मीन से|दुनिया की|सबसे दूर जगह है।", cap: "Wo *Point *Nemo se guzrin,|jo zameen se|duniya ki|*sabse *door jagah hai.", shots: ["w_sea_tarini@blue:b", {block: "w_sea_tarini@dawn", at: 3}], mood: still, big: "POINT NEMO"}
+- {say: "और दो सौ अड़तीस दिन बाद,|वो वापस|Goa पहुँचीं,|पूरी दुनिया का|चक्कर लगाकर।", cap: "Aur *238 *din baad,|wo wapas|*Goa pahunchin,|*poori *duniya ka|chakkar laga kar.", shots: ["w_sea_tarini:b", {block: "w_sea_ship@dawn", at: 3}], mood: hope, big: "238 DIN"}
+- {say: "ऐसा करने वाली|India की|पहली महिला जोड़ी।", cap: "Aisa karne wali|*India ki|*pehli *mahila *jodi.", shots: ["w_sea_tarini@dawn"], mood: hope, big: "PEHLI JODI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Dilna aur Roopa, Cape Town, 2025, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2117120

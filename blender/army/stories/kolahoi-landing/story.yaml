@@ -1,0 +1,22 @@
+# Kolahoi glacier rescue, Kashmir, September 2018. Every fact below is in the listed reports.
+name: kolahoi-landing
+title: "12,000 feet, aur landing ki jagah nahi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1545445
+- https://www.mynation.com/news/watch-iaf-cheetahs-brave-odds-to-rescue-trekkers-stranded-atop-glacier-pes9fn
+notes: "Two trekkers died: said plainly. Two Cheetah helicopters, winching impossible because of the injuries, side doors taken off at Awantipur, guide from Lidru, Wg Cdr Vishal Mehta landed on a small flat patch at 12,000 ft."
+cover: w_rock_choppers
+lines:
+- {say: "बारह हज़ार feet ऊपर,|glacier के पास|एक घायल trekker,|और helicopter उतारने की|कोई जगह नहीं।", cap: "*12000 *feet upar,|*glacier ke paas|ek *ghayal trekker,|aur helicopter utaarne ki|*koi *jagah *nahi.", shots: ["w_rock_choppers", {block: "w_rock_choppers:b", at: 3}], mood: danger, big: "12000 FEET"}
+- {say: "तो helicopter वहाँ|उतरा कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *helicopter wahan|*utra *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_rock_choppers", {block: "w_rock_heliland", at: 2}, {block: "w_rock_choppers:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "September 2018,|Kashmir का|Kolahoi glacier,|जहाँ कुछ दोस्त|trekking पर निकले थे।", cap: "*September 2018,|*Kashmir ka|*Kolahoi *glacier,|jahan kuch *dost|trekking par nikle the.", shots: ["w_snow_march@day", {block: "w_rock_people", at: 3}], mood: dark, big: "KASHMIR 2018"}
+- {say: "वो बर्फ़ की|एक गहरी दरार में गिर गए,|दो दोस्तों की जान चली गई,|और Hazik|बुरी तरह घायल था।", cap: "Wo *baraf ki|ek gehri *daraar mein gir gaye,|*do doston ki jaan chali gayi,|aur *Hazik|buri tarah *ghayal tha.", shots: ["w_snow_march@storm:b", {block: "w_rock_people:b", at: 3}], mood: sad}
+- {say: "Air Force के|दो छोटे helicopter|Cheetah|तुरंत निकले,|पर मौसम ख़राब था।", cap: "*Air *Force ke|*do chhote helicopter|*Cheetah|turant nikle,|par *mausam kharaab tha.", shots: ["w_rock_choppers@dawn", {block: "w_rock_choppers@dusty:b", at: 3}], mood: drive, big: "CHEETAH"}
+- {say: "Plan था|कि उसे रस्सी से खींचेंगे,|पर उसकी चोट|इतनी गहरी थी|कि ये नहीं हो सकता था।", cap: "Plan tha|ki use *rassi se kheenchenge,|par uski *chot|itni *gehri thi|ki ye *nahi ho sakta tha.", shots: ["w_cliff_cliffheli:b", {block: "w_cliff_cliffheli", at: 3}], mood: danger}
+- {say: "तो pilot वापस गए,|helicopter के दरवाज़े हटाए,|एक guide को साथ लिया,|और फिर|लौटकर आए।", cap: "To *pilot wapas gaye,|helicopter ke *darwaze hataaye,|ek *guide ko saath liya,|aur phir|*laut kar aaye.", shots: ["w_plain_heliland", {block: "w_rock_choppers", at: 3}], mood: drive, big: "DARWAZE HATAYE"}
+- {say: "Wing Commander Vishal Mehta ने|एक छोटी सी|समतल जगह ढूँढी,|और helicopter|वहीं उतार दिया।", cap: "Wing Commander *Vishal *Mehta ne|ek *chhoti si|samtal *jagah dhoondhi,|aur helicopter|*wahin *utaar *diya.", shots: ["w_rock_heliland", {block: "w_rock_heliland:b", at: 3}], mood: hope, big: "VISHAL MEHTA"}
+- {say: "Hazik बच गया,|और pilot ने कहा,|मेरा सारा तजुर्बा|उस एक landing में|लग गया।", cap: "*Hazik *bach gaya,|aur pilot ne kaha,|mera saara *tajurba|us ek *landing mein|lag gaya.", shots: ["w_rock_choppers@dawn:b"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Kolahoi, Kashmir, September 2018, IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1545445
