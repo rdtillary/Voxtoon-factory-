@@ -53,7 +53,7 @@ story('kerala-winch','Chhat par garbhvati maa, upar Navy helicopter','Kerala flo
 ('पहले एक doctor को|रस्सी से नीचे उतारा गया,|और उन्होंने कहा,|इन्हें अभी hospital ले चलो।','Pehle ek *doctor ko|rassi se *neeche utaara gaya,|aur unhone kaha,|inhe *abhi hospital le chalo.',['w_flood_winch:b'],'still'),
 ('तेज़ हवा थी,|आसपास पेड़ और मकान थे,|और helicopter को|करीब तीस minute|एक ही जगह रोकना था।','*Tez *hawa thi,|aas paas ped aur makaan the,|aur helicopter ko|kareeb *30 *minute|*ek hi jagah rokna tha.',['w_flood_choppers:b','w_flood_winch 2'],'danger','30 MINUTE'),
 ('और धीरे धीरे|वे सुरक्षित ऊपर आ गईं।','Aur dheere dheere|ve *surakshit upar aa gayi.',['w_flood_winch@day:b'],'hope'),
-('Hospital पहुँचते ही|उन्होंने एक बेटे को|जन्म दिया।','Hospital pahunchte hi|unhone ek *bete ko|*janm diya.',['w_flood_hospital@day'],'hope'),
+('Hospital पहुँचते ही|उन्होंने एक बेटे को|जन्म दिया।','Hospital pahunchte hi|unhone ek *bete ko|*janm diya.',['w_hills_hospital'],'hope'),
 ('और कुछ दिन बाद|उस घर की छत पर|किसी ने बड़े अक्षरों में|लिख दिया, THANKS.','Aur kuch din baad|us ghar ki *chhat par|kisi ne bade aksharon mein|likh diya, *THANKS.',['w_flood_thanks@day'],'hope')],'flood',
 '''Chaaron taraf paani, chhat par ek maa, aur bachcha kabhi bhi aa sakta tha. 🌊🚁
 
@@ -115,9 +115,9 @@ story('babu-cliff','Do din chattan par akela','Cherad hill rescue, Palakkad, 7-9
 ('उसका पैर फिसला,|और वो चट्टान की|एक छोटी सी दरार में|जा गिरा।','Uska *pair *phisla,|aur wo chattan ki|ek chhoti si *daraar mein|ja gira.',['w_cliff_cliffman:b'],'danger'),
 ('दोस्तों ने कोशिश की,|police और fire brigade ने|कोशिश की,|helicopter भी आया,|पर कोई उस तक|पहुँच नहीं पाया।','Doston ne koshish ki,|police aur fire brigade ne|koshish ki,|*helicopter bhi aaya,|par *koi us tak|*pahunch nahi paya.',['w_cliff_cliffheli','w_cliff_cliffheli:b 3'],'sad'),
 ('तब बुलाया गया|Army के पर्वतारोहियों को,|जो रात में ही|वहाँ पहुँच गए।','Tab bulaya gaya|*Army ke *parvatarohiyon ko,|jo raat mein hi|wahan pahunch gaye.',['w_hills_march@night','w_hills_brief@night 2'],'drive'),
-('Lieutenant Colonel Hemant Raj ने|ऊपर से आवाज़ दी,|और Babu को भरोसा दिया|कि अब|Army आ गई है।','Lieutenant Colonel *Hemant *Raj ne|upar se awaaz di,|aur *Babu ko bharosa diya|ki ab|*Army aa gayi hai.',['w_cliff_pull@night:b','w_cliff_cliffman@night:b 2'],'still'),
+('Lieutenant Colonel Hemant Raj ने|ऊपर से आवाज़ दी,|और Babu को भरोसा दिया|कि अब|Army आ गई है।','Lieutenant Colonel *Hemant *Raj ne|upar se awaaz di,|aur *Babu ko bharosa diya|ki ab|*Army aa gayi hai.',['w_hills_pull@night:b','w_cliff_cliffman@night:b 2'],'still'),
 ('सुबह होते ही|एक जवान रस्सी से|नीचे उतरा,|उसे पानी पिलाया,|और अपने साथ बाँध लिया।','Subah hote hi|ek jawan *rassi se|neeche utra,|use *paani pilaya,|aur apne saath *baandh liya.',['w_cliff_rope@dawn','w_cliff_rope:b 3'],'drive'),
-('फिर ऊपर खड़ी team ने|रस्सी खींची,|और दोनों साथ में|ऊपर आ गए।','Phir upar khadi *team ne|rassi *kheenchi,|aur dono saath mein|*upar aa gaye.',['w_cliff_pull','w_cliff_cliffup 2'],'hope'),
+('फिर ऊपर खड़ी team ने|रस्सी खींची,|और दोनों साथ में|ऊपर आ गए।','Phir upar khadi *team ne|rassi *kheenchi,|aur dono saath mein|*upar aa gaye.',['w_hills_pull','w_cliff_cliffup 2'],'hope'),
 ('ऊपर पहुँचते ही|Babu ने जवानों को|शुक्रिया कहा।','Upar pahunchte hi|Babu ne jawanon ko|*shukriya kaha.',['w_hills_people:b'],'hope')],'hills',
 '''Do din. Bina khana, bina paani. Seedhi chattan ke beech akela. ⛰️
 
@@ -127,8 +127,8 @@ Sources: The News Minute, ThePrint, The Tribune''','#IndianArmy #Rescue #Kerala 
 story('abhilash-tomy','Beech samudra mein akela Navy officer','Cdr Abhilash Tomy, Golden Globe Race, September 2018',[B+'www.yachtingworld.com/news/golden-globe-skipper-recovering-hospital-dramatic-southern-ocean-rescue-116337',B+'www.onmanorama.com/news/kerala/2018/12/03/abhilash-tomy-recounts-struggle.html',B+'www.aljazeera.com/sports/2018/9/24/stranded-indian-sailor-abhilash-tomy-rescued-after-three-days',B+'www.yachtingmonthly.com/boat-events/golden-globe-race/abhilash-tomy-takes-second-place-in-the-2022-golden-globe-race-93914'],'Storm: 70 knots, about 130 km/h, waves 14 m, in the first report (150 km/h in the second), so the script gives only the waves.',[
 ('बीच समुद्र में|एक टूटी हुई नाव,|और अंदर एक Navy officer|जो हिल भी नहीं सकता था।','Beech *samudra mein|ek *tooti hui *naav,|aur andar ek *Navy *officer|jo *hil bhi nahi sakta tha.',['w_sea_wreck:c','w_sea_wreck:b 2'],'danger'),
 ('ये थे|Commander Abhilash Tomy,|जो अकेले|पूरी दुनिया का चक्कर|लगाने निकले थे।','Ye the|Commander *Abhilash *Tomy,|jo *akele|poori *duniya ka chakkar|lagane nikle the.',['w_sea_yacht','w_sea_yacht:b 3'],'still','AKELE'),
-('इक्कीस September 2018,|South Indian Ocean में|तूफ़ान आया,|और चौदह metre ऊँची लहरों ने|नाव को पलट दिया।','21 September 2018,|South Indian Ocean mein|*toofaan aaya,|aur *14 *metre oonchi lehron ne|naav ko *palat diya.',['w_sea_yacht@storm','w_sea_yacht@storm:b 3'],'danger','14 METRE'),
-('नाव का mast टूट गया,|कमर में गहरी चोट लगी,|और उन्होंने message भेजा,|मैं उठ नहीं सकता।','Naav ka *mast toot gaya,|*kamar mein gehri chot lagi,|aur unhone message bheja,|main *uth *nahi *sakta.',['w_sea_wreck@storm','w_sea_wreck@storm:b 2'],'sad','CANNOT GET UP'),
+('इक्कीस September 2018,|South Indian Ocean में|तूफ़ान आया,|और चौदह metre ऊँची लहरों ने|नाव को पलट दिया।','21 September 2018,|South Indian Ocean mein|*toofaan aaya,|aur *14 *metre oonchi lehron ne|naav ko *palat diya.',['w_sea_yacht@rain','w_sea_yacht@rain:b 3'],'danger','14 METRE'),
+('नाव का mast टूट गया,|कमर में गहरी चोट लगी,|और उन्होंने message भेजा,|मैं उठ नहीं सकता।','Naav ka *mast toot gaya,|*kamar mein gehri chot lagi,|aur unhone message bheja,|main *uth *nahi *sakta.',['w_sea_wreck@rain','w_sea_wreck@rain:b 2'],'sad','CANNOT GET UP'),
 ('Australia का शहर Perth भी|तीन हज़ार kilometre से|ज़्यादा दूर था।','Australia ka shehar Perth bhi|*3000 *kilometre se|zyada door tha.',['w_sea_wreck@blue:c'],'dark'),
 ('तीन दिन तक|वो नाव में लेटे रहे,|उल्टियाँ होती रहीं,|और पीने को थी|बस थोड़ी सी iced tea।','*Teen *din tak|wo naav mein *lete rahe,|ultiyaan hoti rahi,|aur peene ko thi|bas thodi si *iced *tea.',['w_sea_wreck@night:b','w_sea_wreck@dawn 3'],'sad','3 DIN'),
 ('फिर Indian Navy के plane ने|उनकी नाव ढूँढ ली।','Phir *Indian Navy ke *plane ne|unki naav *dhoondh li.',['w_sea_patrol'],'drive'),
@@ -140,4 +140,4 @@ story('abhilash-tomy','Beech samudra mein akela Navy officer','Cdr Abhilash Tomy
 
 4 saal baad wo phir usi race mein utre, aur doosre number par aaye. Haar nahi maani.
 
-Sources: Yachting World, Onmanorama, Al Jazeera''','#IndianNavy #AbhilashTomy #NeverGiveUp #SSB #CDS','w_sea_yacht@storm')
+Sources: Yachting World, Onmanorama, Al Jazeera''','#IndianNavy #AbhilashTomy #NeverGiveUp #SSB #CDS','w_sea_yacht@rain')

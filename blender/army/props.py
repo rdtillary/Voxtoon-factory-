@@ -272,7 +272,7 @@ def soft(name,col,dens,em,edge=.8):
 def flamemat():
     """see-through flame: yellow core, orange rim"""
     m=soft('flame',(1,.22,.02),.7,3.2,.9);n=m.node_tree.nodes;L=m.node_tree.links;w=n.new('ShaderNodeLayerWeight');w.inputs[0].default_value=.45;c=n.new('ShaderNodeValToRGB');e=c.color_ramp.elements;e[0].position=.0;e[0].color=(1,.46,.09,1);e[1].position=.6;e[1].color=(.95,.10,.005,1);L.new(w.outputs[1],c.inputs[0]);L.new(c.outputs[0],n['Principled BSDF'].inputs['Emission Color']);n['Principled BSDF'].inputs['Base Color'].default_value=(0,0,0,1);return m
-def puff_smoke(x,y,z=0,n=26,size=1.6,rise=3.2,drift=(1.2,.4),col=(.045,.042,.04),fire=True,dens=.9,life=6.,seed=1):
+def puff_smoke(x,y,z=0,n=26,size=1.6,rise=3.2,drift=(1.2,.4),col=(.045,.042,.04),fire=True,dens=.7,life=6.,seed=1):
     """column of smoke, always already standing at the first frame"""
     pm=bpy.data.materials.get('smk%d'%int(col[0]*1000)) or soft('smk%d'%int(col[0]*1000),col,dens,.03 if col[0]<.2 else .10);n=int(n*1.7);r=np.random.default_rng(seed);P=smoke_shapes(pm)
     for i in range(n):
@@ -296,7 +296,7 @@ def smoke_shapes(m,key='s'):
     if k in SHP:return SHP[k]
     import bmesh;P=[]
     for i in range(5):
-        B=bmesh.new();bmesh.ops.create_icosphere(B,subdivisions=4,radius=1);V=np.array([w.co for w in B.verts]);d=V*(1+.30*np.abs(fbm(V[:,0]*1.6+i*9,V[:,1]*1.6,V[:,2]*1.6,3))[:,None]+.16*np.abs(fbm(V[:,0]*4+i,V[:,1]*4,V[:,2]*4,3))[:,None])
+        B=bmesh.new();bmesh.ops.create_icosphere(B,subdivisions=5,radius=1);V=np.array([w.co for w in B.verts]);d=V*(1+.30*np.abs(fbm(V[:,0]*1.6+i*9,V[:,1]*1.6,V[:,2]*1.6,3))[:,None]+.20*np.abs(fbm(V[:,0]*4+i,V[:,1]*4,V[:,2]*4,3))[:,None]+.13*np.abs(fbm(V[:,0]*10+i,V[:,1]*10,V[:,2]*10,3))[:,None])
         for w,c in zip(B.verts,d):w.co=c
         me=bpy.data.meshes.new('smk');B.to_mesh(me);me.materials.append(m);[setattr(p,'use_smooth',True) for p in me.polygons];P.append(me)
     SHP[k]=P;return P

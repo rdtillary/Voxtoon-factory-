@@ -5,7 +5,8 @@ ss=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
 WATER=('sea','flood')
 def field(e):
     """ground(x,y) near the action, peaks(x,y) = height added far away (metres)"""
-    flat=lambda x,y,h,r=7.:h*ss(r,r*3.2,np.hypot(x,y))
+    from scene import CFG;fx=CFG.get('flatx',0)      # flatx: level strip along y for runways, tanks and roads
+    flat=lambda x,y,h,r=7.:h*ss(r,r*3.2,np.hypot(x,y))*(1 if not fx else ss(fx,fx*2.6,np.abs(x)))
     def desert(x,y,fine=True):
         w=x+9*fbm(x/60,y/60,0*x+3,3);d=np.clip(fbm(w/52,y/90,0*x+1.5,3,.4,True),0,1)**2.2
         return flat(x,y,7.5*d+1.2*fbm(x/25,y/25,0*x+4,3))+(.05*fbm(x/1.6,y/1.6,0*x+2,3) if fine else 0)
@@ -35,7 +36,7 @@ def field(e):
 #            two ground colours, steep rock, far colour low / high, bump
 LOOK=dict(desert=((.62,.43,.25),(.50,.33,.18),(.46,.30,.17),(.60,.42,.25),(.50,.35,.21),.10),plain=((.13,.15,.045),(.30,.23,.12),(.24,.18,.11),(.12,.15,.06),(.12,.15,.06),.05),
   hills=((.085,.125,.035),(.20,.17,.09),(.21,.18,.145),(.05,.085,.030),(.24,.22,.19),.07),rock=((.27,.235,.195),(.36,.31,.25),(.20,.18,.16),(.25,.215,.18),(.80,.83,.88),.22),
-  cliff=((.20,.17,.135),(.115,.125,.055),(.17,.15,.13),(.050,.085,.028),(.10,.12,.05),.20),
+  cliff=((.36,.29,.215),(.20,.19,.10),(.33,.275,.215),(.050,.085,.028),(.10,.12,.05),.20),
   jungle=((.055,.075,.022),(.14,.095,.050),(.15,.11,.07),(.030,.060,.018),(.045,.080,.028),.06),city=((.23,.22,.21),(.30,.285,.265),(.3,.3,.3),(.2,.2,.2),(.2,.2,.2),.02),
   flood=((.1,.1,.05),(.1,.1,.05),(.2,.15,.1),(.030,.065,.020),(.060,.090,.035),.05),sea=((0,0,0),(0,0,0),(0,0,0),(0,0,0),(0,0,0),0))
 def groundmat(M,name,a,b,steep,bump,size,dist):
@@ -134,7 +135,7 @@ def build(M):
     keep=lambda x,y:math.hypot(x,y)<R or (road and abs(x)<road) or (-c.get('lane',2.2)<x<c.get('lane',2.2) and -30<y<c.get('laney',12))
     if e in WATER:water(M,e)
     else:
-        xs=M.spaced(.05,.021,420);v,q=M.cached('near_'+e+str(road if c.get('sink') else ''),lambda:M.grid(xs,xs,lambda x,y:M.ground(x,y)+M.peaks(x,y)-(1.8*ss(road-.3,road-.9,np.abs(x))*(y>-60) if c.get('sink') else 0)));M.fastmesh('ground',v,q,groundmat(M,e,a,b,st,bp,dict(desert=3.,city=5.).get(e,1.6),dict(desert=1500).get(e,2200)))
+        xs=M.spaced(.05,.021,420);v,q=M.cached('near_'+e+str(road if c.get('sink') else '')+'_%s'%c.get('flatx',0),lambda:M.grid(xs,xs,lambda x,y:M.ground(x,y)+M.peaks(x,y)-(1.8*ss(road-.3,road-.9,np.abs(x))*(y>-60) if c.get('sink') else 0)));M.fastmesh('ground',v,q,groundmat(M,e,a,b,st,bp,dict(desert=3.,city=5.).get(e,1.6),dict(desert=1500).get(e,2200)))
     if e!='sea':
         fm=farmat(M,lo,hi,dict(rock=560,hills=760).get(e,5000)) if e not in('desert','plain','city') else groundmat(M,'far_'+e,a,b,st,1.,60.,1500 if e!='desert' else 1900)
         v,q=M.cached('far_'+e,lambda:M.ring(330 if e!='flood' else 230,7000,300,1100));M.fastmesh('peaks',v,q,fm).visible_shadow=False

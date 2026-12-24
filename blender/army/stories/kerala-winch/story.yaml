@@ -17,6 +17,6 @@ lines:
 - {say: "पहले एक doctor को|रस्सी से नीचे उतारा गया,|और उन्होंने कहा,|इन्हें अभी hospital ले चलो।", cap: "Pehle ek *doctor ko|rassi se *neeche utaara gaya,|aur unhone kaha,|inhe *abhi hospital le chalo.", shots: ["w_flood_winch:b"], mood: still}
 - {say: "तेज़ हवा थी,|आसपास पेड़ और मकान थे,|और helicopter को|करीब तीस minute|एक ही जगह रोकना था।", cap: "*Tez *hawa thi,|aas paas ped aur makaan the,|aur helicopter ko|kareeb *30 *minute|*ek hi jagah rokna tha.", shots: ["w_flood_choppers:b", {block: "w_flood_winch", at: 2}], mood: danger, big: "30 MINUTE"}
 - {say: "और धीरे धीरे|वे सुरक्षित ऊपर आ गईं।", cap: "Aur dheere dheere|ve *surakshit upar aa gayi.", shots: ["w_flood_winch@day:b"], mood: hope}
-- {say: "Hospital पहुँचते ही|उन्होंने एक बेटे को|जन्म दिया।", cap: "Hospital pahunchte hi|unhone ek *bete ko|*janm diya.", shots: ["w_flood_hospital@day"], mood: hope}
+- {say: "Hospital पहुँचते ही|उन्होंने एक बेटे को|जन्म दिया।", cap: "Hospital pahunchte hi|unhone ek *bete ko|*janm diya.", shots: ["w_hills_hospital"], mood: hope}
 - {say: "और कुछ दिन बाद|उस घर की छत पर|किसी ने बड़े अक्षरों में|लिख दिया, THANKS.", cap: "Aur kuch din baad|us ghar ki *chhat par|kisi ne bade aksharon mein|likh diya, *THANKS.", shots: ["w_flood_thanks@day"], mood: hope}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_flood_flag"], mood: call}
