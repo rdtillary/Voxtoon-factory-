@@ -1,0 +1,373 @@
+{
+ "sec": 46.4445,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Ek *desh par",
+   "say": "एक देश पर",
+   "a": 0.1,
+   "b": 0.64,
+   "ok": 1.0
+  },
+  {
+   "line": 1,
+   "cap": "*hamla hua,",
+   "say": "हमला हुआ,",
+   "a": 0.7,
+   "b": 1.12,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "rashtrapati *chhipe hue the,",
+   "say": "राष्ट्रपति छिपे हुए थे,",
+   "a": 1.422,
+   "b": 2.582,
+   "ok": 0.97
+  },
+  {
+   "line": 1,
+   "cap": "aur *madad ki pukaar",
+   "say": "और मदद की पुकार",
+   "a": 2.824,
+   "b": 3.684,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*India tak pahunchi.",
+   "say": "India तक पहुँची।",
+   "a": 3.824,
+   "b": 4.524,
+   "ok": 0.96
+  },
+  {
+   "line": 2,
+   "cap": "To hamare *jawan",
+   "say": "तो हमारे जवान",
+   "a": 4.964,
+   "b": 5.724,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "itni *door, itni *jaldi",
+   "say": "इतनी दूर, इतनी जल्दी",
+   "a": 5.864,
+   "b": 6.964,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "*kaise pahunche?",
+   "say": "कैसे पहुँचे?",
+   "a": 7.024,
+   "b": 7.524,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.936,
+   "b": 9.018,
+   "ok": 0.94
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 9.098,
+   "b": 9.898,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 10.018,
+   "b": 10.818,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "3 November 1988,",
+   "say": "तीन November 1988,",
+   "a": 11.24,
+   "b": 12.64,
+   "ok": 0.73
+  },
+  {
+   "line": 3,
+   "cap": "*Maldives ki rajdhani mein",
+   "say": "Maldives की राजधानी में",
+   "a": 12.892,
+   "b": 13.992,
+   "ok": 0.86
+  },
+  {
+   "line": 3,
+   "cap": "*hathiyaarband log",
+   "say": "हथियारबंद लोग",
+   "a": 14.072,
+   "b": 14.792,
+   "ok": 0.95
+  },
+  {
+   "line": 3,
+   "cap": "*samudra ke raaste ghus aaye.",
+   "say": "समुद्र के रास्ते घुस आए।",
+   "a": 14.872,
+   "b": 15.932,
+   "ok": 0.89
+  },
+  {
+   "line": 4,
+   "cap": "Rashtrapati *Gayoom ne",
+   "say": "राष्ट्रपति Gayoom ने",
+   "a": 16.374,
+   "b": 17.314,
+   "ok": 0.92
+  },
+  {
+   "line": 4,
+   "cap": "kai *deshon se madad maangi,",
+   "say": "कई देशों से मदद माँगी,",
+   "a": 17.434,
+   "b": 18.494,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "aur *India ne",
+   "say": "और India ने",
+   "a": 18.726,
+   "b": 19.206,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "kuch hi ghanton mein *haan kar di.",
+   "say": "कुछ ही घंटों में हाँ कर दी।",
+   "a": 19.306,
+   "b": 20.346,
+   "ok": 0.94
+  },
+  {
+   "line": 5,
+   "cap": "Shaam *6 baje",
+   "say": "शाम छह बजे",
+   "a": 20.818,
+   "b": 21.458,
+   "ok": 0.81
+  },
+  {
+   "line": 5,
+   "cap": "*Agra se do bade plane ude,",
+   "say": "Agra से दो बड़े plane उड़े,",
+   "a": 21.658,
+   "b": 22.818,
+   "ok": 0.92
+  },
+  {
+   "line": 5,
+   "cap": "jinme *300 se zyada",
+   "say": "जिनमें तीन सौ से ज़्यादा",
+   "a": 23.08,
+   "b": 24.06,
+   "ok": 0.95
+  },
+  {
+   "line": 5,
+   "cap": "*Para ke jawan the.",
+   "say": "Para के जवान थे।",
+   "a": 24.14,
+   "b": 24.88,
+   "ok": 0.95
+  },
+  {
+   "line": 6,
+   "cap": "Par *runway par",
+   "say": "पर runway पर",
+   "a": 25.302,
+   "b": 25.822,
+   "ok": 0.94
+  },
+  {
+   "line": 6,
+   "cap": "*andhera tha,",
+   "say": "अँधेरा था,",
+   "a": 25.882,
+   "b": 26.302,
+   "ok": 0.85
+  },
+  {
+   "line": 6,
+   "cap": "aur kisi ko *nahi pata tha",
+   "say": "और किसी को नहीं पता था",
+   "a": 26.544,
+   "b": 27.504,
+   "ok": 0.98
+  },
+  {
+   "line": 6,
+   "cap": "ki neeche *dushman hai",
+   "say": "कि नीचे दुश्मन है",
+   "a": 27.584,
+   "b": 28.364,
+   "ok": 0.95
+  },
+  {
+   "line": 6,
+   "cap": "ya *dost.",
+   "say": "या दोस्त।",
+   "a": 28.424,
+   "b": 28.804,
+   "ok": 0.96
+  },
+  {
+   "line": 7,
+   "cap": "Pilot ke kehne par",
+   "say": "Pilot के कहने पर",
+   "a": 29.146,
+   "b": 29.946,
+   "ok": 0.95
+  },
+  {
+   "line": 7,
+   "cap": "runway ki *lights",
+   "say": "runway की lights",
+   "a": 30.026,
+   "b": 30.626,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "bas *kuch *second ke liye jali,",
+   "say": "बस कुछ second के लिए जलीं,",
+   "a": 30.686,
+   "b": 31.686,
+   "ok": 0.9
+  },
+  {
+   "line": 7,
+   "cap": "aur raat *9:48 par",
+   "say": "और रात नौ अड़तालीस पर",
+   "a": 31.898,
+   "b": 32.938,
+   "ok": 0.84
+  },
+  {
+   "line": 7,
+   "cap": "plane *utar gaya.",
+   "say": "plane उतर गया।",
+   "a": 32.998,
+   "b": 33.618,
+   "ok": 0.98
+  },
+  {
+   "line": 8,
+   "cap": "Jawanon ne *airport liya,",
+   "say": "जवानों ने airport लिया,",
+   "a": 34.098,
+   "b": 35.038,
+   "ok": 0.93
+  },
+  {
+   "line": 8,
+   "cap": "*boats se rajdhani pahunche,",
+   "say": "boats से राजधानी पहुँचे,",
+   "a": 35.3,
+   "b": 36.34,
+   "ok": 0.82
+  },
+  {
+   "line": 8,
+   "cap": "aur raat *2:15 baje",
+   "say": "और रात सवा दो बजे",
+   "a": 36.582,
+   "b": 37.482,
+   "ok": 0.95
+  },
+  {
+   "line": 8,
+   "cap": "rashtrapati *surakshit the.",
+   "say": "राष्ट्रपति सुरक्षित थे।",
+   "a": 37.562,
+   "b": 38.482,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "Jo hamlawar",
+   "say": "जो हमलावर",
+   "a": 38.964,
+   "b": 39.464,
+   "ok": 0.97
+  },
+  {
+   "line": 9,
+   "cap": "*jahaaz lekar bhaage,",
+   "say": "जहाज़ लेकर भागे,",
+   "a": 39.524,
+   "b": 40.304,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "unhe *Indian *Navy ne",
+   "say": "उन्हें Indian Navy ने",
+   "a": 40.546,
+   "b": 41.326,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "samudra mein hi *pakad liya.",
+   "say": "समुद्र में ही पकड़ लिया।",
+   "a": 41.406,
+   "b": 42.306,
+   "ok": 0.96
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 42.738,
+   "b": 43.298,
+   "ok": 0.93
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 43.338,
+   "b": 43.898,
+   "ok": 0.98
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 44.218,
+   "b": 45.058,
+   "ok": 0.91
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 45.258,
+   "b": 45.718,
+   "ok": 0.97
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 45.758,
+   "b": 46.338,
+   "ok": 0.86
+  }
+ ]
+}

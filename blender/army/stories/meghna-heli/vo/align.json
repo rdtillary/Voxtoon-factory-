@@ -1,0 +1,365 @@
+{
+ "sec": 48.8095,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Saamne *chaudi *nadi,",
+   "say": "सामने चौड़ी नदी,",
+   "a": 0.12,
+   "b": 1.14,
+   "ok": 0.96
+  },
+  {
+   "line": 1,
+   "cap": "*pul uda diya gaya,",
+   "say": "पुल उड़ा दिया गया,",
+   "a": 1.332,
+   "b": 2.192,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "aur *Dhaka",
+   "say": "और Dhaka",
+   "a": 2.424,
+   "b": 2.924,
+   "ok": 0.96
+  },
+  {
+   "line": 1,
+   "cap": "*us *paar tha.",
+   "say": "उस पार था।",
+   "a": 3.126,
+   "b": 3.646,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "To Army ne *bina *pul ke",
+   "say": "तो Army ने बिना पुल के",
+   "a": 4.058,
+   "b": 5.138,
+   "ok": 0.95
+  },
+  {
+   "line": 2,
+   "cap": "itni *chaudi *nadi",
+   "say": "इतनी चौड़ी नदी",
+   "a": 5.218,
+   "b": 5.838,
+   "ok": 0.95
+  },
+  {
+   "line": 2,
+   "cap": "*kaise paar ki?",
+   "say": "कैसे पार की?",
+   "a": 5.918,
+   "b": 6.538,
+   "ok": 0.97
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.95,
+   "b": 8.042,
+   "ok": 0.89
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.122,
+   "b": 9.022,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.082,
+   "b": 9.962,
+   "ok": 0.9
+  },
+  {
+   "line": 3,
+   "cap": "December 1971,",
+   "say": "December 1971,",
+   "a": 10.434,
+   "b": 11.794,
+   "ok": 0.41
+  },
+  {
+   "line": 3,
+   "cap": "hamari *Army",
+   "say": "हमारी Army",
+   "a": 11.936,
+   "b": 12.536,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "*Dhaka ki taraf badh rahi thi,",
+   "say": "Dhaka की तरफ़ बढ़ रही थी,",
+   "a": 12.636,
+   "b": 13.776,
+   "ok": 0.95
+  },
+  {
+   "line": 3,
+   "cap": "par beech mein thi *Meghna nadi,",
+   "say": "पर बीच में थी Meghna नदी,",
+   "a": 13.958,
+   "b": 15.298,
+   "ok": 0.96
+  },
+  {
+   "line": 3,
+   "cap": "jo *3 *kilometre se bhi",
+   "say": "जो तीन kilometre से भी",
+   "a": 15.53,
+   "b": 16.69,
+   "ok": 0.93
+  },
+  {
+   "line": 3,
+   "cap": "zyada chaudi thi.",
+   "say": "ज़्यादा चौड़ी थी।",
+   "a": 16.79,
+   "b": 17.49,
+   "ok": 0.89
+  },
+  {
+   "line": 4,
+   "cap": "*Dushman ne jaate jaate",
+   "say": "दुश्मन ने जाते जाते",
+   "a": 17.962,
+   "b": 18.902,
+   "ok": 0.92
+  },
+  {
+   "line": 4,
+   "cap": "*pul *tod diya tha,",
+   "say": "पुल तोड़ दिया था,",
+   "a": 18.982,
+   "b": 19.722,
+   "ok": 0.61
+  },
+  {
+   "line": 4,
+   "cap": "taaki hamari sena",
+   "say": "ताकि हमारी सेना",
+   "a": 19.914,
+   "b": 20.814,
+   "ok": 0.73
+  },
+  {
+   "line": 4,
+   "cap": "yahin *ruk jaye.",
+   "say": "यहीं रुक जाए।",
+   "a": 20.914,
+   "b": 21.474,
+   "ok": 0.71
+  },
+  {
+   "line": 5,
+   "cap": "Tab Lieutenant General *Sagat *Singh ka plan tha,",
+   "say": "तब Lieutenant General Sagat Singh का plan था,",
+   "a": 21.846,
+   "b": 23.846,
+   "ok": 0.61
+  },
+  {
+   "line": 5,
+   "cap": "*pul nahi hai,",
+   "say": "पुल नहीं है,",
+   "a": 24.058,
+   "b": 24.558,
+   "ok": 0.75
+  },
+  {
+   "line": 5,
+   "cap": "to hum *ud *kar jayenge.",
+   "say": "तो हम उड़कर जाएँगे।",
+   "a": 24.638,
+   "b": 25.578,
+   "ok": 0.72
+  },
+  {
+   "line": 6,
+   "cap": "9 December ki raat,",
+   "say": "नौ December की रात,",
+   "a": 26.04,
+   "b": 26.96,
+   "ok": 0.63
+  },
+  {
+   "line": 6,
+   "cap": "kareeb *ek *darjan helicopter",
+   "say": "करीब एक दर्जन helicopter",
+   "a": 27.182,
+   "b": 28.502,
+   "ok": 0.68
+  },
+  {
+   "line": 6,
+   "cap": "jawanon ko lekar",
+   "say": "जवानों को लेकर",
+   "a": 28.602,
+   "b": 29.362,
+   "ok": 0.77
+  },
+  {
+   "line": 6,
+   "cap": "*nadi ke upar se ude.",
+   "say": "नदी के ऊपर से उड़े।",
+   "a": 29.442,
+   "b": 30.402,
+   "ok": 0.79
+  },
+  {
+   "line": 7,
+   "cap": "Us paar",
+   "say": "उस पार",
+   "a": 30.844,
+   "b": 31.224,
+   "ok": 0.82
+  },
+  {
+   "line": 7,
+   "cap": "na koi *light thi, na *runway,",
+   "say": "न कोई light थी, न runway,",
+   "a": 31.304,
+   "b": 32.596,
+   "ok": 0.76
+  },
+  {
+   "line": 7,
+   "cap": "bas *kheton mein",
+   "say": "बस खेतों में",
+   "a": 32.838,
+   "b": 33.418,
+   "ok": 0.8
+  },
+  {
+   "line": 7,
+   "cap": "*torch jala kar",
+   "say": "torch जलाकर",
+   "a": 33.478,
+   "b": 34.178,
+   "ok": 0.52
+  },
+  {
+   "line": 7,
+   "cap": "utarne ki jagah banayi gayi.",
+   "say": "उतरने की जगह बनाई गई।",
+   "a": 34.238,
+   "b": 35.418,
+   "ok": 0.81
+  },
+  {
+   "line": 8,
+   "cap": "Helicopter *baar *baar",
+   "say": "Helicopter बार बार",
+   "a": 35.84,
+   "b": 36.76,
+   "ok": 0.7
+  },
+  {
+   "line": 8,
+   "cap": "aate aur jaate rahe,",
+   "say": "आते और जाते रहे,",
+   "a": 36.82,
+   "b": 37.6,
+   "ok": 0.97
+  },
+  {
+   "line": 8,
+   "cap": "aur kuch hi dinon mein",
+   "say": "और कुछ ही दिनों में",
+   "a": 37.832,
+   "b": 38.612,
+   "ok": 0.88
+  },
+  {
+   "line": 8,
+   "cap": "*poori *brigade",
+   "say": "पूरी brigade",
+   "a": 38.692,
+   "b": 39.272,
+   "ok": 0.83
+  },
+  {
+   "line": 8,
+   "cap": "nadi *paar kar chuki thi.",
+   "say": "नदी पार कर चुकी थी।",
+   "a": 39.332,
+   "b": 40.312,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "Aur *16 *December ko",
+   "say": "और सोलह December को",
+   "a": 40.772,
+   "b": 41.732,
+   "ok": 0.74
+  },
+  {
+   "line": 9,
+   "cap": "Dhaka mein Pakistan ki sena ne",
+   "say": "Dhaka में Pakistan की सेना ने",
+   "a": 41.852,
+   "b": 43.392,
+   "ok": 0.93
+  },
+  {
+   "line": 9,
+   "cap": "*hathiyaar daal diye.",
+   "say": "हथियार डाल दिए।",
+   "a": 43.512,
+   "b": 44.252,
+   "ok": 0.8
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 44.664,
+   "b": 45.264,
+   "ok": 0.71
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 45.324,
+   "b": 45.964,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 46.316,
+   "b": 47.276,
+   "ok": 0.84
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 47.478,
+   "b": 47.998,
+   "ok": 0.91
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 48.058,
+   "b": 48.738,
+   "ok": 0.86
+  }
+ ]
+}

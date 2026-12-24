@@ -1,0 +1,357 @@
+{
+ "sec": 45.77641666666667,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Sirf *3 *chhoti *boats,",
+   "say": "सिर्फ़ तीन छोटी boats,",
+   "a": 0.1,
+   "b": 1.262,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "aur ek hi raat mein",
+   "say": "और एक ही रात में",
+   "a": 1.482,
+   "b": 2.462,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*Karachi ka samudra",
+   "say": "Karachi का समुद्र",
+   "a": 2.614,
+   "b": 3.534,
+   "ok": 0.98
+  },
+  {
+   "line": 1,
+   "cap": "*jal *utha.",
+   "say": "जल उठा।",
+   "a": 3.654,
+   "b": 4.014,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "To *3 *chhoti boats ne",
+   "say": "तो तीन छोटी boats ने",
+   "a": 4.394,
+   "b": 5.494,
+   "ok": 0.94
+  },
+  {
+   "line": 2,
+   "cap": "itna bada *hamla",
+   "say": "इतना बड़ा हमला",
+   "a": 5.654,
+   "b": 6.274,
+   "ok": 0.97
+  },
+  {
+   "line": 2,
+   "cap": "*kaise kar diya?",
+   "say": "कैसे कर दिया?",
+   "a": 6.334,
+   "b": 6.894,
+   "ok": 0.9
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.306,
+   "b": 8.338,
+   "ok": 0.82
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.418,
+   "b": 9.278,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.318,
+   "b": 10.078,
+   "ok": 0.76
+  },
+  {
+   "line": 3,
+   "cap": "4 December 1971,",
+   "say": "चार December 1971,",
+   "a": 10.5,
+   "b": 12.202,
+   "ok": 0.5
+  },
+  {
+   "line": 3,
+   "cap": "*jung shuru ho chuki thi,",
+   "say": "जंग शुरू हो चुकी थी,",
+   "a": 12.282,
+   "b": 13.242,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "aur *Indian *Navy ne",
+   "say": "और Indian Navy ने",
+   "a": 13.494,
+   "b": 14.334,
+   "ok": 0.92
+  },
+  {
+   "line": 3,
+   "cap": "ek khatarnaak *plan banaya.",
+   "say": "एक ख़तरनाक plan बनाया।",
+   "a": 14.434,
+   "b": 15.554,
+   "ok": 0.89
+  },
+  {
+   "line": 4,
+   "cap": "Plan ye tha",
+   "say": "Plan ये था",
+   "a": 15.854,
+   "b": 16.354,
+   "ok": 0.81
+  },
+  {
+   "line": 4,
+   "cap": "ki *missile *boats",
+   "say": "कि missile boats",
+   "a": 16.496,
+   "b": 17.156,
+   "ok": 0.79
+  },
+  {
+   "line": 4,
+   "cap": "raat ke *andhere mein",
+   "say": "रात के अँधेरे में",
+   "a": 17.236,
+   "b": 17.916,
+   "ok": 0.91
+  },
+  {
+   "line": 4,
+   "cap": "*Karachi ke paas jayengi,",
+   "say": "Karachi के पास जाएँगी,",
+   "a": 17.976,
+   "b": 18.936,
+   "ok": 0.92
+  },
+  {
+   "line": 4,
+   "cap": "kyunki raat mein Pakistan ke plane",
+   "say": "क्योंकि रात में Pakistan के plane",
+   "a": 19.138,
+   "b": 20.6,
+   "ok": 0.57
+  },
+  {
+   "line": 4,
+   "cap": "hamla *nahi kar sakte the.",
+   "say": "हमला नहीं कर सकते थे।",
+   "a": 20.68,
+   "b": 21.62,
+   "ok": 0.67
+  },
+  {
+   "line": 5,
+   "cap": "Teen boats thi,",
+   "say": "तीन boats थीं,",
+   "a": 21.94,
+   "b": 22.58,
+   "ok": 0.54
+  },
+  {
+   "line": 5,
+   "cap": "*Nipat, *Nirghat aur *Veer,",
+   "say": "Nipat, Nirghat और Veer,",
+   "a": 22.802,
+   "b": 24.134,
+   "ok": 0.42
+  },
+  {
+   "line": 5,
+   "cap": "aur har ek par",
+   "say": "और हर एक पर",
+   "a": 24.316,
+   "b": 24.856,
+   "ok": 0.5
+  },
+  {
+   "line": 5,
+   "cap": "*4 *missile lagi thi.",
+   "say": "चार missile लगी थीं।",
+   "a": 24.976,
+   "b": 25.876,
+   "ok": 0.48
+  },
+  {
+   "line": 6,
+   "cap": "Raat kareeb *10:45 baje",
+   "say": "रात करीब पौने ग्यारह बजे",
+   "a": 26.176,
+   "b": 27.396,
+   "ok": 0.43
+  },
+  {
+   "line": 6,
+   "cap": "Nirghat ne *pehli *missile chhodi,",
+   "say": "Nirghat ने पहली missile छोड़ी,",
+   "a": 27.588,
+   "b": 28.968,
+   "ok": 0.47
+  },
+  {
+   "line": 6,
+   "cap": "aur Pakistan ka jahaaz *Khaibar",
+   "say": "और Pakistan का जहाज़ Khaibar",
+   "a": 29.21,
+   "b": 30.51,
+   "ok": 0.41
+  },
+  {
+   "line": 6,
+   "cap": "samudra mein *doob gaya.",
+   "say": "समुद्र में डूब गया।",
+   "a": 30.59,
+   "b": 31.37,
+   "ok": 0.43
+  },
+  {
+   "line": 7,
+   "cap": "Phir ek ke baad ek",
+   "say": "फिर एक के बाद एक",
+   "a": 31.71,
+   "b": 32.61,
+   "ok": 0.43
+  },
+  {
+   "line": 7,
+   "cap": "aur *missile chali,",
+   "say": "और missile चलीं,",
+   "a": 32.71,
+   "b": 33.59,
+   "ok": 0.41
+  },
+  {
+   "line": 7,
+   "cap": "aur Karachi ke *tel *ke *tank",
+   "say": "और Karachi के तेल के tank",
+   "a": 33.63,
+   "b": 34.79,
+   "ok": 0.56
+  },
+  {
+   "line": 7,
+   "cap": "*jalne lage.",
+   "say": "जलने लगे।",
+   "a": 34.85,
+   "b": 35.29,
+   "ok": 0.61
+  },
+  {
+   "line": 8,
+   "cap": "Aur hamari teeno boats",
+   "say": "और हमारी तीनों boats",
+   "a": 35.59,
+   "b": 36.57,
+   "ok": 0.56
+  },
+  {
+   "line": 8,
+   "cap": "*wapas laut aayi,",
+   "say": "वापस लौट आईं,",
+   "a": 36.63,
+   "b": 37.29,
+   "ok": 0.58
+  },
+  {
+   "line": 8,
+   "cap": "*ek *bhi *jawan",
+   "say": "एक भी जवान",
+   "a": 37.492,
+   "b": 38.092,
+   "ok": 0.6
+  },
+  {
+   "line": 8,
+   "cap": "*khoye *bina.",
+   "say": "खोए बिना।",
+   "a": 38.152,
+   "b": 38.572,
+   "ok": 0.5
+  },
+  {
+   "line": 9,
+   "cap": "Isiliye har saal",
+   "say": "इसीलिए हर साल",
+   "a": 39.012,
+   "b": 39.904,
+   "ok": 0.53
+  },
+  {
+   "line": 9,
+   "cap": "*4 *December ko",
+   "say": "चार December को",
+   "a": 39.984,
+   "b": 40.664,
+   "ok": 0.44
+  },
+  {
+   "line": 9,
+   "cap": "hum *Navy *Day manate hain.",
+   "say": "हम Navy Day मनाते हैं।",
+   "a": 40.744,
+   "b": 41.664,
+   "ok": 0.62
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 41.984,
+   "b": 42.564,
+   "ok": 0.39
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 42.604,
+   "b": 43.184,
+   "ok": 0.65
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 43.464,
+   "b": 44.344,
+   "ok": 0.43
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 44.536,
+   "b": 45.036,
+   "ok": 0.51
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 45.076,
+   "b": 45.676,
+   "ok": 0.48
+  }
+ ]
+}

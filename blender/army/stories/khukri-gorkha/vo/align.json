@@ -1,0 +1,341 @@
+{
+ "sec": 45.67483333333333,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Africa ke jungle mein",
+   "say": "Africa के जंगल में",
+   "a": 0.1,
+   "b": 1.1,
+   "ok": 0.88
+  },
+  {
+   "line": 1,
+   "cap": "*220 *se *zyada",
+   "say": "दो सौ बीस से ज़्यादा",
+   "a": 1.322,
+   "b": 2.442,
+   "ok": 0.82
+  },
+  {
+   "line": 1,
+   "cap": "Indian jawan",
+   "say": "Indian जवान",
+   "a": 2.602,
+   "b": 3.182,
+   "ok": 0.88
+  },
+  {
+   "line": 1,
+   "cap": "dushmanon se *ghire hue the.",
+   "say": "दुश्मनों से घिरे हुए थे।",
+   "a": 3.422,
+   "b": 4.602,
+   "ok": 0.88
+  },
+  {
+   "line": 2,
+   "cap": "To wo wahan se",
+   "say": "तो वो वहाँ से",
+   "a": 5.022,
+   "b": 5.642,
+   "ok": 0.88
+  },
+  {
+   "line": 2,
+   "cap": "*bahar *kaise nikle?",
+   "say": "बाहर कैसे निकले?",
+   "a": 5.742,
+   "b": 6.502,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.914,
+   "b": 8.096,
+   "ok": 0.86
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.156,
+   "b": 9.076,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.198,
+   "b": 10.078,
+   "ok": 0.7
+  },
+  {
+   "line": 3,
+   "cap": "Saal *2000,",
+   "say": "साल 2000,",
+   "a": 10.58,
+   "b": 11.36,
+   "ok": 0.86
+  },
+  {
+   "line": 3,
+   "cap": "desh *Sierra *Leone,",
+   "say": "देश Sierra Leone,",
+   "a": 11.612,
+   "b": 12.632,
+   "ok": 0.67
+  },
+  {
+   "line": 3,
+   "cap": "jahan hamare jawan",
+   "say": "जहाँ हमारे जवान",
+   "a": 12.964,
+   "b": 13.884,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "*UN ke liye",
+   "say": "UN के लिए",
+   "a": 14.076,
+   "b": 14.636,
+   "ok": 0.85
+  },
+  {
+   "line": 3,
+   "cap": "*shaanti banaye rakhne gaye the.",
+   "say": "शांति बनाए रखने गए थे।",
+   "a": 14.736,
+   "b": 15.856,
+   "ok": 0.92
+  },
+  {
+   "line": 4,
+   "cap": "Par *Kailahun mein",
+   "say": "पर Kailahun में",
+   "a": 16.288,
+   "b": 17.088,
+   "ok": 0.85
+  },
+  {
+   "line": 4,
+   "cap": "baagiyon ne",
+   "say": "बाग़ियों ने",
+   "a": 17.28,
+   "b": 17.76,
+   "ok": 0.75
+  },
+  {
+   "line": 4,
+   "cap": "*Gorkha *Rifles ki",
+   "say": "Gorkha Rifles की",
+   "a": 17.84,
+   "b": 18.64,
+   "ok": 0.84
+  },
+  {
+   "line": 4,
+   "cap": "do company ko *gher liya,",
+   "say": "दो company को घेर लिया,",
+   "a": 18.74,
+   "b": 19.86,
+   "ok": 0.87
+  },
+  {
+   "line": 4,
+   "cap": "aur bahar ka *raasta *band tha.",
+   "say": "और बाहर का रास्ता बंद था।",
+   "a": 20.102,
+   "b": 21.342,
+   "ok": 0.95
+  },
+  {
+   "line": 5,
+   "cap": "Kareeb *2 *mahine tak",
+   "say": "करीब दो महीने तक",
+   "a": 21.794,
+   "b": 22.794,
+   "ok": 0.92
+  },
+  {
+   "line": 5,
+   "cap": "wo wahin ghire rahe,",
+   "say": "वो वहीं घिरे रहे,",
+   "a": 22.874,
+   "b": 23.654,
+   "ok": 0.89
+  },
+  {
+   "line": 5,
+   "cap": "par *himmat *nahi *haari.",
+   "say": "पर हिम्मत नहीं हारी।",
+   "a": 23.866,
+   "b": 24.826,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "Phir *15 *July ki subah,",
+   "say": "फिर पंद्रह July की सुबह,",
+   "a": 25.238,
+   "b": 26.398,
+   "ok": 0.89
+  },
+  {
+   "line": 6,
+   "cap": "tez *baarish mein",
+   "say": "तेज़ बारिश में",
+   "a": 26.63,
+   "b": 27.35,
+   "ok": 0.92
+  },
+  {
+   "line": 6,
+   "cap": "*Operation *Khukri shuru hua.",
+   "say": "Operation Khukri शुरू हुआ।",
+   "a": 27.49,
+   "b": 28.71,
+   "ok": 0.82
+  },
+  {
+   "line": 7,
+   "cap": "Aasmaan se *helicopter aaye,",
+   "say": "आसमान से helicopter आए,",
+   "a": 29.222,
+   "b": 30.402,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "aur ghire hue jawan",
+   "say": "और घिरे हुए जवान",
+   "a": 30.634,
+   "b": 31.474,
+   "ok": 0.89
+  },
+  {
+   "line": 7,
+   "cap": "*raasta banate hue",
+   "say": "रास्ता बनाते हुए",
+   "a": 31.574,
+   "b": 32.374,
+   "ok": 0.86
+  },
+  {
+   "line": 7,
+   "cap": "*bahar nikal pade.",
+   "say": "बाहर निकल पड़े।",
+   "a": 32.454,
+   "b": 33.134,
+   "ok": 0.95
+  },
+  {
+   "line": 8,
+   "cap": "Agle din *shaam tak",
+   "say": "अगले दिन शाम तक",
+   "a": 33.586,
+   "b": 34.426,
+   "ok": 0.97
+  },
+  {
+   "line": 8,
+   "cap": "saari company",
+   "say": "सारी company",
+   "a": 34.506,
+   "b": 35.106,
+   "ok": 0.89
+  },
+  {
+   "line": 8,
+   "cap": "apne base par *wapas thi.",
+   "say": "अपने base पर वापस थीं।",
+   "a": 35.186,
+   "b": 36.286,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "Is operation mein",
+   "say": "इस operation में",
+   "a": 36.688,
+   "b": 37.428,
+   "ok": 0.91
+  },
+  {
+   "line": 9,
+   "cap": "Havaldar *Krishan *Kumar",
+   "say": "Havaldar Krishan Kumar",
+   "a": 37.58,
+   "b": 38.62,
+   "ok": 0.83
+  },
+  {
+   "line": 9,
+   "cap": "*shaheed hue,",
+   "say": "शहीद हुए,",
+   "a": 38.7,
+   "b": 39.16,
+   "ok": 0.86
+  },
+  {
+   "line": 9,
+   "cap": "aur unka *naam",
+   "say": "और उनका नाम",
+   "a": 39.382,
+   "b": 39.942,
+   "ok": 1.0
+  },
+  {
+   "line": 9,
+   "cap": "hamein yaad rakhna chahiye.",
+   "say": "हमें याद रखना चाहिए।",
+   "a": 40.082,
+   "b": 41.102,
+   "ok": 0.94
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 41.534,
+   "b": 42.134,
+   "ok": 0.75
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 42.194,
+   "b": 42.834,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 43.176,
+   "b": 44.136,
+   "ok": 0.83
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 44.348,
+   "b": 44.888,
+   "ok": 0.97
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 44.928,
+   "b": 45.568,
+   "ok": 0.9
+  }
+ ]
+}

@@ -1,0 +1,341 @@
+{
+ "sec": 42.3555,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Jahaaz par",
+   "say": "जहाज़ पर",
+   "a": 0.132,
+   "b": 0.672,
+   "ok": 0.96
+  },
+  {
+   "line": 1,
+   "cap": "*hathiyaarband lutere chadh gaye,",
+   "say": "हथियारबंद लुटेरे चढ़ गए,",
+   "a": 0.752,
+   "b": 2.052,
+   "ok": 0.85
+  },
+  {
+   "line": 1,
+   "cap": "aur *21 log",
+   "say": "और इक्कीस लोग",
+   "a": 2.264,
+   "b": 2.984,
+   "ok": 0.93
+  },
+  {
+   "line": 1,
+   "cap": "ek *kamre mein",
+   "say": "एक कमरे में",
+   "a": 3.104,
+   "b": 3.624,
+   "ok": 1.0
+  },
+  {
+   "line": 1,
+   "cap": "*band ho gaye.",
+   "say": "बंद हो गए।",
+   "a": 3.684,
+   "b": 4.104,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "To *Navy ne unhe",
+   "say": "तो Navy ने उन्हें",
+   "a": 4.364,
+   "b": 5.064,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "*kaise bachaya?",
+   "say": "कैसे बचाया?",
+   "a": 5.144,
+   "b": 5.704,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.096,
+   "b": 7.156,
+   "ok": 0.86
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 7.216,
+   "b": 8.096,
+   "ok": 1.0
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 8.176,
+   "b": 8.976,
+   "ok": 0.65
+  },
+  {
+   "line": 3,
+   "cap": "4 January 2024,",
+   "say": "चार January 2024,",
+   "a": 9.398,
+   "b": 10.838,
+   "ok": 0.94
+  },
+  {
+   "line": 3,
+   "cap": "*Somalia se door",
+   "say": "Somalia से दूर",
+   "a": 11.08,
+   "b": 11.9,
+   "ok": 0.85
+  },
+  {
+   "line": 3,
+   "cap": "*Arabian *Sea mein",
+   "say": "Arabian Sea में",
+   "a": 12.0,
+   "b": 12.7,
+   "ok": 0.89
+  },
+  {
+   "line": 3,
+   "cap": "*MV *Lila *Norfolk jahaaz par",
+   "say": "MV Lila Norfolk जहाज़ पर",
+   "a": 12.852,
+   "b": 14.432,
+   "ok": 0.8
+  },
+  {
+   "line": 3,
+   "cap": "*5-6 lutere chadh aaye.",
+   "say": "पाँच छह लुटेरे चढ़ आए।",
+   "a": 14.552,
+   "b": 15.572,
+   "ok": 0.8
+  },
+  {
+   "line": 4,
+   "cap": "Crew mein *15 *Indian the,",
+   "say": "Crew में पंद्रह Indian थे,",
+   "a": 15.964,
+   "b": 17.084,
+   "ok": 0.89
+  },
+  {
+   "line": 4,
+   "cap": "aur sab bhaag kar",
+   "say": "और सब भागकर",
+   "a": 17.316,
+   "b": 18.016,
+   "ok": 0.94
+  },
+  {
+   "line": 4,
+   "cap": "jahaaz ke *surakshit *kamre mein",
+   "say": "जहाज़ के सुरक्षित कमरे में",
+   "a": 18.096,
+   "b": 19.316,
+   "ok": 0.93
+  },
+  {
+   "line": 4,
+   "cap": "chhip gaye,",
+   "say": "छिप गए,",
+   "a": 19.356,
+   "b": 19.676,
+   "ok": 0.56
+  },
+  {
+   "line": 4,
+   "cap": "jise *citadel kehte hain.",
+   "say": "जिसे citadel कहते हैं।",
+   "a": 19.888,
+   "b": 20.968,
+   "ok": 0.65
+  },
+  {
+   "line": 5,
+   "cap": "Khabar milte hi",
+   "say": "खबर मिलते ही",
+   "a": 21.37,
+   "b": 22.01,
+   "ok": 0.65
+  },
+  {
+   "line": 5,
+   "cap": "*Indian *Navy ne",
+   "say": "Indian Navy ने",
+   "a": 22.17,
+   "b": 22.79,
+   "ok": 0.65
+  },
+  {
+   "line": 5,
+   "cap": "apna jahaaz *INS *Chennai",
+   "say": "अपना जहाज़ INS Chennai",
+   "a": 22.95,
+   "b": 24.29,
+   "ok": 0.61
+  },
+  {
+   "line": 5,
+   "cap": "usi taraf *mod diya.",
+   "say": "उसी तरफ़ मोड़ दिया।",
+   "a": 24.43,
+   "b": 25.25,
+   "ok": 0.55
+  },
+  {
+   "line": 6,
+   "cap": "Upar se *plane aur *drone",
+   "say": "ऊपर से plane और drone",
+   "a": 25.73,
+   "b": 26.73,
+   "ok": 0.73
+  },
+  {
+   "line": 6,
+   "cap": "nazar rakh rahe the,",
+   "say": "नज़र रख रहे थे,",
+   "a": 26.81,
+   "b": 27.51,
+   "ok": 0.73
+  },
+  {
+   "line": 6,
+   "cap": "aur Navy ne *chetavni di,",
+   "say": "और Navy ने चेतावनी दी,",
+   "a": 27.742,
+   "b": 28.882,
+   "ok": 0.68
+  },
+  {
+   "line": 6,
+   "cap": "*jahaaz *chhod *do.",
+   "say": "जहाज़ छोड़ दो।",
+   "a": 29.162,
+   "b": 29.842,
+   "ok": 0.63
+  },
+  {
+   "line": 7,
+   "cap": "Agle din",
+   "say": "अगले दिन",
+   "a": 30.304,
+   "b": 30.644,
+   "ok": 0.67
+  },
+  {
+   "line": 7,
+   "cap": "*MARCOS commando",
+   "say": "MARCOS commando",
+   "a": 30.724,
+   "b": 31.464,
+   "ok": 0.76
+  },
+  {
+   "line": 7,
+   "cap": "jahaaz par *chadhe,",
+   "say": "जहाज़ पर चढ़े,",
+   "a": 31.564,
+   "b": 32.224,
+   "ok": 0.71
+  },
+  {
+   "line": 7,
+   "cap": "aur har kamre ki",
+   "say": "और हर कमरे की",
+   "a": 32.404,
+   "b": 33.084,
+   "ok": 0.81
+  },
+  {
+   "line": 7,
+   "cap": "*talaashi li.",
+   "say": "तलाशी ली।",
+   "a": 33.144,
+   "b": 33.604,
+   "ok": 0.7
+  },
+  {
+   "line": 8,
+   "cap": "Lutere shayad *darr kar",
+   "say": "लुटेरे शायद डरकर",
+   "a": 34.064,
+   "b": 34.924,
+   "ok": 0.62
+  },
+  {
+   "line": 8,
+   "cap": "pehle hi *bhaag chuke the,",
+   "say": "पहले ही भाग चुके थे,",
+   "a": 35.024,
+   "b": 35.944,
+   "ok": 0.7
+  },
+  {
+   "line": 8,
+   "cap": "aur *21 *ke *21 log",
+   "say": "और इक्कीस के इक्कीस लोग",
+   "a": 36.176,
+   "b": 37.356,
+   "ok": 0.65
+  },
+  {
+   "line": 8,
+   "cap": "*surakshit bahar aaye.",
+   "say": "सुरक्षित बाहर आए।",
+   "a": 37.416,
+   "b": 38.136,
+   "ok": 0.67
+  },
+  {
+   "line": 9,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 38.518,
+   "b": 39.138,
+   "ok": 0.49
+  },
+  {
+   "line": 9,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 39.178,
+   "b": 39.778,
+   "ok": 0.77
+  },
+  {
+   "line": 9,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 40.058,
+   "b": 40.978,
+   "ok": 0.61
+  },
+  {
+   "line": 9,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 41.118,
+   "b": 41.578,
+   "ok": 0.71
+  },
+  {
+   "line": 9,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 41.638,
+   "b": 42.278,
+   "ok": 0.63
+  }
+ ]
+}
