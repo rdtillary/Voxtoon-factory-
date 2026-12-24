@@ -2,8 +2,8 @@
 title: '2 saal padhai vs 30 din timer practice: SSB mein kaun tika?'
 manual: true             # rendered by hand
 voice: Sadaltager
-tempo: 1.08
-hold: 1.8
+tempo: 1.18
+hold: 1.4
 cover:
   frame: 110
   top: "SSB MEIN KAUN TIKA?"
@@ -43,19 +43,19 @@ lines:
   cue: "days@0.33"
   cap: "Ek ne *2 *SAAL padhai ki | Doosre ne *30 *DIN@0.3 | *ghadi ke saath practice ki@0.5 | SSB mein@0.76 | !*KAUN *TIKA?@0.84"
   sfx: "paper_flutter@0.03:-10, whoosh_short@0.28:-10, clock_tick@0.4:-9, clock_tock@0.5:-9, clock_tick@0.6:-9, low_boom@0.78:-5"
-  maxgap: 0.35
-  gap: 0.6
+  maxgap: 0.2
+  gap: 0.3
 - say: पहला word आया। पंद्रह second.
   shot: [duel_wide, duel_scr@0.52]
   mood: tense
   face: { aarav: "nervous", kabir: "resolve" }
   hands: { aarav: "exam", kabir: "exam" }
   gaze: { aarav: "lens", kabir: "lens" }
-  cue: "word@0.12, go@0.6"
-  cap: "Pehla *WORD aaya | !*15 *SECOND@0.58"
-  sfx: "thunk@0.12:-4, ding@0.6:-8, clock_tick@0.75:-7, clock_tock@1.0:-7"
-  maxgap: 0.35
-  gap: 0.3
+  cue: "word@0.12, go@0.55"
+  cap: "Pehla *WORD aaya | !*15 *SECOND@0.55"
+  sfx: "thunk@0.12:-4, ding@0.55:-8, clock_tick@0.75:-7, clock_tock@1.0:-7"
+  maxgap: 0.2
+  gap: 0.16
 - say: दो साल वाला आरव, perfect line सोचता रहा... और time up।
   shot: [duel_aarav, duel_scr@0.79]
   mood: tense
@@ -65,8 +65,8 @@ lines:
   cue: "idea@0.24, strike@0.56, up@0.81"
   cap: "2 saal wala *AARAV | *perfect *line sochta raha@0.3 | *TIME *UP@0.81"
   sfx: "clock_tick@0.05:-8, clock_tock@0.18:-8, clock_tick@0.31:-7, clock_tock@0.44:-7, pen_scratch@0.55:-8, clock_tick@0.6:-6, clock_tock@0.72:-5, table_slam@0.81:-3, low_boom@0.82:-4"
-  maxgap: 0.35
-  gap: 0.35
+  maxgap: 0.2
+  gap: 0.16
 - say: तीस दिन वाला कबीर, लिख चुका था।
   shot: duel_kabir
   mood: hope
@@ -75,16 +75,16 @@ lines:
   gaze: { kabir: "down, lens@0.6" }
   cap: "30 din wala *KABIR | *LIKH *CHUKA tha@0.62"
   sfx: "pen_scratch@0.05:-7, ding@0.64:-8"
-  maxgap: 0.35
-  gap: 0.35
+  maxgap: 0.2
+  gap: 0.16
 - say: दसवें word तक, आरव की आधी copy खाली थी। कबीर की एक भी line नहीं छूटी।
-  shot: [duel_copya, duel_copyb@0.54, duel_copies@0.9]
+  shot: [duel_copya, duel_copyb@0.57, duel_copies@0.87]
   mood: tense
-  cue: "left@0.0, scoreA@0.42, right@0.56, scoreB@0.84"
+  cue: "left@0.0, scoreA@0.42, right@0.59, scoreB@0.84"
   cap: "*10ve *word tak | Aarav ki *AADHI *COPY khaali@0.2 | Kabir ki *EK *BHI line nahi chhooti@0.62"
   sfx: "pen_scratch@0.02:-9, stamp@0.44:-2, pen_scratch@0.6:-8, stamp@0.86:-2, sparkle@0.93:-10"
-  maxgap: 0.35
-  gap: 0.6
+  maxgap: 0.2
+  gap: 0.3
 - say: फर्क knowledge का नहीं था... घड़ी की आदत का था।
   shot: [duel_low, std_kabir@0.47]
   mood: hope
@@ -93,8 +93,8 @@ lines:
   gaze: { aarav: "down", kabir: "lens, down@0.45, lens@0.75" }
   cap: "Farak *knowledge ka nahi tha | *GHADI KI *AADAT ka tha@0.5"
   sfx: "low_boom@0.05:-8, clock_tick@0.52:-6, clock_tock@0.65:-6, clock_tick@0.78:-6, clock_tock@0.91:-6"
-  maxgap: 0.4
-  gap: 0.35
+  maxgap: 0.2
+  gap: 0.16
 - say: यही real timer practice चाहिए? Comment करो SSB, link सीधा DM में आ जाएगा।
   shot: std_phone
   mood: happy
@@ -102,4 +102,4 @@ lines:
   cue: "app1@0, app2@0.2, end@0.4"
   cap: "Yahi *real *timer practice chahiye? | Comment karo *SSB@0.41 | *Link seedha *DM mein@0.67"
   sfx: "ding@0.03:-10, sparkle@0.42:-8, thunk@0.41:-6, ding@0.68:-9"
-  maxgap: 0.35
+  maxgap: 0.2
