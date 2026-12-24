@@ -69,7 +69,7 @@ for s in SH:
     o=f"{W}/{s['id']}.mp4";src=f"{d}/shots/{s.get('src',s['id'])}.mp4";n_=s['n'];enc=['-frames:v',n_,'-r',FPS,'-c:v','libx264','-crf',12,'-preset','veryfast','-pix_fmt','yuv420p',o]
     if s['block']=='photo':
         P_=d+'/'+S['photo']['file'];w_,h_=map(int,subprocess.run(['ffprobe','-v','error','-show_entries','stream=width,height','-of','csv=p=0:s=x',P_],capture_output=True,text=True).stdout.strip().split('x')[:2])
-        k_=min(1080/w_,1240/h_);pw,ph=[int(x*k_)//2*2 for x in(w_,h_)];y_=max(330,860-ph//2)      # whole picture, over a blurred copy of itself, with a slow push in
+        k_=min(1080/w_,900/h_);pw,ph=[int(x*k_)//2*2 for x in(w_,h_)];y_=790-ph//2      # whole picture, over a blurred copy of itself, with a slow push in
         run('ffmpeg','-v','error','-y','-loop',1,'-framerate',FPS,'-i',P_,'-filter_complex',f"[0]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=40:3,eq=brightness=-.22:saturation=.7[b];[0]scale={pw*3}:{ph*3},zoompan=z='1+.05*on/{n_}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={pw}x{ph}:fps={FPS}[p];[b][p]overlay={(1080-pw)//2}:{y_},fade=in:0:6,format=yuv420p",*enc)
     elif os.path.exists(src):
         have=int(subprocess.run(['ffprobe','-v','error','-show_entries','stream=nb_frames','-of','csv=p=0',src],capture_output=True,text=True).stdout.strip());sp=min(max((have-s.get('skip',0))/n_,.85),s.get('fast',1.5))   # a longer render is played faster (max 1.5x), then cut

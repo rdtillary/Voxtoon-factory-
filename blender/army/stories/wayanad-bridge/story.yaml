@@ -21,4 +21,4 @@ lines:
 - {say: "सबसे पहले Army की गाड़ी|उस पर से गुज़री,|और फिर मदद|उस पार पहुँचने लगी।", cap: "Sabse pehle *Army ki gaadi|us par se guzri,|aur phir *madad|us paar pahunchne lagi.", shots: ["w_flood_cross"], mood: hope}
 - {say: "जानते हो,|Major Sita ने SSB|तीसरी कोशिश में|clear किया था।", cap: "Jaante ho,|Major Sita ne *SSB|*teesri *koshish mein|clear kiya tha.", shots: ["w_hills_salute"], mood: hope, big: "3RD ATTEMPT"}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
-photo: {file: photo.jpg, credit: "Asli photo: Bailey bridge ke hisse, Wayanad 2024 · IAF / PIB"}   # https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2039933
+photo: {file: photo.jpg, credit: "Asli photo: Bailey bridge ke hisse, Wayanad 2024, IAF / PIB"}   # https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2039933

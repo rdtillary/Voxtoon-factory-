@@ -159,19 +159,11 @@
    "id": "05bb"
   },
   {
-   "block": "w_sea_salute@dawn",
+   "block": "photo",
    "line": 8,
    "f0": 944,
-   "n": 54,
+   "n": 124,
    "id": "06"
-  },
-  {
-   "block": "w_sea_shipheli@dawn:b",
-   "at": 2,
-   "line": 8,
-   "f0": 998,
-   "n": 70,
-   "id": "06b"
   },
   {
    "block": "w_sea_flag",
