@@ -2,7 +2,8 @@
  "made": {
   "bhuj-runway": "2026-12-24",
   "kerala-winch": "2026-12-24",
-  "ruen-pirates": "2026-12-25"
+  "ruen-pirates": "2026-12-25",
+  "deoghar-ropeway": "2026-12-25"
  },
  "posted": {},
  "hold": [],
@@ -13,6 +14,7 @@
  },
  "release": {
   "kerala-winch": "army-kerala-winch-20261224-1916",
-  "ruen-pirates": "army-ruen-pirates-20261224-2102"
+  "ruen-pirates": "army-ruen-pirates-20261224-2102",
+  "deoghar-ropeway": "army-deoghar-ropeway-20261224-2356"
  }
 }
