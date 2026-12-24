@@ -1,0 +1,48 @@
+name: Blender army preview
+# Push blender/army/PREVIEW with BLOCKS="w_desert_tanks w_desert_tanks:b ..." to get three small pictures of every scene (committed to blender/army/previews).
+on:
+  push:
+    branches: ["claude/project-thread-3g8wwc"]
+    paths: ["blender/army/PREVIEW"]
+permissions: {contents: write}
+env:
+  APT: libxrender1 libxi6 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 libgl1 libegl1
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {m: "${{ steps.p.outputs.m }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          . blender/army/PREVIEW; echo "m=$(python3 -c "import json,sys;b=sys.argv[1].split();n=min(len(b),18);print(json.dumps([' '.join(b[i::n]) for i in range(n)]))" "$BLOCKS")" >> $GITHUB_OUTPUT
+  look:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: {fail-fast: false, max-parallel: 18, matrix: {b: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/cache/restore@v4
+        with: {path: ~/human, key: human-anny030-mh111, fail-on-cache-miss: true}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq $APT && pip install -q bpy==5.3.1 numpy
+      - run: |
+          cd blender/army; . ./PREVIEW; export ANNY=$HOME/human/anny/data/mpfb2 MHD=$HOME/human/makehuman-1.1.1/makehuman/data NF=${NF:-110} MB=0; mkdir -p /tmp/out
+          for b in ${{ matrix.b }}; do n=$(echo $b | tr ':@' '__'); python film.py $b /tmp/$n.blend > /tmp/$n.log 2>&1 && SPP=${SPP:-10} RX=${RX:-270} OUT=/tmp/out/${n}_ python r.py /tmp/$n.blend ${FRAMES:-8,55,102} >> /tmp/$n.log 2>&1 || tail -5 /tmp/$n.log > /tmp/out/$n.txt; grep -h 'BUILT\|^RENDER' /tmp/$n.log || true; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "look-${{ strategy.job-index }}", path: /tmp/out, retention-days: 1, compression-level: 0}
+  sheet:
+    needs: look
+    if: always() && needs.look.result != 'skipped'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "look-*", merge-multiple: true, path: /tmp/all}
+      - run: |
+          rm -rf blender/army/previews; mkdir -p blender/army/previews; cp /tmp/all/* blender/army/previews/
+          git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
+          git add -A blender/army/previews; git commit -qm "Scene previews"; for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 3; done; exit 1

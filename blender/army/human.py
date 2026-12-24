@@ -116,7 +116,7 @@ class Soldier:
         # collider (whole body, hidden from render)
         ids,F,_=sub(faces,body,lambda c:True,V);S.col=mesh('collider',V[ids],F);S.skin(S.col,ids);S.col.hide_render=True
         # head+neck skin
-        ids,F,U=sub(faces,body,lambda c:c[2]>1.46*V[ids][:,2].max()/1.75 ,V)
+        cut=1.46*V[ids][:,2].max()/1.75;ids,F,U=sub(faces,body,lambda c:c[2]>cut,V)
         S.H=V[:,2].max() if 0 else V[S.col_ids][:,2].max()
         head=mesh('head',V[ids],F,S.skinmat(goggles),UV[U]);S.skin(head,ids);S.sub(head,1);S.objs.append(head)
         bk=mat('balaclava',(.025,.026,.03),.85);fabric_bump(bk,900,.4);head.data.materials.append(bk);hv=V[ids]

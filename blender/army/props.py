@@ -2,11 +2,11 @@
 from film import *
 rad=math.radians
 def shade(name,col,rough=.6,metal=0):return bpy.data.materials.get(name) or mat(name,col,rough,metal)
-def dirty(name,col,rough=.75):
+def dirty(name,col,rough=.75,sc_=1.7):
     """paint with dust and wear"""
     m=bpy.data.materials.get(name)
     if m:return m
-    m=mat(name,col,rough);nt=m.node_tree;n=nt.nodes;L=nt.links;b=n['Principled BSDF'];at=n.new('ShaderNodeAttribute');at.attribute_name='rest';t=n.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=1.7;t.inputs['Detail'].default_value=6;t.inputs['Roughness'].default_value=.65;L.new(at.outputs['Vector'],t.inputs['Vector']);r=n.new('ShaderNodeValToRGB');e=r.color_ramp.elements
+    m=mat(name,col,rough);nt=m.node_tree;n=nt.nodes;L=nt.links;b=n['Principled BSDF'];at=n.new('ShaderNodeAttribute');at.attribute_name='rest';t=n.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=sc_;t.inputs['Detail'].default_value=6;t.inputs['Roughness'].default_value=.65;L.new(at.outputs['Vector'],t.inputs['Vector']);r=n.new('ShaderNodeValToRGB');e=r.color_ramp.elements
     e[0].position=.36;e[0].color=(*[c*.55 for c in col],1);e[1].position=.68;e[1].color=(*[min(1,c*1.25+.02) for c in col],1);L.new(t.outputs[0],r.inputs[0]);L.new(r.outputs[0],b.inputs['Base Color']);return m
 def glow(name,col,e):
     m=bpy.data.materials.get(name)
@@ -136,7 +136,7 @@ def hullmesh(K,L,B,D,m,red,fl=1.25,n=40):
     return K.add(o)
 def warship(L=150,number='D63'):
     """grey destroyer with helicopter deck"""
-    K=Kit('ship');g=dirty('navy',GREY,.55);dk=dirty('deck',(.11,.12,.125),.85);k=shade('chass',(.03,.03,.032),.6);w=shade('glass',(.02,.03,.045),.06,.3);B=L*.108;D=L*.045;hullmesh(K,L,B,D,g,shade('antif',(.10,.02,.018),.7));q=L/150
+    K=Kit('ship');g=dirty('navy',GREY,.55,.09);dk=dirty('deck',(.11,.12,.125),.85);k=shade('chass',(.03,.03,.032),.6);w=shade('glass',(.02,.03,.045),.06,.3);B=L*.108;D=L*.045;hullmesh(K,L,B,D,g,shade('antif',(.10,.02,.018),.7));q=L/150
     K.pris([(-32*q,D),(-28*q,D+7*q),(-8*q,D+8*q),(-6*q,D)],B*.86,g,.2,w2=[B*.86,B*.62,B*.62,B*.86]);K.pris([(-27*q,D+6.5*q),(-24*q,D+11*q),(-12*q,D+11*q),(-10*q,D+6.5*q)],B*.6,g,.15,w2=[B*.62,B*.46,B*.46,B*.62]);K.box((0,-25.9*q,D+8.8*q),(B*.5,.5,1.1*q),w,0,(rad(-32),0,0))
     K.pris([(-6*q,D),(-5*q,D+4.5*q),(30*q,D+4.5*q),(31*q,D)],B*.80,g,.2,w2=[B*.84,B*.68,B*.68,B*.84]);K.pris([(3*q,D+4.4*q),(5*q,D+11*q),(12*q,D+11*q),(14*q,D+4.4*q)],B*.4,g,.2,w2=[B*.46,B*.3,B*.3,B*.46]);K.pris([(31*q,D),(31*q,D+6.5*q),(46*q,D+6.5*q),(46*q,D)],B*.78,g,.2)
     K.cyl(1.3*q,(0,-16*q,D+10*q),(0,-15*q,D+25*q),g,10,.35*q);K.box((0,-16*q,D+17*q),(5*q,.5*q,.4*q),g);K.box((0,-15.6*q,D+21*q),(3.4*q,.4*q,.3*q),g);K.box((0,-17*q,D+14*q),(3*q,1*q,2.2*q),dk,.1);K.cyl(1.7*q,(0,24*q,D+4*q),(0,24*q,D+8*q),g,18);K.box((0,24*q,D+9*q),(6*q,.6*q,2.2*q),g,.1)
@@ -149,7 +149,7 @@ def warship(L=150,number='D63'):
     for s in(-1,1):o=bpy.data.objects.new('no',cu);sc.collection.objects.link(o);o.location=(s*(B*.455),-L*.30,D*.42);o.rotation_euler=(rad(90),0,rad(90*s));o.scale=(1,1,1);K.add(o)
     cu.materials.append(shade('wline',(.8,.8,.8),.7));cu.extrude=.6;flag(0,0,0,6,3).parent if 0 else None;K.D=D;K.L=L;K.B=B;return K
 def merchant(L=180,col=(.16,.03,.025)):
-    K=Kit('mv');h=dirty('mvh',col,.7);w=dirty('mvw',(.55,.53,.47),.6);d=dirty('mvd',(.18,.09,.06),.85);B=L*.16;D=L*.055;hullmesh(K,L,B,D,h,shade('antif2',(.05,.012,.01),.8))
+    K=Kit('mv');h=dirty('mvh',col,.7,.12);w=dirty('mvw',(.55,.53,.47),.6,.2);d=dirty('mvd',(.18,.09,.06),.85);B=L*.16;D=L*.055;hullmesh(K,L,B,D,h,shade('antif2',(.05,.012,.01),.8))
     K.box((0,L*.40,D+8),(B*.86,L*.09,16),w,.2);K.box((0,L*.385,D+17.2),(B*1.0,L*.05,3),w,.2);K.box((0,L*.359,D+17.6),(B*.92,.3,1.2),shade('glass',(.02,.03,.045),.06,.3))
     for i in range(5):
         for x in np.linspace(-B*.34,B*.34,7):K.box((x,L*.354,D+2.5+i*2.8),(1.1,.2,1.1),shade('glass',(.02,.03,.045),.06,.3))
@@ -158,7 +158,7 @@ def merchant(L=180,col=(.16,.03,.025)):
     K.D=D;K.L=L;K.B=B;return K
 def jet(col=(.30,.33,.33)):
     """Hunter style single seat fighter"""
-    K=Kit('jet');b=dirty('jetp',col,.45);g=shade('glass',(.02,.03,.045),.06,.3);K.loft([(-6.9,.06,.06,-.1),(-6.2,.34,.34,-.05),(-4.6,.62,.68,.0),(-2.5,.72,.80,.05),(0,.78,.82,.05),(3,.72,.74,.05),(5.5,.55,.58,.1),(6.8,.42,.44,.12)],b);K.loft([(-4.7,.06,.06,.62),(-4.0,.34,.36,.68),(-3.1,.38,.42,.70),(-2.2,.24,.24,.72),(-1.2,.05,.05,.74)],g,18);K.cyl(.36,(0,6.7,.12),(0,7.0,.12),glow('burn',(1,.35,.08),5),20)
+    K=Kit('jet');b=dirty('jetp',col,.45,.5);g=shade('glass',(.02,.03,.045),.06,.3);K.loft([(-6.9,.06,.06,-.1),(-6.2,.34,.34,-.05),(-4.6,.62,.68,.0),(-2.5,.72,.80,.05),(0,.78,.82,.05),(3,.72,.74,.05),(5.5,.55,.58,.1),(6.8,.42,.44,.12)],b);K.loft([(-4.7,.06,.06,.62),(-4.0,.34,.36,.68),(-3.1,.38,.42,.70),(-2.2,.24,.24,.72),(-1.2,.05,.05,.74)],g,18);K.cyl(.36,(0,6.7,.12),(0,7.0,.12),glow('burn',(1,.35,.08),5),20)
     for s in(-1,1):K.wing((s*.6,-1.9,0),(s*5.1,2.0,-.05),3.6,1.5,0,b,.09);K.wing((s*.2,4.7,1.0),(s*1.9,6.1,1.05),1.5,.8,0,b,.08);K.loft([(-3.0,.10,.32,.0,s*.78),(-1.2,.30,.42,.0,s*.95),(.5,.2,.3,0,s*.9)],b,16);K.cyl(.13,(s*2.6,-.9,-.42),(s*2.6,1.6,-.42),b,12,.09)
     o=K.wing((0,3.6,.6),(0,6.3,2.9),2.9,1.1,0,b,.09)
     for s in(-1,1):
@@ -166,7 +166,7 @@ def jet(col=(.30,.33,.33)):
     return K
 def transport(kind='prop',col=(.24,.27,.29),s=1.):
     """four engined cargo plane; prop = C-130 size, jet = Il-76 / C-17 size"""
-    K=Kit('plane');b=dirty('trp'+kind,col,.5);g=shade('glass',(.02,.03,.045),.06,.3);k=shade('chass',(.03,.03,.032),.6);j=kind=='jet';L=1.45 if j else 1.;R=2.15*L
+    K=Kit('plane');b=dirty('trp'+kind,col,.5,.22);g=shade('glass',(.02,.03,.045),.06,.3);k=shade('chass',(.03,.03,.032),.6);j=kind=='jet';L=1.45 if j else 1.;R=2.15*L
     K.loft([(-14.8*L,.15,.15,-.5),(-14*L,.9*L,.8*L,-.3),(-12*L,1.75*L,1.75*L,.0),(-9*L,R,R,.1),(4*L,R,R,.1),(8*L,1.75*L,1.6*L,.6*L),(13*L,.7*L,.75*L,1.5*L),(15*L,.2,.3,1.9*L)],b);K.box((0,-12.9*L,.95*L),(2.2*L,1.1*L,.55*L),g,.1,(rad(-38),0,0))
     for q in(-1,1):
         K.wing((q*1.2,-3.6*L,2.1*L),(q*20*L,(-1.2 if not j else 4.5)*L,(2.6 if not j else .9)*L),4.9*L,2.0*L,0,b,.13);tz=(6.9 if not j else 8.4)*L if j else 2.1;K.wing((q*.3,12.0*L if not j else 14.2*L,2.2 if not j else 8.3*L),(q*7.6*L,(13.4 if not j else 16.6)*L,2.3 if not j else 8.1*L),3.2*L,1.5*L,0,b,.10)
@@ -264,9 +264,14 @@ def sandbags(x,y,yaw=0,w=3.2,rows=5,arc=.35):
 def rifle(m=None):
     """self loading rifle about 1 m long; barrel along -Y, grip at the origin"""
     K=Kit('rifle');w=shade('rwood',(.16,.07,.03),.5);k=shade('gunm',(.025,.026,.028),.38,.6);K.pris([(-.02,.05),(-.02,-.02),(.10,-.03),(.42,-.10),(.43,.035),(.12,.05)],.042,w,.008);K.box((0,-.13,.035),(.045,.30,.075),k,.006);K.box((0,-.44,.04),(.042,.32,.05),w,.01);K.cyl(.009,(0,-.28,.045),(0,-.82,.045),k,10);K.pris([(-.10,.0),(-.17,.0),(-.23,-.17),(-.15,-.18)],.026,k,.004);K.pris([(.01,-.01),(.05,-.01),(.075,-.11),(.035,-.11)],.03,w,.006);K.box((0,-.72,.085),(.008,.02,.07),k);K.box((0,-.05,.09),(.02,.08,.03),k);return K
+def soft(name,col,dens,em,edge=.8):
+    m=puffmat(name,col,dens,em)
+    for q in m.node_tree.nodes:
+        if q.type=='MAP_RANGE' and abs(q.inputs[1].default_value-1)<.01:q.inputs[2].default_value=edge*.8
+    return m
 def puff_smoke(x,y,z=0,n=26,size=1.6,rise=3.2,drift=(1.2,.4),col=(.045,.042,.04),fire=True,dens=.9,life=6.,seed=1):
     """column of smoke, always already standing at the first frame"""
-    pm=bpy.data.materials.get('smk%d'%int(col[0]*1000)) or puffmat('smk%d'%int(col[0]*1000),col,dens,.03 if col[0]<.2 else .10);r=np.random.default_rng(seed);P=smoke_shapes(pm)
+    pm=bpy.data.materials.get('smk%d'%int(col[0]*1000)) or soft('smk%d'%int(col[0]*1000),col,dens,.03 if col[0]<.2 else .10);n=int(n*1.7);r=np.random.default_rng(seed);P=smoke_shapes(pm)
     for i in range(n):
         o=bpy.data.objects.new('smk',P[i%len(P)]);sc.collection.objects.link(o);ph=i/n*life;r0=r.uniform(0,6.3,3);sp=r.normal(0,.35,3);dx,dy=r.normal(0,.35,2)*size
         for f in range(-1,N+8,6):
@@ -275,10 +280,10 @@ def puff_smoke(x,y,z=0,n=26,size=1.6,rise=3.2,drift=(1.2,.4),col=(.045,.042,.04)
             for q in('location','scale','rotation_euler'):o.keyframe_insert(q,frame=f)
         linear(o)
     if fire:
-        fm=glow('flame',(1,.32,.05),9);FP=smoke_shapes(fm,'fl')
-        for i in range(9):
+        fm=bpy.data.materials.get('flame') or soft('flame',(1,.27,.03),.75,7,.9);FP=smoke_shapes(fm,'fl')
+        for i in range(16):
             o=bpy.data.objects.new('flm',FP[i%len(FP)]);sc.collection.objects.link(o);a=r.uniform(0,6.3);d=r.uniform(0,.6)*size;ph=r.uniform(0,6)
-            for f in range(-1,N+4,3):k=.5+.5*math.sin(f*.55+ph);s=size*(.18+.16*k);o.location=(x+d*math.cos(a),y+d*math.sin(a),z+gz(x,y)+s*1.1);o.scale=(s*.7,s*.7,s*(1.5+.7*k));[o.keyframe_insert(q,frame=f) for q in('location','scale')]
+            for f in range(-1,N+4,3):k=.5+.5*math.sin(f*.55+ph);s=size*(.13+.15*k);o.location=(x+d*math.cos(a),y+d*math.sin(a),z+gz(x,y)+s*1.1);o.scale=(s*.7,s*.7,s*(1.5+.7*k));[o.keyframe_insert(q,frame=f) for q in('location','scale')]
         l=lamp((x,y,z+gz(x,y)+size*1.2),900*size*size,(1,.45,.14),.6)
         for f in range(1,N+3,3):l.data.energy=900*size*size*(.7+.5*r.random());l.data.keyframe_insert('energy',frame=f)
 SHP={}
@@ -298,7 +303,7 @@ def flash(x,y,z,times,e=9000,col=(1,.6,.25),size=.7):
     for f,v in K_:l.data.energy=e*v;l.data.keyframe_insert('energy',frame=f);s=max(.001,size*v);o.scale=(s,s,s);o.keyframe_insert('scale',frame=f)
 def tracers(n,a,b,spread=2.,seed=3,T0=0.,col=(1,.45,.12),speed=140):
     """glowing rounds flying from around a to around b"""
-    m=glow('trc',col,60);r=np.random.default_rng(seed);me=cyl(.03,(0,0,0),(0,0,3.2),m,5).data
+    m=glow('trc',col,60);r=np.random.default_rng(seed);o0=cyl(.03,(0,0,0),(0,0,3.2),m,5);me=o0.data;bpy.data.objects.remove(o0)
     for i in range(n):
         p=np.array(a,float)+r.normal(0,spread,3)*np.array([1,1,.15]);q=np.array(b,float)+r.normal(0,spread*2,3)*np.array([1,1,.3]);d=q-p;L=np.linalg.norm(d);t=T0+r.uniform(0,max(.2,D-T0));o=bpy.data.objects.new('trc',me);sc.collection.objects.link(o);o.rotation_mode='QUATERNION';o.rotation_quaternion=Vector(d).to_track_quat('Z','Y');f0=1+t*FPS;f1=f0+L/speed*FPS
         for f,l,s in((1,p,0),(f0-1,p,0),(f0,p,1),(f1,q,1),(f1+1,q,0)):o.location=l;o.scale=(max(s,.001),)*3;o.keyframe_insert('location',frame=f);o.keyframe_insert('scale',frame=f)

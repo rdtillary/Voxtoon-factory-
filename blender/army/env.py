@@ -16,6 +16,13 @@ def field(e):
         h=flat(x,y,6*fbm(x/55,y/55,0*x+1,4)+2.6*np.clip(fbm(x/13,y/13,0*x+7,4,.5,True),0,1)**1.5,5.);return h+(.16*np.abs(fbm(x/1.2,y/1.2,0*x+2,4)) if fine else 0)
     def city(x,y,fine=True):return 0*x+(.015*fbm(x/2.,y/2.,0*x+2,3) if fine else 0)
     def water(x,y,fine=True):return 0.*x
+    def cliff(x,y,fine=True):      # steep hill face with a small ledge at the origin, valley 210 m below
+        r=np.hypot(x,y);u=y+3.5*fbm(x/26,y/40,0*x+3,4);h=3.*np.clip(u,-70,62)+5*fbm(x/19,y/19,0*x+5,4)*ss(3,16,r)+1.5*np.abs(fbm(x/4.5,y/3,0*x+8,4))*ss(1.5,6,r);led=ss(1.55,.75,np.hypot(x/1.5,y));h=h*(1-led)+led*(.04*fbm(x*2,y*2,0*x,2));h=h+(.10*fbm(x/.7,y/.5,0*x+2,3)*ss(1.,3,r) if fine else 0)
+        k=ss(90,325,r);return np.where(r>330,0,h*(1-k)-210*k)
+    if e=='cliff':
+        def cp(x,y):
+            r=np.hypot(x,y);wx=x+90*fbm(x/500,y/500,0*x+9,3);return np.where(r>330,-210+ss(700,2600,r)*(60+420*np.clip(fbm(wx/900,y/900,0*x+2.7,5,.5,True),0,1)**1.3)+9*fbm(x/90,y/90,0*x+1,3),0)
+        return cliff,cp
     G=dict(desert=desert,plain=plain,hills=hills,rock=rock,jungle=hills,city=city,sea=water,flood=water)[e]
     amp=dict(desert=0,plain=0,hills=.75,rock=1.05,jungle=.30,city=0,sea=0,flood=.22)[e]
     def peaks(x,y):
@@ -28,6 +35,7 @@ def field(e):
 #            two ground colours, steep rock, far colour low / high, bump
 LOOK=dict(desert=((.62,.43,.25),(.50,.33,.18),(.46,.30,.17),(.60,.42,.25),(.50,.35,.21),.10),plain=((.13,.15,.045),(.30,.23,.12),(.24,.18,.11),(.12,.15,.06),(.12,.15,.06),.05),
   hills=((.085,.125,.035),(.20,.17,.09),(.21,.18,.145),(.05,.085,.030),(.24,.22,.19),.07),rock=((.27,.235,.195),(.36,.31,.25),(.20,.18,.16),(.25,.215,.18),(.80,.83,.88),.22),
+  cliff=((.20,.17,.135),(.115,.125,.055),(.17,.15,.13),(.050,.085,.028),(.10,.12,.05),.20),
   jungle=((.055,.075,.022),(.14,.095,.050),(.15,.11,.07),(.030,.060,.018),(.045,.080,.028),.06),city=((.23,.22,.21),(.30,.285,.265),(.3,.3,.3),(.2,.2,.2),(.2,.2,.2),.02),
   flood=((.1,.1,.05),(.1,.1,.05),(.2,.15,.1),(.030,.065,.020),(.060,.090,.035),.05),sea=((0,0,0),(0,0,0),(0,0,0),(0,0,0),(0,0,0),0))
 def groundmat(M,name,a,b,steep,bump,size,dist):
@@ -134,37 +142,38 @@ def build(M):
     if e in('jungle','hills','plain','flood') and tr!=0:
         g1=leafmat(M,'leaf1',(.045,.105,.020));g2=leafmat(M,'leaf2',(.075,.120,.030));T=[broadleaf(M,r,[g1 if i%2 else g2,bark]) for i in range(4)]
         P=[palm(M,r,[g2,bark]) for _ in range(3)] if e in('flood','jungle') or c.get('palm') else []
-        n,sz,rm=dict(jungle=(330,(8,17),75),hills=(150,(5,11),150),plain=(60,(6,11),170),flood=(170,(6,12),150))[e];n=tr or n
-        scatter(M,T,n,sz,(lambda x,y:keep(x,y) or math.hypot(x,y)<c.get('treer',dict(plain=30,hills=20,flood=22).get(e,6))),rm,5,seed=4,power=dict(jungle=.9).get(e,.7))
+        n,sz,rm=dict(jungle=(210,(9,17),75),hills=(150,(5,11),150),plain=(60,(6,11),170),flood=(170,(6,12),150))[e];n=tr or n
+        scatter(M,T,n,sz,(lambda x,y:keep(x,y) or math.hypot(x,y)<c.get('treer',dict(plain=30,hills=20,flood=22).get(e,8))),rm,5,seed=4,power=dict(jungle=.9).get(e,.7))
         if P:scatter(M,P,n//3,(8,15),(lambda x,y:keep(x,y) or math.hypot(x,y)<c.get('treer',dict(flood=20).get(e,7))),rm,5,seed=9,power=.8)
     if e in('jungle','hills','plain') :
         g=leafmat(M,'grassm',dict(plain=(.17,.18,.05),hills=(.12,.17,.045),jungle=(.055,.115,.025))[e]);G=[grass(M,r,[g],h=dict(plain=.20,hills=.20,jungle=.36)[e]) for _ in range(5)];gk=lambda x,y:math.hypot(x,y)<c.get('gclear',1.2) or (road and abs(x)<road)
         scatter(M,G,c.get('grass',7000),(.6,1.5),gk,42,.5,seed=5,power=1.25)
     if e in('jungle','hills'):
         gb=leafmat(M,'bushm',(.050,.110,.024));B=[bush(M,r,[gb,bark]) for _ in range(4)];scatter(M,B,420 if e=='jungle' else 130,(.7,1.9),keep,55,3,seed=6,power=.9)
+    if e=='cliff':gb=leafmat(M,'bushm',(.060,.110,.028));B=[bush(M,r,[gb,bark]) for _ in range(3)];scatter(M,B,150,(.5,1.4),lambda x,y:math.hypot(x,y)<4 or abs(x)<2.5 and y>0,75,4,seed=6,power=.9)
     if e=='desert':B=[bush(M,r,[leafmat(M,'scrub',(.16,.15,.07)),bark],260,True) for _ in range(3)];scatter(M,B,c.get('scrub',90),(.6,1.5),keep,110,7,seed=6,power=.8)
     if e in('rock','hills'):
         sm=groundmat(M,'stone',tuple(q*1.05 for q in LOOK['rock'][0]),LOOK['rock'][1],LOOK['rock'][2],.05,.8,2200);S_=[stone(M,r,sm) for _ in range(6)];scatter(M,S_,900 if e=='rock' else 160,(.08,.42),lambda x,y:math.hypot(x,y)<1.6,40,1.5,sink=.35,seed=7,power=1.1,tilt=2.);scatter(M,S_,70 if e=='rock' else 14,(.8,2.8),lambda x,y:keep(x,y) or math.hypot(x,y)<R+4,95,7,sink=.4,seed=8,power=.9,tilt=2.)
 def water(M,e):
     """sea: real wave simulation; flood: slow brown water"""
-    bpy=M.bpy;sea=e=='sea';m=M.mat('water',(.006,.030,.045) if sea else (.17,.115,.060),.07 if sea else .12);n=m.node_tree.nodes;L=m.node_tree.links;p=n['Principled BSDF'];p.inputs['IOR'].default_value=1.33;p.inputs['Specular IOR Level'].default_value=.6 if sea else .5
+    bpy=M.bpy;sea=e=='sea';m=M.mat('water',(.006,.030,.045) if sea else (.15,.105,.060),.07 if sea else .12);n=m.node_tree.nodes;L=m.node_tree.links;p=n['Principled BSDF'];p.inputs['IOR'].default_value=1.33;p.inputs['Specular IOR Level'].default_value=.6 if sea else .5
     H=M.CFG.get('wave',1.0)
     def tile(name,size,res,scale,rep,z,wind,chop,foam):
-        me=bpy.data.meshes.new(name);o=bpy.data.objects.new(name,me);M.sc.collection.objects.link(o);q=o.modifiers.new('o','OCEAN');q.geometry_mode='GENERATE';q.repeat_x=q.repeat_y=rep;q.spatial_size=size;q.size=1;q.resolution=q.viewport_resolution=res;q.wave_scale=scale;q.choppiness=chop;q.wind_velocity=wind;q.wave_alignment=.35;q.random_seed=3;q.wave_scale_min=.01
+        me=bpy.data.meshes.new(name);me.materials.append(m);o=bpy.data.objects.new(name,me);M.sc.collection.objects.link(o);q=o.modifiers.new('o','OCEAN');q.geometry_mode='GENERATE';q.repeat_x=q.repeat_y=rep;q.spatial_size=size;q.size=1;q.resolution=q.viewport_resolution=res;q.wave_scale=scale;q.choppiness=chop;q.wind_velocity=wind;q.wave_alignment=.35;q.random_seed=3;q.wave_scale_min=.01
         if foam:q.use_foam=True;q.foam_layer_name='foam';q.foam_coverage=.05 if sea else 0
         sp=1.0 if sea else .45
         for f in(1,M.N):q.time=2+f/M.FPS*sp;q.keyframe_insert('time',frame=f)
         for fc in M.human.fcurves(o):
             for k in fc.keyframe_points:k.interpolation='LINEAR'
         s=size*rep/2;o.location=(-s,-s,z);return o
-    if sea:o=tile('sea',90,20,1.5*H,9,-.0,11,.9,True)
-    else:o=tile('sea',45,13,.10*H,11,0,5,.5,False)
+    if sea:o=tile('sea',130,16,1.5*H,5,-.0,11,.9,True)
+    else:o=tile('sea',60,12,.10*H,7,0,5,.5,False)
     # small ripples, moving
     g=n.new('ShaderNodeNewGeometry');mp=n.new('ShaderNodeMapping');L.new(g.outputs['Position'],mp.inputs[0]);v=mp.inputs['Location']
     for f in(1,M.N):v.default_value=(f/M.FPS*(.5 if sea else 1.3),f/M.FPS*(.35 if sea else -.4),f/M.FPS*.35);v.keyframe_insert('default_value',frame=f)
     t=n.new('ShaderNodeTexNoise');t.inputs['Scale'].default_value=2.2 if sea else 1.5;t.inputs['Detail'].default_value=4;t.inputs['Distortion'].default_value=.6;L.new(mp.outputs[0],t.inputs['Vector']);u=n.new('ShaderNodeBump');u.inputs['Distance'].default_value=.10 if sea else .07;u.inputs['Strength'].default_value=.55;L.new(t.outputs[0],u.inputs['Height']);L.new(u.outputs[0],p.inputs['Normal'])
     if sea:
-        a=n.new('ShaderNodeAttribute');a.attribute_name='foam';k=n.new('ShaderNodeMath');k.operation='MULTIPLY';L.new(a.outputs['Fac'],k.inputs[0]);nz=n.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=3.;nz.inputs['Detail'].default_value=5;L.new(g.outputs['Position'],nz.inputs['Vector']);r=n.new('ShaderNodeMapRange');r.inputs[1].default_value=.42;r.inputs[2].default_value=.62;L.new(nz.outputs[0],r.inputs[0]);L.new(r.outputs[0],k.inputs[1]);cl=n.new('ShaderNodeClamp');L.new(k.outputs[0],cl.inputs[0])
+        a=n.new('ShaderNodeAttribute');a.attribute_name='foam';k=n.new('ShaderNodeMath');k.operation='MULTIPLY';fr=n.new('ShaderNodeMapRange');fr.inputs[1].default_value=.10;fr.inputs[2].default_value=.32;L.new(a.outputs['Fac'],fr.inputs[0]);L.new(fr.outputs[0],k.inputs[0]);nz=n.new('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=3.;nz.inputs['Detail'].default_value=5;L.new(g.outputs['Position'],nz.inputs['Vector']);r=n.new('ShaderNodeMapRange');r.inputs[1].default_value=.42;r.inputs[2].default_value=.62;L.new(nz.outputs[0],r.inputs[0]);L.new(r.outputs[0],k.inputs[1]);cl=n.new('ShaderNodeClamp');L.new(k.outputs[0],cl.inputs[0])
         x=n.new('ShaderNodeMix');x.data_type='RGBA';x.inputs[6].default_value=(.006,.030,.045,1);x.inputs[7].default_value=(.75,.80,.82,1);L.new(cl.outputs[0],x.inputs[0]);L.new(x.outputs[2],p.inputs['Base Color']);w=n.new('ShaderNodeMapRange');w.inputs[3].default_value=.07;w.inputs[4].default_value=.7;L.new(cl.outputs[0],w.inputs[0]);L.new(w.outputs[0],p.inputs['Roughness'])
     M.haze(m,2600 if sea else 1300)
-    s=2*(405 if sea else 247);R=9000;q=M.mesh('waterfar',[(x*k,y*k,-.4) for k in(s/2-6,R) for x,y in((-1,-1),(1,-1),(1,1),(-1,1))],[[i,(i+1)%4,(i+1)%4+4,i+4] for i in range(4)],m,smooth=False)
+    s=650 if sea else 420;R=9000;m=M.mat('waterfar',(.030,.060,.080) if sea else (.13,.105,.075),.6);m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.12;M.haze(m,2600 if sea else 1300);q=M.mesh('waterfar',[(x*k,y*k,-.4) for k in(s/2-6,R) for x,y in((-1,-1),(1,-1),(1,1),(-1,1))],[[i,(i+1)%4,(i+1)%4+4,i+4] for i in range(4)],m,smooth=False)
