@@ -1,0 +1,126 @@
+name: Daily 3D story
+# One true story of the Indian Defence Forces: voice (Achird) -> 3D scenes -> reel -> TR pilot's story slot. No input needed.
+# Everything lives on the branch below; the timer only works from the repository's main branch.
+# By hand: push blender/army/FACTORY with STORY=<name> UPLOAD=yes|no, or press "Run workflow".
+on:
+  schedule:
+    - cron: "40 18 * * *"      # 12:10 AM India
+    - cron: "40 8 * * *"       # 2:10 PM India, after the free voice limit resets (only fills up the waiting reels)
+  workflow_dispatch:
+    inputs:
+      story: {description: "Story folder (empty = next one)", default: ""}
+      upload: {description: "Send to TR pilot (yes/no)", default: "yes"}
+  push:
+    branches: ["claude/project-thread-3g8wwc"]
+    paths: ["blender/army/FACTORY"]
+permissions: {contents: write, actions: write}
+concurrency: {group: army-daily, cancel-in-progress: false}
+env:
+  BRANCH: claude/project-thread-3g8wwc
+  APT: libxrender1 libxi6 libxkbcommon0 libsm6 libxfixes3 libxxf86vm1 libgl1 libegl1
+  ASR: sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs: {name: "${{ steps.p.outputs.name }}", m: "${{ steps.v.outputs.m }}", upload: "${{ steps.p.outputs.upload }}", sha: "${{ steps.v.outputs.sha }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ env.BRANCH }}"}
+      - name: Keep the timer alive (GitHub switches timers off after 60 quiet days)
+        if: github.event_name == 'schedule'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: for w in $(gh api "repos/${{ github.repository }}/actions/workflows?per_page=100" --jq '.workflows[]|select(.state=="active")|.id'); do gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$w/enable" || true; done
+      - id: p
+        env: {IN_STORY: "${{ inputs.story }}", IN_UPLOAD: "${{ inputs.upload }}"}
+        run: |
+          pip install -q pyyaml numpy soundfile onnxruntime; which ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          STORY=; UPLOAD=yes; if [ "${{ github.event_name }}" = push ]; then . blender/army/FACTORY; elif [ "${{ github.event_name }}" = workflow_dispatch ]; then STORY=$IN_STORY; UPLOAD=$IN_UPLOAD; fi
+          echo "name=$(STORY=$STORY python blender/army/factory.py pick)" >> $GITHUB_OUTPUT; echo "upload=$UPLOAD" >> $GITHUB_OUTPUT
+      - if: steps.p.outputs.name != ''
+        uses: actions/cache@v4
+        id: h
+        with: {path: ~/human, key: human-anny030-mh111}
+      - if: steps.p.outputs.name != '' && steps.h.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/human /tmp/a && pip download -q anny==0.3.0 --no-deps --python-version 3.13 --only-binary=:all: -d /tmp/a && unzip -q /tmp/a/*.whl 'anny/data/mpfb2/*' -d ~/human
+          curl -sf -o /tmp/mh.tar.bz2 http://archive.ubuntu.com/ubuntu/pool/universe/m/makehuman/makehuman_1.1.1.orig.tar.bz2 && tar xjf /tmp/mh.tar.bz2 -C ~/human makehuman-1.1.1/makehuman/data
+      - if: steps.p.outputs.name != ''
+        uses: actions/cache@v4
+        id: a
+        with: {path: ~/asr, key: asr-omni-300m}
+      - if: steps.p.outputs.name != '' && steps.a.outputs.cache-hit != 'true'
+        run: mkdir -p ~/asr && curl -sfL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$ASR.tar.bz2 | tar xj -C ~/asr
+      - id: v
+        if: steps.p.outputs.name != ''
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
+          NAME: ${{ steps.p.outputs.name }}
+        run: |
+          cd blender/army; python factory.py voice "$NAME" ~/asr/$ASR
+          git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
+          git add stories/$NAME/vo/one.flac stories/$NAME/vo/align.json stories/$NAME/timing.json; git commit -qm "Voice and plan: $NAME" || true; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
+          n=$(python -c "import json;print(json.load(open('stories/$NAME/timing.json'))['frames'])"); echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
+          echo "m=$(CHUNK=$(( n/215+1 )) python plan.py "stories/$NAME" matrix)" >> $GITHUB_OUTPUT
+  render:
+    needs: prep
+    if: needs.prep.outputs.m != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    name: "${{ matrix.j.shot }} ${{ matrix.j.block }} ${{ matrix.j.first }}/${{ matrix.j.step }}"
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: {j: "${{ fromJSON(needs.prep.outputs.m) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ needs.prep.outputs.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/cache/restore@v4
+        with: {path: ~/human, key: human-anny030-mh111, fail-on-cache-miss: true}
+      - run: |
+          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq $APT && pip install -q bpy==5.3.1 numpy && break; sleep 15; done
+      - env: {NF: "${{ matrix.j.n }}", SPP: "20", RX: "1080"}
+        run: |
+          cd blender/army; export ANNY=$HOME/human/anny/data/mpfb2 MHD=$HOME/human/makehuman-1.1.1/makehuman/data; mkdir -p /tmp/out
+          for i in 1 2; do python film.py ${{ matrix.j.block }} /tmp/s.blend | grep BUILT && break; done
+          want=$(seq -s, ${{ matrix.j.first }} ${{ matrix.j.step }} ${{ matrix.j.n }}); OUT=/tmp/out/${{ matrix.j.shot }}_ python r.py /tmp/s.blend $want | grep '^RENDER'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "f-${{ matrix.j.shot }}-${{ matrix.j.first }}", path: /tmp/out, retention-days: 2, compression-level: 0}
+  finish:
+    needs: [prep, render]
+    if: always() && needs.prep.outputs.m != '' && needs.render.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env: {NAME: "${{ needs.prep.outputs.name }}", CHROME: /usr/bin/google-chrome, GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ env.BRANCH }}"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "f-*", merge-multiple: true, path: /tmp/all}
+      - name: Join, sound, captions, cover, checks
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; pip install -q pyyaml numpy scipy soundfile
+          export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 NODE_PATH=/tmp/n/node_modules; mkdir -p /tmp/n /tmp/reel; npm i --silent --prefix /tmp/n playwright@1.63.0
+          cd blender/army; python factory.py frames $NAME /tmp/all; python post.py stories/$NAME /tmp/reel; python factory.py cover $NAME /tmp/reel; python factory.py check $NAME /tmp/reel
+      - name: Keep a copy
+        run: |
+          cd blender/army; mkdir -p covers; cp /tmp/reel/cover.jpg covers/$NAME.jpg; cp stories/$NAME/caption.txt /tmp/reel/caption.txt
+          git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
+          git add covers; git commit -qm "Cover: $NAME" || true; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done; echo "SHA=$(git rev-parse HEAD)" >> $GITHUB_ENV
+          gh release create "army-$NAME-$(date -u +%Y%m%d-%H%M)" /tmp/reel/$NAME.mp4 /tmp/reel/cover.jpg /tmp/reel/caption.txt --title "3D story: $NAME" --notes-file /tmp/reel/caption.txt --target "$(git rev-parse HEAD)" || true
+      - name: Send to TR pilot (straight to the profile, not a trial)
+        if: needs.prep.outputs.upload != 'no'
+        env:
+          TRPILOT_PASSWORD: ${{ secrets.TRPILOT_PASSWORD }}
+          TRPILOT_DEST: main
+        run: |
+          export TRPILOT_CAPTION=/tmp/reel/caption.txt TRPILOT_COVER="https://raw.githubusercontent.com/${{ github.repository }}/$SHA/blender/army/covers/$NAME.jpg"
+          t=$(python3 -c "import yaml;print(yaml.safe_load(open('blender/army/stories/$NAME/story.yaml'))['title'])")
+          node tools/trpilot_upload.mjs /tmp/reel/$NAME.mp4 "$t"
+          cd blender/army; git checkout -q -- .; git pull -q --rebase; python factory.py done $NAME; git add factory.json; git commit -qm "Reel sent: $NAME"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
+      - name: Delete this run's temporary pictures
+        run: |
+          for p in 1 2 3; do for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '.artifacts[].id'); do gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true; done; done
