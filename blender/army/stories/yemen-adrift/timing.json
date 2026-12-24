@@ -91,26 +91,25 @@
   },
   {
    "block": "w_sea_patrol",
-   "at": 2,
    "line": 2,
    "f0": 136,
-   "n": 78,
+   "n": 54,
    "id": "02"
   },
   {
-   "block": "w_sea_fishboat:b",
-   "at": 3,
+   "block": "w_sea_control",
+   "at": 2,
    "line": 2,
-   "f0": 214,
-   "n": 76,
-   "id": "02b"
+   "f0": 190,
+   "n": 100,
+   "id": "03"
   },
   {
    "block": "w_sea_fishboat@dawn",
    "line": 3,
    "f0": 290,
    "n": 80,
-   "id": "03"
+   "id": "04"
   },
   {
    "block": "w_sea_fishboat@dawn:c",
@@ -118,14 +117,14 @@
    "line": 3,
    "f0": 370,
    "n": 64,
-   "id": "03c"
+   "id": "04c"
   },
   {
    "block": "w_sea_fishboat@night:b",
    "line": 4,
    "f0": 434,
    "n": 59,
-   "id": "03b"
+   "id": "04b"
   },
   {
    "block": "w_sea_fishboat@night",
@@ -133,7 +132,7 @@
    "line": 4,
    "f0": 493,
    "n": 69,
-   "id": "04"
+   "id": "05"
   },
   {
    "block": "w_sea_hijack@dusty:b",
@@ -141,14 +140,14 @@
    "line": 5,
    "f0": 562,
    "n": 104,
-   "id": "04b"
+   "id": "05b"
   },
   {
-   "block": "w_sea_fishboat@storm",
+   "block": "w_sea_cockpit@dusty:b",
    "line": 6,
    "f0": 666,
    "n": 57,
-   "id": "05"
+   "id": "05bb"
   },
   {
    "block": "w_sea_patrol@dawn",
@@ -166,8 +165,8 @@
    "id": "07"
   },
   {
-   "block": "w_sea_ship@dusty",
-   "at": 3,
+   "block": "w_sea_lookout@dusty",
+   "at": 2,
    "line": 7,
    "f0": 867,
    "n": 75,

@@ -91,18 +91,17 @@
   },
   {
    "block": "w_sea_shipheli@rain",
-   "at": 2,
    "line": 2,
    "f0": 144,
-   "n": 79,
+   "n": 54,
    "id": "02"
   },
   {
-   "block": "w_sea_shipwinch@rain",
-   "at": 3,
+   "block": "w_sea_cockpit@rain",
+   "at": 2,
    "line": 2,
-   "f0": 223,
-   "n": 90,
+   "f0": 198,
+   "n": 115,
    "id": "03"
   },
   {
@@ -121,11 +120,11 @@
    "id": "05"
   },
   {
-   "block": "w_sea_hijack@rain:c",
+   "block": "w_sea_control",
    "line": 4,
    "f0": 468,
    "n": 62,
-   "id": "05c"
+   "id": "06"
   },
   {
    "block": "w_sea_ship@rain:b",
@@ -133,14 +132,14 @@
    "line": 4,
    "f0": 530,
    "n": 58,
-   "id": "05b"
+   "id": "06b"
   },
   {
    "block": "w_sea_raid@storm",
    "line": 5,
    "f0": 588,
    "n": 54,
-   "id": "06"
+   "id": "07"
   },
   {
    "block": "w_sea_ship@storm:b",
@@ -148,29 +147,29 @@
    "line": 5,
    "f0": 642,
    "n": 67,
-   "id": "06b"
+   "id": "07b"
   },
   {
    "block": "w_sea_shipheli@rain:b",
    "line": 6,
    "f0": 709,
    "n": 59,
-   "id": "06bb"
+   "id": "07bb"
   },
   {
-   "block": "w_sea_shipwinch@rain",
+   "block": "w_sea_cockpit@rain:b",
    "at": 3,
    "line": 6,
    "f0": 768,
    "n": 82,
-   "id": "07"
+   "id": "07bbb"
   },
   {
    "block": "w_sea_shipwinch@storm:b",
    "line": 7,
    "f0": 850,
    "n": 119,
-   "id": "07b"
+   "id": "07bbbb"
   },
   {
    "block": "w_sea_shipwinch@storm",

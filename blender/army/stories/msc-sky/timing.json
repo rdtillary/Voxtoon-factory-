@@ -84,26 +84,25 @@
   },
   {
    "block": "w_sea_ship@night",
-   "at": 2,
    "line": 2,
    "f0": 107,
-   "n": 83,
+   "n": 54,
    "id": "02"
   },
   {
-   "block": "w_sea_fireship@dawn:b",
-   "at": 3,
+   "block": "w_sea_control",
+   "at": 2,
    "line": 2,
-   "f0": 190,
-   "n": 76,
-   "id": "02b"
+   "f0": 161,
+   "n": 105,
+   "id": "03"
   },
   {
    "block": "w_sea_fireship:b",
    "line": 3,
    "f0": 266,
    "n": 65,
-   "id": "02bb"
+   "id": "03b"
   },
   {
    "block": "w_sea_fireship:c",
@@ -111,52 +110,51 @@
    "line": 3,
    "f0": 331,
    "n": 106,
-   "id": "02c"
+   "id": "03c"
   },
   {
    "block": "w_sea_fireship@dawn",
    "line": 4,
    "f0": 437,
    "n": 54,
-   "id": "03"
+   "id": "04"
   },
   {
-   "block": "w_sea_fireship@dawn:b",
+   "block": "w_sea_control:b",
    "at": 2,
    "line": 4,
    "f0": 491,
    "n": 56,
-   "id": "03b"
+   "id": "04b"
   },
   {
    "block": "w_sea_ship@night:b",
    "line": 5,
    "f0": 547,
    "n": 58,
-   "id": "03bb"
+   "id": "04bb"
   },
   {
-   "block": "w_sea_ship@night",
+   "block": "w_sea_lookout@night",
    "at": 3,
    "line": 5,
    "f0": 605,
    "n": 75,
-   "id": "04"
+   "id": "05"
   },
   {
-   "block": "w_sea_fireship@night:b",
-   "at": 2,
+   "block": "w_sea_fireship@night",
    "line": 6,
    "f0": 680,
    "n": 96,
-   "id": "04b"
+   "id": "06"
   },
   {
    "block": "w_sea_firehose@night",
    "line": 7,
    "f0": 776,
    "n": 62,
-   "id": "05"
+   "id": "07"
   },
   {
    "block": "w_sea_firehose@night:b",
@@ -164,36 +162,36 @@
    "line": 7,
    "f0": 838,
    "n": 62,
-   "id": "05b"
+   "id": "07b"
   },
   {
    "block": "w_sea_raid@dawn:b",
    "line": 8,
    "f0": 900,
    "n": 54,
-   "id": "05bb"
+   "id": "07bb"
   },
   {
-   "block": "w_sea_firehose@dawn",
+   "block": "w_sea_lookout@dawn:b",
    "at": 3,
    "line": 8,
    "f0": 954,
    "n": 54,
-   "id": "06"
+   "id": "07bbb"
   },
   {
    "block": "photo",
    "line": 9,
    "f0": 1008,
    "n": 88,
-   "id": "07"
+   "id": "08"
   },
   {
    "block": "w_sea_flag",
    "line": 10,
    "f0": 1096,
    "n": 144,
-   "id": "08"
+   "id": "09"
   }
  ]
 }

@@ -91,41 +91,40 @@
   },
   {
    "block": "w_valley_bridge",
-   "at": 2,
    "line": 2,
    "f0": 124,
-   "n": 82,
+   "n": 54,
    "id": "02"
   },
   {
-   "block": "w_valley_gorge:b",
-   "at": 3,
+   "block": "w_hills_brief",
+   "at": 2,
    "line": 2,
-   "f0": 206,
-   "n": 85,
-   "id": "02b"
+   "f0": 178,
+   "n": 113,
+   "id": "03"
   },
   {
    "block": "w_valley_gorge@dawn",
    "line": 3,
    "f0": 291,
    "n": 87,
-   "id": "03"
+   "id": "04"
   },
   {
-   "block": "w_valley_gorge@dawn:b",
+   "block": "w_hills_control",
    "at": 3,
    "line": 3,
    "f0": 378,
    "n": 91,
-   "id": "03b"
+   "id": "05"
   },
   {
    "block": "w_hills_salute@dawn",
    "line": 4,
    "f0": 469,
    "n": 54,
-   "id": "04"
+   "id": "06"
   },
   {
    "block": "w_hills_people@dawn",
@@ -133,14 +132,14 @@
    "line": 4,
    "f0": 523,
    "n": 72,
-   "id": "05"
+   "id": "07"
   },
   {
-   "block": "w_valley_gorge:c",
+   "block": "w_hills_convoy@dawn",
    "line": 5,
    "f0": 595,
    "n": 54,
-   "id": "05c"
+   "id": "08"
   },
   {
    "block": "w_hills_brief@dawn",
@@ -148,14 +147,14 @@
    "line": 5,
    "f0": 649,
    "n": 69,
-   "id": "06"
+   "id": "09"
   },
   {
    "block": "w_valley_bridge:b",
    "line": 6,
    "f0": 718,
    "n": 55,
-   "id": "06b"
+   "id": "09b"
   },
   {
    "block": "w_valley_gorge@dawn:c",
@@ -163,14 +162,14 @@
    "line": 6,
    "f0": 773,
    "n": 84,
-   "id": "06c"
+   "id": "09c"
   },
   {
    "block": "w_valley_bridge@night",
    "line": 7,
    "f0": 857,
    "n": 54,
-   "id": "07"
+   "id": "10"
   },
   {
    "block": "w_hills_choppers@dawn",
@@ -178,28 +177,28 @@
    "line": 7,
    "f0": 911,
    "n": 79,
-   "id": "08"
+   "id": "11"
   },
   {
    "block": "w_valley_bridge",
    "line": 8,
    "f0": 990,
    "n": 84,
-   "id": "09"
+   "id": "12"
   },
   {
    "block": "photo",
    "line": 9,
    "f0": 1074,
    "n": 123,
-   "id": "10"
+   "id": "13"
   },
   {
    "block": "w_hills_flag",
    "line": 10,
    "f0": 1197,
    "n": 142,
-   "id": "11"
+   "id": "14"
   }
  ]
 }

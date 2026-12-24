@@ -91,26 +91,25 @@
   },
   {
    "block": "w_sea_ship@night:b",
-   "at": 2,
    "line": 2,
    "f0": 165,
-   "n": 84,
+   "n": 54,
    "id": "01b"
   },
   {
-   "block": "w_sea_fishboat@night:b",
-   "at": 3,
+   "block": "w_sea_lookout@night",
+   "at": 2,
    "line": 2,
-   "f0": 249,
-   "n": 76,
-   "id": "01bb"
+   "f0": 219,
+   "n": 106,
+   "id": "02"
   },
   {
    "block": "w_sea_fishboat@blue:c",
    "line": 3,
    "f0": 325,
    "n": 86,
-   "id": "01cc"
+   "id": "02c"
   },
   {
    "block": "w_sea_ship@night",
@@ -118,50 +117,50 @@
    "line": 3,
    "f0": 411,
    "n": 54,
-   "id": "02"
+   "id": "03"
   },
   {
    "block": "w_sea_fishboat@night:b",
    "line": 4,
    "f0": 465,
    "n": 111,
-   "id": "02b"
+   "id": "03b"
   },
   {
-   "block": "w_sea_ship@night:b",
+   "block": "w_sea_control",
    "line": 5,
    "f0": 576,
-   "n": 65,
-   "id": "02bb"
+   "n": 54,
+   "id": "04"
   },
   {
    "block": "w_sea_ship@blue",
-   "at": 3,
+   "at": 2,
    "line": 5,
-   "f0": 641,
-   "n": 62,
-   "id": "03"
+   "f0": 630,
+   "n": 73,
+   "id": "05"
   },
   {
    "block": "w_sea_fishaid@night",
    "line": 6,
    "f0": 703,
    "n": 104,
-   "id": "04"
+   "id": "06"
   },
   {
-   "block": "w_sea_fishboat@blue",
+   "block": "w_sea_lookout@blue:b",
    "line": 7,
    "f0": 807,
    "n": 86,
-   "id": "05"
+   "id": "06b"
   },
   {
    "block": "w_sea_fishaid@night:b",
    "line": 8,
    "f0": 893,
    "n": 61,
-   "id": "05b"
+   "id": "06bb"
   },
   {
    "block": "w_sea_fishaid@dawn",
@@ -169,21 +168,21 @@
    "line": 8,
    "f0": 954,
    "n": 97,
-   "id": "06"
+   "id": "07"
   },
   {
    "block": "photo",
    "line": 9,
    "f0": 1051,
    "n": 89,
-   "id": "07"
+   "id": "08"
   },
   {
    "block": "w_sea_flag",
    "line": 10,
    "f0": 1140,
    "n": 138,
-   "id": "08"
+   "id": "09"
   }
  ]
 }

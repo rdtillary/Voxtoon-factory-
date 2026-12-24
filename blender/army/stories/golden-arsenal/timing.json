@@ -75,7 +75,8 @@
  ],
  "shots": [
   {
-   "block": "w_sea_hijack",
+   "block": "w_sea_citadel",
+   "at": 2,
    "line": 1,
    "f0": 0,
    "n": 97,
@@ -83,26 +84,25 @@
   },
   {
    "block": "w_sea_ship@dawn",
-   "at": 2,
    "line": 2,
    "f0": 97,
-   "n": 80,
+   "n": 54,
    "id": "02"
   },
   {
-   "block": "w_sea_hijack:b",
-   "at": 3,
+   "block": "w_sea_control",
+   "at": 2,
    "line": 2,
-   "f0": 177,
-   "n": 72,
-   "id": "02b"
+   "f0": 151,
+   "n": 98,
+   "id": "03"
   },
   {
    "block": "w_sea_hijack@dusty",
    "line": 3,
    "f0": 249,
    "n": 71,
-   "id": "03"
+   "id": "04"
   },
   {
    "block": "w_sea_hijack@dusty:b",
@@ -110,22 +110,22 @@
    "line": 3,
    "f0": 320,
    "n": 55,
-   "id": "03b"
+   "id": "04b"
   },
   {
    "block": "w_sea_hijack@dawn:c",
    "line": 4,
    "f0": 375,
-   "n": 57,
-   "id": "03c"
+   "n": 54,
+   "id": "04c"
   },
   {
-   "block": "w_sea_hijack@dawn",
-   "at": 3,
+   "block": "w_sea_citadel:b",
+   "at": 2,
    "line": 4,
-   "f0": 432,
-   "n": 79,
-   "id": "04"
+   "f0": 429,
+   "n": 82,
+   "id": "04bb"
   },
   {
    "block": "w_sea_hijack@night:b",
@@ -133,14 +133,14 @@
    "line": 5,
    "f0": 511,
    "n": 94,
-   "id": "04b"
+   "id": "04bbb"
   },
   {
-   "block": "w_sea_ship@dawn:b",
+   "block": "w_sea_control:b",
    "line": 6,
    "f0": 605,
    "n": 54,
-   "id": "04bb"
+   "id": "04bbbb"
   },
   {
    "block": "w_sea_patrol@dawn",
@@ -159,26 +159,26 @@
    "id": "05b"
   },
   {
-   "block": "w_sea_shipheli@dawn:b",
+   "block": "w_sea_citadel",
    "at": 2,
    "line": 8,
    "f0": 837,
    "n": 98,
-   "id": "05bb"
+   "id": "06"
   },
   {
    "block": "photo",
    "line": 9,
    "f0": 935,
    "n": 95,
-   "id": "06"
+   "id": "07"
   },
   {
    "block": "w_sea_flag",
    "line": 10,
    "f0": 1030,
    "n": 143,
-   "id": "07"
+   "id": "08"
   }
  ]
 }
