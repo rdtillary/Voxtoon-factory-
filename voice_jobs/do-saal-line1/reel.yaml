@@ -1,0 +1,10 @@
+# new takes of the lines with "saal" (rd: saal is not pronounced properly in the first line)
+title: Do saal vs tees din, first line again
+voice: Sadaltager
+lines:
+- say: एक ने दो साल पढ़ाई की। दूसरे ने तीस दिन घड़ी के साथ practice की। SSB में कौन टिका?
+- say: एक ने, दो साल, पढ़ाई की। दूसरे ने, तीस दिन, घड़ी के साथ practice की। SSB में कौन टिका?
+- say: एक ने 2 साल पढ़ाई की, दूसरे ने 30 दिन घड़ी के साथ practice की। SSB में कौन टिका?
+- say: एक ने दो सााल पढ़ाई की। दूसरे ने तीस दिन घड़ी के साथ practice की। SSB में कौन टिका?
+- say: एक ने दो saal पढ़ाई की। दूसरे ने तीस दिन घड़ी के साथ practice की। SSB में कौन टिका?
+- say: दो साल वाला आरव, perfect line सोचता रहा... और time up।
