@@ -1,0 +1,22 @@
+# INS Sumitra, 28 to 29 January 2024. Every fact below is in the listed reports.
+name: sumitra-36
+title: "Ek jahaaz, 36 ghante, do hijack boat"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2000473
+- https://www.dawn.com/news/1809913/indian-navy-rescues-19-pakistanis-from-somali-pirates
+notes: "Both reports: Iman (17 Iranians), then Al Naeemi (19 Pakistanis, 11 pirates), under 36 hours, about 850 nautical miles west of Kochi."
+cover: w_sea_raid:b
+lines:
+- {say: "एक जहाज़,|छत्तीस घंटे,|और समुद्री लुटेरों से|छुड़ाई गईं दो boats।", cap: "*Ek jahaaz,|*36 *ghante,|aur samudri *luteron se|chhudayi gayi *do *boats.", shots: ["w_sea_raid", {block: "w_sea_custody", at: 3}], mood: danger, big: "36 GHANTE"}
+- {say: "तो एक ही जहाज़ ने|दो बार ये कैसे किया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *ek hi jahaaz ne|*do *baar ye kaise kiya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_shipheli", {block: "w_sea_raid", at: 2}, {block: "w_sea_raid:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "ये है January 2024,|Kochi से करीब|पंद्रह सौ kilometer दूर,|Somalia के पास का समुद्र।", cap: "Ye hai *January 2024,|Kochi se kareeb|*1500 *kilometer door,|*Somalia ke paas ka samudra.", shots: ["w_sea_ship", {block: "w_sea_patrol", at: 3}], mood: dark, big: "SOMALIA"}
+- {say: "पहले ख़बर आई|कि Iman नाम की fishing boat पर|लुटेरे चढ़ गए हैं,|और उसमें सत्रह Irani फँसे हैं।", cap: "Pehle khabar aayi|ki *Iman naam ki fishing boat par|*lutere chadh gaye hain,|aur usme *17 *Irani phanse hain.", shots: ["w_sea_hijack:c", {block: "w_sea_custody:b", at: 3}], mood: danger}
+- {say: "INS Sumitra ने उसे घेर लिया,|और सुबह होने से पहले|सब लोग|सुरक्षित थे।", cap: "*INS *Sumitra ne use *gher liya,|aur subah hone se pehle|sab log|*surakshit the.", shots: ["w_sea_shipheli@night", {block: "w_sea_raid@night", at: 2}], mood: drive, big: "INS SUMITRA"}
+- {say: "पर कुछ ही घंटों में|दूसरी ख़बर आ गई,|एक और boat,|Al Naeemi,|और ग्यारह लुटेरे।", cap: "Par kuch hi ghanton mein|*doosri khabar aa gayi,|ek aur boat,|*Al *Naeemi,|aur *11 *lutere.", shots: ["w_sea_ship:b", {block: "w_sea_hijack", at: 3}], mood: danger, big: "11 LUTERE"}
+- {say: "इस पर उन्नीस|Pakistani मछुआरे थे,|और Navy ने फिर|एक पल भी नहीं सोचा।", cap: "Is par *19|*Pakistani machhuare the,|aur Navy ne phir|ek pal bhi *nahi socha.", shots: ["w_sea_hijack:b", {block: "w_sea_ship@dawn", at: 3}], mood: still}
+- {say: "Helicopter ऊपर से,|commando boats से,|और लुटेरों को|हार माननी पड़ी।", cap: "*Helicopter upar se,|*commando boats se,|aur luteron ko|*haar maanni padi.", shots: ["w_sea_shipheli@dawn:b", {block: "w_sea_raid@dawn", at: 2}], mood: drive}
+- {say: "छत्तीस लोग,|दो देशों के,|और उन्हें बचाने वाली|एक Indian Navy।", cap: "*36 *log,|*do deshon ke,|aur unhe bachane wali|ek *Indian *Navy.", shots: ["w_sea_custody"], mood: hope, big: "36 LOG"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: FV Al Naeemi, January 2024, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2000473

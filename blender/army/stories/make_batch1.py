@@ -1,5 +1,5 @@
 """short form -> stories/<name>/story.yaml + caption.txt. A line: say ; cap ; shots ; mood ; big"""
-import json,os,sys
+import json,os,sys,shutil
 Q=lambda s:json.dumps(s,ensure_ascii=False)
 CTA=("तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।","Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.")
 AAO=("आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।","Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.")      # rd, 24 Dec 2026: after the hook comes one question and this line
@@ -11,15 +11,20 @@ ASK={'bhuj-runway':('पर गाँव की औरतों ने|ये �
  'sudan-landing':('तो pilot ने अँधेरे में|plane कैसे उतारा?','To *pilot ne andhere mein|plane *kaise utaara?',['w_desert_flight@night','w_desert_land@night:b 2']),
  'babu-cliff':('तो उसे वहाँ से|ज़िंदा कैसे निकाला गया?','To use wahan se|*zinda *kaise nikala gaya?',['w_cliff_cliffman:b','w_cliff_cliffheli 2']),
  'abhilash-tomy':('तो उन्हें इतनी दूर|कैसे ढूँढा गया?','To unhe itni *door|*kaise dhoondha gaya?',['w_sea_wreck@dawn','w_sea_patrol 2'])}
-def story(name,title,head,src,notes,lines,world,cap,tags,cover):
-    d=f'stories/{name}';os.makedirs(d,exist_ok=True);o=[f'# {head}. Every fact below is in the listed reports.',f'name: {name}',f'title: {Q(title)}','voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice','tempo: 1.08','sources:']+[f'- {s}' for s in src]+[f'notes: {Q(notes)}',f'cover: {cover}','lines:']
+PIB='/mnt/project-files/instagram/story-factory/pib'
+def story(name,title,head,src,notes,lines,world,cap,tags,cover,photo=None):
+    """photo = (PIB release id, picture number, credit): the real picture at the end; a photo line already in story.yaml is kept"""
+    d=f'stories/{name}';os.makedirs(d,exist_ok=True);old=[l for l in open(d+'/story.yaml').read().splitlines() if l.startswith('photo:')] if os.path.exists(d+'/story.yaml') else []
+    if photo:
+        f=f'{PIB}/{photo[0]}/{photo[1]}.jpg';os.path.exists(f) and shutil.copy(f,d+'/photo.jpg');old=[f'photo: {{file: photo.jpg, credit: {Q(photo[2])}}}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID={photo[0]}']
+    o=[f'# {head}. Every fact below is in the listed reports.',f'name: {name}',f'title: {Q(title)}','voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice','tempo: 1.08','sources:']+[f'- {s}' for s in src]+[f'notes: {Q(notes)}',f'cover: {cover}','lines:']
     q=ASK[name];n=q[0].count('|')+1;b0=lines[0][2][0].split(' ')[0];b,_,ang=b0.partition(':');used=[x.split(' ')[0] for x in q[2]]      # a third angle for the "Aao" line, so no picture stays for five seconds
     q=(*q[:2],q[2]+[next(c for c in (b+':b',b) if c not in used)+f' {n+1}']);lines=lines[:1]+[(q[0]+'|'+AAO[0],q[1]+'|'+AAO[1],q[2],'danger','KAISE?')]+lines[1:]
     for l in lines+[(CTA[0],CTA[1],[f'w_{ {'flood':'hills'}.get(world,world)}_flag'],'call')]:
         say,cp,shots,mood=l[:4];assert say.count('|')==cp.count('|'),(name,cp);sh=[]
         for s in shots:b,_,a=s.partition(' ');sh.append(f'{{block: {Q(b)}, at: {a}}}' if a else Q(b))
         o.append(f'- {{say: {Q(say)}, cap: {Q(cp)}, shots: [{", ".join(sh)}], mood: {mood}'+(f', big: {Q(l[4])}' if len(l)>4 else '')+'}')
-    open(d+'/story.yaml','w').write('\n'.join(o)+'\n')
+    open(d+'/story.yaml','w').write('\n'.join(o+old)+'\n')
     open(d+'/caption.txt','w').write(cap.strip()+'\n\nTum bhi officer banna chahte ho? Comment karo OFFICER, main tumhe link bhej dunga. 👇\n\n3D animation, sachchi ghatna par aadharit. Kuch drishya samjhane ke liye banaye gaye hain.\n\n'+tags+'\n')
 B='https://'
 story('bhuj-runway','300 auraton ne 72 ghante mein runway bana diya','Bhuj airstrip, December 1971',[B+'thebetterindia.com/173795/iaf-indo-pak-war-bhuj-history-vijay-karnik/',B+'theprint.in/india/in-bhuj-clouds-of-war-brought-back-1971-memories-when-hundreds-of-women-rebuilt-iaf-runway-by-hand/2623651'],'Reports differ on the number and kind of bombs (14 napalm / 64 bombs), so no number is given. Cow dung camouflage is in the first report only.',[

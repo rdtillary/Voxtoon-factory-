@@ -1,0 +1,22 @@
+# Dera Baba Nanak and Akhnoor, 27 August 2025. Every fact below is in the listed reports.
+name: punjab-winch
+title: "Jab jawan khud baadh mein phans gaye"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2161332
+- https://www.tribuneindia.com/news/punjab/iaf-deploys-several-helicopters-aircraft-for-food-relief-in-flood-hit-punjab-jammu
+notes: "Winched: 38 Army + 10 BSF at Dera Baba Nanak, 12 Army + 11 BSF at Akhnoor = 71. 46 civilians at Pathankot."
+cover: w_flood_winch:b
+lines:
+- {say: "जो जवान|हमारी हिफ़ाज़त करते हैं,|एक दिन|वो ख़ुद|बाढ़ में फँस गए।", cap: "Jo *jawan|hamari *hifazat karte hain,|ek din|wo *khud|*baadh mein phans gaye.", shots: ["w_flood_flood", {block: "w_flood_boat", at: 4}], mood: danger, big: "JAWAN PHANSE"}
+- {say: "तो जवानों को|बचाने कौन आया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *jawanon ko|bachane *kaun aaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_choppers:b", {block: "w_flood_flood:b", at: 2}, {block: "w_flood_flood", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "ये है August 2025,|Punjab और Jammu,|जहाँ लगातार बारिश से|बाढ़|आ गई थी।", cap: "Ye hai *August 2025,|*Punjab aur *Jammu,|jahan lagataar *baarish se|baadh|*aa gayi thi.", shots: ["w_flood_flood:b", {block: "w_flood_gorge", at: 3}], mood: dark, big: "PUNJAB 2025"}
+- {say: "Border के पास|Dera Baba Nanak में|Army और BSF के जवान|पानी से घिर चुके थे।", cap: "*Border ke paas|*Dera *Baba *Nanak mein|*Army aur *BSF ke jawan|paani se *ghir chuke the.", shots: ["w_flood_boat", {block: "w_flood_boat:b", at: 3}], mood: danger, big: "DERA BABA NANAK"}
+- {say: "तब Air Force ने|पाँच Mi-17|और एक Chinook helicopter|काम पर लगा दिए।", cap: "Tab *Air *Force ne|*5 *Mi-17|aur ek *Chinook helicopter|kaam par *laga diye.", shots: ["w_flood_choppers", {block: "w_flood_choppers@dawn:b", at: 3}], mood: drive, big: "5 MI-17 + CHINOOK"}
+- {say: "रस्सी नीचे आई,|और वहाँ से|अड़तालीस जवान|एक एक करके|ऊपर खींचे गए।", cap: "*Rassi neeche aayi,|aur wahan se|*48 *jawan|ek ek karke|*upar kheenche gaye.", shots: ["w_flood_winch:b", {block: "w_flood_winch", at: 3}], mood: drive, big: "48 JAWAN"}
+- {say: "Akhnoor में|तेईस और जवान निकाले गए,|जिनमें|BSF की तीन|महिला जवान भी थीं।", cap: "*Akhnoor mein|*23 *aur jawan nikaale gaye,|jinme|*BSF ki teen|*mahila jawan bhi thi.", shots: ["w_flood_winch@dawn:b", {block: "w_flood_choppers@dawn", at: 3}], mood: drive, big: "AKHNOOR"}
+- {say: "और Pathankot में|छियालीस आम लोगों को भी|बचाया गया,|और साढ़े सात सौ kilo राहत का सामान|गिराया गया।", cap: "Aur *Pathankot mein|*46 aam logon ko bhi|*bachaya gaya,|aur *750 *kilo raahat ka saamaan|giraya gaya.", shots: ["w_flood_winch@dawn", {block: "w_flood_airlift@dawn:b", at: 3}], mood: hope, big: "46 LOG"}
+- {say: "क्योंकि forces में|कोई अकेला नहीं होता,|आज तुम मुझे बचाओगे,|कल मैं तुम्हें।", cap: "Kyunki *forces mein|koi *akela nahi hota,|aaj tum *mujhe bachaoge,|kal main *tumhe.", shots: ["w_plain_heliland@dawn:b"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Punjab / Jammu baadh, August 2025, IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2161332

@@ -21,3 +21,4 @@ lines:
 - {say: "खुले रेगिस्तान में|tank छिप नहीं पाए,|और बीस से ज़्यादा tank|वहीं तबाह हो गए।", cap: "Khule registan mein|tank *chhip *nahi paaye,|aur *20 *se *zyada tank|wahin *tabaah ho gaye.", shots: ["w_desert_burning", {block: "w_desert_burning:b", at: 2}], mood: drive, big: "20+ TANK"}
 - {say: "Major Chandpuri को मिला|महावीर चक्र,|और देश को मिली|एक ऐसी कहानी|जो आज भी सुनाई जाती है।", cap: "Major Chandpuri ko mila|*Maha *Vir *Chakra,|aur desh ko mili|ek aisi *kahani|jo aaj bhi sunayi jaati hai.", shots: ["w_desert_salute@dawn"], mood: hope}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_desert_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Longewala mein tank ke nishaan, 1971, Indian Air Force"}   # Wikimedia Commons "Tank tracks during the Battle of Longewala in 1971.jpg", GODL-India

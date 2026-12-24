@@ -1,0 +1,24 @@
+# MV Wan Hai 503, 9 to 14 June 2025. Every fact below is in the listed reports.
+name: wanhai-tow
+title: "Jalta jahaaz Kerala ki taraf beh raha tha"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2136309
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2136319
+- https://www.tribuneindia.com/news/india/burning-merchant-vessel-towed-away-from-kerala-coast-in-high-risk-operation
+- https://www.tribuneindia.com/news/india/ins-surat-rescues-18-from-blaze-hit-singapore-flagged-container-ship-off-kerala-coast
+notes: "18 of 22 crew rescued; 4 were missing. 600 m tow rope. The script does not say the ship was finally safe, only that it was pulled away."
+cover: w_sea_fireship:b
+lines:
+- {say: "आग से जलता हुआ|एक बड़ा जहाज़|सीधे Kerala के किनारे|की तरफ़ बह रहा था।", cap: "*Aag se jalta hua|ek bada *jahaaz|seedhe *Kerala ke kinaare|ki taraf *beh raha tha.", shots: ["w_sea_fireship", {block: "w_sea_fireship:b", at: 3}], mood: danger, big: "JALTA JAHAAZ"}
+- {say: "तो उस जलते जहाज़ को|किनारे से दूर कैसे खींचा गया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To us *jalte jahaaz ko|kinaare se *door *kaise kheencha gaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fireship:c", {block: "w_sea_shipwinch", at: 2}, {block: "w_sea_fireship:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "ये है June 2025,|जहाज़ का नाम|Wan Hai 503,|और उस पर भरे हुए container।", cap: "Ye hai *June 2025,|jahaaz ka naam|*Wan *Hai *503,|aur us par bhare hue *container.", shots: ["w_sea_fireship:c", {block: "w_sea_fireship@dusty", at: 3}], mood: dark, big: "WAN HAI 503"}
+- {say: "बाईस में से|अठारह लोगों को|बचा लिया गया,|पर चार लापता थे,|और आग बुझ नहीं रही थी।", cap: "*22 mein se|*18 logon ko|bacha liya gaya,|par *char *laapata the,|aur aag *bujh nahi rahi thi.", shots: ["w_sea_ferry", {block: "w_sea_firehose", at: 4}], mood: sad, big: "18 LOG"}
+- {say: "Coast Guard कई दिन तक|उसे किनारे से दूर रोके रही,|फिर मौसम बिगड़ा,|और हवा उसे|वापस धकेलने लगी।", cap: "*Coast *Guard kai din tak|use kinaare se door roke rahi,|phir *mausam bigda,|aur *hawa use|wapas *dhakelne lagi.", shots: ["w_sea_ship@storm", {block: "w_sea_fireship@storm", at: 3}], mood: danger}
+- {say: "अब एक ही रास्ता था,|जलते जहाज़ पर|किसी को उतरना होगा,|और रस्सी बाँधनी होगी।", cap: "Ab *ek *hi raasta tha,|*jalte jahaaz par|kisi ko *utarna hoga,|aur *rassi baandhni hogi.", shots: ["w_sea_fireship:b"], mood: still, big: "EK HI RAASTA"}
+- {say: "Kochi से Navy का|Sea King helicopter उड़ा,|और धुएँ के बीच|team को|deck पर उतार दिया।", cap: "Kochi se Navy ka|*Sea *King helicopter uda,|aur *dhuen ke beech|team ko|*deck par utaar diya.", shots: ["w_sea_shipheli@storm", {block: "w_sea_shipwinch@storm:b", at: 3}], mood: drive, big: "SEA KING"}
+- {say: "छह सौ meter लंबी रस्सी|एक ताक़तवर tug से जोड़ी गई,|और फिर helicopter|team को वापस ले आया।", cap: "*600 *meter lambi rassi|ek taaqatwar *tug se jodi gayi,|aur phir helicopter|team ko *wapas le aaya.", shots: ["w_sea_shipwinch@storm", {block: "w_sea_ship", at: 2}], mood: drive, big: "600 METER"}
+- {say: "और वो जलता हुआ जहाज़|धीरे धीरे|हमारे किनारे से|दूर जाने लगा।", cap: "Aur wo *jalta hua jahaaz|dheere dheere|hamare *kinaare se|*door jaane laga.", shots: ["w_sea_fireship:c"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: MV Wan Hai 503, June 2025, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2136309

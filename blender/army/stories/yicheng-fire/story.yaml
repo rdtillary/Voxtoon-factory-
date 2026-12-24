@@ -1,0 +1,22 @@
+# MT Yi Cheng 6, 29 June 2025. Every fact below is in the listed reports.
+name: yicheng-fire
+title: "Tel ka jahaaz, engine room mein aag"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2141085
+- https://maritime-executive.com/article/indian-navy-responds-to-fire-on-tanker-off-oman
+notes: "14 Indian crew; seven moved to INS Tabar; 6 firefighters first, then 13 more."
+cover: w_sea_firehose
+lines:
+- {say: "तेल ढोने वाला जहाज़,|engine room में आग,|और उस पर|चौदह Indian।", cap: "*Tel dhone wala jahaaz,|*engine *room mein *aag,|aur us par|*14 *Indian.", shots: ["w_sea_fireship@dusty", {block: "w_sea_firehose", at: 2}], mood: danger, big: "14 INDIAN"}
+- {say: "तो तेल के जहाज़ की|आग कैसे बुझाई गई?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *tel ke jahaaz ki|*aag *kaise bujhayi gayi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_firehose", {block: "w_sea_fireship:c", at: 2}, {block: "w_sea_fireship@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "उनतीस June 2025 की सुबह,|Yi Cheng 6 नाम के tanker से|एक आवाज़ आई,|Mayday, Mayday।", cap: "29 June 2025 ki subah,|*Yi *Cheng *6 naam ke tanker se|ek awaaz aayi,|*Mayday, *Mayday.", shots: ["w_sea_fireship@dawn:c", {block: "w_sea_fireship@dawn", at: 3}], mood: dark, big: "MAYDAY"}
+- {say: "जहाज़ बिना power के|बह रहा था,|और उसी समुद्र में|Indian Navy का|INS Tabar मौजूद था।", cap: "Jahaaz bina *power ke|beh raha tha,|aur usi samudra mein|Indian Navy ka|*INS *Tabar maujood tha.", shots: ["w_sea_fireship:b", {block: "w_sea_ship", at: 3}], mood: drive, big: "INS TABAR"}
+- {say: "Tabar पूरी speed से पहुँचा,|और सबसे पहले|सात लोगों को|boat से निकाल लिया गया।", cap: "Tabar *poori *speed se pahuncha,|aur sabse pehle|*saat logon ko|*boat se nikaal liya gaya.", shots: ["w_sea_ship@dawn:b", {block: "w_sea_ferry", at: 2}], mood: drive, big: "7 LOG"}
+- {say: "पर captain और बाकी लोग|जहाज़ पर ही रुके,|क्योंकि आग|अभी बाकी थी।", cap: "Par *captain aur baaki log|jahaaz par hi *ruke,|kyunki *aag|abhi baaki thi.", shots: ["w_sea_firehose:b"], mood: still}
+- {say: "Navy के छह जवान|आग बुझाने उतरे,|फिर तेरह और आए,|धुआँ, गर्मी,|और पैरों के नीचे तेल का जहाज़।", cap: "Navy ke *6 jawan|aag bujhane utre,|phir *13 *aur aaye,|dhuan, garmi,|aur pairon ke neeche *tel ka jahaaz.", shots: ["w_sea_firehose", {block: "w_sea_firehose@dusty:b", at: 3}], mood: danger, big: "6 + 13"}
+- {say: "घंटों की मेहनत के बाद|आग काबू में आ गई,|और चौदह के चौदह|सुरक्षित थे।", cap: "*Ghanton ki mehnat ke baad|aag *kaabu mein aa gayi,|aur *14 *ke *14|*surakshit the.", shots: ["w_sea_salute@dawn"], mood: hope, big: "14 KE 14"}
+- {say: "डर सबको लगता है,|पर कुछ लोग|आग की तरफ़|चलते हैं।", cap: "*Dar sabko lagta hai,|par kuch log|*aag *ki *taraf|chalte hain.", shots: ["w_sea_firehose:b"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: MT Yi Cheng 6, June 2025, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2141085

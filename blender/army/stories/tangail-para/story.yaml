@@ -19,3 +19,4 @@ lines:
 - {say: "रात भर|दुश्मन ने हमले किए,|पर जवानों ने|पुल नहीं छोड़ा।", cap: "*Raat bhar|dushman ne *hamle kiye,|par jawanon ne|pul *nahi *chhoda.", shots: ["w_plain_post@night", {block: "w_plain_post@night:b", at: 2}], mood: danger}
 - {say: "पाँच दिन बाद|Dhaka में|Pakistan की सेना ने|हथियार डाल दिए।", cap: "*5 din baad|*Dhaka mein|Pakistan ki sena ne|*hathiyaar daal diye.", shots: ["w_plain_salute@dawn"], mood: hope, big: "16 DECEMBER"}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Dhaka, 16 December 1971, Indian Navy"}   # Wikimedia Commons "1971 Instrument of Surrender.jpg", GODL-India

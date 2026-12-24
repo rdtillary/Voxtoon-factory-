@@ -1,0 +1,22 @@
+# Lakhi village, Dharashiv, 22 September 2025. Every fact below is in the listed reports.
+name: lakhi-chhat
+title: "Kamzor chhat, 12 log, chaaron taraf paani"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2169762
+- https://www.punekarnews.in/?p=218528
+notes: "12 on a weak rooftop, 27 airlifted in all. The two reports do not say if the 27 include the 12, so neither does the script."
+cover: w_flood_winch:c
+lines:
+- {say: "चारों तरफ़ पानी था,|और बारह लोग|एक ऐसी छत पर खड़े थे|जो कभी भी|गिर सकती थी।", cap: "Chaaron taraf *paani tha,|aur *12 log|ek aisi *chhat par khade the|jo *kabhi *bhi|*gir sakti thi.", shots: ["w_flood_winch", {block: "w_flood_winch:c", at: 3}], mood: danger, big: "12 LOG"}
+- {say: "तो Army उन तक|कैसे पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Army un tak|*kaise pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_choppers", {block: "w_flood_flood", at: 2}, {block: "w_flood_winch:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "ये है September 2025,|Maharashtra का Dharashiv,|और एक छोटा सा गाँव,|Lakhi।", cap: "Ye hai *September 2025,|Maharashtra ka *Dharashiv,|aur ek chhota sa gaon,|*Lakhi.", shots: ["w_flood_flood", {block: "w_flood_flood:b", at: 3}], mood: dark, big: "LAKHI GAON"}
+- {say: "दो दिन तक|लगातार बारिश हुई,|और पूरा गाँव|पानी में चला गया।", cap: "*Do *din tak|lagataar *baarish hui,|aur poora gaon|*paani mein chala gaya.", shots: ["w_flood_boat", {block: "w_flood_flood", at: 3}], mood: sad}
+- {say: "घर का ढाँचा|कमज़ोर था,|और चारों तरफ़|पानी ही पानी था।", cap: "Ghar ka dhaancha|*kamzor tha,|aur chaaron taraf|*paani hi paani tha.", shots: ["w_flood_winch:c"], mood: danger}
+- {say: "तब Army Aviation के|helicopter निकले,|उसी ख़राब मौसम में|जिसमें उड़ना|मुश्किल होता है।", cap: "Tab *Army *Aviation ke|helicopter nikle,|usi *kharaab *mausam mein|jisme udna|*mushkil hota hai.", shots: ["w_flood_choppers", {block: "w_flood_choppers:b", at: 3}], mood: drive, big: "ARMY AVIATION"}
+- {say: "Pilot ने helicopter को|गाँव के ऊपर रोका,|और एक एक करके|लोगों को निकाला गया।", cap: "*Pilot ne helicopter ko|gaon ke upar *roka,|aur *ek *ek karke|logon ko nikala gaya.", shots: ["w_flood_winch:b", {block: "w_flood_winch@dawn", at: 3}], mood: drive}
+- {say: "उस दिन|उस एक गाँव से|सत्ताईस लोग|निकाले गए।", cap: "Us din|us ek gaon se|*27 *log|nikaale gaye.", shots: ["w_flood_choppers@dawn"], mood: hope, big: "27 LOG"}
+- {say: "इन चेहरों को देखो,|कुछ देर पहले|ये पानी से घिरे थे,|और अब ये|सुरक्षित हैं।", cap: "In *chehron ko dekho,|kuch der pehle|ye *paani se ghire the,|aur ab ye|*surakshit hain.", shots: ["w_plain_heliland@dawn:b"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Lakhi gaon, Dharashiv, September 2025, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2169762

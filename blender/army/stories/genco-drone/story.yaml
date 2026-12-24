@@ -1,0 +1,22 @@
+# MV Genco Picardy, Gulf of Aden, 17 to 18 January 2024. Every fact below is in the listed reports.
+name: genco-drone
+title: "Raat 11:11 baje, jahaaz par drone hamla"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1997275
+- https://maritime-executive.com/article/indian-navy-assists-genco-bulker-damaged-in-gulf-of-aden-in-houthi-attack
+notes: "Attack 2311 hrs, INS Visakhapatnam reached at 0030 hrs (PIB); 22 crew, 9 Indian, no casualties. No blame is given in the script."
+cover: w_sea_fireship@night
+lines:
+- {say: "रात के ग्यारह बजे,|बीच समुद्र में,|एक जहाज़ पर|drone आकर टकराया।", cap: "*Raat ke *11 baje,|beech samudra mein,|ek jahaaz par|*drone aakar takraya.", shots: ["w_sea_fireship@night", {block: "w_sea_fireship@night:b", at: 3}], mood: danger, big: "DRONE HAMLA"}
+- {say: "तो उस रात|Navy वहाँ कैसे पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To us *raat|*Navy wahan *kaise pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_ship@night", {block: "w_sea_fireship@night:c", at: 2}, {block: "w_sea_fireship@night:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "ये है January 2024,|Gulf of Aden,|और जहाज़ का नाम|Genco Picardy।", cap: "Ye hai *January 2024,|*Gulf *of *Aden,|aur jahaaz ka naam|*Genco *Picardy.", shots: ["w_sea_hijack@night", {block: "w_sea_ship@night", at: 3}], mood: dark, big: "GULF OF ADEN"}
+- {say: "उस पर बाईस लोग थे,|जिनमें नौ Indian थे,|और जहाज़ के एक हिस्से में|आग लग चुकी थी।", cap: "Us par *22 log the,|jinme *9 *Indian the,|aur jahaaz ke ek hisse mein|*aag lag chuki thi.", shots: ["w_sea_firehose@night", {block: "w_sea_fireship@night:c", at: 3}], mood: danger, big: "9 INDIAN"}
+- {say: "मदद की पुकार गई,|और उसे सुना|INS Visakhapatnam ने।", cap: "*Madad ki pukaar gayi,|aur use suna|*INS *Visakhapatnam ne.", shots: ["w_sea_ship@night:b"], mood: drive, big: "INS VISAKHAPATNAM"}
+- {say: "ग्यारह बजकर ग्यारह minute पर|हमला हुआ,|और साढ़े बारह बजे|हमारा जहाज़|उनके सामने था।", cap: "*11 bajkar *11 minute par|hamla hua,|aur *12:30 baje|hamara jahaaz|unke *saamne tha.", shots: ["w_sea_shipheli@night", {block: "w_sea_ship@night", at: 3}], mood: drive, big: "80 MINUTE"}
+- {say: "पर ख़तरा अभी टला नहीं था,|क्योंकि drone का कोई टुकड़ा|अब भी|फट सकता था।", cap: "Par *khatra abhi tala nahi tha,|kyunki drone ka koi tukda|ab bhi|*phat sakta tha.", shots: ["w_sea_fireship@night:b"], mood: still}
+- {say: "तो Navy के bomb experts|उस जहाज़ पर चढ़े,|एक एक कोना देखा,|और कहा,|अब रास्ता साफ़ है।", cap: "To Navy ke *bomb *experts|us jahaaz par chadhe,|*ek *ek kona dekha,|aur kaha,|ab raasta *saaf hai.", shots: ["w_sea_raid@night", {block: "w_sea_firehose@dawn:b", at: 3}], mood: drive, big: "BOMB EXPERTS"}
+- {say: "बाईस लोग,|सब सुरक्षित,|और जहाज़|फिर से चल पड़ा।", cap: "*22 log,|sab *surakshit,|aur jahaaz|*phir *se chal pada.", shots: ["w_sea_hijack@dawn"], mood: hope, big: "22 LOG"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: MV Genco Picardy, January 2024, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1997275

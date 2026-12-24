@@ -1,0 +1,23 @@
+# Barge P-305 rescue, Cyclone Tauktae, 17 to 19 May 2021. Every fact below is in the listed reports.
+name: barge-p305
+title: "Raat bhar samudra mein, haath pakad kar"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1719721
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1720055
+- https://www.deccanherald.com/india/i-had-not-thought-i-would-survive-rescued-workmen-of-p305-barge-recall-horror-in-sea-amid-cyclone-tauktae-987555.html
+notes: "Numbers on board differ (261 or 273), so none is given. 186 from the barge were rescued (PIB, 19 May). Many died: said plainly. Waves up to 10 m and 7 to 12 hours in the water are from survivors (Deccan Herald / PTI)."
+cover: w_sea_overboard@night:b
+lines:
+- {say: "रात का समय,|दस meter ऊँची लहरें,|और समुद्र में तैरते|सैकड़ों लोग।", cap: "*Raat ka samay,|*10 *meter oonchi lehren,|aur samudra mein tairte|*sainkdon log.", shots: ["w_sea_overboard@night", {block: "w_sea_overboard@night:b", at: 3}], mood: danger, big: "10 METER"}
+- {say: "तो Navy ने उन्हें|लहरों के बीच कैसे ढूँढा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Navy ne unhe|lehron ke beech *kaise dhoondha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_ship@storm", {block: "w_sea_overboard@night:b", at: 2}, {block: "w_sea_overboard@night", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "सत्रह May 2021,|Mumbai के पास|Tauktae तूफ़ान आया,|और P-305 नाम की|एक barge डूबने लगी।", cap: "17 May 2021,|*Mumbai ke paas|*Tauktae toofan aaya,|aur *P-305 naam ki|ek barge *doobne lagi.", shots: ["w_sea_ship@storm", {block: "w_sea_ship@storm:b", at: 4}], mood: dark, big: "MUMBAI 2021"}
+- {say: "उस पर तेल के काम में लगे|मज़दूर रहते थे,|और जब barge डूबी,|तो उन्हें|पानी में कूदना पड़ा।", cap: "Us par tel ke kaam mein lage|*mazdoor rehte the,|aur jab barge doobi,|to unhe|paani mein *koodna pada.", shots: ["w_sea_overboard@storm:b", {block: "w_sea_overboard@storm", at: 3}], mood: sad}
+- {say: "कुछ लोग|सात से आठ घंटे तैरते रहे,|और कुछ|पूरी रात।", cap: "Kuch log|*7 *se *8 ghante tairte rahe,|aur kuch|*poori *raat.", shots: ["w_sea_overboard@night"], mood: still, big: "POORI RAAT"}
+- {say: "पर उसी तूफ़ान में|INS Kochi और INS Kolkata|उनकी तरफ़ बढ़ रहे थे।", cap: "Par usi *toofan mein|*INS *Kochi aur *INS *Kolkata|unki taraf badh rahe the.", shots: ["w_sea_ship@night", {block: "w_sea_ship@night:b", at: 2}], mood: drive, big: "INS KOCHI"}
+- {say: "जहाज़ इतने हिल रहे थे|कि लोगों को|एक एक करके|ऊपर खींचना पड़ा।", cap: "Jahaaz itne *hil rahe the|ki logon ko|*ek *ek karke|upar *kheenchna pada.", shots: ["w_sea_shipheli@storm", {block: "w_sea_overboard@storm:b", at: 2}], mood: danger}
+- {say: "बहुत से लोग|वापस नहीं लौटे,|और Navy कई दिन|उन्हें ढूँढती रही।", cap: "Bahut se log|*wapas *nahi laute,|aur Navy kai din|unhe *dhoondhti rahi.", shots: ["w_sea_patrol@storm"], mood: sad}
+- {say: "पर उस barge से|एक सौ छियासी लोग|ज़िंदा बचाए गए,|और उन्होंने कहा,|हम Navy की वजह से ज़िंदा हैं।", cap: "Par us barge se|*186 *log|*zinda bachaye gaye,|aur unhone kaha,|hum *Navy ki wajah se zinda hain.", shots: ["w_sea_salute@dawn"], mood: hope, big: "186 LOG"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Cyclone Tauktae rescue, May 2021, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1719721

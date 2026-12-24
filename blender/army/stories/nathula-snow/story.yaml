@@ -1,0 +1,22 @@
+# Nathu La snow rescue, 21 February 2024. Every fact below is in the listed reports.
+name: nathula-snow
+title: "500 tourist, 175 gaadiyan, aur baraf"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2007808
+- https://www.nationalheraldindia.com/national/army-rescues-500-tourists-stranded-in-sikkim-snowfall
+notes: "More than 500 tourists, about 175 vehicles, sub-zero."
+cover: w_snow_snowcars
+lines:
+- {say: "पाँच सौ लोग घूमने गए थे,|और अचानक|इतनी बर्फ़ गिरी|कि सब वहीं फँस गए।", cap: "*500 log *ghoomne gaye the,|aur *achanak|itni *baraf giri|ki sab wahin *phans gaye.", shots: ["w_snow_snowcars", {block: "w_snow_snowcars:c", at: 3}], mood: danger, big: "500 LOG"}
+- {say: "तो इतने लोगों को|उस बर्फ़ से कैसे निकाला गया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itne logon ko|us *baraf se *kaise nikala gaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_snowcars:b", {block: "w_snow_march@storm", at: 2}, {block: "w_snow_snowcars", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "ये है इक्कीस February 2024,|Sikkim का Nathu La,|जो China border के|बिल्कुल पास है।", cap: "Ye hai 21 February 2024,|Sikkim ka *Nathu *La,|jo *China *border ke|bilkul paas hai.", shots: ["w_snow_march@day", {block: "w_snow_post@day", at: 3}], mood: dark, big: "NATHU LA"}
+- {say: "करीब एक सौ पचहत्तर गाड़ियाँ|रास्ते में अटक गईं,|और temperature|zero से भी नीचे था।", cap: "Kareeb *175 *gaadiyan|raaste mein *atak gayi,|aur temperature|*zero se bhi *neeche tha.", shots: ["w_snow_snowcars@storm", {block: "w_snow_snowcars@storm:c", at: 3}], mood: danger, big: "175 GAADIYAN"}
+- {say: "पहाड़ पर|बर्फ़ में रात काटना|जान पर|भारी पड़ सकता था।", cap: "Pahaad par|baraf mein *raat kaatna|*jaan par|*bhaari pad sakta tha.", shots: ["w_snow_snowcars@night"], mood: sad}
+- {say: "तब Trishakti Corps के जवान|बर्फ़ में निकले,|और लोगों तक पहुँचे।", cap: "Tab *Trishakti *Corps ke jawan|baraf mein nikle,|aur logon tak *pahunche.", shots: ["w_snow_march@storm:b", {block: "w_snow_march@storm", at: 2}], mood: drive, big: "TRISHAKTI CORPS"}
+- {say: "किसी को सहारा दिया,|किसी को दवाई,|और सबको|गरम खाना।", cap: "Kisi ko *sahara diya,|kisi ko *dawai,|aur sabko|*garam *khana.", shots: ["w_snow_snowcars:b", {block: "w_snow_brief@day", at: 3}], mood: hope}
+- {say: "जो जवान|border की पहरेदारी करते हैं,|उस दिन|वो tourists का|सहारा बन गए।", cap: "Jo jawan|*border ki pehredari karte hain,|us din|wo *tourists ka|*sahara ban gaye.", shots: ["w_snow_post@day:b", {block: "w_snow_snowcars:c", at: 3}], mood: hope}
+- {say: "ऐसे मौसम में|सब नीचे भागते हैं,|और Army|ऊपर जाती है।", cap: "Aise mausam mein|sab *neeche bhaagte hain,|aur *Army|*upar jaati hai.", shots: ["w_snow_march@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Nathu La, Sikkim, February 2024, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2007808

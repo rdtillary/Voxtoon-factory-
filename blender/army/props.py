@@ -151,13 +151,13 @@ def warship(L=150,number='D63'):
     cu=bpy.data.curves.new('no','FONT');cu.body=number;cu.size=4.6*q;cu.align_x='CENTER'
     for s in(-1,1):o=bpy.data.objects.new('no',cu);sc.collection.objects.link(o);o.location=(s*(B*.455),-L*.30,D*.42);o.rotation_euler=(rad(90),0,rad(90*s));o.scale=(1,1,1);K.add(o)
     cu.materials.append(shade('wline',(.8,.8,.8),.7));cu.extrude=.6;flag(0,0,0,6,3).parent if 0 else None;K.D=D;K.L=L;K.B=B;return K
-def merchant(L=180,col=(.16,.03,.025)):
+def merchant(L=180,col=(.16,.03,.025),cranes=True):
     K=Kit('mv');h=dirty('mvh',col,.7,.12);w=dirty('mvw',(.55,.53,.47),.6,.2);d=dirty('mvd',(.18,.09,.06),.85);B=L*.16;D=L*.055;hullmesh(K,L,B,D,h,shade('antif2',(.05,.012,.01),.8))
     K.box((0,L*.40,D+8),(B*.86,L*.09,16),w,.2);K.box((0,L*.385,D+17.2),(B*1.0,L*.05,3),w,.2);K.box((0,L*.359,D+17.6),(B*.92,.3,1.2),shade('glass',(.02,.03,.045),.06,.3))
     for i in range(5):
         for x in np.linspace(-B*.34,B*.34,7):K.box((x,L*.354,D+2.5+i*2.8),(1.1,.2,1.1),shade('glass',(.02,.03,.045),.06,.3))
     K.cyl(2.6,(0,L*.46,D+10),(0,L*.465,D+23),h,18)
-    for i in range(5):K.box((0,-L*.33+i*L*.13,D+1.2),(B*(.62 if i else .32),L*.095,2.0),d,.2);K.cyl(.45,(0,-L*.265+i*L*.13,D),(0,-L*.265+i*L*.13,D+15),w,10);K.cyl(.3,(0,-L*.265+i*L*.13,D+4),(B*.22,-L*.32+i*L*.13,D+14),w,8)
+    for i in range(5):K.box((0,-L*.33+i*L*.13,D+1.2),(B*(.62 if i else .32),L*.095,2.0),d,.2);cranes and K.cyl(.45,(0,-L*.265+i*L*.13,D),(0,-L*.265+i*L*.13,D+15),w,10);cranes and K.cyl(.3,(0,-L*.265+i*L*.13,D+4),(B*.22,-L*.32+i*L*.13,D+14),w,8)
     K.D=D;K.L=L;K.B=B;return K
 def missileboat(number='K89'):
     """small fast attack boat, two missile tubes on each side; K.tubes = nose of every tube"""

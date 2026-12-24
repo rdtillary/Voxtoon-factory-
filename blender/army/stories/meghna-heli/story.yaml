@@ -19,3 +19,4 @@ lines:
 - {say: "Helicopter बार बार|आते और जाते रहे,|और कुछ ही दिनों में|पूरी brigade|नदी पार कर चुकी थी।", cap: "Helicopter *baar *baar|aate aur jaate rahe,|aur kuch hi dinon mein|*poori *brigade|nadi *paar kar chuki thi.", shots: ["w_flood_airlift@dawn:b", {block: "w_plain_heliland@dawn:b", at: 2}], mood: hope, big: "POORI BRIGADE"}
 - {say: "और सोलह December को|Dhaka में Pakistan की सेना ने|हथियार डाल दिए।", cap: "Aur *16 *December ko|Dhaka mein Pakistan ki sena ne|*hathiyaar daal diye.", shots: ["w_plain_salute@dawn"], mood: hope, big: "16 DECEMBER"}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Dhaka, 16 December 1971, Indian Navy"}   # Wikimedia Commons "1971 Instrument of Surrender.jpg", GODL-India

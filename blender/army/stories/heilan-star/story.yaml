@@ -1,0 +1,22 @@
+# MV Heilan Star medevac, 21 March 2025. Every fact below is in the listed reports.
+name: heilan-star
+title: "Jahaaz par dhamaka, 400 km door hospital"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2113906
+- https://www.marineinsight.com/deadly-explosion-onboard-bulk-carrier-off-goa-injures-3-kills-1-crew-member/
+notes: "230 nautical miles = 426 km. One crew member had already died before help came (both reports)."
+cover: w_sea_shipwinch:b
+lines:
+- {say: "जहाज़ पर धमाका हुआ,|चार लोग बुरी तरह जल गए,|और सबसे पास का किनारा|चार सौ kilometer दूर था।", cap: "Jahaaz par *dhamaka hua,|*4 log buri tarah *jal gaye,|aur sabse paas ka kinaara|*400 *kilometer door tha.", shots: ["w_sea_fireship", {block: "w_sea_shipwinch", at: 3}], mood: danger, big: "400 KM DOOR"}
+- {say: "तो बीच समुद्र से|उन्हें hospital कैसे पहुँचाया गया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To beech *samudra se|unhe hospital *kaise pahunchaya gaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_shipwinch:b", {block: "w_sea_shipheli@dawn", at: 2}, {block: "w_sea_fireship:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "ये है March 2025|की एक रात,|और Goa से दूर|Heilan Star नाम का|एक cargo जहाज़।", cap: "Ye hai *March 2025|ki ek raat,|aur *Goa se door|*Heilan *Star naam ka|ek cargo jahaaz.", shots: ["w_sea_fireship@night:c", {block: "w_sea_fireship@night:b", at: 3}], mood: dark, big: "GOA 2025"}
+- {say: "Coast Guard को ख़बर मिली,|उन्होंने Navy को बताया,|और मदद के लिए|भेजा गया|INS Vikrant।", cap: "*Coast *Guard ko khabar mili,|unhone *Navy ko bataya,|aur *madad ke liye|bheja gaya|*INS *Vikrant.", shots: ["w_sea_ship@night", {block: "w_sea_ship@night:b", at: 3}], mood: drive, big: "INS VIKRANT"}
+- {say: "INS Vikrant,|यानी हमारा अपना|aircraft carrier,|अपना रास्ता बदलकर|उनकी तरफ़ मुड़ गया।", cap: "INS Vikrant,|yaani hamara apna|*aircraft *carrier,|apna *raasta badal kar|unki taraf mud gaya.", shots: ["w_sea_ship@dawn"], mood: drive}
+- {say: "सुबह की पहली रोशनी में|Sea King helicopter उड़ा,|और हिलते हुए जहाज़ के|ठीक ऊपर रुक गया।", cap: "Subah ki *pehli *roshni mein|*Sea *King helicopter uda,|aur hilte hue jahaaz ke|theek *upar ruk gaya.", shots: ["w_sea_shipheli@dawn", {block: "w_sea_shipwinch@dawn", at: 3}], mood: drive, big: "SEA KING"}
+- {say: "एक साथी|पहले ही जान गँवा चुका था,|पर बाकी तीन को|रस्सी से ऊपर खींचा गया।", cap: "Ek saathi|pehle hi *jaan gawa chuka tha,|par baaki *teen ko|*rassi se upar kheencha gaya.", shots: ["w_sea_shipwinch@dawn:b", {block: "w_sea_shipwinch@dawn", at: 3}], mood: sad}
+- {say: "दो China के थे|और एक Indonesia का,|पर उस दिन|वो बस इंसान थे।", cap: "*Do *China ke the|aur ek *Indonesia ka,|par us din|wo bas *insaan the.", shots: ["w_sea_shipwinch:b"], mood: still}
+- {say: "Helicopter सीधे Goa उतरा,|और तीनों|hospital पहुँच गए।", cap: "Helicopter seedhe *Goa utra,|aur *teenon|*hospital pahunch gaye.", shots: ["w_plain_heliland@dawn:b"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Medevac, INS Hansa, Goa, March 2025, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2113906

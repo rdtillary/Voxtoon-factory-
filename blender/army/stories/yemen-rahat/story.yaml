@@ -19,3 +19,4 @@ lines:
 - {say: "Air Force और Air India ने भी|साथ दिया,|और कुल मिलाकर|पाँच हज़ार छह सौ लोग|बचाए गए।", cap: "*Air *Force aur *Air *India ne bhi|saath diya,|aur kul mila kar|*5600 log|*bachaye gaye.", shots: ["w_desert_board@dawn", {block: "w_desert_board@dawn:b", at: 2}], mood: hope, big: "5600 LOG"}
 - {say: "और उनमें|नौ सौ साठ लोग|दूसरे देशों के थे,|क्योंकि जान बचाते वक़्त|passport नहीं देखा जाता।", cap: "Aur unme|*960 log|*doosre *deshon ke the,|kyunki jaan bachate waqt|*passport nahi dekha jaata.", shots: ["w_desert_flight@dawn"], mood: hope, big: "960"}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Operation Raahat, 2015, Indian Navy"}   # Wikimedia Commons "Indian Navy officer carries a child during Operation Raahat.JPG", GODL-India
