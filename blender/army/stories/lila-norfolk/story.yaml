@@ -18,3 +18,4 @@ lines:
 - {say: "अगले दिन|MARCOS commando|जहाज़ पर चढ़े,|और हर कमरे की|तलाशी ली।", cap: "Agle din|*MARCOS commando|jahaaz par *chadhe,|aur har kamre ki|*talaashi li.", shots: ["w_sea_raid", {block: "w_sea_raid:b", at: 2}], mood: drive, big: "MARCOS"}
 - {say: "लुटेरे शायद डरकर|पहले ही भाग चुके थे,|और इक्कीस के इक्कीस लोग|सुरक्षित बाहर आए।", cap: "Lutere shayad *darr kar|pehle hi *bhaag chuke the,|aur *21 *ke *21 log|*surakshit bahar aaye.", shots: ["w_sea_salute@dawn", {block: "w_sea_shipheli@dawn:b", at: 2}], mood: hope, big: "21 / 21"}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: MV Lila Norfolk, January 2024 · Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1993711

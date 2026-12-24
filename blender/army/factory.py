@@ -4,13 +4,15 @@ python factory.py voice NAME ASR  -> records the narration in one take, times it
 python factory.py frames NAME DIR -> joins rendered frames into stories/NAME/shots, copies the frame before for the odd missing one
 python factory.py cover NAME OUT  -> OUT/cover.jpg from the scene named in "cover:"
 python factory.py check NAME OUT  -> stops when the finished reel is black, silent, too short or too long
-python factory.py done NAME       -> remembers that the story is made
+python factory.py done NAME TAG   -> remembers that the story is made, and the release that holds it
 python factory.py next            -> name of the reel to post now: the oldest finished one that is not on Instagram yet (nothing when none, or when one was posted today)
+python factory.py try NAME        -> counts one more attempt to make it; post_fail NAME = one more failed post (three put it behind the others)
+python factory.py state           -> 'posted' when today's reel is up, 'empty' when no finished reel is left
 python factory.py posted NAME URL -> remembers that the reel is on Instagram, so it is never posted twice"""
 import sys,os,json,yaml,subprocess,glob,re,time
 H=os.path.dirname(os.path.abspath(__file__));os.chdir(H);cmd=sys.argv[1];name=sys.argv[2] if len(sys.argv)>2 else '';d=f'stories/{name}';py=sys.executable
 STATE=json.load(open('factory.json'));order=open('stories/ORDER.txt').read().split()
-wait=[s for s in STATE['made'] if s not in STATE.setdefault('posted',{})];today=time.strftime('%Y-%m-%d',time.gmtime(time.time()+19800))      # India
+wait=[s for s in STATE['made'] if s not in STATE.setdefault('posted',{})];n_=lambda k,s:STATE.get(k,{}).get(s,0);wait.sort(key=lambda s:n_('post_fails',s)//3);today=time.strftime('%Y-%m-%d',time.gmtime(time.time()+19800))      # India
 story=lambda:yaml.safe_load(open(d+'/story.yaml'))
 def out(*a,**k):return subprocess.run([str(x) for x in a],capture_output=True,text=True,**k)
 if cmd=='pick':
@@ -18,6 +20,7 @@ if cmd=='pick':
     q=len(wait)
     has=lambda s:'photo' in yaml.safe_load(open(f'stories/{s}/story.yaml'));left=[s for s in order if s not in STATE['made'] and has(s)]      # a story waits until it has its real photo
     print('waiting for their post:',q,' stories left:',len(left),file=sys.stderr)
+    left.sort(key=lambda s:n_('tries',s)//2)      # a story that failed twice goes behind the others, so it can never stop the factory
     if q<int(os.environ.get('KEEP',10)) and left:print(left[0])
 elif cmd=='voice':
     f=d+'/vo/full1.wav';M=sys.argv[3];again=os.path.exists(d+'/vo/one.flac') and os.path.exists(d+'/vo/align.json')      # recorded by an earlier run
@@ -74,8 +77,13 @@ elif cmd=='check':
     if mb>280:bad.append('file too big')
     if kinds!={'video','audio'}:bad.append('sound or picture missing')
     print(f'{sec:.1f} s, {mb:.0f} MB, {lu} LUFS');bad and sys.exit('; '.join(bad))
-elif cmd=='done':STATE['made'].setdefault(name,today);json.dump(STATE,open('factory.json','w'),indent=1)
+elif cmd=='done':
+    STATE['made'].setdefault(name,today)
+    if len(sys.argv)>3 and sys.argv[3]:STATE.setdefault('release',{})[name]=sys.argv[3]
+    json.dump(STATE,open('factory.json','w'),indent=1)
 elif cmd=='next':
     if any(v['date']==today for v in STATE['posted'].values()):print('one reel is already posted today',file=sys.stderr)
     elif wait:print(wait[0])
+elif cmd in('try','post_fail'):k={'try':'tries','post_fail':'post_fails'}[cmd];STATE.setdefault(k,{})[name]=n_(k,name)+1;json.dump(STATE,open('factory.json','w'),indent=1)      # counts attempts
+elif cmd=='state':print('posted' if any(v['date']==today for v in STATE['posted'].values()) else 'waiting' if wait else 'empty')
 elif cmd=='posted':STATE['posted'][name]={'date':today,'url':sys.argv[3]};json.dump(STATE,open('factory.json','w'),indent=1)

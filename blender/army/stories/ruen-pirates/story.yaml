@@ -21,3 +21,4 @@ lines:
 - {say: "और सभी सत्रह बंधक|सुरक्षित बाहर आए,|और किसी को चोट नहीं आई।", cap: "Aur sabhi *17 *bandhak|*surakshit bahar aaye,|aur kisi ko *chot *nahi aayi.", shots: ["w_sea_custody:b"], mood: hope}
 - {say: "समुद्र कितना भी दूर हो,|Navy पहुँच ही जाती है।", cap: "Samudra kitna bhi *door ho,|Navy *pahunch hi jaati hai.", shots: ["w_sea_shipheli"], mood: hope}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INS Kolkata, 23 March 2024 · Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2016201
