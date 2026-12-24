@@ -101,8 +101,8 @@ def is_pro(y):
     return all(str(x).startswith("iop_") for x in shots)
 
 
-STORY = ("trn_", "psy_", "stn_", "hall_")
-STORY_CAP_Y = {"trn_siddh": 1420, "trn_rd": 1420, "hall_rd": 1420, "trn_hero": 1560, "psy_sheet": 1640, "trn_phone": 1640, "hall_clock": 1590, "hall_wide": 1440}
+STORY = ("trn_", "psy_", "stn_", "hall_", "std_", "duel_")
+STORY_CAP_Y = {"trn_siddh": 1420, "trn_rd": 1420, "hall_rd": 1420, "trn_hero": 1560, "psy_sheet": 1640, "trn_phone": 1640, "hall_clock": 1590, "hall_wide": 1440, "std_both": 400, "std_aarav": 1500, "std_kabir": 1500, "std_phone": 1790, "duel_wide": 1650, "duel_low": 1650, "duel_scr": 1650, "duel_aarav": 1500, "duel_kabir": 1330, "duel_copies": 1600, "duel_copya": 1720, "duel_copyb": 1720}
 
 
 def is_story(y):

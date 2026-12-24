@@ -94,5 +94,8 @@ lines:
 # Use ONLY these shots in the whole reel; example: reels/srt-train-siddh (two hosts: siddh and rd, each with an own voice).
 #   train: trn_wide trn_girl trn_goon (3 goons round a girl) trn_siddh trn_rd trn_two (the hosts) trn_hero (dream fight) trn_rally (co-passengers) trn_call (139 + TTE) trn_after trn_phone
 #   office: psy_face psy_sheet (answer sheet with a stamp)   station: stn_wide (RPF arrest)   hall: hall_rd hall_wide hall_clock (60 desks, 30 second clock)
+#   study: std_aarav std_kabir std_both std_phone (one room, "2 SAAL" of books against "30 DIN" with a clock; cue days ticks the calendar)
+#   duel: duel_wide duel_low duel_scr duel_aarav duel_kabir (two front desks under a word screen; cues word go up idea strike)
+#   answer sheets: duel_copya duel_copyb duel_copies (cues left scoreA right scoreB)   example: reels/do-saal-vs-tees-din
 #   cue: hit write stamp dial app1 app2 end sixty thirty count        extra faces: leer laugh angry rage scared dizzy happy heroic
 #   New people: add them to CAST in story_sets.js (clothes, hair, hat, beard); new places in a scene: STAGES and SHOTDEF in factory_story.js.
