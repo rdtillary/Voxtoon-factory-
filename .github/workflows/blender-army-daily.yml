@@ -48,7 +48,7 @@ jobs:
       - id: p
         env: {IN_STORY: "${{ inputs.story }}", IN_UPLOAD: "${{ inputs.upload }}"}
         run: |
-          pip install -q pyyaml numpy soundfile onnxruntime; which ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+          pip install -q pyyaml numpy soundfile onnxruntime; which ffmpeg >/dev/null || $GITHUB_WORKSPACE/tools/apt.sh ffmpeg
           STORY=; UPLOAD=yes; if [ "${{ github.event_name }}" = push ]; then . blender/army/FACTORY; elif [ "${{ github.event_name }}" = workflow_dispatch ]; then STORY=$IN_STORY; UPLOAD=$IN_UPLOAD; fi
           echo "name=$(STORY=$STORY python blender/army/factory.py pick)" >> $GITHUB_OUTPUT; echo "upload=$UPLOAD" >> $GITHUB_OUTPUT
       - if: steps.p.outputs.name != ''
@@ -97,7 +97,7 @@ jobs:
       - uses: actions/cache/restore@v4
         with: {path: ~/human, key: human-anny030-mh111, fail-on-cache-miss: true}
       - run: |
-          for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq $APT && pip install -q bpy==5.3.1 numpy && break; sleep 15; done
+          for i in 1 2 3; do $GITHUB_WORKSPACE/tools/apt.sh $APT && pip install -q bpy==5.3.1 numpy && break; sleep 15; done
       - env: {NF: "${{ matrix.j.n }}", SPP: "20", RX: "1080"}
         run: |
           cd blender/army; export ANNY=$HOME/human/anny/data/mpfb2 MHD=$HOME/human/makehuman-1.1.1/makehuman/data; mkdir -p /tmp/out
@@ -119,7 +119,7 @@ jobs:
         with: {pattern: "f-*", merge-multiple: true, path: /tmp/all}
       - name: Join, sound, captions, cover, checks
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; pip install -q pyyaml numpy scipy soundfile
+          $GITHUB_WORKSPACE/tools/apt.sh ffmpeg; pip install -q pyyaml numpy scipy soundfile
           export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 NODE_PATH=/tmp/n/node_modules; mkdir -p /tmp/n /tmp/reel; npm i --silent --prefix /tmp/n playwright@1.63.0
           cd blender/army; python factory.py frames $NAME /tmp/all; python post.py stories/$NAME /tmp/reel; python factory.py cover $NAME /tmp/reel; python factory.py check $NAME /tmp/reel
       - name: Keep a copy
@@ -150,7 +150,7 @@ jobs:
           pip install -q pyyaml; today=$(TZ=Asia/Kolkata date +%F); if [ "$DRY" = 0 ] && [[ "$today" < "$START" ]]; then echo "starts on $START"; exit 0; fi
           cd blender/army; n=$(python factory.py next); [ -n "$n" ] || { echo "nothing to post now"; [ "$(python factory.py state)" = empty ] && exit 1 || exit 0; }
           tag=$(python -c "import json;print(json.load(open('factory.json')).get('release',{}).get('$n',''))"); [ -n "$tag" ] || tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[]|select(.tag_name|startswith(\"army-$n-20\"))]|sort_by(.created_at)|last|.tag_name // empty"); [ -n "$tag" ] || { echo "$n has no release"; exit 1; }
-          echo "today: $n from $tag"; mkdir -p /tmp/r; gh release download "$tag" -R "$GITHUB_REPOSITORY" -D /tmp/r --clobber; link=$(awk -v n="$n" '$1==n{print $2}' covers/links.txt); [ -z "$link" ] || { curl -sf --retry 4 -o /tmp/r/l.mp4 "$link" && mv /tmp/r/l.mp4 /tmp/r/$n.mp4 && echo "newer file from links.txt"; } || true; [ $(stat -c%s /tmp/r/$n.mp4) -lt 95000000 ] || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; ffmpeg -v error -y -i /tmp/r/$n.mp4 -c:v libx264 -preset medium -b:v 11M -maxrate 13M -bufsize 20M -c:a copy /tmp/r/s.mp4 && mv /tmp/r/s.mp4 /tmp/r/$n.mp4; }      # TR pilot storage takes 100 MB at most
+          echo "today: $n from $tag"; mkdir -p /tmp/r; gh release download "$tag" -R "$GITHUB_REPOSITORY" -D /tmp/r --clobber; link=$(awk -v n="$n" '$1==n{print $2}' covers/links.txt); [ -z "$link" ] || { curl -sf --retry 4 -o /tmp/r/l.mp4 "$link" && mv /tmp/r/l.mp4 /tmp/r/$n.mp4 && echo "newer file from links.txt"; } || true; [ $(stat -c%s /tmp/r/$n.mp4) -lt 95000000 ] || { ../../tools/apt.sh ffmpeg; ffmpeg -v error -y -i /tmp/r/$n.mp4 -c:v libx264 -preset medium -b:v 11M -maxrate 13M -bufsize 20M -c:a copy /tmp/r/s.mp4 && mv /tmp/r/s.mp4 /tmp/r/$n.mp4; }      # TR pilot storage takes 100 MB at most
           cp stories/$n/caption.txt /tmp/r/caption.txt
           cover="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git rev-parse HEAD)/blender/army/covers/$n.jpg"; title=$(python -c "import yaml;print(yaml.safe_load(open('stories/$n/story.yaml'))['title'])")
           [ "${{ inputs.now }}" = yes ] && export POST_AT=00:00; node ../../tools/story_post.mjs "$n" /tmp/r "$title" "$cover" | tee /tmp/log; ok=${PIPESTATUS[0]}; [ "$DRY" = 1 ] && exit $ok
