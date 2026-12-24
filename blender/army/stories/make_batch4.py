@@ -14,7 +14,7 @@ m.ASK.update({
  'lakhi-chhat':('तो Army उन तक|कैसे पहुँची?','To *Army un tak|*kaise pahunchi?',['w_flood_choppers','w_flood_flood 2']),
  'punjab-winch':('तो जवानों को|बचाने कौन आया?','To *jawanon ko|bachane *kaun aaya?',['w_flood_choppers:b','w_flood_flood:b 2']),
  'alhamid-dhow':('तो इन तेरह लोगों को|किसने बचाया?','To in *13 logon ko|*kisne bachaya?',['w_sea_patrol','w_sea_shipheli@dawn:b 2']),
- 'himalay-boat':('तो डूबती हुई boat को|कैसे बचाया गया?','To *doobti hui boat ko|*kaise bachaya gaya?',['w_sea_ship@night:b','w_sea_overboard@night 2'])})
+ 'himalay-boat':('तो डूबती हुई boat को|कैसे बचाया गया?','To *doobti hui boat ko|*kaise bachaya gaya?',['w_sea_fishboat@night','w_sea_ship@night:b 2'])})
 story('deoghar-ropeway','400 feet upar latki trolley, andar log','Trikut ropeway rescue, Deoghar, 10 to 12 April 2022',[P+'1816092',B+'theprint.in/india/winds-narrow-gorge-unsteady-trolleys-why-jharkhand-ropeway-rescue-turned-into-44-hr-mission/913890'],'35 people were winched by the IAF (PIB); more than 76 were trapped, over 44 hours, up to 400 feet (ThePrint). Two people died during the rescue: said plainly.',[
 ('चार सौ feet ऊपर|एक trolley लटकी थी,|और उसके अंदर|लोग फँसे हुए थे।','*400 *feet upar|ek *trolley latki thi,|aur uske andar|log *phanse hue the.',['w_hills_ropeway','w_hills_ropeway:b 3'],'danger','400 FEET'),
 ('ये है दस April 2022,|Jharkhand का Deoghar,|जहाँ Trikut पहाड़ की ropeway|चलते चलते रुक गई।','Ye hai 10 April 2022,|Jharkhand ka *Deoghar,|jahan Trikut pahaad ki *ropeway|chalte chalte *ruk gayi.',['w_hills_ropeway@dawn:c','w_hills_people 3'],'dark','DEOGHAR'),
@@ -33,10 +33,10 @@ Aakhri photo: Indian Air Force / PIB''','#Deoghar #GarudCommando #IndianAirForce
 story('sumitra-36','Ek jahaaz, 36 ghante, do hijack boat','INS Sumitra, 28 to 29 January 2024',[P+'2000473',B+'www.dawn.com/news/1809913/indian-navy-rescues-19-pakistanis-from-somali-pirates'],'Both reports: Iman (17 Iranians), then Al Naeemi (19 Pakistanis, 11 pirates), under 36 hours, about 850 nautical miles west of Kochi.',[
 ('एक जहाज़,|छत्तीस घंटे,|और समुद्री लुटेरों से|छुड़ाई गईं दो boats।','*Ek jahaaz,|*36 *ghante,|aur samudri *luteron se|chhudayi gayi *do *boats.',['w_sea_raid','w_sea_custody 3'],'danger','36 GHANTE'),
 ('ये है January 2024,|Kochi से करीब|पंद्रह सौ kilometer दूर,|Somalia के पास का समुद्र।','Ye hai *January 2024,|Kochi se kareeb|*1500 *kilometer door,|*Somalia ke paas ka samudra.',['w_sea_ship','w_sea_patrol 3'],'dark','SOMALIA'),
-('पहले ख़बर आई|कि Iman नाम की fishing boat पर|लुटेरे चढ़ गए हैं,|और उसमें सत्रह Irani फँसे हैं।','Pehle khabar aayi|ki *Iman naam ki fishing boat par|*lutere chadh gaye hain,|aur usme *17 *Irani phanse hain.',['w_sea_hijack:c','w_sea_custody:b 3'],'danger'),
+('पहले ख़बर आई|कि Iman नाम की fishing boat पर|लुटेरे चढ़ गए हैं,|और उसमें सत्रह Irani फँसे हैं।','Pehle khabar aayi|ki *Iman naam ki fishing boat par|*lutere chadh gaye hain,|aur usme *17 *Irani phanse hain.',['w_sea_fishboat@dusty','w_sea_custody:b 3'],'danger'),
 ('INS Sumitra ने उसे घेर लिया,|और सुबह होने से पहले|सब लोग|सुरक्षित थे।','*INS *Sumitra ne use *gher liya,|aur subah hone se pehle|sab log|*surakshit the.',['w_sea_shipheli@night','w_sea_raid@night 2'],'drive','INS SUMITRA'),
-('पर कुछ ही घंटों में|दूसरी ख़बर आ गई,|एक और boat,|Al Naeemi,|और ग्यारह लुटेरे।','Par kuch hi ghanton mein|*doosri khabar aa gayi,|ek aur boat,|*Al *Naeemi,|aur *11 *lutere.',['w_sea_ship:b','w_sea_hijack 3'],'danger','11 LUTERE'),
-('इस पर उन्नीस|Pakistani मछुआरे थे,|और Navy ने फिर|एक पल भी नहीं सोचा।','Is par *19|*Pakistani machhuare the,|aur Navy ne phir|ek pal bhi *nahi socha.',['w_sea_hijack:b','w_sea_ship@dawn 3'],'still'),
+('पर कुछ ही घंटों में|दूसरी ख़बर आ गई,|एक और boat,|Al Naeemi,|और ग्यारह लुटेरे।','Par kuch hi ghanton mein|*doosri khabar aa gayi,|ek aur boat,|*Al *Naeemi,|aur *11 *lutere.',['w_sea_ship:b','w_sea_fishboat@dawn 3'],'danger','11 LUTERE'),
+('इस पर उन्नीस|Pakistani मछुआरे थे,|और Navy ने फिर|एक पल भी नहीं सोचा।','Is par *19|*Pakistani machhuare the,|aur Navy ne phir|ek pal bhi *nahi socha.',['w_sea_fishboat@dawn:b','w_sea_ship@dawn 3'],'still'),
 ('Helicopter ऊपर से,|commando boats से,|और लुटेरों को|हार माननी पड़ी।','*Helicopter upar se,|*commando boats se,|aur luteron ko|*haar maanni padi.',['w_sea_shipheli@dawn:b','w_sea_raid@dawn 2'],'drive'),
 ('छत्तीस लोग,|दो देशों के,|और उन्हें बचाने वाली|एक Indian Navy।','*36 *log,|*do deshon ke,|aur unhe bachane wali|ek *Indian *Navy.',['w_sea_custody'],'hope','36 LOG')],'sea',
 '''Ek jahaaz. 36 ghante. Do hijack boats. 🇮🇳⚓
@@ -48,10 +48,10 @@ Aakhri photo: Indian Navy / PIB''','#INSSumitra #IndianNavy #MARCOS #SSB #CDS','
 story('barge-p305','Raat bhar samudra mein, haath pakad kar','Barge P-305 rescue, Cyclone Tauktae, 17 to 19 May 2021',[P+'1719721',B+'pib.gov.in/PressReleasePage.aspx?PRID=1720055',B+'www.deccanherald.com/india/i-had-not-thought-i-would-survive-rescued-workmen-of-p305-barge-recall-horror-in-sea-amid-cyclone-tauktae-987555.html'],'Numbers on board differ (261 or 273), so none is given. 186 from the barge were rescued (PIB, 19 May). Many died: said plainly. Waves up to 10 m and 7 to 12 hours in the water are from survivors (Deccan Herald / PTI).',[
 ('रात का समय,|दस meter ऊँची लहरें,|और समुद्र में तैरते|सैकड़ों लोग।','*Raat ka samay,|*10 *meter oonchi lehren,|aur samudra mein tairte|*sainkdon log.',['w_sea_overboard@night','w_sea_overboard@night:b 3'],'danger','10 METER'),
 ('सत्रह May 2021,|Mumbai के पास|Tauktae तूफ़ान आया,|और P-305 नाम की|एक barge डूबने लगी।','17 May 2021,|*Mumbai ke paas|*Tauktae toofan aaya,|aur *P-305 naam ki|ek barge *doobne lagi.',['w_sea_ship@storm','w_sea_ship@storm:b 4'],'dark','MUMBAI 2021'),
-('उस पर तेल के काम में लगे|मज़दूर रहते थे,|और जब barge डूबी,|तो उन्हें|पानी में कूदना पड़ा।','Us par tel ke kaam mein lage|*mazdoor rehte the,|aur jab barge doobi,|to unhe|paani mein *koodna pada.',['w_sea_overboard@storm:b','w_sea_overboard@storm 3'],'sad'),
+('उस पर तेल के काम में लगे|मज़दूर रहते थे,|और जब barge डूबी,|तो उन्हें|पानी में कूदना पड़ा।','Us par tel ke kaam mein lage|*mazdoor rehte the,|aur jab barge doobi,|to unhe|paani mein *koodna pada.',['w_sea_overboard@blue:b','w_sea_overboard@blue 3'],'sad'),
 ('कुछ लोग|सात से आठ घंटे तैरते रहे,|और कुछ|पूरी रात।','Kuch log|*7 *se *8 ghante tairte rahe,|aur kuch|*poori *raat.',['w_sea_overboard@night'],'still','POORI RAAT'),
 ('पर उसी तूफ़ान में|INS Kochi और INS Kolkata|उनकी तरफ़ बढ़ रहे थे।','Par usi *toofan mein|*INS *Kochi aur *INS *Kolkata|unki taraf badh rahe the.',['w_sea_ship@night','w_sea_ship@night:b 2'],'drive','INS KOCHI'),
-('जहाज़ इतने हिल रहे थे|कि लोगों को|एक एक करके|ऊपर खींचना पड़ा।','Jahaaz itne *hil rahe the|ki logon ko|*ek *ek karke|upar *kheenchna pada.',['w_sea_shipheli@storm','w_sea_overboard@storm:b 2'],'danger'),
+('जहाज़ इतने हिल रहे थे|कि लोगों को|एक एक करके|ऊपर खींचना पड़ा।','Jahaaz itne *hil rahe the|ki logon ko|*ek *ek karke|upar *kheenchna pada.',['w_sea_shipheli@storm','w_sea_overboard@blue:b 2'],'danger'),
 ('बहुत से लोग|वापस नहीं लौटे,|और Navy कई दिन|उन्हें ढूँढती रही।','Bahut se log|*wapas *nahi laute,|aur Navy kai din|unhe *dhoondhti rahi.',['w_sea_patrol@storm'],'sad'),
 ('पर उस barge से|एक सौ छियासी लोग|ज़िंदा बचाए गए,|और उन्होंने कहा,|हम Navy की वजह से ज़िंदा हैं।','Par us barge se|*186 *log|*zinda bachaye gaye,|aur unhone kaha,|hum *Navy ki wajah se zinda hain.',['w_sea_salute@dawn'],'hope','186 LOG')],'sea',
 '''Raat. 10 meter oonchi lehren. Aur samudra mein tairte sainkdon log. 🌊⚓
@@ -181,11 +181,11 @@ August 2025, Punjab aur Jammu. Air Force ke Mi-17 aur Chinook ne Dera Baba Nanak
 Sources: PIB (Ministry of Defence), The Tribune
 Aakhri photo: Indian Air Force / PIB''','#IndianAirForce #Chinook #BSF #SSB #AFCAT','w_flood_winch:b',('2161332',0,'Asli photo: Punjab / Jammu baadh, August 2025, IAF / PIB'))
 story('alhamid-dhow','Engine toota, aur boat Somalia ki taraf','Dhow Al-Hamid, 6 January 2020',[P+'1598682',B+'maritime-executive.com/article/indian-navy-rescues-dhow-adrift-near-somali-coast'],'13 Indian crew, broken shaft, spotted by helicopter, towed away from the Somali coast, water and medicine given.',[
-('Engine टूट चुका था,|boat बह रही थी,|और धीरे धीरे|पास आ रहा था|Somalia का किनारा।','*Engine toot chuka tha,|boat *beh rahi thi,|aur dheere dheere|*paas aa raha tha|*Somalia ka kinaara.',['w_sea_wreck@dawn','w_sea_patrol 4'],'danger','ENGINE BAND'),
-('ये है January 2020,|और लकड़ी की|एक boat,|Al-Hamid,|जिस पर तेरह Indian थे।','Ye hai *January 2020,|aur *lakdi ki|ek boat,|*Al-Hamid,|jis par *13 *Indian the.',['w_sea_hijack:c','w_sea_wreck 3'],'dark','13 INDIAN'),
+('Engine टूट चुका था,|boat बह रही थी,|और धीरे धीरे|पास आ रहा था|Somalia का किनारा।','*Engine toot chuka tha,|boat *beh rahi thi,|aur dheere dheere|*paas aa raha tha|*Somalia ka kinaara.',['w_sea_fishboat@dawn','w_sea_patrol 4'],'danger','ENGINE BAND'),
+('ये है January 2020,|और लकड़ी की|एक boat,|Al-Hamid,|जिस पर तेरह Indian थे।','Ye hai *January 2020,|aur *lakdi ki|ek boat,|*Al-Hamid,|jis par *13 *Indian the.',['w_sea_fishboat:c','w_sea_fishboat 3'],'dark','13 INDIAN'),
 ('वही Somalia,|जिसका समुद्र|लुटेरों के लिए|जाना जाता है।','Wahi *Somalia,|jiska samudra|*luteron ke liye|jaana jaata hai.',['w_sea_hijack@dusty','w_sea_hijack@dusty:b 3'],'danger','SOMALIA'),
 ('पर उसी इलाके में|INS Sumedha|गश्त पर था,|और उसके helicopter ने|इस boat को देख लिया।','Par usi ilaake mein|*INS *Sumedha|*gasht par tha,|aur uske *helicopter ne|is boat ko *dekh liya.',['w_sea_shipheli','w_sea_ship 3'],'drive','INS SUMEDHA'),
-('Navy की team|boat पर पहुँची,|और पता चला|कि engine का shaft टूटा है,|जो समुद्र में|ठीक नहीं हो सकता।','Navy ki *team|boat par pahunchi,|aur pata chala|ki engine ka *shaft toota hai,|jo samudra mein|theek *nahi ho sakta.',['w_sea_raid','w_sea_pickup 4'],'still'),
+('Navy की team|boat पर पहुँची,|और पता चला|कि engine का shaft टूटा है,|जो समुद्र में|ठीक नहीं हो सकता।','Navy ki *team|boat par pahunchi,|aur pata chala|ki engine ka *shaft toota hai,|jo samudra mein|theek *nahi ho sakta.',['w_sea_fishnavy','w_sea_fishnavy:b 4'],'still'),
 ('तो जंगी जहाज़ ने|उस छोटी सी boat को|रस्सी से बाँधा,|और ख़तरे से दूर|खींच ले गया।','To *jangi *jahaaz ne|us chhoti si boat ko|*rassi se baandha,|aur *khatre se door|kheench le gaya.',['w_sea_ship@dawn','w_sea_ship@dawn:b 3'],'drive','KHATRE SE DOOR'),
 ('पीने का पानी दिया,|दवाइयाँ दीं,|और boat के मालिक ने|दूसरी boat|भेज दी।','Peene ka *paani diya,|*dawaiyan di,|aur boat ke maalik ne|doosri *boat|bhej di.',['w_sea_ferry','w_sea_salute@dawn 3'],'hope'),
 ('घर से इतनी दूर,|जब कोई नहीं था,|तब तिरंगा|दिखाई दिया।','Ghar se itni *door,|jab koi *nahi tha,|tab *tiranga|dikhayi diya.',['w_sea_flag'],'hope','TIRANGA')],'sea',
@@ -194,19 +194,19 @@ story('alhamid-dhow','Engine toota, aur boat Somalia ki taraf','Dhow Al-Hamid, 6
 January 2020, Al-Hamid, 13 Indian. INS Sumedha ke helicopter ne unhe dhoondha, aur jahaaz unhe rassi se baandh kar khatre se door le gaya.
 
 Sources: PIB (Ministry of Defence), The Maritime Executive
-Aakhri photo: Indian Navy / PIB''','#INSSumedha #IndianNavy #Somalia #SSB #CDS','w_sea_wreck@dawn',('1598682',0,'Asli photo: Dhow Al-Hamid, January 2020, Indian Navy / PIB'))
+Aakhri photo: Indian Navy / PIB''','#INSSumedha #IndianNavy #Somalia #SSB #CDS','w_sea_fishboat@dawn',('1598682',0,'Asli photo: Dhow Al-Hamid, January 2020, Indian Navy / PIB'))
 story('himalay-boat','Aadhi raat, boat mein bharta paani','Fishing boat Himalay, off Gujarat, 7 March 2023',[P+'1904914',B+'aviation-defence-universe.com/indian-coast-guard-rescues-six-fishermen-from-a-flooding-fishing-boat-off-gujarat-coast'],'Six fishermen, about 80 km off Gujarat, distress call in the wee hours; boat repaired and handed back.',[
-('अँधेरा समुद्र,|boat में भरता पानी,|और किनारे से|अस्सी kilometer दूर|छह मछुआरे।','*Andhera samudra,|boat mein *bharta *paani,|aur kinaare se|*80 *kilometer door|*6 *machhuare.',['w_sea_wreck@night','w_sea_wreck@night:c 3'],'danger','80 KM DOOR'),
-('सात March 2023,|Gujarat के पास|Arabian Sea,|और boat का नाम था|Himalay।','7 March 2023,|*Gujarat ke paas|*Arabian *Sea,|aur boat ka naam tha|*Himalay.',['w_sea_wreck@blue:c','w_sea_ship@night 4'],'dark','HIMALAY'),
-('पानी इतनी तेज़ी से|अंदर आ रहा था|कि उसे रोकना|उनके बस में नहीं था।','*Paani itni tezi se|andar aa raha tha|ki use *rokna|unke bas mein *nahi tha.',['w_sea_wreck@night:b'],'danger'),
+('अँधेरा समुद्र,|boat में भरता पानी,|और किनारे से|अस्सी kilometer दूर|छह मछुआरे।','*Andhera samudra,|boat mein *bharta *paani,|aur kinaare se|*80 *kilometer door|*6 *machhuare.',['w_sea_fishboat@night','w_sea_fishboat@night:c 3'],'danger','80 KM DOOR'),
+('सात March 2023,|Gujarat के पास|Arabian Sea,|और boat का नाम था|Himalay।','7 March 2023,|*Gujarat ke paas|*Arabian *Sea,|aur boat ka naam tha|*Himalay.',['w_sea_fishboat@blue:c','w_sea_ship@night 4'],'dark','HIMALAY'),
+('पानी इतनी तेज़ी से|अंदर आ रहा था|कि उसे रोकना|उनके बस में नहीं था।','*Paani itni tezi se|andar aa raha tha|ki use *rokna|unke bas mein *nahi tha.',['w_sea_fishboat@night:b'],'danger'),
 ('उन्होंने मदद माँगी,|और Coast Guard का जहाज़|Arush|उसी समुद्र में|मौजूद था।','Unhone *madad maangi,|aur *Coast *Guard ka jahaaz|*Arush|usi *samudra mein|maujood tha.',['w_sea_ship@night:b','w_sea_ship@blue 3'],'drive','ICGS ARUSH'),
-('जहाज़ तुरंत पहुँचा,|और सबसे पहले|उन छह लोगों को|बचाया गया।','Jahaaz *turant pahuncha,|aur sabse pehle|un *6 *logon ko|*bachaya gaya.',['w_sea_raid@night','w_sea_pickup@night 2'],'drive','6 LOG'),
-('कोई और होता,|तो कहता, जान बच गई,|boat को डूबने दो।','Koi aur hota,|to kehta, *jaan bach gayi,|*boat ko doobne do.',['w_sea_wreck@blue'],'still'),
-('पर एक मछुआरे के लिए|boat ही उसकी रोज़ी है,|तो जवान boat में उतरे,|पानी रोका,|और उसे फिर से चला दिया।','Par ek *machhuare ke liye|boat hi uski *rozi hai,|to jawan boat mein utre,|*paani roka,|aur use *phir *se chala diya.',['w_sea_pickup@night:b','w_sea_pickup@dawn 3'],'drive','PHIR SE CHALA DI'),
+('जहाज़ तुरंत पहुँचा,|और सबसे पहले|उन छह लोगों को|बचाया गया।','Jahaaz *turant pahuncha,|aur sabse pehle|un *6 *logon ko|*bachaya gaya.',['w_sea_fishaid@night'],'drive','6 LOG'),
+('कोई और होता,|तो कहता, जान बच गई,|boat को डूबने दो।','Koi aur hota,|to kehta, *jaan bach gayi,|*boat ko doobne do.',['w_sea_fishboat@blue'],'still'),
+('पर एक मछुआरे के लिए|boat ही उसकी रोज़ी है,|तो जवान boat में उतरे,|पानी रोका,|और उसे फिर से चला दिया।','Par ek *machhuare ke liye|boat hi uski *rozi hai,|to jawan boat mein utre,|*paani roka,|aur use *phir *se chala diya.',['w_sea_fishaid@night:b','w_sea_fishaid@dawn 3'],'drive','PHIR SE CHALA DI'),
 ('ये उसी rescue की photo है,|जान भी बची,|और रोज़ी भी।','Ye usi rescue ki *photo hai,|*jaan bhi bachi,|aur *rozi bhi.',['w_sea_ship@dawn'],'hope','JAAN BHI, ROZI BHI')],'sea',
 '''Andhera samudra, boat mein bharta paani, aur kinaara 80 km door. 🌊🇮🇳
 
 7 March 2023, Gujarat. Coast Guard ke jahaaz Arush ne 6 machhuaron ko bachaya, phir unki boat ko bhi theek karke wapas de diya.
 
 Sources: PIB (Ministry of Defence), Aviation Defence Universe
-Aakhri photo: Indian Coast Guard / PIB''','#IndianCoastGuard #ICGSArush #Gujarat #SSB #NDA','w_sea_wreck@night:b',('1904914',0,'Asli photo: IFB Himalay, March 2023, Indian Coast Guard / PIB'))
+Aakhri photo: Indian Coast Guard / PIB''','#IndianCoastGuard #ICGSArush #Gujarat #SSB #NDA','w_sea_fishboat@night:b',('1904914',0,'Asli photo: IFB Himalay, March 2023, Indian Coast Guard / PIB'))

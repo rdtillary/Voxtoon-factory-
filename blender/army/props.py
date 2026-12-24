@@ -137,9 +137,9 @@ def hullmesh(K,L,B,D,m,red,fl=1.25,n=40):
     for p in o.data.polygons:
         if p.center.z<.35 and abs(p.normal.z)<.9:p.material_index=1
     return K.add(o)
-def warship(L=150,number='D63'):
+def warship(L=150,number='D63',cg=False):
     """grey destroyer with helicopter deck"""
-    K=Kit('ship');g=dirty('navy',GREY,.55,.09);dk=dirty('deck',(.11,.12,.125),.85);k=shade('chass',(.03,.03,.032),.6);w=shade('glass',(.02,.03,.045),.06,.3);B=L*.108;D=L*.045;hullmesh(K,L,B,D,g,shade('antif',(.10,.02,.018),.7));q=L/150
+    K=Kit('ship');g=dirty('cgw',(.62,.63,.62),.5,.09) if cg else dirty('navy',GREY,.55,.09);dk=dirty('deck',(.11,.12,.125),.85);k=shade('chass',(.03,.03,.032),.6);w=shade('glass',(.02,.03,.045),.06,.3);B=L*.108;D=L*.045;hullmesh(K,L,B,D,g,shade('antif',(.10,.02,.018),.7));q=L/150
     K.pris([(-32*q,D),(-28*q,D+7*q),(-8*q,D+8*q),(-6*q,D)],B*.86,g,.2,w2=[B*.86,B*.62,B*.62,B*.86]);K.pris([(-27*q,D+6.5*q),(-24*q,D+11*q),(-12*q,D+11*q),(-10*q,D+6.5*q)],B*.6,g,.15,w2=[B*.62,B*.46,B*.46,B*.62]);K.box((0,-25.9*q,D+8.8*q),(B*.5,.5,1.1*q),w,0,(rad(-32),0,0))
     K.pris([(-6*q,D),(-5*q,D+4.5*q),(30*q,D+4.5*q),(31*q,D)],B*.80,g,.2,w2=[B*.84,B*.68,B*.68,B*.84]);K.pris([(3*q,D+4.4*q),(5*q,D+11*q),(12*q,D+11*q),(14*q,D+4.4*q)],B*.4,g,.2,w2=[B*.46,B*.3,B*.3,B*.46]);K.pris([(31*q,D),(31*q,D+6.5*q),(46*q,D+6.5*q),(46*q,D)],B*.78,g,.2)
     K.cyl(1.3*q,(0,-16*q,D+10*q),(0,-15*q,D+25*q),g,10,.35*q);K.box((0,-16*q,D+17*q),(5*q,.5*q,.4*q),g);K.box((0,-15.6*q,D+21*q),(3.4*q,.4*q,.3*q),g);K.box((0,-17*q,D+14*q),(3*q,1*q,2.2*q),dk,.1);K.cyl(1.7*q,(0,24*q,D+4*q),(0,24*q,D+8*q),g,18);K.box((0,24*q,D+9*q),(6*q,.6*q,2.2*q),g,.1)
@@ -159,6 +159,18 @@ def merchant(L=180,col=(.16,.03,.025),cranes=True):
     K.cyl(2.6,(0,L*.46,D+10),(0,L*.465,D+23),h,18)
     for i in range(5):K.box((0,-L*.33+i*L*.13,D+1.2),(B*(.62 if i else .32),L*.095,2.0),d,.2);cranes and K.cyl(.45,(0,-L*.265+i*L*.13,D),(0,-L*.265+i*L*.13,D+15),w,10);cranes and K.cyl(.3,(0,-L*.265+i*L*.13,D+4),(B*.22,-L*.32+i*L*.13,D+14),w,8)
     K.D=D;K.L=L;K.B=B;return K
+def trawler(L=16,col=(.03,.16,.30)):
+    """wooden Indian fishing boat: painted hull, cabin at the back, mast, nets and boxes"""
+    K=Kit('trawl');B=L*.30;D=L*.105;h=dirty('trh%d'%int(col[2]*100),col,.7,.5);w=dirty('trw',(.55,.50,.38),.7,.6);d=dirty('trd',(.20,.12,.065),.85,.8);r=shade('trr',(.50,.07,.03),.6);k=shade('chass',(.03,.03,.032),.6);hullmesh(K,L,B,D,h,shade('antif3',(.10,.03,.02),.8),n=30);K.box((0,L*.27,D+1.05),(B*.62,L*.24,2.1),w,.06);K.box((0,L*.26,D+2.18),(B*.74,L*.30,.14),r,.03)
+    for x in(-.28,0,.28):K.box((x*B*.7,L*.147,D+1.45),(.55,.06,.6),shade('glass',(.02,.03,.045),.06,.3))
+    for s in(-1,1):K.box((s*B*.312,L*.27,D+1.45),(.06,1.2,.6),shade('glass',(.02,.03,.045),.06,.3))
+    for s in(-1,1):
+        for i in range(12):
+            y=-L*.42+i*L*.076;u=(y+L/2)/L;ww=B/2*(min(1,u/.38)**.62 if u<.38 else 1)*.95;z=D*(1+.55*max(0,(.45-u)/.45)**1.7);K.cyl(.035,(s*ww,y,z),(s*ww,y,z+.62),w,6)
+            if i<11:y2=y+L*.076;u=(y2+L/2)/L;w2=B/2*(min(1,u/.38)**.62 if u<.38 else 1)*.95;z2=D*(1+.55*max(0,(.45-u)/.45)**1.7);K.cyl(.04,(s*ww,y,z+.62),(s*w2,y2,z2+.62),w,6)
+    K.cyl(.07,(0,L*.10,D),(0,L*.10,D+5.6),w,10,.04);K.cyl(.05,(0,L*.10,D+1.6),(0,-L*.22,D+4.2),w,8);K.cyl(.015,(0,L*.10,D+5.5),(0,-L*.46,D+1.6),k,5);K.cyl(.015,(0,L*.10,D+5.5),(0,L*.40,D+2.3),k,5)
+    for i,(x,y) in enumerate(((-.9,-.6),(-.3,-.7),(.9,.2))):K.box((x,y,D+.2),(.52,.8,.4),shade(('bxb','bxy')[i%2],((.04,.16,.35),(.55,.36,.03))[i%2],.6),.03)
+    K.ball((1.0,-1.6,D+.22),(.65,.8,.35),dirty('net',(.05,.22,.16),.95,3.));K.D=D;K.L=L;K.B=B;return K
 def missileboat(number='K89'):
     """small fast attack boat, two missile tubes on each side; K.tubes = nose of every tube"""
     L=38.6;K=Kit('mb');g=dirty('navy',GREY,.55,.09);dk=dirty('deck',(.11,.12,.125),.85);k=shade('chass',(.03,.03,.032),.6);w=shade('glass',(.02,.03,.045),.06,.3);B=7.6;D=2.5;hullmesh(K,L,B,D,g,shade('antif',(.10,.02,.018),.7))
