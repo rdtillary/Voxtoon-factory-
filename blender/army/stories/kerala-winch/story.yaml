@@ -22,4 +22,5 @@ lines:
 - {say: "और धीरे धीरे|वे सुरक्षित ऊपर आ गईं।", cap: "Aur dheere dheere|ve *surakshit upar aa gayi.", shots: ["w_flood_winch@day:b"], mood: hope}
 - {say: "Hospital पहुँचते ही|उन्होंने एक बेटे को|जन्म दिया।", cap: "Hospital pahunchte hi|unhone ek *bete ko|*janm diya.", shots: ["w_hills_hospital"], mood: hope}
 - {say: "और कुछ दिन बाद|उस घर की छत पर|किसी ने बड़े अक्षरों में|लिख दिया, THANKS.", cap: "Aur kuch din baad|us ghar ki *chhat par|kisi ne bade aksharon mein|likh diya, *THANKS.", shots: ["w_flood_thanks@day"], mood: hope}
-- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["photo", {block: "w_hills_flag", at: 4}], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Kerala baadh, August 2018, Indian Navy"}   # Wikimedia Commons "SNC Initiates Operation Madad in Kerala-opmadad76.jpg", GODL-India
