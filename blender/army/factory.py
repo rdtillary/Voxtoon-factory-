@@ -41,6 +41,7 @@ elif cmd=='voice':
 elif cmd=='frames':
     src=sys.argv[3];os.makedirs(d+'/shots',exist_ok=True);T=json.load(open(d+'/timing.json'));miss=tot=0
     for s in T['shots']:
+        if s['block']=='photo':continue      # the real picture is drawn by post.py
         i=s['id'];last=None;have=sorted(glob.glob(f'{src}/{i}_*.jpg'));tot+=s['n'];by={int(f[-8:-4]):f for f in have}
         if not have:sys.exit(f'shot {i} has no pictures')
         with open('/tmp/l.txt','w') as l:
