@@ -16,7 +16,8 @@ def out(*a,**k):return subprocess.run([str(x) for x in a],capture_output=True,te
 if cmd=='pick':
     if os.environ.get('STORY'):print(os.environ['STORY']);sys.exit()
     q=len(wait)
-    left=[s for s in order if s not in STATE['made']];print('waiting for their post:',q,' stories left:',len(left),file=sys.stderr)
+    has=lambda s:'photo' in yaml.safe_load(open(f'stories/{s}/story.yaml'));left=[s for s in order if s not in STATE['made'] and has(s)]      # a story waits until it has its real photo
+    print('waiting for their post:',q,' stories left:',len(left),file=sys.stderr)
     if q<int(os.environ.get('KEEP',10)) and left:print(left[0])
 elif cmd=='voice':
     f=d+'/vo/full1.wav';M=sys.argv[3];again=os.path.exists(d+'/vo/one.flac') and os.path.exists(d+'/vo/align.json')      # recorded by an earlier run

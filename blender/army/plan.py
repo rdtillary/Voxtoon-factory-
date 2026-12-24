@@ -11,6 +11,7 @@ def ident(b,shots):   # second angles (block:b) keep the number of their main sh
 d=sys.argv[1];FPS=30;S=yaml.safe_load(open(d+'/story.yaml'));T=d+'/timing.json'
 if len(sys.argv)<3:
     one=d+'/vo/align.json';f=0;L=[];shots=[]
+    if S.get('photo') and not any('photo' in (x if isinstance(x,str) else x['block']) for l in S['lines'] for x in l['shots']):S['lines'][-2]['shots']=['photo']      # every story ends on a real picture of the event, just before the comment line
     if os.path.exists(one):      # one non-stop narration: the voice sets the time, scenes change on its words ("at: 3" = when phrase 3 of the line starts, "early: .3" = that much sooner)
         A=json.load(open(one));tp=S.get('tempo',1);PH=[[p for p in A['phrases'] if p['line']==i+1] for i in range(len(S['lines']))];fr=lambda p,e=.08:round((p['a']/tp-e)*FPS)
         st=[0]+[fr(p[0]) for p in PH[1:]];st.append(round((PH[-1][-1]['b']/tp+S['lines'][-1].get('pause',1))*FPS))
