@@ -4,5 +4,8 @@
   "kerala-winch": "2026-12-24"
  },
  "posted": {},
- "hold": []
+ "hold": [],
+ "tries": {
+  "ruen-pirates": 1
+ }
 }
