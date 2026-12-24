@@ -8,7 +8,9 @@ sources:
 - https://www.onmanorama.com/news/kerala/2018/08/20/thanks-to-navy-pregnant-woman.html
 - https://www.thebetterindia.com/156398/navy-pilot-kerala-floods-rescue-mission-news/
 notes: "Same rescue in all three reports. Name spelled Sajitha / Sajida / Sajita Jabil."
-cover: w_flood_winch
+cover: 'w_flood_winch:c'
+cover_at: 0.75
+cover_big: 30 MINUTE
 lines:
 - {say: "चारों तरफ़ पानी,|छत पर एक माँ,|और बच्चा|कभी भी आ सकता था।", cap: "Chaaron taraf *paani,|chhat par ek *maa,|aur *bachcha|kabhi bhi aa sakta tha.", shots: ["w_flood_winch", {block: "w_flood_winch:c", at: 2}], mood: danger}
 - {say: "तो Navy ने उन्हें|वहाँ से कैसे निकाला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Navy ne unhe|wahan se *kaise nikala?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_winch:b", {block: "w_flood_flood", at: 2}, {block: "w_flood_winch", at: 3}], mood: danger, big: "KAISE?"}

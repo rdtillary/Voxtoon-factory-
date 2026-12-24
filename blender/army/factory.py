@@ -47,9 +47,17 @@ elif cmd=='frames':
     print(tot,'frames,',miss,'missing')
     if miss>tot*.03:sys.exit('too many frames are missing')
 elif cmd=='cover':
-    S=story();o=os.path.abspath(sys.argv[3]);T=json.load(open(d+'/timing.json'));c=[s for s in T['shots'] if s['block']==S.get('cover')] or [s for s in T['shots'] if s['block'].split(':')[0]==S.get('cover','').split(':')[0]] or T['shots'][:1];s=c[0]
-    subprocess.run(['ffmpeg','-v','error','-y','-ss',str(S.get('cover_at',.55)*s['n']/T['fps']),'-i',f"{d}/shots/{s['id']}.mp4",'-frames:v','1','-vf','scale=1080:1920,eq=contrast=1.08:saturation=1.12:gamma=1.16','-q:v','2',o+'/cover_bg.jpg'],check=True)
-    big=S['lines'][0].get('big') or next(l['big'] for l in S['lines'] if l.get('big'));t=S['title'];open(H+'/cover_tmp.html','w').write(f"""<!doctype html><meta charset=utf8><style>
+    import numpy as np
+    S=story();o=os.path.abspath(sys.argv[3]);T=json.load(open(d+'/timing.json'));c=[s for s in T['shots'] if s['block']==S.get('cover')] or [s for s in T['shots'] if s['block'].split(':')[0]==S.get('cover','').split(':')[0]] or T['shots'][:1]
+    best=(-1,None,0)      # fast drone moves blur: take the sharpest moment of the cover scene
+    for s in c:
+        for u in [S['cover_at']] if 'cover_at' in S else np.linspace(.3,.95,14):
+            t=u*s['n']/T['fps'];g=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(t),'-i',f"{d}/shots/{s['id']}.mp4",'-frames:v','1','-vf','scale=360:640,format=gray','-f','rawvideo','-'],capture_output=True).stdout,np.uint8)
+            if g.size==360*640:
+                g=g.reshape(640,360).astype(float);v=np.abs(np.diff(g,axis=0)).mean()+np.abs(np.diff(g,axis=1)).mean()
+                if v>best[0]:best=(v,s,t)
+    subprocess.run(['ffmpeg','-v','error','-y','-ss',str(best[2]),'-i',f"{d}/shots/{best[1]['id']}.mp4",'-frames:v','1','-vf','scale=1080:1920,eq=contrast=1.08:saturation=1.12:gamma=1.16','-q:v','2',o+'/cover_bg.jpg'],check=True)
+    big=S.get('cover_big') or next(l['big'] for l in S['lines'] if l.get('big') and '?' not in l['big']);t=S['title'];open(H+'/cover_tmp.html','w').write(f"""<!doctype html><meta charset=utf8><style>
 @font-face{{font-family:An;src:url(fonts/anek-devanagari-latin-standard-normal.woff2);font-weight:100 800;font-stretch:75% 125%}}
 *{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;font-family:An;color:#fff;background:url('file://{o}/cover_bg.jpg') center/cover}}
 i{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 38%,rgba(0,0,0,.78) 78%)}}
