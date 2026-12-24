@@ -144,8 +144,8 @@ def build(M):
         g1=leafmat(M,'leaf1',(.045,.105,.020));g2=leafmat(M,'leaf2',(.075,.120,.030));T=[broadleaf(M,r,[g1 if i%2 else g2,bark]) for i in range(4)]
         P=[palm(M,r,[g2,bark]) for _ in range(3)] if e in('flood','jungle') or c.get('palm') else []
         n,sz,rm=dict(jungle=(210,(9,17),75),hills=(150,(5,11),150),plain=(60,(6,11),170),flood=(170,(6,12),150))[e];n=tr or n
-        scatter(M,T,n,sz,(lambda x,y:keep(x,y) or math.hypot(x,y)<c.get('treer',dict(plain=30,hills=20,flood=22).get(e,8))),rm,5,seed=4,power=dict(jungle=.9).get(e,.7))
-        if P:scatter(M,P,n//3,(8,15),(lambda x,y:keep(x,y) or math.hypot(x,y)<c.get('treer',dict(flood=20).get(e,7))),rm,5,seed=9,power=.8)
+        scatter(M,T,n,sz,(lambda x,y:keep(x,y) or math.hypot(x,y)<c.get('treer',dict(plain=30,hills=20,flood=22,jungle=17).get(e,8))),rm,5,seed=4,power=dict(jungle=.9).get(e,.7))
+        if P:scatter(M,P,n//3,(8,15),(lambda x,y:keep(x,y) or math.hypot(x,y)<c.get('treer',dict(flood=20,jungle=17).get(e,7))),rm,5,seed=9,power=.8)
     if e in('jungle','hills','plain') :
         g=leafmat(M,'grassm',dict(plain=(.17,.18,.05),hills=(.12,.17,.045),jungle=(.055,.115,.025))[e]);G=[grass(M,r,[g],h=dict(plain=.20,hills=.20,jungle=.36)[e]) for _ in range(5)];gk=lambda x,y:math.hypot(x,y)<c.get('gclear',1.2) or (road and abs(x)<road)
         scatter(M,G,c.get('grass',7000),(.6,1.5),gk,42,.5,seed=5,power=1.25)

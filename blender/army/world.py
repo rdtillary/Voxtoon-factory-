@@ -51,7 +51,7 @@ def air(n=1200):
     elif WORLD=='desert':dustfall(n)
     elif WORLD=='snow':snowfall(2600,8,(0,0,3),(-3,.6,-.3))
 EXPO=dict(day=0,dawn=.05,dusty=-.05,rain=.6,night=1.25,blue=.65,storm=.2)
-def end(e=0):finish(EXPO.get(SKY,0)+dict(jungle=1.5).get(WORLD,0)+(.45 if WORLD=='hills' and SKY=='night' else 0)+e)
+def end(e=0):finish(EXPO.get(SKY,0)+dict(jungle=1.9 if SKY!='rain' else 1.5).get(WORLD,0)+(.45 if WORLD=='hills' and SKY=='night' else 0)+e)
 # ---------------------------------------------------------------- scenes
 def lineup():
     """test picture of the clothes"""
@@ -144,7 +144,7 @@ def takeoff():
     air(500);cams(a=track((-20.5,-15,1.9),(-19.5,-12,2.4),J),b=track((9,-60,2.2),(12,-66,3),J),lens=17,maxbank=.2);end()
 def land():
     """transport plane lands on a dark strip"""
-    sky(SKY);strip();K=transport();held(K.e,lambda t:Matrix.Translation((0,175-52*t,K.ground+.1+max(0,D*.62-t)*5.0))@Matrix.Rotation(-rad(5*max(0,min(1,(D*.75-t)/.8))),4,'X'));puff_smoke(-6,60,0,10,2.4,1.4,(.4,2),(.45,.36,.24),False,.3,3.);air()
+    sky(SKY);strip();K=transport(os.environ.get('KIND','prop'));held(K.e,lambda t:Matrix.Translation((0,175-52*t,K.ground+.1+max(0,D*.62-t)*5.0))@Matrix.Rotation(-rad(5*max(0,min(1,(D*.75-t)/.8))),4,'X'));puff_smoke(-6,60,0,10,2.4,1.4,(.4,2),(.45,.36,.24),False,.3,3.);air()
     if SKY=='night':lamp((-9,-4,5),900,(.55,.75,1),2.)
     cams(a=[(0,(-13,-46,3.0),(0,140,18)),(D*.6,(-12,-44,2.6),(0,40,5)),(D,(-10,-43,2.2),(0,-4,3.4))],b=[(0,(24,40,9),(0,120,12)),(D,(16,-34,6),(0,-20,4))],lens=17,maxbank=.2);end(.25)
 def board():
@@ -386,10 +386,10 @@ def village2():
     for i in range(9):x=(-1.3,-.2,1.0)[i%3];person(walk(1.0,1.1,i*.37,5),march(x+.2*(i%2),i*1.0-2,0,1.0),i,woman=i%4!=3)
     air(500);cams(a=[(0,(12,-30,13),(0,8,2)),(1.6,(4,-12,2.6),(0,2,1.3)),(3.2,(-2.2,-9.2,1.5),(0,-1,1.2)),(4.6,(-5,-9,5),(0,10,1.5))],b=[(0,(1.8,-6.4,1.3),(0,0,1.2)),(3,(1.6,-9.2,1.4),(0,-3,1.2))],c=[(0,(-1.8,-7.4,1.1),(0,-1,1.2)),(3,(-3.4,-8,2.6),(0,2,1.4))],lens=17);end()
 def choppers():
-    """two rescue helicopters cross the flood"""
-    sky(SKY);fhouses(12);v=17
-    for i,(x,y,z) in enumerate(((0,34,13),(-11,48,16))):h=chopper();held(h,lambda t,x=x,y=y,z=z,i=i:Matrix.Translation((x+2*math.sin(t*.7+i),y-v*t,z+.6*math.sin(t*1.3+i)))@Matrix.Rotation(rad(9),4,'X')@Matrix.Rotation(rad(5*math.sin(t*.9+i)),4,'Y'))
-    air();q=lambda t,a,b,c:(a,34-v*t+b,c);cams(a=[(0,q(0,22,-44,20),q(0,0,0,13)),(D*.4,q(D*.4,7,-15,11),q(D*.4,-1,0,13)),(D*.75,q(D*.75,-6,-13,10),q(D*.75,-1,2,13)),(D,q(D,-9,-14,15),q(D,0,-2,12))],b=[(0,q(0,7,13,17),q(0,-1,-6,12)),(D,q(D,5,11,16),q(D,-2,-10,11))],lens=17,floor=1.);end()
+    """two rescue helicopters cross the flood (or the forest)"""
+    sky(SKY);WORLD=='flood' and fhouses(12);v=17;up=9 if WORLD=='jungle' else 0
+    for i,(x,y,z) in enumerate(((0,34,13),(-11,48,16))):h=chopper();held(h,lambda t,x=x,y=y,z=z,i=i:Matrix.Translation((x+2*math.sin(t*.7+i),y-v*t,z+up+.6*math.sin(t*1.3+i)))@Matrix.Rotation(rad(9),4,'X')@Matrix.Rotation(rad(5*math.sin(t*.9+i)),4,'Y'))
+    air();q=lambda t,a,b,c:(a,34-v*t+b,c+up);cams(a=[(0,q(0,22,-44,20),q(0,0,0,13)),(D*.4,q(D*.4,7,-15,11),q(D*.4,-1,0,13)),(D*.75,q(D*.75,-6,-13,10),q(D*.75,-1,2,13)),(D,q(D,-9,-14,15),q(D,0,-2,12))],b=[(0,q(0,7,13,17),q(0,-1,-6,12)),(D,q(D,5,11,16),q(D,-2,-10,11))],lens=17,floor=1.);end()
 def smoke():
     """a town at war seen from far away"""
     sky(SKY);r=np.random.default_rng(8)
@@ -463,7 +463,7 @@ def launch():
     a=Vector(K.tubes[0]);t0=min(.9,D*.28);el=rad(9);pos=lambda t:(lambda u:a+Vector((0,-v*t0-(6*u+13*u*u) if u else -v*t+3.2,(6*u+13*u*u)*.16+.5*u*u if u else -.5)))(max(0,t-t0));M_=missile();held(M_.e,lambda t:Matrix.Translation(pos(t))@Matrix.Rotation(-el,4,'X'),step=1)
     r=np.random.default_rng(4);P=smoke_shapes(soft('trail',(.55,.53,.50),.55,.02 if SKY in('night','blue') else .12))
     for i in range(70):
-        tb=t0+.012+i*.026*(1-.004*i);p=pos(tb)+Vector((r.normal(0,.12),4.6+r.uniform(-.5,.5),r.normal(0,.12)));o=bpy.data.objects.new('tr',P[i%len(P)]);sc.collection.objects.link(o);g=r.uniform(.8,1.3);dr=Vector((r.normal(0,.3),r.uniform(1.,3.4) if i<14 else 0,.35))
+        tb=t0+.012+i*.026*(1-.004*i);p=pos(tb)+Vector((r.normal(0,.12),4.6+r.uniform(-.5,.5),r.normal(0,.12)));o=bpy.data.objects.new('tr',P[i%len(P)]);sc.collection.objects.link(o);g=r.uniform(.8,1.3)*(.42 if i<14 else 1);dr=Vector((r.normal(0,.3),0,.35))
         for f in range(1,N+4,3):
             u=(f-1)/FPS-tb;s=.001 if u<=0 else g*(.35+1.5*min(u,2.4)**.6);o.location=p+dr*max(u,0);o.scale=(s,)*3;o.rotation_euler=(i,i*.7,i*1.3+.3*max(u,0));o.keyframe_insert('location',frame=f);o.keyframe_insert('scale',frame=f);o.keyframe_insert('rotation_euler',frame=f)
         linear(o)
