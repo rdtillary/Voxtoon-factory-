@@ -20,3 +20,4 @@ lines:
 - {say: "सरकार ने पचास हज़ार रुपये|का इनाम दिया,|तो वो भी उन्होंने|गाँव के लिए दे दिया।", cap: "Sarkar ne *50 *hazaar rupaye|ka inaam diya,|to wo bhi unhone|*gaon ke liye de diya.", shots: ["w_plain_village:c"], mood: hope}
 - {say: "वर्दी नहीं थी उनके पास,|पर हौसला|फ़ौजी वाला था।", cap: "*Vardi nahi thi unke paas,|par *hausla|*fauji wala tha.", shots: ["w_plain_salute@dawn"], mood: hope}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Bhuj airstrip, 1971, via ThePrint"}   # no reuse licence given; rd approved using it with credit, 24 Dec 2026. https://theprint.in/india/in-bhuj-clouds-of-war-brought-back-1971-memories-when-hundreds-of-women-rebuilt-iaf-runway-by-hand/2623651
