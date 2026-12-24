@@ -1,0 +1,389 @@
+{
+ "sec": 53.481541666666665,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Ek jahaaz,",
+   "say": "एक जहाज़,",
+   "a": 0.08,
+   "b": 0.66,
+   "ok": 0.88
+  },
+  {
+   "line": 1,
+   "cap": "*35 samudri *lutere,",
+   "say": "पैंतीस समुद्री लुटेरे,",
+   "a": 0.842,
+   "b": 1.922,
+   "ok": 0.76
+  },
+  {
+   "line": 1,
+   "cap": "*17 *bandhak,",
+   "say": "सत्रह बंधक,",
+   "a": 2.224,
+   "b": 2.944,
+   "ok": 0.8
+  },
+  {
+   "line": 1,
+   "cap": "aur India se doori",
+   "say": "और India से दूरी",
+   "a": 3.206,
+   "b": 4.066,
+   "ok": 0.91
+  },
+  {
+   "line": 1,
+   "cap": "*2600 kilometre.",
+   "say": "छब्बीस सौ kilometre।",
+   "a": 4.186,
+   "b": 5.086,
+   "ok": 0.78
+  },
+  {
+   "line": 2,
+   "cap": "To *Navy ne ye jahaaz",
+   "say": "तो Navy ने ये जहाज़",
+   "a": 5.488,
+   "b": 6.428,
+   "ok": 0.85
+  },
+  {
+   "line": 2,
+   "cap": "*kaise chhudaya?",
+   "say": "कैसे छुड़ाया?",
+   "a": 6.488,
+   "b": 7.088,
+   "ok": 0.92
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.53,
+   "b": 8.662,
+   "ok": 0.82
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.722,
+   "b": 9.582,
+   "ok": 0.9
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.722,
+   "b": 10.582,
+   "ok": 0.87
+  },
+  {
+   "line": 3,
+   "cap": "December 2023 mein",
+   "say": "December 2023 में",
+   "a": 11.114,
+   "b": 12.314,
+   "ok": 0.65
+  },
+  {
+   "line": 3,
+   "cap": "luteron ne *MV *Ruen naam ka",
+   "say": "लुटेरों ने MV Ruen नाम का",
+   "a": 12.536,
+   "b": 14.056,
+   "ok": 0.82
+  },
+  {
+   "line": 3,
+   "cap": "cargo jahaaz *kabze mein liya,",
+   "say": "cargo जहाज़ कब्ज़े में लिया,",
+   "a": 14.156,
+   "b": 15.376,
+   "ok": 0.95
+  },
+  {
+   "line": 3,
+   "cap": "aur usi se",
+   "say": "और उसी से",
+   "a": 15.658,
+   "b": 16.238,
+   "ok": 0.94
+  },
+  {
+   "line": 3,
+   "cap": "doosre jahaazon par",
+   "say": "दूसरे जहाज़ों पर",
+   "a": 16.398,
+   "b": 17.158,
+   "ok": 0.94
+  },
+  {
+   "line": 3,
+   "cap": "*hamle ki taiyaari karne lage.",
+   "say": "हमले की तैयारी करने लगे।",
+   "a": 17.218,
+   "b": 18.438,
+   "ok": 0.91
+  },
+  {
+   "line": 4,
+   "cap": "March 2024,",
+   "say": "March 2024,",
+   "a": 18.93,
+   "b": 20.01,
+   "ok": 0.78
+  },
+  {
+   "line": 4,
+   "cap": "Indian Navy ka warship",
+   "say": "Indian Navy का warship",
+   "a": 20.242,
+   "b": 21.322,
+   "ok": 0.92
+  },
+  {
+   "line": 4,
+   "cap": "*INS *Kolkata",
+   "say": "INS Kolkata",
+   "a": 21.444,
+   "b": 22.204,
+   "ok": 0.85
+  },
+  {
+   "line": 4,
+   "cap": "uske *saamne aakar",
+   "say": "उसके सामने आकर",
+   "a": 22.304,
+   "b": 23.044,
+   "ok": 0.95
+  },
+  {
+   "line": 4,
+   "cap": "khada ho gaya.",
+   "say": "खड़ा हो गया।",
+   "a": 23.124,
+   "b": 23.604,
+   "ok": 0.94
+  },
+  {
+   "line": 5,
+   "cap": "Navy ne upar *drone bheja,",
+   "say": "Navy ने ऊपर drone भेजा,",
+   "a": 24.096,
+   "b": 25.216,
+   "ok": 0.9
+  },
+  {
+   "line": 5,
+   "cap": "to luteron ne",
+   "say": "तो लुटेरों ने",
+   "a": 25.468,
+   "b": 26.008,
+   "ok": 0.9
+  },
+  {
+   "line": 5,
+   "cap": "use *goli maar kar",
+   "say": "उसे गोली मारकर",
+   "a": 26.068,
+   "b": 26.828,
+   "ok": 0.96
+  },
+  {
+   "line": 5,
+   "cap": "gira diya.",
+   "say": "गिरा दिया।",
+   "a": 26.868,
+   "b": 27.248,
+   "ok": 0.97
+  },
+  {
+   "line": 6,
+   "cap": "Tab Air Force ka",
+   "say": "तब Air Force का",
+   "a": 27.71,
+   "b": 28.55,
+   "ok": 0.87
+  },
+  {
+   "line": 6,
+   "cap": "*C-17 plane",
+   "say": "C-17 plane",
+   "a": 28.67,
+   "b": 29.57,
+   "ok": 0.78
+  },
+  {
+   "line": 6,
+   "cap": "kareeb *10 *ghante ud kar",
+   "say": "करीब दस घंटे उड़कर",
+   "a": 29.712,
+   "b": 30.752,
+   "ok": 0.87
+  },
+  {
+   "line": 6,
+   "cap": "wahan pahuncha,",
+   "say": "वहाँ पहुँचा,",
+   "a": 30.812,
+   "b": 31.332,
+   "ok": 0.85
+  },
+  {
+   "line": 6,
+   "cap": "aur beech samudra mein",
+   "say": "और बीच समुद्र में",
+   "a": 31.584,
+   "b": 32.464,
+   "ok": 0.94
+  },
+  {
+   "line": 6,
+   "cap": "*commando utaar diye.",
+   "say": "commando उतार दिए।",
+   "a": 32.524,
+   "b": 33.364,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "Ye the *MARCOS,",
+   "say": "ये थे MARCOS,",
+   "a": 33.804,
+   "b": 34.584,
+   "ok": 0.92
+  },
+  {
+   "line": 7,
+   "cap": "Navy ke sabse *khatarnaak jawan,",
+   "say": "Navy के सबसे ख़तरनाक जवान,",
+   "a": 34.856,
+   "b": 36.356,
+   "ok": 0.96
+  },
+  {
+   "line": 7,
+   "cap": "jo apni naav ke saath",
+   "say": "जो अपनी नाव के साथ",
+   "a": 36.638,
+   "b": 37.538,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "*parachute se koode the.",
+   "say": "parachute से कूदे थे।",
+   "a": 37.618,
+   "b": 38.558,
+   "ok": 0.92
+  },
+  {
+   "line": 8,
+   "cap": "*40 *ghante ke dabaav ke baad",
+   "say": "चालीस घंटे के दबाव के बाद",
+   "a": 39.178,
+   "b": 40.478,
+   "ok": 0.96
+  },
+  {
+   "line": 8,
+   "cap": "sabhi *35 luteron ne",
+   "say": "सभी पैंतीस लुटेरों ने",
+   "a": 40.64,
+   "b": 41.68,
+   "ok": 0.93
+  },
+  {
+   "line": 8,
+   "cap": "*hathiyaar *daal *diye.",
+   "say": "हथियार डाल दिए।",
+   "a": 41.78,
+   "b": 42.46,
+   "ok": 0.93
+  },
+  {
+   "line": 9,
+   "cap": "Aur sabhi *17 *bandhak",
+   "say": "और सभी सत्रह बंधक",
+   "a": 42.84,
+   "b": 43.88,
+   "ok": 0.9
+  },
+  {
+   "line": 9,
+   "cap": "*surakshit bahar aaye,",
+   "say": "सुरक्षित बाहर आए,",
+   "a": 43.96,
+   "b": 44.7,
+   "ok": 0.98
+  },
+  {
+   "line": 9,
+   "cap": "aur kisi ko *chot *nahi aayi.",
+   "say": "और किसी को चोट नहीं आई।",
+   "a": 44.952,
+   "b": 46.052,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Samudra kitna bhi *door ho,",
+   "say": "समुद्र कितना भी दूर हो,",
+   "a": 46.532,
+   "b": 47.612,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Navy *pahunch hi jaati hai.",
+   "say": "Navy पहुँच ही जाती है।",
+   "a": 47.894,
+   "b": 48.974,
+   "ok": 0.93
+  },
+  {
+   "line": 11,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 49.406,
+   "b": 50.006,
+   "ok": 0.94
+  },
+  {
+   "line": 11,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 50.066,
+   "b": 50.666,
+   "ok": 0.99
+  },
+  {
+   "line": 11,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 50.986,
+   "b": 51.926,
+   "ok": 0.96
+  },
+  {
+   "line": 11,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 52.146,
+   "b": 52.666,
+   "ok": 0.99
+  },
+  {
+   "line": 11,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 52.726,
+   "b": 53.366,
+   "ok": 0.93
+  }
+ ]
+}
