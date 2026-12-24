@@ -1,0 +1,325 @@
+{
+ "sec": 45.538666666666664,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Saamne se *40 *tank",
+   "say": "सामने से चालीस tank",
+   "a": 0.14,
+   "b": 1.36,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "aa rahe the,",
+   "say": "आ रहे थे,",
+   "a": 1.44,
+   "b": 1.82,
+   "ok": 0.96
+  },
+  {
+   "line": 1,
+   "cap": "aur is taraf the",
+   "say": "और इस तरफ़ थे",
+   "a": 2.122,
+   "b": 2.822,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "sirf *120 *jawan.",
+   "say": "सिर्फ़ एक सौ बीस जवान।",
+   "a": 2.922,
+   "b": 4.122,
+   "ok": 0.76
+  },
+  {
+   "line": 2,
+   "cap": "4 December 1971 ki raat,",
+   "say": "चार December 1971 की रात,",
+   "a": 4.584,
+   "b": 6.624,
+   "ok": 0.48
+  },
+  {
+   "line": 2,
+   "cap": "Rajasthan ke registan mein",
+   "say": "Rajasthan के रेगिस्तान में",
+   "a": 6.886,
+   "b": 8.166,
+   "ok": 0.91
+  },
+  {
+   "line": 2,
+   "cap": "*Longewala *post par",
+   "say": "Longewala post पर",
+   "a": 8.266,
+   "b": 9.286,
+   "ok": 0.92
+  },
+  {
+   "line": 2,
+   "cap": "Major *Kuldip *Singh *Chandpuri",
+   "say": "Major Kuldip Singh Chandpuri",
+   "a": 9.558,
+   "b": 10.958,
+   "ok": 0.82
+  },
+  {
+   "line": 2,
+   "cap": "aur unki company tainaat thi.",
+   "say": "और उनकी company तैनात थी।",
+   "a": 11.098,
+   "b": 12.378,
+   "ok": 0.9
+  },
+  {
+   "line": 3,
+   "cap": "Unke paas *do *raaste the,",
+   "say": "उनके पास दो रास्ते थे,",
+   "a": 12.938,
+   "b": 13.998,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "peeche hat jao,",
+   "say": "पीछे हट जाओ,",
+   "a": 14.23,
+   "b": 14.89,
+   "ok": 0.93
+  },
+  {
+   "line": 3,
+   "cap": "ya wahin ruk kar *lado.",
+   "say": "या वहीं रुककर लड़ो।",
+   "a": 15.112,
+   "b": 16.032,
+   "ok": 0.89
+  },
+  {
+   "line": 4,
+   "cap": "Par Major ne",
+   "say": "पर Major ने",
+   "a": 16.464,
+   "b": 17.104,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "wahin *dat *kar *ladna chuna.",
+   "say": "वहीं डटकर लड़ना चुना।",
+   "a": 17.264,
+   "b": 18.344,
+   "ok": 0.94
+  },
+  {
+   "line": 5,
+   "cap": "Raat *12:30 baje",
+   "say": "रात साढ़े बारह बजे",
+   "a": 18.846,
+   "b": 19.846,
+   "ok": 0.57
+  },
+  {
+   "line": 5,
+   "cap": "hamla shuru hua,",
+   "say": "हमला शुरू हुआ,",
+   "a": 19.926,
+   "b": 20.606,
+   "ok": 0.29
+  },
+  {
+   "line": 5,
+   "cap": "aur jeep par lagi",
+   "say": "और jeep पर लगी",
+   "a": 20.878,
+   "b": 21.638,
+   "ok": 0.34
+  },
+  {
+   "line": 5,
+   "cap": "ek *top ne",
+   "say": "एक तोप ने",
+   "a": 21.778,
+   "b": 22.28,
+   "ok": 0.4
+  },
+  {
+   "line": 5,
+   "cap": "*tank ko aag laga di.",
+   "say": "tank को आग लगा दी।",
+   "a": 22.36,
+   "b": 23.3,
+   "ok": 0.3
+  },
+  {
+   "line": 6,
+   "cap": "Raat mein hamare",
+   "say": "रात में हमारे",
+   "a": 23.822,
+   "b": 24.462,
+   "ok": 0.33
+  },
+  {
+   "line": 6,
+   "cap": "fighter plane ud nahi sakte the,",
+   "say": "fighter plane उड़ नहीं सकते थे,",
+   "a": 24.562,
+   "b": 25.922,
+   "ok": 0.3
+  },
+  {
+   "line": 6,
+   "cap": "isliye jawanon ko",
+   "say": "इसलिए जवानों को",
+   "a": 26.184,
+   "b": 27.044,
+   "ok": 0.38
+  },
+  {
+   "line": 6,
+   "cap": "*subah *tak rokna tha.",
+   "say": "सुबह तक रोकना था।",
+   "a": 27.144,
+   "b": 28.004,
+   "ok": 0.28
+  },
+  {
+   "line": 7,
+   "cap": "Aur phir *sooraj nikla,",
+   "say": "और फिर सूरज निकला,",
+   "a": 28.424,
+   "b": 29.304,
+   "ok": 0.23
+  },
+  {
+   "line": 7,
+   "cap": "aur Jaisalmer se",
+   "say": "और Jaisalmer से",
+   "a": 29.556,
+   "b": 30.356,
+   "ok": 0.27
+  },
+  {
+   "line": 7,
+   "cap": "*Hunter *plane aa gaye.",
+   "say": "Hunter plane आ गए।",
+   "a": 30.436,
+   "b": 31.196,
+   "ok": 0.2
+  },
+  {
+   "line": 8,
+   "cap": "Khule registan mein",
+   "say": "खुले रेगिस्तान में",
+   "a": 31.676,
+   "b": 32.536,
+   "ok": 0.29
+  },
+  {
+   "line": 8,
+   "cap": "tank *chhip *nahi paaye,",
+   "say": "tank छिप नहीं पाए,",
+   "a": 32.596,
+   "b": 33.456,
+   "ok": 0.25
+  },
+  {
+   "line": 8,
+   "cap": "aur *20 *se *zyada tank",
+   "say": "और बीस से ज़्यादा tank",
+   "a": 33.758,
+   "b": 34.818,
+   "ok": 0.22
+  },
+  {
+   "line": 8,
+   "cap": "wahin *tabaah ho gaye.",
+   "say": "वहीं तबाह हो गए।",
+   "a": 34.878,
+   "b": 35.598,
+   "ok": 0.19
+  },
+  {
+   "line": 9,
+   "cap": "Major Chandpuri ko mila",
+   "say": "Major Chandpuri को मिला",
+   "a": 36.078,
+   "b": 37.138,
+   "ok": 0.3
+  },
+  {
+   "line": 9,
+   "cap": "*Maha *Vir *Chakra,",
+   "say": "महावीर चक्र,",
+   "a": 37.218,
+   "b": 37.878,
+   "ok": 0.28
+  },
+  {
+   "line": 9,
+   "cap": "aur desh ko mili",
+   "say": "और देश को मिली",
+   "a": 38.15,
+   "b": 38.87,
+   "ok": 0.34
+  },
+  {
+   "line": 9,
+   "cap": "ek aisi *kahani",
+   "say": "एक ऐसी कहानी",
+   "a": 38.99,
+   "b": 39.71,
+   "ok": 0.3
+  },
+  {
+   "line": 9,
+   "cap": "jo aaj bhi sunayi jaati hai.",
+   "say": "जो आज भी सुनाई जाती है।",
+   "a": 39.79,
+   "b": 40.87,
+   "ok": 0.31
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 41.35,
+   "b": 41.95,
+   "ok": 0.17
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 42.01,
+   "b": 42.65,
+   "ok": 0.31
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 43.002,
+   "b": 43.942,
+   "ok": 0.19
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 44.184,
+   "b": 44.724,
+   "ok": 0.21
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 44.784,
+   "b": 45.424,
+   "ok": 0.2
+  }
+ ]
+}

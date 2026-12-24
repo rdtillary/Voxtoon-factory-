@@ -3,3 +3,4 @@ cache/
 node_modules/
 __pycache__/
 *.pyc
+blender/army/stories/*/vo/one.wav

@@ -1,0 +1,65 @@
+"""The daily story factory: small steps used by .github/workflows/blender-army-daily.yml
+python factory.py pick            -> name of the next story, or nothing when enough reels already wait in TR pilot (STORY=name forces one, KEEP = how many may wait)
+python factory.py voice NAME ASR  -> records the narration in one take, times it and plans the shots; a take that does not match the script is thrown away
+python factory.py frames NAME DIR -> joins rendered frames into stories/NAME/shots, copies the frame before for the odd missing one
+python factory.py cover NAME OUT  -> OUT/cover.jpg from the scene named in "cover:"
+python factory.py check NAME OUT  -> stops when the finished reel is black, silent, too short or too long
+python factory.py done NAME       -> remembers that the story is made"""
+import sys,os,json,yaml,subprocess,glob,re,time,urllib.request
+H=os.path.dirname(os.path.abspath(__file__));os.chdir(H);cmd=sys.argv[1];name=sys.argv[2] if len(sys.argv)>2 else '';d=f'stories/{name}';py=sys.executable
+STATE=json.load(open('factory.json'));order=open('stories/ORDER.txt').read().split()
+story=lambda:yaml.safe_load(open(d+'/story.yaml'))
+def out(*a,**k):return subprocess.run([str(x) for x in a],capture_output=True,text=True,**k)
+if cmd=='pick':
+    if os.environ.get('STORY'):print(os.environ['STORY']);sys.exit()
+    try:q=json.load(urllib.request.urlopen(os.environ.get('TRPILOT_URL','https://trpilot.vercel.app')+'/api/automation/health',timeout=40))['health']['counts']['queuedStories']
+    except Exception as e:q=0;print('TR pilot did not answer:',repr(e)[:80],file=sys.stderr)
+    left=[s for s in order if s not in STATE['made']];print('waiting in TR pilot:',q,' stories left:',len(left),file=sys.stderr)
+    if q<int(os.environ.get('KEEP',10)) and left:print(left[0])
+elif cmd=='voice':
+    f=d+'/vo/full1.wav';M=sys.argv[3];again=os.path.exists(d+'/vo/one.flac') and os.path.exists(d+'/vo/align.json')      # recorded by an earlier run
+    for k in [] if again else range(4):
+        if not os.path.exists(f):subprocess.run([py,'voice.py',d])
+        if not os.path.exists(f):sys.exit('no voice today: the free Google AI Studio limit is used up, the next run tries again')
+        r=out(py,'align.py',d,M);print(r.stdout[-2500:],r.stderr[-800:])
+        if r.returncode==0:
+            ok=[float(x) for x in re.findall(r'^ *\d+ +[\d.]+- *[\d.]+ ([\d.]+) ',r.stdout,re.M)];sec=json.load(open(d+'/vo/align.json'))['sec']/story().get('tempo',1);bad=sum(x<.30 for x in ok);print('match',round(sum(ok)/len(ok),2),'weak phrases',bad,'length',round(sec,1))
+            if sum(ok)/len(ok)>.62 and bad<=2 and 30<sec<75:break
+        elif 'roman.txt' in r.stderr:sys.exit(r.stderr[-200:])
+        os.remove(f)
+    else:
+        if not again:sys.exit('four takes did not match the script')
+    if not again:subprocess.run(['ffmpeg','-v','error','-y','-i',d+'/vo/one.wav',d+'/vo/one.flac'],check=True)      # small enough to keep in the repository
+    print(subprocess.run([py,'plan.py',d],capture_output=True,text=True).stdout)
+elif cmd=='frames':
+    src=sys.argv[3];os.makedirs(d+'/shots',exist_ok=True);T=json.load(open(d+'/timing.json'));miss=tot=0
+    for s in T['shots']:
+        i=s['id'];last=None;have=sorted(glob.glob(f'{src}/{i}_*.jpg'));tot+=s['n'];by={int(f[-8:-4]):f for f in have}
+        if not have:sys.exit(f'shot {i} has no pictures')
+        with open('/tmp/l.txt','w') as l:
+            for f in range(1,s['n']+1):
+                if f not in by:miss+=1
+                last=by.get(f,last or have[0]);l.write(f"file '{last}'\nduration {1/T['fps']}\n")
+        subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','/tmp/l.txt','-r',str(T['fps']),'-frames:v',str(s['n']),'-c:v','libx264','-crf','16','-preset','medium','-pix_fmt','yuv420p',f'{d}/shots/{i}.mp4'],check=True)
+    print(tot,'frames,',miss,'missing')
+    if miss>tot*.03:sys.exit('too many frames are missing')
+elif cmd=='cover':
+    S=story();o=os.path.abspath(sys.argv[3]);T=json.load(open(d+'/timing.json'));c=[s for s in T['shots'] if s['block']==S.get('cover')] or [s for s in T['shots'] if s['block'].split(':')[0]==S.get('cover','').split(':')[0]] or T['shots'][:1];s=c[0]
+    subprocess.run(['ffmpeg','-v','error','-y','-ss',str(S.get('cover_at',.55)*s['n']/T['fps']),'-i',f"{d}/shots/{s['id']}.mp4",'-frames:v','1','-vf','scale=1080:1920,eq=contrast=1.08:saturation=1.12:gamma=1.16','-q:v','2',o+'/cover_bg.jpg'],check=True)
+    big=S['lines'][0].get('big') or next(l['big'] for l in S['lines'] if l.get('big'));t=S['title'];open(H+'/cover_tmp.html','w').write(f"""<!doctype html><meta charset=utf8><style>
+@font-face{{font-family:An;src:url(fonts/anek-devanagari-latin-standard-normal.woff2);font-weight:100 800;font-stretch:75% 125%}}
+*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;font-family:An;color:#fff;background:url('file://{o}/cover_bg.jpg') center/cover}}
+i{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 38%,rgba(0,0,0,.78) 78%)}}
+div{{position:absolute;left:80px;right:80px;bottom:430px}}b{{display:block;font-weight:800;font-stretch:78%;line-height:.88;font-size:{min(260,int(1900/max(6,len(big))))}px;color:#ffb02e}}p{{font-weight:700;font-size:78px;line-height:1.02;margin-top:22px;text-shadow:0 3px 14px rgba(0,0,0,.7)}}</style><i></i><div><b>{big}</b><p>{t}</p></div>""")
+    open('/tmp/cv.cjs','w').write("""const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{}),p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+process.argv[2]);await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:process.argv[3],type:'jpeg',quality:90});await b.close()})()""")
+    subprocess.run(['node','/tmp/cv.cjs',H+'/cover_tmp.html',o+'/cover.jpg'],check=True);os.remove(H+'/cover_tmp.html');os.remove(o+'/cover_bg.jpg')
+elif cmd=='check':
+    f=f'{sys.argv[3]}/{name}.mp4';T=json.load(open(d+'/timing.json'));p=json.loads(out('ffprobe','-v','error','-show_entries','format=duration,size:stream=codec_type,width,height','-of','json',f).stdout);sec=float(p['format']['duration']);mb=int(p['format']['size'])/1e6;kinds={s['codec_type'] for s in p['streams']}
+    e=out('ffmpeg','-i',f,'-vf','blackdetect=d=0.25:pix_th=0.04:pic_th=0.985','-af','ebur128','-f','null','-').stderr;black=re.findall(r'black_start:([\d.]+)',e);lu=float(re.findall(r'I: +(-?[\d.]+) LUFS',e)[-1]);bad=[]
+    if abs(sec-T['frames']/T['fps'])>.3:bad.append('wrong length')
+    if black:bad.append('black picture at '+', '.join(black))
+    if not -20<lu<-10:bad.append('loudness')
+    if mb>280:bad.append('file too big')
+    if kinds!={'video','audio'}:bad.append('sound or picture missing')
+    print(f'{sec:.1f} s, {mb:.0f} MB, {lu} LUFS');bad and sys.exit('; '.join(bad))
+elif cmd=='done':STATE['made'][name]=time.strftime('%Y-%m-%d');json.dump(STATE,open('factory.json','w'),indent=1)

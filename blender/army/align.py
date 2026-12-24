@@ -21,6 +21,7 @@ T=T[:-1] if own[-1]<0 else T;own=own[:len(T)]
 x,sr=sf.read(f);x=x if x.ndim==1 else x.mean(1);n16=int(len(x)/sr*16000);y=np.interp(np.arange(n16)/16000,np.arange(len(x))/sr,np.convolve(x,np.ones(2)/2,'same')).astype(np.float32)
 o=ort.SessionOptions();o.intra_op_num_threads=os.cpu_count();net=ort.InferenceSession(M+'/model.int8.onnx',o);W,Q=20*16000,2*16000;LP=[];pos=0      # 20 s windows with 2 s of context on both sides
 while pos<len(y):
+    if len(y)-pos<W*1.6:W=len(y)-pos      # a short last window is heard badly, so it joins the one before
     a=max(0,pos-Q);z=min(len(y),pos+W+Q);c=y[a:z];c=(c-c.mean())/(c.std()+1e-7);r=net.run(None,{net.get_inputs()[0].name:c[None]})[0][0];r=r-r.max(1,keepdims=True);r=r-np.log(np.exp(r).sum(1,keepdims=True))
     k0=round((pos-a)/320);k1=k0+round((min(pos+W,len(y))-pos)/320);LP.append(r[k0:k1]);pos+=W
 LP=np.concatenate(LP);N=len(LP);st=[blank]

@@ -10,7 +10,7 @@ S=yaml.safe_load(open(d+'/story.yaml'));T=json.load(open(d+'/timing.json'));FPS=
 run=lambda *a:subprocess.run([str(x) for x in a],check=True)
 # ---------------------------------------------------------------- voice
 def clip(l):
-    a=f"{W}/{l['id']}a.wav";b=f"{W}/{l['id']}.wav";run('ffmpeg','-v','error','-y','-i',f"{d}/vo/{l['id']}.wav",'-af','apad=pad_dur=0.3','-ar',48000,'-c:a','pcm_s24le',a)
+    a=f"{W}/{l['id']}a.wav";b=f"{W}/{l['id']}.wav";run('ffmpeg','-v','error','-y','-i',next((f for f in(f"{d}/vo/{l['id']}.wav",) if os.path.exists(f)),f"{d}/vo/{l['id']}.flac"),'-af','apad=pad_dur=0.3','-ar',48000,'-c:a','pcm_s24le',a)
     run(sys.executable,H+'/../../audio/declick.py',a,b);run('ffmpeg','-v','error','-y','-i',b,'-af',f"atempo={S.get('tempo',1)},highpass=f=70,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=1.5",'-ar',SR,'-ac',1,'-c:a','pcm_s24le',a);x,_=read_wav(a);return np.atleast_2d(x).mean(0)
 V=np.zeros((2,n));C={};ONE=json.load(open(d+'/vo/align.json')) if os.path.exists(d+'/vo/align.json') else None
 if ONE:x=clip(dict(id='one'));place(V,np.stack([x,x]),0)      # non-stop narration, never cut
@@ -90,10 +90,23 @@ r=np.random.default_rng(7)
 CUE=dict(peaks=[('wind',-13)],flagdrone=[('wind',-16),('flagflap',-14)],aftermath=[('wind',-11),('flagflap',-13)],night=[('storm',-11)],march=[('storm',-15),('boot*.29',-11)],search=[('wind',-15),('boot*.21',-15),('dig*.45',-17)],dogs=[('wind',-15),('boot*.18',-15)],radar=[('ping*1.05',-6)],dig=[('wind',-17),('dig*.62',-5),('dig*.81',-11)],
   storm=[('storm',-3)],under=[('breath*2.9',-6),('heart*1.15',-6)],shaft=[('wind',-20),('riser^',-9)],pulse=[('heart*.92',-1)],stretcher=[('wind',-17),('boot*.27',-10)],heli=[('rotor',-6),('wind',-16)],lamps=[('wind',-15)],salute=[('wind',-14),('flagflap',-12)],avalanche=[('wind',-14)],photo=[])
 CUE.update(climb=[('wind',-12),('riser^3.6',-9)],camp10=[('wind',-13),('flagflap',-15)],buried=[('drone_low',-10),('heart',-8),('breath^1.0',-8)],k_carry=[('storm',-13),('boot*.24',-9)],k_carrytop=[('storm',-12),('boot*.2',-11)],k_village=[('wind',-11)],k_village2=[('storm',-6)],k_night=[('wind',-14),('radio^2.2',-9)],k_march=[('storm',-9),('boot*.3',-9)],k_clear=[('wind',-17),('dig*.4',-6)],k_ambulance=[('storm',-15),('dig*.5',-9),('boot*.35',-14)],k_hospital=[('wind',-17),('heart*1.2',-7)],k_window=[('wind',-18)],k_flag=[('wind',-15),('flagflap',-12)]);CUE.update({k:[tuple(c) for c in v] for k,v in (S.get('cues') or {}).items()})
+# scenes of world.py: the place gives the bed, the action gives the rest
+BED=dict(desert=[('wind',-16)],plain=[('wind',-19)],hills=[('wind',-19)],rock=[('wind',-15)],jungle=[('wind',-20)],city=[('wind',-21)],sea=[('sea',-8)],flood=[('rain',-10)],cliff=[('wind',-11)])
+DO=dict(tanks=[('tank',-3),('burst*1.9',-13),('gun*1.7',-8)],post=[('burst*1.1',-8),('gun*2.3',-11)],jets=[('jet',-3)],burning=[('blaze',-5),('gun*2.6',-14)],bombed=[('blaze',-5)],repair=[('dig*.55',-9),('dig*.8',-14)],hide=[('jet',-9),('heart*1.1',-8)],takeoff=[('jet',-3)],land=[('prop',-6)],board=[('prop',-9),('boot*.2',-13)],flight=[('prop',-6)],flightj=[('jet',-8),('wind',-10)],
+  choppers=[('rotor',-8)],winch=[('rotor',-6)],thanks=[('rotor',-15)],boat=[('splash*1.1',-13)],hospital=[('heart*1.2',-9)],bridge=[('clank*.6',-9),('clank*1.05',-14)],cross=[('tank',-9),('clank*.9',-14)],ship=[('splash*1.4',-15)],hijack=[('drone_low',-12)],drop=[('wind',-10)],raid=[('tank',-12),('splash*.7',-9)],custody=[('radio*2.4',-13)],yacht=[('splash*1.2',-13)],wreck=[('splash*1.2',-12),('heart*1.15',-10)],patrol=[('prop',-7)],pickup=[('splash*.9',-11)],shipheli=[('rotor',-9)],
+  cliffman=[('heart*1.1',-8)],rope=[('boot*.65',-12),('breath*2.8',-13)],cliffup=[('boot*.6',-12)],pull=[('boot*.5',-11)],cliffheli=[('rotor',-7)],march=[('boot*.29',-10)],convoy=[('tank',-8)],brief=[('radio*2.6',-13)],salute=[('flagflap',-13)],flag=[('flagflap',-12)],village=[('boot*.34',-16)],people=[('boot*.36',-16)],smoke=[('gun*1.2',-13),('blaze',-14)])
+def cues(b):
+    if b[:2]!='w_':return CUE.get(b.split(':')[0],[])
+    b,_,sky=b.split(':')[0].partition('@');_,w,act=b.split('_',2);o=list(BED.get(w,[]))
+    if w=='flood' and sky in('day','dawn') or w=='sea' and act in('flightj',):o=[('wind',-17)]
+    if sky=='rain' and w!='flood':o.append(('rain',-9))
+    if sky=='rain' and w=='sea':o.append(('storm',-8))
+    if sky=='night' and w in('plain','hills') and act not in('bombed','jets'):o.append(('crickets',-4))
+    return o+DO.get(act,[])
 for k,s in enumerate(SH):
     a,D=s['f0']/FPS,s['n']/FPS
     if k and SH[k-1]['block']!=s['block']:P('whoosh',a-.55,-16 if ':' in s['block'] or ':' in SH[k-1]['block'] else -13 if s['block'] in('lamps','salute','photo') else -7,r.uniform(-.3,.3))
-    for c,db in CUE.get(s['block'].split(':')[0],[]):
+    for c,db in cues(s['block']):
         if '*' in c:
             c,st=c.split('*');st=float(st);t=a+r.uniform(.1,.3)
             while t<a+D-.12:P(c,t,db+r.uniform(-2,1),r.uniform(-.5,.5));t+=st*(1 if c in('heart','ping','breath') else r.uniform(.85,1.2))

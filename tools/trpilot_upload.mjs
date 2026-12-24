@@ -2,6 +2,7 @@
 //   1. POST /api/storage/sign  -> upload target   2. upload the MP4 there   3. POST /api/reels (lands in the Trial Pool)
 // usage: node tools/trpilot_upload.mjs <mp4> "<title>" [--dry-run]
 // env: TRPILOT_URL (default https://trpilot.vercel.app), TRPILOT_PASSWORD (only if TR pilot's password lock is on),
+//      TRPILOT_DEST=main (straight to the profile, never as a trial), TRPILOT_CAPTION (path of a text file), TRPILOT_COVER (public picture address)
 //      TRPILOT_BUCKET (optional Series Bucket id; empty = General Trial Pool)
 import fs from "node:fs";
 import path from "node:path";
@@ -41,5 +42,6 @@ if (sign.method === "POST") {
   const r = await fetch(sign.uploadUrl, { method: "PUT", headers: sign.headers, body: blob });
   if (!r.ok) throw new Error(`direct upload failed (HTTP ${r.status})`);
 }
-const reel = await call("/api/reels", { title: title.trim() || "Untitled Reel", videoUrl, storageProvider: sign.provider, storageKey, fileName: name, fileSizeBytes: size, bucketId: process.env.TRPILOT_BUCKET || null });
+const reel = await call("/api/reels", { title: title.trim() || "Untitled Reel", videoUrl, storageProvider: sign.provider, storageKey, fileName: name, fileSizeBytes: size, bucketId: process.env.TRPILOT_BUCKET || null,
+  ...(process.env.TRPILOT_DEST ? { destination: process.env.TRPILOT_DEST } : {}), ...(process.env.TRPILOT_CAPTION ? { caption: fs.readFileSync(process.env.TRPILOT_CAPTION, "utf8").trim() } : {}), ...(process.env.TRPILOT_COVER ? { coverUrl: process.env.TRPILOT_COVER } : {}) });
 console.log("TR pilot: added", JSON.stringify(reel).slice(0, 300));

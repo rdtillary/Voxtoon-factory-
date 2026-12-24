@@ -1,0 +1,349 @@
+{
+ "sec": 48.877291666666665,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Pul beh chuka tha,",
+   "say": "पुल बह चुका था,",
+   "a": 0.04,
+   "b": 0.96,
+   "ok": 0.11
+  },
+  {
+   "line": 1,
+   "cap": "aur nadi ke *us *paar",
+   "say": "और नदी के उस पार",
+   "a": 1.212,
+   "b": 2.232,
+   "ok": 0.13
+  },
+  {
+   "line": 1,
+   "cap": "log madad ka",
+   "say": "लोग मदद का",
+   "a": 2.312,
+   "b": 2.932,
+   "ok": 0.15
+  },
+  {
+   "line": 1,
+   "cap": "*intezaar kar rahe the.",
+   "say": "इंतज़ार कर रहे थे।",
+   "a": 2.992,
+   "b": 3.852,
+   "ok": 0.11
+  },
+  {
+   "line": 2,
+   "cap": "30 July 2024,",
+   "say": "तीस July 2024,",
+   "a": 4.274,
+   "b": 5.794,
+   "ok": 0.04
+  },
+  {
+   "line": 2,
+   "cap": "Kerala ke *Wayanad mein",
+   "say": "Kerala के Wayanad में",
+   "a": 6.006,
+   "b": 7.086,
+   "ok": 0.12
+  },
+  {
+   "line": 2,
+   "cap": "*pahaad toot kar gira,",
+   "say": "पहाड़ टूटकर गिरा,",
+   "a": 7.218,
+   "b": 8.158,
+   "ok": 0.09
+  },
+  {
+   "line": 2,
+   "cap": "aur gaon ke gaon",
+   "say": "और गाँव के गाँव",
+   "a": 8.39,
+   "b": 9.21,
+   "ok": 0.09
+  },
+  {
+   "line": 2,
+   "cap": "*malbe mein dab gaye.",
+   "say": "मलबे में दब गए।",
+   "a": 9.31,
+   "b": 10.07,
+   "ok": 0.14
+  },
+  {
+   "line": 3,
+   "cap": "Malba hatane wali *machine",
+   "say": "मलबा हटाने वाली machine",
+   "a": 10.73,
+   "b": 11.99,
+   "ok": 0.11
+  },
+  {
+   "line": 3,
+   "cap": "aur *ambulance ke liye",
+   "say": "और ambulance के लिए",
+   "a": 12.15,
+   "b": 13.05,
+   "ok": 0.13
+  },
+  {
+   "line": 3,
+   "cap": "ek *mazboot *pul chahiye tha,",
+   "say": "एक मज़बूत पुल चाहिए था,",
+   "a": 13.39,
+   "b": 14.65,
+   "ok": 0.12
+  },
+  {
+   "line": 3,
+   "cap": "aur wo bhi jaldi.",
+   "say": "और वो भी जल्दी।",
+   "a": 14.902,
+   "b": 15.742,
+   "ok": 0.09
+  },
+  {
+   "line": 4,
+   "cap": "Tab Army ke",
+   "say": "तब Army के",
+   "a": 16.382,
+   "b": 17.042,
+   "ok": 0.16
+  },
+  {
+   "line": 4,
+   "cap": "*Madras *Engineer *Group ko bulaya gaya,",
+   "say": "Madras Engineer Group को बुलाया गया,",
+   "a": 17.122,
+   "b": 18.682,
+   "ok": 0.1
+  },
+  {
+   "line": 4,
+   "cap": "aur team ki kamaan thi",
+   "say": "और team की कमान थी",
+   "a": 18.924,
+   "b": 19.924,
+   "ok": 0.76
+  },
+  {
+   "line": 4,
+   "cap": "*Major *Sita *Shelke ke haath mein.",
+   "say": "Major Sita Shelke के हाथ में।",
+   "a": 20.064,
+   "b": 21.524,
+   "ok": 0.77
+  },
+  {
+   "line": 5,
+   "cap": "*Baarish mein,",
+   "say": "बारिश में,",
+   "a": 22.164,
+   "b": 22.684,
+   "ok": 0.74
+  },
+  {
+   "line": 5,
+   "cap": "*keechad mein,",
+   "say": "कीचड़ में,",
+   "a": 22.824,
+   "b": 23.344,
+   "ok": 0.73
+  },
+  {
+   "line": 5,
+   "cap": "din aur raat,",
+   "say": "दिन और रात,",
+   "a": 23.666,
+   "b": 24.306,
+   "ok": 0.79
+  },
+  {
+   "line": 5,
+   "cap": "*144 *jawan",
+   "say": "एक सौ चवालीस जवान",
+   "a": 24.588,
+   "b": 25.648,
+   "ok": 0.74
+  },
+  {
+   "line": 5,
+   "cap": "lohe ka pul jodte rahe.",
+   "say": "लोहे का पुल जोड़ते रहे।",
+   "a": 25.748,
+   "b": 26.868,
+   "ok": 0.79
+  },
+  {
+   "line": 6,
+   "cap": "Aaram ke liye",
+   "say": "आराम के लिए",
+   "a": 27.468,
+   "b": 27.988,
+   "ok": 0.86
+  },
+  {
+   "line": 6,
+   "cap": "mushkil se",
+   "say": "मुश्किल से",
+   "a": 28.068,
+   "b": 28.488,
+   "ok": 0.69
+  },
+  {
+   "line": 6,
+   "cap": "*3 *minute milte the.",
+   "say": "तीन minute मिलते थे।",
+   "a": 28.568,
+   "b": 29.408,
+   "ok": 0.77
+  },
+  {
+   "line": 7,
+   "cap": "Aur 1 August ki shaam,",
+   "say": "और एक August की शाम,",
+   "a": 30.008,
+   "b": 31.128,
+   "ok": 0.7
+  },
+  {
+   "line": 7,
+   "cap": "*190 *feet lamba",
+   "say": "एक सौ नब्बे feet लंबा",
+   "a": 31.308,
+   "b": 32.428,
+   "ok": 0.68
+  },
+  {
+   "line": 7,
+   "cap": "pul *taiyaar tha,",
+   "say": "पुल तैयार था,",
+   "a": 32.488,
+   "b": 33.168,
+   "ok": 0.81
+  },
+  {
+   "line": 7,
+   "cap": "jo *24 *ton ka wazan",
+   "say": "जो चौबीस ton का वज़न",
+   "a": 33.64,
+   "b": 34.8,
+   "ok": 0.77
+  },
+  {
+   "line": 7,
+   "cap": "utha sakta tha.",
+   "say": "उठा सकता था।",
+   "a": 34.86,
+   "b": 35.46,
+   "ok": 0.8
+  },
+  {
+   "line": 8,
+   "cap": "Sabse pehle *Army ki gaadi",
+   "say": "सबसे पहले Army की गाड़ी",
+   "a": 36.12,
+   "b": 37.42,
+   "ok": 0.82
+  },
+  {
+   "line": 8,
+   "cap": "us par se guzri,",
+   "say": "उस पर से गुज़री,",
+   "a": 37.52,
+   "b": 38.18,
+   "ok": 0.77
+  },
+  {
+   "line": 8,
+   "cap": "aur phir *madad",
+   "say": "और फिर मदद",
+   "a": 38.432,
+   "b": 39.112,
+   "ok": 0.81
+  },
+  {
+   "line": 8,
+   "cap": "us paar pahunchne lagi.",
+   "say": "उस पार पहुँचने लगी।",
+   "a": 39.172,
+   "b": 40.092,
+   "ok": 0.63
+  },
+  {
+   "line": 9,
+   "cap": "Jaante ho,",
+   "say": "जानते हो,",
+   "a": 40.772,
+   "b": 41.172,
+   "ok": 0.72
+  },
+  {
+   "line": 9,
+   "cap": "Major Sita ne *SSB",
+   "say": "Major Sita ने SSB",
+   "a": 41.434,
+   "b": 42.594,
+   "ok": 0.68
+  },
+  {
+   "line": 9,
+   "cap": "*teesri *koshish mein",
+   "say": "तीसरी कोशिश में",
+   "a": 42.694,
+   "b": 43.434,
+   "ok": 0.8
+  },
+  {
+   "line": 9,
+   "cap": "clear kiya tha.",
+   "say": "clear किया था।",
+   "a": 43.474,
+   "b": 44.054,
+   "ok": 0.77
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 44.654,
+   "b": 45.294,
+   "ok": 0.74
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 45.354,
+   "b": 45.994,
+   "ok": 0.8
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 46.356,
+   "b": 47.296,
+   "ok": 0.72
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 47.518,
+   "b": 48.038,
+   "ok": 0.77
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 48.098,
+   "b": 48.778,
+   "ok": 0.68
+  }
+ ]
+}
