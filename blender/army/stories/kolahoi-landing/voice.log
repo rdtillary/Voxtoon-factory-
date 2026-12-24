@@ -1,2 +1,4 @@
 voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
 stories/kolahoi-landing/vo/full1.wav gemini-2.5-flash-preview-tts 51.04
+voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+stories/kolahoi-landing/vo/full1.wav gemini-2.5-flash-preview-tts 52.09
