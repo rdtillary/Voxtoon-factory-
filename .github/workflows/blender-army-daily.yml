@@ -1,5 +1,5 @@
 name: Daily 3D story
-# One true story of the Indian Defence Forces: voice (Achird) -> 3D scenes -> reel -> TR pilot's story slot. No input needed.
+# One true story of the Indian Defence Forces: voice (Achird) -> 3D scenes -> finished reel in a release. It is posted to Instagram directly at 6 AM India by a scheduled task, never through TR pilot. No input needed.
 # Everything lives on the branch below; the timer only works from the repository's main branch.
 # By hand: push blender/army/FACTORY with STORY=<name> UPLOAD=yes|no, or press "Run workflow".
 on:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       story: {description: "Story folder (empty = next one)", default: ""}
-      upload: {description: "Send to TR pilot (yes/no)", default: "yes"}
+      upload: {description: "Queue it for the 6 AM post (yes/no)", default: "yes"}
   push:
     branches: ["claude/project-thread-3g8wwc"]
     paths: ["blender/army/FACTORY"]
@@ -59,7 +59,8 @@ jobs:
         run: |
           cd blender/army; python factory.py voice "$NAME" ~/asr/$ASR
           git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
-          git add stories/$NAME/vo/one.flac stories/$NAME/vo/align.json stories/$NAME/timing.json; git commit -qm "Voice and plan: $NAME" || true; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
+          git add stories/$NAME/vo/one.flac stories/$NAME/vo/align.json stories/$NAME/timing.json; git commit -qm "Voice and plan: $NAME" || true
+          git checkout -q -- .; ok=; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && ok=1 && break; sleep 5; done; [ -n "$ok" ] || { echo "the plan could not be saved, so the render machines would not find it"; exit 1; }
           n=$(python -c "import json;print(json.load(open('stories/$NAME/timing.json'))['frames'])"); echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
           echo "m=$(CHUNK=$(( n/215+1 )) python plan.py "stories/$NAME" matrix)" >> $GITHUB_OUTPUT
   render:
@@ -111,16 +112,10 @@ jobs:
           git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
           git add covers; git commit -qm "Cover: $NAME" || true; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done; echo "SHA=$(git rev-parse HEAD)" >> $GITHUB_ENV
           gh release create "army-$NAME-$(date -u +%Y%m%d-%H%M)" /tmp/reel/$NAME.mp4 /tmp/reel/cover.jpg /tmp/reel/caption.txt --title "3D story: $NAME" --notes-file /tmp/reel/caption.txt --target "$(git rev-parse HEAD)" || true
-      - name: Send to TR pilot (straight to the profile, not a trial)
+      - name: Queue it for the 6 AM post
         if: needs.prep.outputs.upload != 'no'
-        env:
-          TRPILOT_PASSWORD: ${{ secrets.TRPILOT_PASSWORD }}
-          TRPILOT_DEST: main
         run: |
-          export TRPILOT_CAPTION=/tmp/reel/caption.txt TRPILOT_COVER="https://raw.githubusercontent.com/${{ github.repository }}/$SHA/blender/army/covers/$NAME.jpg"
-          t=$(python3 -c "import yaml;print(yaml.safe_load(open('blender/army/stories/$NAME/story.yaml'))['title'])")
-          node tools/trpilot_upload.mjs /tmp/reel/$NAME.mp4 "$t"
-          cd blender/army; git checkout -q -- .; git pull -q --rebase; python factory.py done $NAME; git add factory.json; git commit -qm "Reel sent: $NAME"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
+          cd blender/army; git checkout -q -- .; git pull -q --rebase; python factory.py done $NAME; git add factory.json; git commit -qm "Reel ready: $NAME"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
       - name: Delete this run's temporary pictures
         run: |
           for p in 1 2 3; do for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '.artifacts[].id'); do gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true; done; done
