@@ -1,7 +1,9 @@
 name: Daily 3D story
+run-name: "Daily 3D story: ${{ inputs.job || github.event_name }}"
 # Making: one true story of the Indian Defence Forces: voice (Achird) -> 3D scenes -> finished reel in a release.
 # Posting: at 6:00 AM India the oldest finished reel goes through TR pilot's story queue to the main Instagram profile (tools/story_post.mjs). No input needed for either.
-# GitHub's timer is often late, so posting is set several times: the first run waits for 6:00, the later ones find that today's reel is up and stop.
+# GitHub's timer is often hours late or skips a run. So the job "clock" keeps the time itself: it sleeps, starts the posting at 5:30 AM and again at 7:00
+# (the second finds that today's reel is up and stops), and before it ends it starts the next clock. The timers below are the safety net: each one starts the clock again if it ever stopped.
 # Everything lives on the branch below; the timer only works from the repository's main branch.
 # By hand: push blender/army/FACTORY with STORY=<name> UPLOAD=yes|no, or press "Run workflow".
 on:
@@ -19,14 +21,14 @@ on:
     inputs:
       story: {description: "Story folder (empty = next one)", default: ""}
       upload: {description: "Queue it for the 6 AM post (yes/no)", default: "yes"}
-      job: {description: "make a reel, or post the next one", default: "make", type: choice, options: [make, post]}
+      job: {description: "make a reel, or post the next one", default: "make", type: choice, options: [make, post, clock]}
       dry: {description: "Posting: only show what would be posted (yes/no)", default: "yes"}
       now: {description: "Posting: straight away instead of at 6 AM (yes/no)", default: "no"}
   push:
     branches: ["claude/project-thread-3g8wwc"]
     paths: ["blender/army/FACTORY"]
 permissions: {contents: write, actions: write}
-concurrency: {group: "${{ (github.event_name == 'schedule' && github.event.schedule != '40 18 * * *' && github.event.schedule != '40 8 * * *' || inputs.job == 'post') && 'army-post' || 'army-daily' }}", cancel-in-progress: false}
+concurrency: {group: "${{ (github.event_name == 'schedule' && github.event.schedule != '40 18 * * *' && github.event.schedule != '40 8 * * *' || inputs.job == 'post') && 'army-post' || inputs.job == 'clock' && 'army-clock' || 'army-daily' }}", cancel-in-progress: false}
 env:
   BRANCH: claude/project-thread-3g8wwc
   START: "2026-12-26"          # first day that GitHub posts by itself
@@ -34,7 +36,7 @@ env:
   ASR: sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12
 jobs:
   prep:
-    if: ${{ !(github.event_name == 'schedule' && github.event.schedule != '40 18 * * *' && github.event.schedule != '40 8 * * *' || inputs.job == 'post') }}
+    if: ${{ !(github.event_name == 'schedule' && github.event.schedule != '40 18 * * *' && github.event.schedule != '40 8 * * *' || inputs.job == 'post' || inputs.job == 'clock') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     outputs: {name: "${{ steps.p.outputs.name }}", m: "${{ steps.v.outputs.m }}", upload: "${{ steps.p.outputs.upload }}", sha: "${{ steps.v.outputs.sha }}"}
@@ -135,6 +137,30 @@ jobs:
       - name: Delete this run's temporary pictures
         run: |
           for p in 1 2 3; do for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" --jq '.artifacts[].id'); do gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true; done; done
+      - name: Go on with the next story (stops by itself when 10 finished reels wait)
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/blender-army-daily.yml/dispatches" -f ref=main -f "inputs[job]=make" || true
+  clock:
+    if: inputs.job == 'clock'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - name: Wait and start the posting
+        run: |
+          start() { for i in 1 2 3 4 5; do gh api -X POST "repos/${{ github.repository }}/actions/workflows/blender-army-daily.yml/dispatches" -f ref=main "$@" && return; sleep 30; done; }
+          trap 'start -f "inputs[job]=clock"' EXIT
+          left=$(( ( $(TZ=Asia/Kolkata date -d "05:30" +%s) - $(date +%s) + 86400 ) % 86400 )); echo "$((left/60)) minutes to 5:30 AM India"
+          if [ $left -gt 14400 ]; then n=$((left-14400)); [ $n -gt 18000 ] && n=18000; sleep $n; exit 0; fi
+          sleep $left; start -f "inputs[job]=post" -f "inputs[dry]=no"; start -f "inputs[job]=make"; sleep 5400; start -f "inputs[job]=post" -f "inputs[dry]=no"
+  wake-clock:
+    if: github.event_name == 'schedule' || github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - run: |
+          n=$(for s in queued in_progress pending waiting; do gh api "repos/${{ github.repository }}/actions/workflows/blender-army-daily.yml/runs?status=$s&event=workflow_dispatch&per_page=50" --jq '.workflow_runs[]|select(.display_title|contains("clock"))|.id'; done | wc -l)
+          [ "$n" -gt 0 ] && echo "the clock is running" || gh api -X POST "repos/${{ github.repository }}/actions/workflows/blender-army-daily.yml/dispatches" -f ref=main -f "inputs[job]=clock"
   post:
     if: ${{ (github.event_name == 'schedule' && github.event.schedule != '40 18 * * *' && github.event.schedule != '40 8 * * *' || inputs.job == 'post') }}
     runs-on: ubuntu-24.04
