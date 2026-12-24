@@ -59,7 +59,8 @@ jobs:
         run: |
           cd blender/army; python factory.py voice "$NAME" ~/asr/$ASR
           git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
-          git add stories/$NAME/vo/one.flac stories/$NAME/vo/align.json stories/$NAME/timing.json; git commit -qm "Voice and plan: $NAME" || true; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
+          git add stories/$NAME/vo/one.flac stories/$NAME/vo/align.json stories/$NAME/timing.json; git commit -qm "Voice and plan: $NAME" || true
+          git checkout -q -- .; ok=; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && ok=1 && break; sleep 5; done; [ -n "$ok" ] || { echo "the plan could not be saved, so the render machines would not find it"; exit 1; }
           n=$(python -c "import json;print(json.load(open('stories/$NAME/timing.json'))['frames'])"); echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
           echo "m=$(CHUNK=$(( n/215+1 )) python plan.py "stories/$NAME" matrix)" >> $GITHUB_OUTPUT
   render:
