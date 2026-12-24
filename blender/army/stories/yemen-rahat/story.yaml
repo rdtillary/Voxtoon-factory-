@@ -10,7 +10,7 @@ notes: "Totals: 5600 people, 4640 Indians and 960 foreigners. Small boats becaus
 cover: w_sea_ferry
 lines:
 - {say: "शहर पर बम गिर रहे थे,|और हज़ारों Indian|वहाँ फँसे हुए थे।", cap: "Shehar par *bam gir rahe the,|aur *hazaaron *Indian|wahan *phanse hue the.", shots: ["w_desert_smoke", {block: "w_desert_people", at: 2}], mood: danger, big: "PHANSE HUE"}
-- {say: "तो Navy ने उन्हें|वहाँ से कैसे निकाला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Navy ne unhe|wahan se *kaise nikala?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_ferry:b", {block: "w_sea_shipheli@dawn", at: 1}], mood: danger, big: "KAISE?"}
+- {say: "तो Navy ने उन्हें|वहाँ से कैसे निकाला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Navy ne unhe|wahan se *kaise nikala?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_ferry:b", {block: "w_sea_shipheli@dawn", at: 1}, {block: "w_desert_smoke:b", at: 3}], mood: danger, big: "KAISE?"}
 - {say: "ये है साल 2015,|और देश Yemen,|जहाँ जंग छिड़ चुकी थी,|और हवाई रास्ता|लगभग बंद था।", cap: "Ye hai saal *2015,|aur desh *Yemen,|jahan *jung chhid chuki thi,|aur *hawai raasta|lagbhag *band tha.", shots: ["w_desert_smoke@dawn", {block: "w_desert_smoke:b", at: 3}], mood: dark, big: "YEMEN 2015"}
 - {say: "तब Indian Navy ने|INS Sumitra को|Aden शहर की तरफ़ भेजा।", cap: "Tab *Indian *Navy ne|*INS *Sumitra ko|*Aden shehar ki taraf bheja.", shots: ["w_sea_shipheli@dawn"], mood: drive}
 - {say: "और पहली ही बार में|वो करीब साढ़े तीन सौ लोगों को|वहाँ से निकाल लाया।", cap: "Aur *pehli hi baar mein|wo kareeb *350 logon ko|wahan se *nikaal laaya.", shots: ["w_sea_ferry", {block: "w_desert_people:b", at: 2}], mood: hope, big: "350 LOG"}

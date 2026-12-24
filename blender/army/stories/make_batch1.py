@@ -13,7 +13,8 @@ ASK={'bhuj-runway':('पर गाँव की औरतों ने|ये �
  'abhilash-tomy':('तो उन्हें इतनी दूर|कैसे ढूँढा गया?','To unhe itni *door|*kaise dhoondha gaya?',['w_sea_wreck@dawn','w_sea_patrol 2'])}
 def story(name,title,head,src,notes,lines,world,cap,tags,cover):
     d=f'stories/{name}';os.makedirs(d,exist_ok=True);o=[f'# {head}. Every fact below is in the listed reports.',f'name: {name}',f'title: {Q(title)}','voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice','tempo: 1.08','sources:']+[f'- {s}' for s in src]+[f'notes: {Q(notes)}',f'cover: {cover}','lines:']
-    q=ASK[name];lines=lines[:1]+[(q[0]+'|'+AAO[0],q[1]+'|'+AAO[1],q[2],'danger','KAISE?')]+lines[1:]
+    q=ASK[name];n=q[0].count('|')+1;b0=lines[0][2][0].split(' ')[0];b,_,ang=b0.partition(':');used=[x.split(' ')[0] for x in q[2]]      # a third angle for the "Aao" line, so no picture stays for five seconds
+    q=(*q[:2],q[2]+[next(c for c in (b+':b',b) if c not in used)+f' {n+1}']);lines=lines[:1]+[(q[0]+'|'+AAO[0],q[1]+'|'+AAO[1],q[2],'danger','KAISE?')]+lines[1:]
     for l in lines+[(CTA[0],CTA[1],[f'w_{ {'flood':'hills'}.get(world,world)}_flag'],'call')]:
         say,cp,shots,mood=l[:4];assert say.count('|')==cp.count('|'),(name,cp);sh=[]
         for s in shots:b,_,a=s.partition(' ');sh.append(f'{{block: {Q(b)}, at: {a}}}' if a else Q(b))

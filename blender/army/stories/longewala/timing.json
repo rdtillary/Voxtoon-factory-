@@ -108,8 +108,16 @@
    "at": 2,
    "line": 2,
    "f0": 156,
-   "n": 130,
+   "n": 42,
    "id": "02"
+  },
+  {
+   "block": "w_desert_tanks@night:b",
+   "at": 3,
+   "line": 2,
+   "f0": 198,
+   "n": 88,
+   "id": "02b"
   },
   {
    "block": "w_desert_post@night",
