@@ -45,6 +45,6 @@ jobs:
         with: {pattern: "look-*", merge-multiple: true, path: /tmp/all}
       - run: |
           rm -rf blender/army/previews; mkdir -p blender/army/previews; . blender/army/PREVIEW
-          if [ -n "$STEP" ]; then sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; cp /tmp/all/*.txt blender/army/previews/ 2>/dev/null || true; for n in $(ls /tmp/all/*.jpg | sed 's/_[0-9]*.jpg$//' | sort -u); do ffmpeg -v error -y -framerate $((30/STEP)) -pattern_type glob -i "${n}_*.jpg" -c:v libx264 -crf 24 -pix_fmt yuv420p -vf "crop=trunc(iw/2)*2:trunc(ih/2)*2" blender/army/previews/$(basename $n).mp4; done; else cp /tmp/all/* blender/army/previews/; fi
+          if [ -n "$STEP" ]; then sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; cp /tmp/all/*.txt blender/army/previews/ 2>/dev/null || true; for n in $(ls /tmp/all/*.jpg | sed 's/_[0-9]*.jpg$//' | sort -u); do ffmpeg -v error -y -framerate $((30/STEP)) -pattern_type glob -i "${n}_[0-9]*.jpg" -c:v libx264 -crf 24 -pix_fmt yuv420p -vf "crop=trunc(iw/2)*2:trunc(ih/2)*2" blender/army/previews/$(basename $n).mp4; done; else cp /tmp/all/* blender/army/previews/; fi
           git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
           git add -A blender/army/previews; git commit -qm "Scene previews"; for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 3; done; exit 1

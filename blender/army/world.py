@@ -44,6 +44,9 @@ def cams(**k):
 def track(p0,p1,fn,n=12,up=0):
     """camera keys: drift from p0 to p1 while looking at a fast object; fn(t) = where it is"""
     return [(D*i/n,tuple(np.array(p0)+(np.array(p1)-np.array(p0))*i/n),tuple(np.array(fn(D*i/n),float)+(0,0,up))) for i in range(n+1)]
+def ride(B,o0,o1,l0,l1):
+    """camera keys next to something fast: B(t) = where it is, o = camera seen from it (start, end), l = look-at seen from it"""
+    v=lambda t,o:tuple(np.array(B(t),float)+np.array(o,float));return [(0,v(0,o0),v(0,l0)),(D,v(D,o1),v(D,l1))]
 def crowd(L,maker=None,**k):
     for i,(x,y,a) in enumerate(L):(maker or jawan)(idle(i),still(x,y,a),**k)
 def air(n=1200):
@@ -103,10 +106,10 @@ def jets():
     """two fighters come in low"""
     sky(SKY);v=70;Y=lambda t,y:y-150-40+v*D*.72-v*t
     for i,(x,y) in enumerate(((0,150),(-14,172))):
-        K=jet();held(K.e,lambda t,x=x,y=y,i=i:Matrix.Translation((x+4*math.sin(t*.8),Y(t,y),15+i*2+1.5*math.sin(t*1.7+i)))@Matrix.Rotation(rad(12*math.sin(t*1.1+i)),4,'Y'))
+        K=jet(enemy=WORLD=='plain' and SKY=='night');held(K.e,lambda t,x=x,y=y,i=i:Matrix.Translation((x+4*math.sin(t*.8),Y(t,y),15+i*2+1.5*math.sin(t*1.7+i)))@Matrix.Rotation(rad(12*math.sin(t*1.1+i)),4,'Y'))
     if WORLD=='desert':
         for x,y in((-20,60),(16,85),(4,110)):puff_smoke(x,y,0,16,3,5,(2,.4),seed=int(y));put(tank(),x,y,int(x)*5)
-    L_=lambda t:(-3,Y(t,154),15.5);air();cams(a=track((13,-44,3),(10,-41,3.6),L_),b=track((-24,-70,26),(-30,-92,20),L_),lens=17,maxbank=.2);end()
+    L_=lambda t:(-5,Y(t,160),16);air();cams(a=ride(L_,(20,-31,1),(15,-27,3),(0,4,0),(1,3,0)),b=ride(L_,(-17,36,9),(-10,31,7),(0,-8,-1),(1,-8,-1)),lens=17,base=L_);end()
 def burning():
     """knocked out tanks in the morning"""
     sky(SKY)
@@ -137,12 +140,12 @@ def hide():
     for i,(x,y,a) in enumerate(((-1.0,0,15),(0,.5,-5),(1.0,.1,-20),(-1.9,.9,30),(1.9,1.0,-30),(.4,1.6,5))):person(lambda t,i=i:dict(hip=(0,.12,-.52),lean=38,head=(-26+6*math.sin(t+i),10*math.sin(t*.7+i)),hands={'l':((.12,-.36,.62),(-.5,-.4,.7),(0,.9,.3)),'r':((-.12,-.36,.62),(.5,-.4,.7),(0,.9,.3))},feet={'l':(.13,-.22,0,0,8),'r':(-.13,.16,.05,35,-8)},knee={'l':(.35,-2.5,.7),'r':(-.35,-2.5,.5)}),still(x,y,a),i,woman=i!=4)
     r=np.random.default_rng(3);bark=mat('bark2',(.13,.09,.06),.9);B=[env_.bush(scene_,r,[env_.leafmat(scene_,'hideb',(.075,.10,.035)),bark],520,False) for _ in range(3)]
     for i,(x,y) in enumerate(((-2.8,-.4),(2.8,-.3),(-1.6,2.6),(1.4,2.9),(3.4,2.2),(-3.7,1.8),(0,3.8),(-.2,-1.1))):o=bpy.data.objects.new('b',B[i%3]);sc.collection.objects.link(o);s=1.9 if i<7 else .75;o.location=(x,y,gz(x,y));o.scale=(s,s,s);o.rotation_euler=(0,0,i)
-    K=jet((.42,.44,.45));held(K.e,lambda t:Matrix.Translation((-30+18*t,150-85*t,46)));cams(a=[(0,(3.8,-6.5,1.0),(0,.5,.9)),(1.5,(1.6,-3.6,.8),(0,.6,1.2)),(3.4,(-1.4,-3.3,.65),(0,1,1.9))],b=[(0,(0,-4.6,.9),(0,1,1.4)),(3,(-.8,-3.6,1.1),(.1,1,1.3))],lens=17);end()
+    K=jet((.42,.44,.45),True);held(K.e,lambda t:Matrix.Translation((-30+18*t,150-85*t,46)));cams(a=[(0,(3.8,-6.5,1.0),(0,.5,.9)),(1.5,(1.6,-3.6,.8),(0,.6,1.2)),(3.4,(-1.4,-3.3,.65),(0,1,1.9))],b=[(0,(0,-4.6,.9),(0,1,1.4)),(3,(-.8,-3.6,1.1),(.1,1,1.3))],lens=17);end()
 def takeoff():
     """fighter leaves the repaired runway"""
     sky(SKY);strip();J=lambda t:(0,62-46*t,1.55+max(0,t-D*.36)**1.6*3.4);K=jet();held(K.e,lambda t:Matrix.Translation(J(t))@Matrix.Rotation(-rad(min(12,max(0,t-D*.30)*12)),4,'X'))
     for i,(x,y) in enumerate(((-15,2),(-16,4),(-14.6,5.5),(-16.4,-.5),(15,3),(16,5),(15.4,.6))):person(lambda t,i=i:dict(lean=-3,head=(8,0),hands={'r':((-.32,-.14,1.95+.07*math.sin(t*8+i)),(-.1,-.1,1),(0,-1,0))}),still(x,y,(-90 if x>0 else 90)+20),i,woman=i%4!=3)
-    air(500);cams(a=track((-20.5,-15,1.9),(-19.5,-12,2.4),J),b=track((9,-60,2.2),(12,-66,3),J),lens=17,maxbank=.2);end()
+    air(500);cams(a=ride(J,(9.5,-18,.4),(6.5,-14.5,.1),(0,1.5,.3),(0,1,.3)),b=ride(J,(-8,21,3.2),(-5,17,2.6),(0,-6,.2),(0,-6,.4)),lens=17,base=J);end()
 def land():
     """transport plane lands on a dark strip"""
     sky(SKY);strip();K=transport(os.environ.get('KIND','prop'));held(K.e,lambda t:Matrix.Translation((0,175-52*t,K.ground+.1+max(0,D*.62-t)*5.0))@Matrix.Rotation(-rad(5*max(0,min(1,(D*.75-t)/.8))),4,'X'));puff_smoke(-6,60,0,10,2.4,1.4,(.4,2),(.45,.36,.24),False,.3,3.);air()
