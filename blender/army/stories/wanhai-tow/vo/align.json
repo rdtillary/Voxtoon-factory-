@@ -1,0 +1,365 @@
+{
+ "sec": 48.798875,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Aag se jalta hua",
+   "say": "आग से जलता हुआ",
+   "a": 0.12,
+   "b": 0.98,
+   "ok": 0.93
+  },
+  {
+   "line": 1,
+   "cap": "ek bada *jahaaz",
+   "say": "एक बड़ा जहाज़",
+   "a": 1.04,
+   "b": 1.74,
+   "ok": 0.98
+  },
+  {
+   "line": 1,
+   "cap": "seedhe *Kerala ke kinaare",
+   "say": "सीधे Kerala के किनारे",
+   "a": 1.82,
+   "b": 3.04,
+   "ok": 0.97
+  },
+  {
+   "line": 1,
+   "cap": "ki taraf *beh raha tha.",
+   "say": "की तरफ़ बह रहा था।",
+   "a": 3.1,
+   "b": 3.94,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "To us *jalte jahaaz ko",
+   "say": "तो उस जलते जहाज़ को",
+   "a": 4.362,
+   "b": 5.362,
+   "ok": 0.96
+  },
+  {
+   "line": 2,
+   "cap": "kinaare se *door *kaise kheencha gaya?",
+   "say": "किनारे से दूर कैसे खींचा गया?",
+   "a": 5.462,
+   "b": 6.942,
+   "ok": 0.96
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.344,
+   "b": 8.496,
+   "ok": 0.9
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.576,
+   "b": 9.396,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.436,
+   "b": 10.216,
+   "ok": 0.84
+  },
+  {
+   "line": 3,
+   "cap": "Ye hai *June 2025,",
+   "say": "ये है June 2025,",
+   "a": 10.836,
+   "b": 12.096,
+   "ok": 0.41
+  },
+  {
+   "line": 3,
+   "cap": "jahaaz ka naam",
+   "say": "जहाज़ का नाम",
+   "a": 12.498,
+   "b": 13.098,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "*Wan *Hai *503,",
+   "say": "Wan Hai 503,",
+   "a": 13.238,
+   "b": 14.398,
+   "ok": 0.51
+  },
+  {
+   "line": 3,
+   "cap": "aur us par bhare hue *container.",
+   "say": "और उस पर भरे हुए container।",
+   "a": 14.58,
+   "b": 15.9,
+   "ok": 0.95
+  },
+  {
+   "line": 4,
+   "cap": "*22 mein se",
+   "say": "बाईस में से",
+   "a": 16.342,
+   "b": 16.822,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "*18 logon ko",
+   "say": "अठारह लोगों को",
+   "a": 16.902,
+   "b": 17.562,
+   "ok": 0.92
+  },
+  {
+   "line": 4,
+   "cap": "bacha liya gaya,",
+   "say": "बचा लिया गया,",
+   "a": 17.622,
+   "b": 18.222,
+   "ok": 0.92
+  },
+  {
+   "line": 4,
+   "cap": "par *char *laapata the,",
+   "say": "पर चार लापता थे,",
+   "a": 18.434,
+   "b": 19.374,
+   "ok": 0.76
+  },
+  {
+   "line": 4,
+   "cap": "aur aag *bujh nahi rahi thi.",
+   "say": "और आग बुझ नहीं रही थी।",
+   "a": 19.626,
+   "b": 20.726,
+   "ok": 0.68
+  },
+  {
+   "line": 5,
+   "cap": "*Coast *Guard kai din tak",
+   "say": "Coast Guard कई दिन तक",
+   "a": 21.326,
+   "b": 22.386,
+   "ok": 0.72
+  },
+  {
+   "line": 5,
+   "cap": "use kinaare se door roke rahi,",
+   "say": "उसे किनारे से दूर रोके रही,",
+   "a": 22.446,
+   "b": 23.726,
+   "ok": 0.74
+  },
+  {
+   "line": 5,
+   "cap": "phir *mausam bigda,",
+   "say": "फिर मौसम बिगड़ा,",
+   "a": 23.948,
+   "b": 24.688,
+   "ok": 0.73
+  },
+  {
+   "line": 5,
+   "cap": "aur *hawa use",
+   "say": "और हवा उसे",
+   "a": 24.97,
+   "b": 25.51,
+   "ok": 0.76
+  },
+  {
+   "line": 5,
+   "cap": "wapas *dhakelne lagi.",
+   "say": "वापस धकेलने लगी।",
+   "a": 25.59,
+   "b": 26.47,
+   "ok": 0.66
+  },
+  {
+   "line": 6,
+   "cap": "Ab *ek *hi raasta tha,",
+   "say": "अब एक ही रास्ता था,",
+   "a": 26.932,
+   "b": 27.792,
+   "ok": 0.74
+  },
+  {
+   "line": 6,
+   "cap": "*jalte jahaaz par",
+   "say": "जलते जहाज़ पर",
+   "a": 28.074,
+   "b": 28.774,
+   "ok": 0.76
+  },
+  {
+   "line": 6,
+   "cap": "kisi ko *utarna hoga,",
+   "say": "किसी को उतरना होगा,",
+   "a": 28.854,
+   "b": 29.814,
+   "ok": 0.77
+  },
+  {
+   "line": 6,
+   "cap": "aur *rassi baandhni hogi.",
+   "say": "और रस्सी बाँधनी होगी।",
+   "a": 30.074,
+   "b": 31.074,
+   "ok": 0.71
+  },
+  {
+   "line": 7,
+   "cap": "Kochi se Navy ka",
+   "say": "Kochi से Navy का",
+   "a": 31.466,
+   "b": 32.266,
+   "ok": 0.64
+  },
+  {
+   "line": 7,
+   "cap": "*Sea *King helicopter uda,",
+   "say": "Sea King helicopter उड़ा,",
+   "a": 32.386,
+   "b": 33.446,
+   "ok": 0.73
+  },
+  {
+   "line": 7,
+   "cap": "aur *dhuen ke beech",
+   "say": "और धुएँ के बीच",
+   "a": 33.688,
+   "b": 34.408,
+   "ok": 0.59
+  },
+  {
+   "line": 7,
+   "cap": "team ko",
+   "say": "team को",
+   "a": 34.528,
+   "b": 34.808,
+   "ok": 0.73
+  },
+  {
+   "line": 7,
+   "cap": "*deck par utaar diya.",
+   "say": "deck पर उतार दिया।",
+   "a": 34.888,
+   "b": 35.648,
+   "ok": 0.75
+  },
+  {
+   "line": 8,
+   "cap": "*600 *meter lambi rassi",
+   "say": "छह सौ meter लंबी रस्सी",
+   "a": 36.208,
+   "b": 37.328,
+   "ok": 0.64
+  },
+  {
+   "line": 8,
+   "cap": "ek taaqatwar *tug se jodi gayi,",
+   "say": "एक ताक़तवर tug से जोड़ी गई,",
+   "a": 37.388,
+   "b": 38.7,
+   "ok": 0.65
+  },
+  {
+   "line": 8,
+   "cap": "aur phir helicopter",
+   "say": "और फिर helicopter",
+   "a": 38.922,
+   "b": 39.722,
+   "ok": 0.69
+  },
+  {
+   "line": 8,
+   "cap": "team ko *wapas le aaya.",
+   "say": "team को वापस ले आया।",
+   "a": 39.782,
+   "b": 40.702,
+   "ok": 0.69
+  },
+  {
+   "line": 9,
+   "cap": "Aur wo *jalta hua jahaaz",
+   "say": "और वो जलता हुआ जहाज़",
+   "a": 41.174,
+   "b": 42.274,
+   "ok": 0.69
+  },
+  {
+   "line": 9,
+   "cap": "dheere dheere",
+   "say": "धीरे धीरे",
+   "a": 42.334,
+   "b": 42.814,
+   "ok": 0.66
+  },
+  {
+   "line": 9,
+   "cap": "hamare *kinaare se",
+   "say": "हमारे किनारे से",
+   "a": 42.894,
+   "b": 43.614,
+   "ok": 0.77
+  },
+  {
+   "line": 9,
+   "cap": "*door jaane laga.",
+   "say": "दूर जाने लगा।",
+   "a": 43.694,
+   "b": 44.314,
+   "ok": 0.77
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 44.736,
+   "b": 45.336,
+   "ok": 0.65
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 45.416,
+   "b": 46.016,
+   "ok": 0.82
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 46.356,
+   "b": 47.316,
+   "ok": 0.7
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 47.538,
+   "b": 47.998,
+   "ok": 0.76
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 48.058,
+   "b": 48.718,
+   "ok": 0.57
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+{
+ "sec": 45.038916666666665,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Andhera samudra,",
+   "say": "अँधेरा समुद्र,",
+   "a": 0.08,
+   "b": 0.94,
+   "ok": 0.91
+  },
+  {
+   "line": 1,
+   "cap": "boat mein *bharta *paani,",
+   "say": "boat में भरता पानी,",
+   "a": 1.322,
+   "b": 2.482,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "aur kinaare se",
+   "say": "और किनारे से",
+   "a": 2.804,
+   "b": 3.504,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*80 *kilometer door",
+   "say": "अस्सी kilometer दूर",
+   "a": 3.706,
+   "b": 4.766,
+   "ok": 0.95
+  },
+  {
+   "line": 1,
+   "cap": "*6 *machhuare.",
+   "say": "छह मछुआरे।",
+   "a": 4.886,
+   "b": 5.606,
+   "ok": 0.89
+  },
+  {
+   "line": 2,
+   "cap": "To *doobti hui boat ko",
+   "say": "तो डूबती हुई boat को",
+   "a": 6.018,
+   "b": 7.018,
+   "ok": 0.91
+  },
+  {
+   "line": 2,
+   "cap": "*kaise bachaya gaya?",
+   "say": "कैसे बचाया गया?",
+   "a": 7.118,
+   "b": 7.918,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 8.32,
+   "b": 9.462,
+   "ok": 0.91
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 9.542,
+   "b": 10.442,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 10.482,
+   "b": 11.322,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "7 March 2023,",
+   "say": "सात March 2023,",
+   "a": 11.794,
+   "b": 13.154,
+   "ok": 0.87
+  },
+  {
+   "line": 3,
+   "cap": "*Gujarat ke paas",
+   "say": "Gujarat के पास",
+   "a": 13.426,
+   "b": 14.166,
+   "ok": 1.0
+  },
+  {
+   "line": 3,
+   "cap": "*Arabian *Sea,",
+   "say": "Arabian Sea,",
+   "a": 14.286,
+   "b": 14.846,
+   "ok": 0.96
+  },
+  {
+   "line": 3,
+   "cap": "aur boat ka naam tha",
+   "say": "और boat का नाम था",
+   "a": 15.108,
+   "b": 15.968,
+   "ok": 0.99
+  },
+  {
+   "line": 3,
+   "cap": "*Himalay.",
+   "say": "Himalay।",
+   "a": 16.048,
+   "b": 16.448,
+   "ok": 0.84
+  },
+  {
+   "line": 4,
+   "cap": "*Paani itni tezi se",
+   "say": "पानी इतनी तेज़ी से",
+   "a": 16.83,
+   "b": 17.81,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "andar aa raha tha",
+   "say": "अंदर आ रहा था",
+   "a": 17.89,
+   "b": 18.55,
+   "ok": 0.95
+  },
+  {
+   "line": 4,
+   "cap": "ki use *rokna",
+   "say": "कि उसे रोकना",
+   "a": 18.63,
+   "b": 19.23,
+   "ok": 0.93
+  },
+  {
+   "line": 4,
+   "cap": "unke bas mein *nahi tha.",
+   "say": "उनके बस में नहीं था।",
+   "a": 19.29,
+   "b": 20.17,
+   "ok": 1.0
+  },
+  {
+   "line": 5,
+   "cap": "Unhone *madad maangi,",
+   "say": "उन्होंने मदद माँगी,",
+   "a": 20.83,
+   "b": 21.67,
+   "ok": 0.97
+  },
+  {
+   "line": 5,
+   "cap": "aur *Coast *Guard ka jahaaz",
+   "say": "और Coast Guard का जहाज़",
+   "a": 21.912,
+   "b": 23.032,
+   "ok": 0.92
+  },
+  {
+   "line": 5,
+   "cap": "*Arush",
+   "say": "Arush",
+   "a": 23.172,
+   "b": 23.412,
+   "ok": 0.66
+  },
+  {
+   "line": 5,
+   "cap": "usi *samudra mein",
+   "say": "उसी समुद्र में",
+   "a": 23.532,
+   "b": 24.172,
+   "ok": 1.0
+  },
+  {
+   "line": 5,
+   "cap": "maujood tha.",
+   "say": "मौजूद था।",
+   "a": 24.232,
+   "b": 24.712,
+   "ok": 1.0
+  },
+  {
+   "line": 6,
+   "cap": "Jahaaz *turant pahuncha,",
+   "say": "जहाज़ तुरंत पहुँचा,",
+   "a": 25.392,
+   "b": 26.292,
+   "ok": 0.94
+  },
+  {
+   "line": 6,
+   "cap": "aur sabse pehle",
+   "say": "और सबसे पहले",
+   "a": 26.532,
+   "b": 27.232,
+   "ok": 1.0
+  },
+  {
+   "line": 6,
+   "cap": "un *6 *logon ko",
+   "say": "उन छह लोगों को",
+   "a": 27.292,
+   "b": 27.912,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "*bachaya gaya.",
+   "say": "बचाया गया।",
+   "a": 27.992,
+   "b": 28.512,
+   "ok": 1.0
+  },
+  {
+   "line": 7,
+   "cap": "Koi aur hota,",
+   "say": "कोई और होता,",
+   "a": 29.132,
+   "b": 29.732,
+   "ok": 0.98
+  },
+  {
+   "line": 7,
+   "cap": "to kehta, *jaan bach gayi,",
+   "say": "तो कहता, जान बच गई,",
+   "a": 29.812,
+   "b": 30.812,
+   "ok": 0.96
+  },
+  {
+   "line": 7,
+   "cap": "*boat ko doobne do.",
+   "say": "boat को डूबने दो।",
+   "a": 31.032,
+   "b": 31.812,
+   "ok": 0.98
+  },
+  {
+   "line": 8,
+   "cap": "Par ek *machhuare ke liye",
+   "say": "पर एक मछुआरे के लिए",
+   "a": 32.244,
+   "b": 33.244,
+   "ok": 0.85
+  },
+  {
+   "line": 8,
+   "cap": "boat hi uski *rozi hai,",
+   "say": "boat ही उसकी रोज़ी है,",
+   "a": 33.324,
+   "b": 34.224,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "to jawan boat mein utre,",
+   "say": "तो जवान boat में उतरे,",
+   "a": 34.416,
+   "b": 35.476,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "*paani roka,",
+   "say": "पानी रोका,",
+   "a": 35.656,
+   "b": 36.196,
+   "ok": 0.98
+  },
+  {
+   "line": 8,
+   "cap": "aur use *phir *se chala diya.",
+   "say": "और उसे फिर से चला दिया।",
+   "a": 36.396,
+   "b": 37.456,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "Ye usi rescue ki *photo hai,",
+   "say": "ये उसी rescue की photo है,",
+   "a": 37.918,
+   "b": 39.098,
+   "ok": 0.9
+  },
+  {
+   "line": 9,
+   "cap": "*jaan bhi bachi,",
+   "say": "जान भी बची,",
+   "a": 39.39,
+   "b": 39.99,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "aur *rozi bhi.",
+   "say": "और रोज़ी भी।",
+   "a": 40.19,
+   "b": 40.71,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 41.142,
+   "b": 41.742,
+   "ok": 0.91
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 41.782,
+   "b": 42.382,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 42.662,
+   "b": 43.562,
+   "ok": 0.92
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 43.744,
+   "b": 44.244,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 44.284,
+   "b": 44.924,
+   "ok": 0.86
+  }
+ ]
+}

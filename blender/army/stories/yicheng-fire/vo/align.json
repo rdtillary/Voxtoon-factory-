@@ -1,0 +1,357 @@
+{
+ "sec": 46.321416666666664,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Tel dhone wala jahaaz,",
+   "say": "तेल ढोने वाला जहाज़,",
+   "a": 0.04,
+   "b": 1.26,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "*engine *room mein *aag,",
+   "say": "engine room में आग,",
+   "a": 1.522,
+   "b": 2.362,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "aur us par",
+   "say": "और उस पर",
+   "a": 2.554,
+   "b": 2.954,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*14 *Indian.",
+   "say": "चौदह Indian।",
+   "a": 3.034,
+   "b": 3.714,
+   "ok": 0.85
+  },
+  {
+   "line": 2,
+   "cap": "To *tel ke jahaaz ki",
+   "say": "तो तेल के जहाज़ की",
+   "a": 4.126,
+   "b": 5.066,
+   "ok": 0.94
+  },
+  {
+   "line": 2,
+   "cap": "*aag *kaise bujhayi gayi?",
+   "say": "आग कैसे बुझाई गई?",
+   "a": 5.146,
+   "b": 5.986,
+   "ok": 0.93
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.408,
+   "b": 7.49,
+   "ok": 0.82
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 7.55,
+   "b": 8.41,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 8.47,
+   "b": 9.33,
+   "ok": 0.68
+  },
+  {
+   "line": 3,
+   "cap": "29 June 2025 ki subah,",
+   "say": "उनतीस June 2025 की सुबह,",
+   "a": 9.792,
+   "b": 11.572,
+   "ok": 0.81
+  },
+  {
+   "line": 3,
+   "cap": "*Yi *Cheng *6 naam ke tanker se",
+   "say": "Yi Cheng 6 नाम के tanker से",
+   "a": 11.864,
+   "b": 13.404,
+   "ok": 0.88
+  },
+  {
+   "line": 3,
+   "cap": "ek awaaz aayi,",
+   "say": "एक आवाज़ आई,",
+   "a": 13.524,
+   "b": 14.104,
+   "ok": 0.94
+  },
+  {
+   "line": 3,
+   "cap": "*Mayday, *Mayday.",
+   "say": "Mayday, Mayday।",
+   "a": 14.396,
+   "b": 15.016,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "Jahaaz bina *power ke",
+   "say": "जहाज़ बिना power के",
+   "a": 15.536,
+   "b": 16.496,
+   "ok": 0.89
+  },
+  {
+   "line": 4,
+   "cap": "beh raha tha,",
+   "say": "बह रहा था,",
+   "a": 16.556,
+   "b": 17.056,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "aur usi samudra mein",
+   "say": "और उसी समुद्र में",
+   "a": 17.278,
+   "b": 18.218,
+   "ok": 0.95
+  },
+  {
+   "line": 4,
+   "cap": "Indian Navy ka",
+   "say": "Indian Navy का",
+   "a": 18.38,
+   "b": 19.06,
+   "ok": 0.91
+  },
+  {
+   "line": 4,
+   "cap": "*INS *Tabar maujood tha.",
+   "say": "INS Tabar मौजूद था।",
+   "a": 19.2,
+   "b": 20.34,
+   "ok": 0.88
+  },
+  {
+   "line": 5,
+   "cap": "Tabar *poori *speed se pahuncha,",
+   "say": "Tabar पूरी speed से पहुँचा,",
+   "a": 20.84,
+   "b": 22.16,
+   "ok": 0.91
+  },
+  {
+   "line": 5,
+   "cap": "aur sabse pehle",
+   "say": "और सबसे पहले",
+   "a": 22.402,
+   "b": 23.122,
+   "ok": 1.0
+  },
+  {
+   "line": 5,
+   "cap": "*saat logon ko",
+   "say": "सात लोगों को",
+   "a": 23.262,
+   "b": 23.822,
+   "ok": 0.96
+  },
+  {
+   "line": 5,
+   "cap": "*boat se nikaal liya gaya.",
+   "say": "boat से निकाल लिया गया।",
+   "a": 23.902,
+   "b": 24.882,
+   "ok": 0.94
+  },
+  {
+   "line": 6,
+   "cap": "Par *captain aur baaki log",
+   "say": "पर captain और बाकी लोग",
+   "a": 25.322,
+   "b": 26.422,
+   "ok": 0.96
+  },
+  {
+   "line": 6,
+   "cap": "jahaaz par hi *ruke,",
+   "say": "जहाज़ पर ही रुके,",
+   "a": 26.482,
+   "b": 27.202,
+   "ok": 0.96
+  },
+  {
+   "line": 6,
+   "cap": "kyunki *aag",
+   "say": "क्योंकि आग",
+   "a": 27.444,
+   "b": 27.964,
+   "ok": 0.92
+  },
+  {
+   "line": 6,
+   "cap": "abhi baaki thi.",
+   "say": "अभी बाकी थी।",
+   "a": 28.044,
+   "b": 28.644,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "Navy ke *6 jawan",
+   "say": "Navy के छह जवान",
+   "a": 29.144,
+   "b": 30.064,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "aag bujhane utre,",
+   "say": "आग बुझाने उतरे,",
+   "a": 30.204,
+   "b": 30.924,
+   "ok": 0.98
+  },
+  {
+   "line": 7,
+   "cap": "phir *13 *aur aaye,",
+   "say": "फिर तेरह और आए,",
+   "a": 31.136,
+   "b": 31.956,
+   "ok": 0.88
+  },
+  {
+   "line": 7,
+   "cap": "dhuan, garmi,",
+   "say": "धुआँ, गर्मी,",
+   "a": 32.218,
+   "b": 32.958,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "aur pairon ke neeche *tel ka jahaaz.",
+   "say": "और पैरों के नीचे तेल का जहाज़।",
+   "a": 33.138,
+   "b": 34.678,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "*Ghanton ki mehnat ke baad",
+   "say": "घंटों की मेहनत के बाद",
+   "a": 35.118,
+   "b": 36.178,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "aag *kaabu mein aa gayi,",
+   "say": "आग काबू में आ गई,",
+   "a": 36.338,
+   "b": 37.138,
+   "ok": 0.97
+  },
+  {
+   "line": 8,
+   "cap": "aur *14 *ke *14",
+   "say": "और चौदह के चौदह",
+   "a": 37.35,
+   "b": 38.23,
+   "ok": 0.76
+  },
+  {
+   "line": 8,
+   "cap": "*surakshit the.",
+   "say": "सुरक्षित थे।",
+   "a": 38.33,
+   "b": 38.85,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "*Dar sabko lagta hai,",
+   "say": "डर सबको लगता है,",
+   "a": 39.33,
+   "b": 40.17,
+   "ok": 0.98
+  },
+  {
+   "line": 9,
+   "cap": "par kuch log",
+   "say": "पर कुछ लोग",
+   "a": 40.372,
+   "b": 40.912,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "*aag *ki *taraf",
+   "say": "आग की तरफ़",
+   "a": 41.052,
+   "b": 41.512,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "chalte hain.",
+   "say": "चलते हैं।",
+   "a": 41.552,
+   "b": 41.912,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 42.272,
+   "b": 42.892,
+   "ok": 0.91
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 42.952,
+   "b": 43.552,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 43.924,
+   "b": 44.844,
+   "ok": 0.93
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 45.004,
+   "b": 45.504,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 45.564,
+   "b": 46.224,
+   "ok": 0.94
+  }
+ ]
+}

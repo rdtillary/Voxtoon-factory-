@@ -1,0 +1,341 @@
+{
+ "sec": 42.26295833333333,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*500 log *ghoomne gaye the,",
+   "say": "पाँच सौ लोग घूमने गए थे,",
+   "a": 0.04,
+   "b": 1.38,
+   "ok": 0.86
+  },
+  {
+   "line": 1,
+   "cap": "aur *achanak",
+   "say": "और अचानक",
+   "a": 1.622,
+   "b": 2.142,
+   "ok": 0.95
+  },
+  {
+   "line": 1,
+   "cap": "itni *baraf giri",
+   "say": "इतनी बर्फ़ गिरी",
+   "a": 2.242,
+   "b": 3.002,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "ki sab wahin *phans gaye.",
+   "say": "कि सब वहीं फँस गए।",
+   "a": 3.164,
+   "b": 4.144,
+   "ok": 0.81
+  },
+  {
+   "line": 2,
+   "cap": "To itne logon ko",
+   "say": "तो इतने लोगों को",
+   "a": 4.484,
+   "b": 5.244,
+   "ok": 0.95
+  },
+  {
+   "line": 2,
+   "cap": "us *baraf se *kaise nikala gaya?",
+   "say": "उस बर्फ़ से कैसे निकाला गया?",
+   "a": 5.344,
+   "b": 6.664,
+   "ok": 0.96
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.096,
+   "b": 8.296,
+   "ok": 0.81
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.356,
+   "b": 9.196,
+   "ok": 0.94
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.316,
+   "b": 10.196,
+   "ok": 0.9
+  },
+  {
+   "line": 3,
+   "cap": "Ye hai 21 February 2024,",
+   "say": "ये है इक्कीस February 2024,",
+   "a": 10.708,
+   "b": 12.608,
+   "ok": 0.77
+  },
+  {
+   "line": 3,
+   "cap": "Sikkim ka *Nathu *La,",
+   "say": "Sikkim का Nathu La,",
+   "a": 12.88,
+   "b": 13.76,
+   "ok": 0.85
+  },
+  {
+   "line": 3,
+   "cap": "jo *China *border ke",
+   "say": "जो China border के",
+   "a": 13.992,
+   "b": 14.872,
+   "ok": 0.86
+  },
+  {
+   "line": 3,
+   "cap": "bilkul paas hai.",
+   "say": "बिल्कुल पास है।",
+   "a": 14.952,
+   "b": 15.592,
+   "ok": 0.93
+  },
+  {
+   "line": 4,
+   "cap": "Kareeb *175 *gaadiyan",
+   "say": "करीब एक सौ पचहत्तर गाड़ियाँ",
+   "a": 16.024,
+   "b": 17.424,
+   "ok": 0.83
+  },
+  {
+   "line": 4,
+   "cap": "raaste mein *atak gayi,",
+   "say": "रास्ते में अटक गईं,",
+   "a": 17.484,
+   "b": 18.304,
+   "ok": 0.79
+  },
+  {
+   "line": 4,
+   "cap": "aur temperature",
+   "say": "और temperature",
+   "a": 18.516,
+   "b": 19.076,
+   "ok": 0.83
+  },
+  {
+   "line": 4,
+   "cap": "*zero se bhi *neeche tha.",
+   "say": "zero से भी नीचे था।",
+   "a": 19.176,
+   "b": 20.096,
+   "ok": 0.7
+  },
+  {
+   "line": 5,
+   "cap": "Pahaad par",
+   "say": "पहाड़ पर",
+   "a": 20.528,
+   "b": 20.948,
+   "ok": 0.78
+  },
+  {
+   "line": 5,
+   "cap": "baraf mein *raat kaatna",
+   "say": "बर्फ़ में रात काटना",
+   "a": 21.028,
+   "b": 21.928,
+   "ok": 0.75
+  },
+  {
+   "line": 5,
+   "cap": "*jaan par",
+   "say": "जान पर",
+   "a": 22.028,
+   "b": 22.348,
+   "ok": 0.79
+  },
+  {
+   "line": 5,
+   "cap": "*bhaari pad sakta tha.",
+   "say": "भारी पड़ सकता था।",
+   "a": 22.408,
+   "b": 23.208,
+   "ok": 0.78
+  },
+  {
+   "line": 6,
+   "cap": "Tab *Trishakti *Corps ke jawan",
+   "say": "तब Trishakti Corps के जवान",
+   "a": 23.64,
+   "b": 25.112,
+   "ok": 0.7
+  },
+  {
+   "line": 6,
+   "cap": "baraf mein nikle,",
+   "say": "बर्फ़ में निकले,",
+   "a": 25.192,
+   "b": 25.772,
+   "ok": 0.78
+  },
+  {
+   "line": 6,
+   "cap": "aur logon tak *pahunche.",
+   "say": "और लोगों तक पहुँचे।",
+   "a": 25.952,
+   "b": 26.812,
+   "ok": 0.72
+  },
+  {
+   "line": 7,
+   "cap": "Kisi ko *sahara diya,",
+   "say": "किसी को सहारा दिया,",
+   "a": 27.254,
+   "b": 28.194,
+   "ok": 0.76
+  },
+  {
+   "line": 7,
+   "cap": "kisi ko *dawai,",
+   "say": "किसी को दवाई,",
+   "a": 28.334,
+   "b": 28.974,
+   "ok": 0.7
+  },
+  {
+   "line": 7,
+   "cap": "aur sabko",
+   "say": "और सबको",
+   "a": 29.226,
+   "b": 29.626,
+   "ok": 0.8
+  },
+  {
+   "line": 7,
+   "cap": "*garam *khana.",
+   "say": "गरम खाना।",
+   "a": 29.706,
+   "b": 30.186,
+   "ok": 0.81
+  },
+  {
+   "line": 8,
+   "cap": "Jo jawan",
+   "say": "जो जवान",
+   "a": 30.678,
+   "b": 31.058,
+   "ok": 0.81
+  },
+  {
+   "line": 8,
+   "cap": "*border ki pehredari karte hain,",
+   "say": "border की पहरेदारी करते हैं,",
+   "a": 31.138,
+   "b": 32.438,
+   "ok": 0.77
+  },
+  {
+   "line": 8,
+   "cap": "us din",
+   "say": "उस दिन",
+   "a": 32.67,
+   "b": 32.95,
+   "ok": 0.82
+  },
+  {
+   "line": 8,
+   "cap": "wo *tourists ka",
+   "say": "वो tourists का",
+   "a": 33.01,
+   "b": 33.59,
+   "ok": 0.66
+  },
+  {
+   "line": 8,
+   "cap": "*sahara ban gaye.",
+   "say": "सहारा बन गए।",
+   "a": 33.69,
+   "b": 34.31,
+   "ok": 0.77
+  },
+  {
+   "line": 9,
+   "cap": "Aise mausam mein",
+   "say": "ऐसे मौसम में",
+   "a": 34.772,
+   "b": 35.392,
+   "ok": 0.77
+  },
+  {
+   "line": 9,
+   "cap": "sab *neeche bhaagte hain,",
+   "say": "सब नीचे भागते हैं,",
+   "a": 35.472,
+   "b": 36.332,
+   "ok": 0.76
+  },
+  {
+   "line": 9,
+   "cap": "aur *Army",
+   "say": "और Army",
+   "a": 36.572,
+   "b": 37.012,
+   "ok": 0.82
+  },
+  {
+   "line": 9,
+   "cap": "*upar jaati hai.",
+   "say": "ऊपर जाती है।",
+   "a": 37.152,
+   "b": 37.792,
+   "ok": 0.75
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 38.204,
+   "b": 38.824,
+   "ok": 0.67
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 38.884,
+   "b": 39.484,
+   "ok": 0.8
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 39.784,
+   "b": 40.724,
+   "ok": 0.71
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 40.916,
+   "b": 41.456,
+   "ok": 0.74
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 41.516,
+   "b": 42.156,
+   "ok": 0.64
+  }
+ ]
+}

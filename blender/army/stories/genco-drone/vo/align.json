@@ -1,0 +1,349 @@
+{
+ "sec": 47.113375,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Raat ke *11 baje,",
+   "say": "रात के ग्यारह बजे,",
+   "a": 0.12,
+   "b": 1.12,
+   "ok": 0.83
+  },
+  {
+   "line": 1,
+   "cap": "beech samudra mein,",
+   "say": "बीच समुद्र में,",
+   "a": 1.472,
+   "b": 2.312,
+   "ok": 0.98
+  },
+  {
+   "line": 1,
+   "cap": "ek jahaaz par",
+   "say": "एक जहाज़ पर",
+   "a": 2.574,
+   "b": 3.314,
+   "ok": 0.98
+  },
+  {
+   "line": 1,
+   "cap": "*drone aakar takraya.",
+   "say": "drone आकर टकराया।",
+   "a": 3.454,
+   "b": 4.374,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "To us *raat",
+   "say": "तो उस रात",
+   "a": 4.794,
+   "b": 5.414,
+   "ok": 0.95
+  },
+  {
+   "line": 2,
+   "cap": "*Navy wahan *kaise pahunchi?",
+   "say": "Navy वहाँ कैसे पहुँची?",
+   "a": 5.534,
+   "b": 6.634,
+   "ok": 0.95
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.066,
+   "b": 8.258,
+   "ok": 0.89
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.338,
+   "b": 9.238,
+   "ok": 0.97
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.298,
+   "b": 10.158,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "Ye hai *January 2024,",
+   "say": "ये है January 2024,",
+   "a": 10.65,
+   "b": 12.15,
+   "ok": 0.45
+  },
+  {
+   "line": 3,
+   "cap": "*Gulf *of *Aden,",
+   "say": "Gulf of Aden,",
+   "a": 12.572,
+   "b": 13.352,
+   "ok": 0.73
+  },
+  {
+   "line": 3,
+   "cap": "aur jahaaz ka naam",
+   "say": "और जहाज़ का नाम",
+   "a": 13.624,
+   "b": 14.444,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "*Genco *Picardy.",
+   "say": "Genco Picardy।",
+   "a": 14.584,
+   "b": 15.364,
+   "ok": 0.95
+  },
+  {
+   "line": 4,
+   "cap": "Us par *22 log the,",
+   "say": "उस पर बाईस लोग थे,",
+   "a": 15.816,
+   "b": 16.856,
+   "ok": 0.93
+  },
+  {
+   "line": 4,
+   "cap": "jinme *9 *Indian the,",
+   "say": "जिनमें नौ Indian थे,",
+   "a": 17.138,
+   "b": 18.258,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "aur jahaaz ke ek hisse mein",
+   "say": "और जहाज़ के एक हिस्से में",
+   "a": 18.52,
+   "b": 19.86,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "*aag lag chuki thi.",
+   "say": "आग लग चुकी थी।",
+   "a": 20.04,
+   "b": 20.72,
+   "ok": 0.92
+  },
+  {
+   "line": 5,
+   "cap": "*Madad ki pukaar gayi,",
+   "say": "मदद की पुकार गई,",
+   "a": 21.212,
+   "b": 22.092,
+   "ok": 0.94
+  },
+  {
+   "line": 5,
+   "cap": "aur use suna",
+   "say": "और उसे सुना",
+   "a": 22.314,
+   "b": 22.874,
+   "ok": 0.95
+  },
+  {
+   "line": 5,
+   "cap": "*INS *Visakhapatnam ne.",
+   "say": "INS Visakhapatnam ने।",
+   "a": 23.076,
+   "b": 24.336,
+   "ok": 0.79
+  },
+  {
+   "line": 6,
+   "cap": "*11 bajkar *11 minute par",
+   "say": "ग्यारह बजकर ग्यारह minute पर",
+   "a": 24.838,
+   "b": 26.158,
+   "ok": 0.78
+  },
+  {
+   "line": 6,
+   "cap": "hamla hua,",
+   "say": "हमला हुआ,",
+   "a": 26.258,
+   "b": 26.718,
+   "ok": 0.92
+  },
+  {
+   "line": 6,
+   "cap": "aur *12:30 baje",
+   "say": "और साढ़े बारह बजे",
+   "a": 26.95,
+   "b": 27.87,
+   "ok": 0.84
+  },
+  {
+   "line": 6,
+   "cap": "hamara jahaaz",
+   "say": "हमारा जहाज़",
+   "a": 27.97,
+   "b": 28.59,
+   "ok": 0.94
+  },
+  {
+   "line": 6,
+   "cap": "unke *saamne tha.",
+   "say": "उनके सामने था।",
+   "a": 28.65,
+   "b": 29.33,
+   "ok": 0.95
+  },
+  {
+   "line": 7,
+   "cap": "Par *khatra abhi tala nahi tha,",
+   "say": "पर ख़तरा अभी टला नहीं था,",
+   "a": 29.99,
+   "b": 31.27,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "kyunki drone ka koi tukda",
+   "say": "क्योंकि drone का कोई टुकड़ा",
+   "a": 31.472,
+   "b": 32.732,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "ab bhi",
+   "say": "अब भी",
+   "a": 32.892,
+   "b": 33.132,
+   "ok": 0.92
+  },
+  {
+   "line": 7,
+   "cap": "*phat sakta tha.",
+   "say": "फट सकता था।",
+   "a": 33.232,
+   "b": 33.872,
+   "ok": 0.94
+  },
+  {
+   "line": 8,
+   "cap": "To Navy ke *bomb *experts",
+   "say": "तो Navy के bomb experts",
+   "a": 34.412,
+   "b": 35.632,
+   "ok": 0.94
+  },
+  {
+   "line": 8,
+   "cap": "us jahaaz par chadhe,",
+   "say": "उस जहाज़ पर चढ़े,",
+   "a": 35.792,
+   "b": 36.652,
+   "ok": 0.94
+  },
+  {
+   "line": 8,
+   "cap": "*ek *ek kona dekha,",
+   "say": "एक एक कोना देखा,",
+   "a": 36.914,
+   "b": 37.754,
+   "ok": 0.95
+  },
+  {
+   "line": 8,
+   "cap": "aur kaha,",
+   "say": "और कहा,",
+   "a": 37.954,
+   "b": 38.294,
+   "ok": 0.96
+  },
+  {
+   "line": 8,
+   "cap": "ab raasta *saaf hai.",
+   "say": "अब रास्ता साफ़ है।",
+   "a": 38.514,
+   "b": 39.334,
+   "ok": 0.93
+  },
+  {
+   "line": 9,
+   "cap": "*22 log,",
+   "say": "बाईस लोग,",
+   "a": 39.974,
+   "b": 40.514,
+   "ok": 0.9
+  },
+  {
+   "line": 9,
+   "cap": "sab *surakshit,",
+   "say": "सब सुरक्षित,",
+   "a": 40.614,
+   "b": 41.234,
+   "ok": 0.97
+  },
+  {
+   "line": 9,
+   "cap": "aur jahaaz",
+   "say": "और जहाज़",
+   "a": 41.416,
+   "b": 41.856,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "*phir *se chal pada.",
+   "say": "फिर से चल पड़ा।",
+   "a": 41.936,
+   "b": 42.576,
+   "ok": 0.95
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 42.998,
+   "b": 43.598,
+   "ok": 0.89
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 43.678,
+   "b": 44.298,
+   "ok": 0.91
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 44.578,
+   "b": 45.518,
+   "ok": 0.89
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 45.718,
+   "b": 46.258,
+   "ok": 0.96
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 46.338,
+   "b": 46.978,
+   "ok": 0.82
+  }
+ ]
+}

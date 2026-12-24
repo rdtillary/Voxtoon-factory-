@@ -1,0 +1,365 @@
+{
+ "sec": 42.75779166666667,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Chaaron taraf *paani tha,",
+   "say": "चारों तरफ़ पानी था,",
+   "a": 0.06,
+   "b": 1.12,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "aur *12 log",
+   "say": "और बारह लोग",
+   "a": 1.432,
+   "b": 2.152,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "ek aisi *chhat par khade the",
+   "say": "एक ऐसी छत पर खड़े थे",
+   "a": 2.292,
+   "b": 3.492,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "jo *kabhi *bhi",
+   "say": "जो कभी भी",
+   "a": 3.714,
+   "b": 4.214,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*gir sakti thi.",
+   "say": "गिर सकती थी।",
+   "a": 4.254,
+   "b": 4.814,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "To *Army un tak",
+   "say": "तो Army उन तक",
+   "a": 5.266,
+   "b": 5.926,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "*kaise pahunchi?",
+   "say": "कैसे पहुँची?",
+   "a": 5.986,
+   "b": 6.546,
+   "ok": 0.88
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.968,
+   "b": 8.1,
+   "ok": 0.9
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.18,
+   "b": 9.06,
+   "ok": 1.0
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.182,
+   "b": 10.022,
+   "ok": 0.76
+  },
+  {
+   "line": 3,
+   "cap": "Ye hai *September 2025,",
+   "say": "ये है September 2025,",
+   "a": 10.554,
+   "b": 11.894,
+   "ok": 0.36
+  },
+  {
+   "line": 3,
+   "cap": "Maharashtra ka *Dharashiv,",
+   "say": "Maharashtra का Dharashiv,",
+   "a": 12.266,
+   "b": 13.406,
+   "ok": 0.93
+  },
+  {
+   "line": 3,
+   "cap": "aur ek chhota sa gaon,",
+   "say": "और एक छोटा सा गाँव,",
+   "a": 13.608,
+   "b": 14.468,
+   "ok": 0.91
+  },
+  {
+   "line": 3,
+   "cap": "*Lakhi.",
+   "say": "Lakhi।",
+   "a": 14.688,
+   "b": 14.968,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "*Do *din tak",
+   "say": "दो दिन तक",
+   "a": 15.5,
+   "b": 15.98,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "lagataar *baarish hui,",
+   "say": "लगातार बारिश हुई,",
+   "a": 16.08,
+   "b": 16.92,
+   "ok": 0.93
+  },
+  {
+   "line": 4,
+   "cap": "aur poora gaon",
+   "say": "और पूरा गाँव",
+   "a": 17.172,
+   "b": 17.812,
+   "ok": 0.88
+  },
+  {
+   "line": 4,
+   "cap": "*paani mein chala gaya.",
+   "say": "पानी में चला गया।",
+   "a": 17.912,
+   "b": 18.652,
+   "ok": 1.0
+  },
+  {
+   "line": 5,
+   "cap": "Ghar ka dhaancha",
+   "say": "घर का ढाँचा",
+   "a": 19.154,
+   "b": 19.714,
+   "ok": 0.77
+  },
+  {
+   "line": 5,
+   "cap": "*kamzor tha,",
+   "say": "कमज़ोर था,",
+   "a": 19.814,
+   "b": 20.294,
+   "ok": 0.94
+  },
+  {
+   "line": 5,
+   "cap": "aur chaaron taraf",
+   "say": "और चारों तरफ़",
+   "a": 20.556,
+   "b": 21.216,
+   "ok": 0.94
+  },
+  {
+   "line": 5,
+   "cap": "*paani hi paani tha.",
+   "say": "पानी ही पानी था।",
+   "a": 21.276,
+   "b": 22.016,
+   "ok": 0.97
+  },
+  {
+   "line": 6,
+   "cap": "Tab *Army *Aviation ke",
+   "say": "तब Army Aviation के",
+   "a": 22.468,
+   "b": 23.428,
+   "ok": 0.8
+  },
+  {
+   "line": 6,
+   "cap": "helicopter nikle,",
+   "say": "helicopter निकले,",
+   "a": 23.508,
+   "b": 24.228,
+   "ok": 0.84
+  },
+  {
+   "line": 6,
+   "cap": "usi *kharaab *mausam mein",
+   "say": "उसी ख़राब मौसम में",
+   "a": 24.47,
+   "b": 25.41,
+   "ok": 0.88
+  },
+  {
+   "line": 6,
+   "cap": "jisme udna",
+   "say": "जिसमें उड़ना",
+   "a": 25.572,
+   "b": 26.112,
+   "ok": 0.78
+  },
+  {
+   "line": 6,
+   "cap": "*mushkil hota hai.",
+   "say": "मुश्किल होता है।",
+   "a": 26.192,
+   "b": 26.832,
+   "ok": 0.95
+  },
+  {
+   "line": 7,
+   "cap": "*Pilot ne helicopter ko",
+   "say": "Pilot ने helicopter को",
+   "a": 27.264,
+   "b": 28.244,
+   "ok": 0.87
+  },
+  {
+   "line": 7,
+   "cap": "gaon ke upar *roka,",
+   "say": "गाँव के ऊपर रोका,",
+   "a": 28.324,
+   "b": 29.164,
+   "ok": 0.82
+  },
+  {
+   "line": 7,
+   "cap": "aur *ek *ek karke",
+   "say": "और एक एक करके",
+   "a": 29.436,
+   "b": 30.056,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "logon ko nikala gaya.",
+   "say": "लोगों को निकाला गया।",
+   "a": 30.136,
+   "b": 30.996,
+   "ok": 0.91
+  },
+  {
+   "line": 8,
+   "cap": "Us din",
+   "say": "उस दिन",
+   "a": 31.468,
+   "b": 31.728,
+   "ok": 0.83
+  },
+  {
+   "line": 8,
+   "cap": "us ek gaon se",
+   "say": "उस एक गाँव से",
+   "a": 31.788,
+   "b": 32.548,
+   "ok": 0.81
+  },
+  {
+   "line": 8,
+   "cap": "*27 *log",
+   "say": "सत्ताईस लोग",
+   "a": 32.79,
+   "b": 33.37,
+   "ok": 0.89
+  },
+  {
+   "line": 8,
+   "cap": "nikaale gaye.",
+   "say": "निकाले गए।",
+   "a": 33.43,
+   "b": 33.89,
+   "ok": 0.91
+  },
+  {
+   "line": 9,
+   "cap": "In *chehron ko dekho,",
+   "say": "इन चेहरों को देखो,",
+   "a": 34.332,
+   "b": 35.132,
+   "ok": 0.91
+  },
+  {
+   "line": 9,
+   "cap": "kuch der pehle",
+   "say": "कुछ देर पहले",
+   "a": 35.384,
+   "b": 36.024,
+   "ok": 0.91
+  },
+  {
+   "line": 9,
+   "cap": "ye *paani se ghire the,",
+   "say": "ये पानी से घिरे थे,",
+   "a": 36.204,
+   "b": 37.084,
+   "ok": 0.86
+  },
+  {
+   "line": 9,
+   "cap": "aur ab ye",
+   "say": "और अब ये",
+   "a": 37.356,
+   "b": 37.716,
+   "ok": 0.78
+  },
+  {
+   "line": 9,
+   "cap": "*surakshit hain.",
+   "say": "सुरक्षित हैं।",
+   "a": 37.796,
+   "b": 38.356,
+   "ok": 0.88
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 38.758,
+   "b": 39.378,
+   "ok": 0.72
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 39.438,
+   "b": 40.018,
+   "ok": 0.97
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 40.338,
+   "b": 41.278,
+   "ok": 0.79
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 41.48,
+   "b": 41.94,
+   "ok": 0.89
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 42.0,
+   "b": 42.64,
+   "ok": 0.82
+  }
+ ]
+}
