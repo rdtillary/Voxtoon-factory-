@@ -166,7 +166,7 @@ def drone(keys,lens=20,shake=.016,bankk=.028,floor=.55,maxbank=.45,clip=None):
     for o in bpy.data.objects:
         if o.data and o.data.name.startswith('blk') and np.linalg.norm(K-np.array(o.location),axis=1).min()<1.6+1.3*max(o.scale):o.hide_render=True
     return co
-def glide(keys,lens=20,shake=.016,floor=.55,maxbank=.45,base=None,live=False,rate=.25):
+def glide(keys,lens=20,shake=.016,floor=.55,maxbank=.45,base=None,live=False,rate=.30):
     """calm drone move for the daily stories. keys as in drone(), but they only describe the route: the part next to the subject is flown at one steady speed,
     as much of it as fits (rate = how fast the picture may change per second). base(t) = what the camera travels with; live = keys follow something fast, so their timing stays"""
     T=np.array([k[0] for k in keys],float);b=(lambda t:np.array(base(t),float)) if base else (lambda t:np.zeros(3));cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('c',cam);sc.collection.objects.link(co);sc.camera=co;co.rotation_mode='QUATERNION'
@@ -179,7 +179,7 @@ def glide(keys,lens=20,shake=.016,floor=.55,maxbank=.45,base=None,live=False,rat
     else:
         u=np.linspace(T[0],T[-1],600);p=soft(np.stack([np.interp(u,T,P[:,i]) for i in range(3)],1),45);q=soft(np.stack([np.interp(u,T,Q[:,i]) for i in range(3)],1),45)
         v=q-p;r=np.linalg.norm(v,axis=1);n=v/r[:,None];h=p[:,2]-np.array([low(x) if base is None else 0 for x in p]);near=np.minimum(r,2.5*np.maximum(h,.4)+2.5) if floor is not None else r      # ground close below runs past faster than the subject
-        dc=np.linalg.norm(np.diff(p,axis=0),axis=1)/((near[1:]+near[:-1])/2)+np.arccos(np.clip((n[1:]*n[:-1]).sum(1),-1,1));c=np.r_[0,np.cumsum(dc)];B=rate*D
+        dc=np.linalg.norm(np.diff(p,axis=0),axis=1)/((near[1:]+near[:-1])/2)+np.arccos(np.clip((n[1:]*n[:-1]).sum(1),-1,1));c=np.r_[0,np.cumsum(dc)];B=rate*N/FPS
         if c[-1]>B:e=min(c[-1],max(B,c[int(np.argmin(r))]+.25*B));g=np.linspace(e-B,e,len(F))      # arrive at the subject and drift a little past it
         else:g=np.linspace(0,c[-1],len(F))
         p=np.stack([np.interp(g,c,p[:,i]) for i in range(3)],1);q=np.stack([np.interp(g,c,q[:,i]) for i in range(3)],1)

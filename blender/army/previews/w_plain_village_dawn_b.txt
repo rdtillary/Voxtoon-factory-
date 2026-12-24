@@ -1,5 +1,0 @@
-                                                                                                                                                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Voxtoon-factory-/Voxtoon-factory-/blender/army/cast.py", line 182, in glide
-    dc=np.linalg.norm(np.diff(p,axis=0),axis=1)/((near[1:]+near[:-1])/2)+np.arccos(np.clip((n[1:]*n[:-1]).sum(1),-1,1));c=np.r_[0,np.cumsum(dc)];B=rate*D
-                                                                                                                                                        ^
-NameError: name 'D' is not defined
