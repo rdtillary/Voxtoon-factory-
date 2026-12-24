@@ -75,57 +75,57 @@
  ],
  "shots": [
   {
-   "block": "w_hills_ropeway",
+   "block": "w_hills_incabin",
+   "at": 2,
    "line": 1,
    "f0": 0,
    "n": 103,
    "id": "01"
   },
   {
-   "block": "w_hills_ropeway@dawn",
-   "at": 2,
+   "block": "w_hills_choppers",
    "line": 2,
    "f0": 103,
-   "n": 80,
+   "n": 54,
    "id": "02"
   },
   {
-   "block": "w_hills_ropeway:b",
-   "at": 3,
+   "block": "w_hills_cockpit",
+   "at": 2,
    "line": 2,
-   "f0": 183,
-   "n": 76,
-   "id": "02b"
-  },
-  {
-   "block": "w_hills_ropeway@dawn:c",
-   "line": 3,
-   "f0": 259,
-   "n": 84,
-   "id": "02c"
-  },
-  {
-   "block": "w_hills_people",
-   "at": 3,
-   "line": 3,
-   "f0": 343,
-   "n": 74,
+   "f0": 157,
+   "n": 102,
    "id": "03"
   },
   {
-   "block": "w_hills_ropeway:b",
-   "line": 4,
-   "f0": 417,
+   "block": "w_hills_people",
+   "line": 3,
+   "f0": 259,
    "n": 54,
-   "id": "03b"
+   "id": "04"
   },
   {
    "block": "w_hills_ropeway:c",
+   "at": 2,
+   "line": 3,
+   "f0": 313,
+   "n": 104,
+   "id": "04c"
+  },
+  {
+   "block": "w_hills_incabin:b",
+   "line": 4,
+   "f0": 417,
+   "n": 54,
+   "id": "04b"
+  },
+  {
+   "block": "w_hills_ropeway@dawn:c",
    "at": 3,
    "line": 4,
    "f0": 471,
    "n": 113,
-   "id": "03c"
+   "id": "04cc"
   },
   {
    "block": "w_hills_brief",
@@ -133,37 +133,37 @@
    "line": 5,
    "f0": 584,
    "n": 103,
-   "id": "04"
+   "id": "05"
   },
   {
    "block": "w_hills_ropeway:b",
    "line": 6,
    "f0": 687,
    "n": 62,
-   "id": "04b"
+   "id": "05b"
   },
   {
-   "block": "w_hills_ropeway",
+   "block": "w_hills_cockpit:b",
    "at": 3,
    "line": 6,
    "f0": 749,
    "n": 93,
-   "id": "05"
+   "id": "05bb"
   },
   {
-   "block": "w_hills_ropeway@dawn",
+   "block": "w_hills_childlift:b",
    "line": 7,
    "f0": 842,
    "n": 57,
-   "id": "06"
+   "id": "05bbb"
   },
   {
-   "block": "w_hills_ropeway@dawn:b",
+   "block": "w_hills_childlift",
    "at": 3,
    "line": 7,
    "f0": 899,
    "n": 77,
-   "id": "06b"
+   "id": "06"
   },
   {
    "block": "w_hills_salute@dawn",
