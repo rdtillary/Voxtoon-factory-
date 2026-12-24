@@ -143,5 +143,5 @@ env=dict(os.environ,MUSDB=str(S.get('music_db',13)),SFXDB=str(S.get('sfx_db',8))
 subprocess.run([sys.executable,A+'mix.py',W+'/vo.wav',W+'/music.wav',W+'/sfx.wav',W+'/mix.wav'],check=True,env=env,cwd=A);subprocess.run([sys.executable,A+'finish_audio.py',W+'/mix.wav',W+'/final.wav'],check=True,cwd=A)
 # ---------------------------------------------------------------- join
 G="eq=contrast=1.08:saturation=1.10:gamma=1.16,vignette=PI/9,unsharp=5:5:.45"
-run('ffmpeg','-v','error','-y','-f','concat','-safe',0,'-i',W+'/parts.txt','-f','concat','-safe',0,'-i',W+'/ov.txt','-i',W+'/final.wav','-filter_complex',f"[0]{G}[v];[1]fps={FPS},format=rgba[o];[v][o]overlay=0:0:format=auto,format=yuv420p[x]",'-map','[x]','-map','2:a','-frames:v',N,'-r',FPS,'-c:v','libx264','-crf',18,'-preset','medium','-c:a','aac','-b:a','192k','-movflags','+faststart',f"{O}/{S['name']}.mp4")
+run('ffmpeg','-v','error','-y','-f','concat','-safe',0,'-i',W+'/parts.txt','-f','concat','-safe',0,'-i',W+'/ov.txt','-i',W+'/final.wav','-filter_complex',f"[0]{G}[v];[1]fps={FPS},format=rgba[o];[v][o]overlay=0:0:format=auto,format=yuv420p[x]",'-map','[x]','-map','2:a','-frames:v',N,'-r',FPS,'-c:v','libx264','-crf',19,'-maxrate','11M','-bufsize','22M','-preset','medium','-c:a','aac','-b:a','192k','-movflags','+faststart',f"{O}/{S['name']}.mp4")
 print('DONE',N/FPS,'s')
