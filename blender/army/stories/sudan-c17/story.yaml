@@ -1,0 +1,22 @@
+# IAF C-17, Sudan, 3 to 4 May 2023. Every fact below is in the listed reports.
+name: sudan-c17
+title: "Engine band nahi kiya, warna phans jaate"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1922246
+- https://swarajyamag.com/amp/story/defence/engines-were-kept-running-iaf-pulls-off-another-tactically-brilliant-rescue-mission-in-sudan-brings-back-192-indians-in-24-hour-long-operation
+notes: "192 passengers, extra fuel from Jeddah, engines kept running on the ground, one passenger unconscious and given oxygen, Ahmedabad on 4 May, nearly 24 hours of duty."
+cover: w_desert_board@dawn
+lines:
+- {say: "Plane उतरा,|लोग बैठे,|पर pilot ने engine|एक second के लिए भी|बंद नहीं किया।", cap: "*Plane utra,|log baithe,|par *pilot ne *engine|ek *second ke liye bhi|*band *nahi kiya.", shots: ["w_desert_landj@dawn", {block: "w_desert_board@dawn", at: 3}], mood: danger, big: "ENGINE CHALU"}
+- {say: "तो इतना बड़ा plane|वहाँ से कैसे निकला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itna *bada plane|wahan se *kaise nikla?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_desert_landj@night", {block: "w_desert_landj@night:b", at: 2}, {block: "w_desert_landj@dawn:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "ये है May 2023,|Sudan में|जंग चल रही थी,|और बहुत से Indian|वहाँ फँसे थे।", cap: "Ye hai *May 2023,|*Sudan mein|*jang chal rahi thi,|aur bahut se *Indian|wahan *phanse the.", shots: ["w_desert_burning", {block: "w_desert_people", at: 3}], mood: dark, big: "SUDAN 2023"}
+- {say: "आधी रात को|Air Force का विशाल|C-17|India से उड़ा,|और Jeddah पहुँचा।", cap: "*Aadhi *raat ko|*Air *Force ka vishaal|*C-17|India se uda,|aur *Jeddah pahuncha.", shots: ["w_desert_landj@night:b", {block: "w_desert_landj@night", at: 3}], mood: drive, big: "C-17"}
+- {say: "वहाँ उसने|ज़रूरत से ज़्यादा fuel भरा,|क्योंकि Sudan में|fuel मिलेगा या नहीं,|कोई नहीं जानता था।", cap: "Wahan usne|zaroorat se zyada *fuel bhara,|kyunki Sudan mein|fuel *milega *ya *nahi,|koi nahi jaanta tha.", shots: ["w_desert_board@night", {block: "w_desert_board@night:b", at: 3}], mood: still}
+- {say: "Sudan के ऊपर|plane तेज़ी से|नीचे आया,|ताकि ख़तरे में|कम से कम समय रहे।", cap: "Sudan ke upar|plane *tezi se|*neeche aaya,|taaki *khatre mein|kam se kam *samay rahe.", shots: ["w_desert_landj@dusty", {block: "w_desert_landj@dusty:b", at: 3}], mood: danger}
+- {say: "एक सौ बानवे लोग चढ़े,|ज़्यादातर औरतें,|बच्चे और बुज़ुर्ग,|और plane|तुरंत उड़ गया।", cap: "*192 *log chadhe,|zyadatar *auratein,|*bachche aur *buzurg,|aur plane|*turant ud gaya.", shots: ["w_desert_people:b", {block: "w_desert_board@dawn:b", at: 3}], mood: drive, big: "192 LOG"}
+- {say: "रास्ते में|एक यात्री बेहोश हो गया,|तो crew ने|उसे oxygen देकर|संभाल लिया।", cap: "Raaste mein|ek yaatri *behosh ho gaya,|to *crew ne|use *oxygen dekar|*sambhaal liya.", shots: ["w_desert_smoke@dusty", {block: "w_desert_people@dawn", at: 3}], mood: danger}
+- {say: "करीब चौबीस घंटे|लगातार duty,|और एक सौ बानवे लोग|India पहुँच गए।", cap: "Kareeb *24 *ghante|lagataar duty,|aur *192 log|*India pahunch gaye.", shots: ["w_desert_landj@dawn:b"], mood: hope, big: "24 GHANTE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_desert_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Sudan se laute log, May 2023, IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1922246

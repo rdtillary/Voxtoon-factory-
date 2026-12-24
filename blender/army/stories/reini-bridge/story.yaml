@@ -1,0 +1,22 @@
+# BRO bridge at Reini, Chamoli, February to March 2021. Every fact below is in the listed reports.
+name: reini-bridge
+title: "Baadh pul le gayi, 13 gaon kat gaye"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1702755
+- https://swarajyamag.com/amp/story/insta/bro-restores-connectivity-to-13-border-villages-in-uttarakhands-chamoli-builds-200-feet-bailey-bridge-in-record-26-days
+notes: "26 days from the flood to the opened road (PIB). More than 200 plant workers were trapped; the bridge is named for the dead: said plainly. BRO is a road force, not only soldiers: said as BRO."
+cover: w_flood_bridge:b
+lines:
+- {say: "एक बाढ़ आई,|नब्बे meter का पुल|बह गया,|और तेरह गाँव|दुनिया से कट गए।", cap: "Ek *baadh aayi,|*90 *meter ka pul|*beh gaya,|aur *13 *gaon|duniya se *kat gaye.", shots: ["w_flood_gorge", {block: "w_flood_gorge:b", at: 3}], mood: danger, big: "13 GAON"}
+- {say: "तो टूटा हुआ रास्ता|इतनी जल्दी कैसे जुड़ा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *toota hua raasta|itni jaldi *kaise juda?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_gorge:c", {block: "w_flood_bridge", at: 2}, {block: "w_flood_gorge:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "सात February 2021,|Uttarakhand का Chamoli,|जहाँ Rishiganga नदी में|अचानक|पहाड़ से पानी उतर आया।", cap: "7 February 2021,|Uttarakhand ka *Chamoli,|jahan *Rishiganga nadi mein|*achanak|pahaad se *paani utar aaya.", shots: ["w_flood_gorge@dawn", {block: "w_flood_gorge@dawn:b", at: 3}], mood: dark, big: "CHAMOLI"}
+- {say: "वहाँ बिजली घर में|दो सौ से ज़्यादा लोग|फँस गए,|और बहुत से लोग|वापस नहीं आए।", cap: "Wahan bijli ghar mein|*200 se zyada log|*phans gaye,|aur bahut se log|wapas *nahi aaye.", shots: ["w_hills_salute@dawn", {block: "w_hills_people@dawn", at: 2}], mood: sad}
+- {say: "वही एक पुल|border तक जाने का|रास्ता था,|तो BRO के|दो सौ लोग वहाँ उतरे।", cap: "Wahi ek *pul|*border tak jaane ka|raasta tha,|to *BRO ke|*200 log wahan utre.", shots: ["w_flood_gorge:c", {block: "w_hills_brief@dawn", at: 3}], mood: drive, big: "BRO"}
+- {say: "एक तरफ़ सीधी चट्टान,|दूसरी तरफ़|तीस meter तक मलबा,|और खड़े होने की|जगह भी नहीं।", cap: "Ek taraf seedhi *chattaan,|doosri taraf|*30 *meter tak *malba,|aur khade hone ki|*jagah bhi nahi.", shots: ["w_flood_bridge:b", {block: "w_flood_gorge@dawn:c", at: 3}], mood: danger}
+- {say: "दिन और रात|काम चलता रहा,|भारी मशीनें आईं,|और Air Force ने भी|सामान पहुँचाया।", cap: "*Din aur *raat|kaam chalta raha,|bhaari *machinein aayin,|aur *Air *Force ne bhi|saamaan pahunchaya.", shots: ["w_flood_bridge@night", {block: "w_hills_choppers@dawn", at: 3}], mood: drive}
+- {say: "और छब्बीस दिन बाद,|दो सौ feet का|नया पुल|खुल गया।", cap: "Aur *26 *din baad,|*200 *feet ka|naya *pul|*khul gaya.", shots: ["w_flood_bridge", {block: "w_flood_cross", at: 2}], mood: hope, big: "26 DIN"}
+- {say: "इसका नाम रखा गया|Bridge of Compassion,|उन लोगों की याद में|जो लौट नहीं पाए।", cap: "Iska naam rakha gaya|*Bridge *of *Compassion,|un logon ki *yaad mein|jo *laut nahi paaye.", shots: ["w_flood_cross:b"], mood: sad, big: "UNKI YAAD MEIN"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Reini bridge, Chamoli, March 2021, BRO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1702755

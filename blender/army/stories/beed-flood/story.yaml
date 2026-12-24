@@ -1,0 +1,22 @@
+# Beed floods, Maharashtra, 15 September 2025. Every fact below is in the listed reports.
+name: beed-flood
+title: "Kuch ghanton mein gaon ban gaya taapu"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2166802
+- https://theprint.in/india/heavy-rainfall-in-parts-of-marathwada-iaf-and-army-rescue-stranded-people-in-beed-district/2743950
+notes: "Eight villages cut off in Ashti taluka; IAF airlifted 11 of one family, the Army team with NDRF brought out 40 (ThePrint). Totals changed over the next days, so only these are used. Four deaths in the region: said plainly."
+cover: w_flood_choppers
+lines:
+- {say: "कुछ ही घंटों में|पूरा गाँव|पानी के बीच|एक टापू बन गया।", cap: "Kuch hi *ghanton mein|poora *gaon|*paani ke beech|ek *taapu ban gaya.", shots: ["w_flood_flood", {block: "w_flood_flood:b", at: 2}], mood: danger, big: "GAON YA TAAPU"}
+- {say: "तो पानी से घिरे लोग|बाहर कैसे निकले?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *paani se ghire log|bahar *kaise nikle?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_choppers:b", {block: "w_flood_flood", at: 2}, {block: "w_flood_flood:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "पंद्रह September 2025,|Maharashtra का|Beed ज़िला,|जहाँ लोग अक्सर|सूखे की बात करते हैं।", cap: "15 September 2025,|*Maharashtra ka|*Beed zila,|jahan log aksar|*sookhe ki baat karte hain.", shots: ["w_flood_flood@dawn", {block: "w_flood_choppers@dawn", at: 3}], mood: dark, big: "BEED 2025"}
+- {say: "Ashti के|आठ गाँव|बाकी ज़िले से कट गए,|और बारिश से|चार लोगों की जान गई।", cap: "*Ashti ke|*8 *gaon|baaki zile se *kat gaye,|aur baarish se|*4 logon ki *jaan gayi.", shots: ["w_flood_flood@rain:b", {block: "w_flood_flood@rain", at: 3}], mood: sad, big: "8 GAON"}
+- {say: "Nashik से|Air Force का helicopter आया,|और एक ही परिवार के|ग्यारह लोगों को|उठा लाया।", cap: "*Nashik se|*Air *Force ka helicopter aaya,|aur ek hi *parivaar ke|*11 *logon ko|utha laaya.", shots: ["w_flood_choppers", {block: "w_flood_winch", at: 3}], mood: drive, big: "11 LOG"}
+- {say: "उधर Army की team|NDRF के साथ|गाँवों तक पहुँची,|और चालीस लोगों को|बाहर ले आई।", cap: "Udhar *Army ki team|*NDRF ke saath|*gaanvon tak pahunchi,|aur *40 *logon ko|bahar le aayi.", shots: ["w_flood_boat", {block: "w_flood_boat:b", at: 3}], mood: drive, big: "40 LOG"}
+- {say: "मौसम ख़राब था,|फिर भी Army के|helicopter|बार बार|उड़ते रहे।", cap: "Mausam *kharaab tha,|phir bhi *Army ke|*helicopter|*baar *baar|udte rahe.", shots: ["w_flood_winch:b", {block: "w_flood_winch:c", at: 3}], mood: danger}
+- {say: "पहले बच्चे,|औरतें और बुज़ुर्ग,|फिर बाकी सब।", cap: "Pehle *bachche,|*auratein aur *buzurg,|phir baaki sab.", shots: ["w_flood_airlift"], mood: still}
+- {say: "ये उसी दिन की|photo है,|helicopter के अंदर,|डर के बाद|राहत।", cap: "Ye usi din ki|*photo hai,|*helicopter ke andar,|*darr ke baad|*raahat.", shots: ["w_flood_airlift:b"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Beed rescue, September 2025, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2166802
