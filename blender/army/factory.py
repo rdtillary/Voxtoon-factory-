@@ -1,20 +1,22 @@
 """The daily story factory: small steps used by .github/workflows/blender-army-daily.yml
-python factory.py pick            -> name of the next story, or nothing when enough reels already wait in TR pilot (STORY=name forces one, KEEP = how many may wait)
+python factory.py pick            -> name of the next story, or nothing when enough finished reels already wait for their 6 AM post (STORY=name forces one, KEEP = how many may wait)
 python factory.py voice NAME ASR  -> records the narration in one take, times it and plans the shots; a take that does not match the script is thrown away
 python factory.py frames NAME DIR -> joins rendered frames into stories/NAME/shots, copies the frame before for the odd missing one
 python factory.py cover NAME OUT  -> OUT/cover.jpg from the scene named in "cover:"
 python factory.py check NAME OUT  -> stops when the finished reel is black, silent, too short or too long
-python factory.py done NAME       -> remembers that the story is made"""
-import sys,os,json,yaml,subprocess,glob,re,time,urllib.request
+python factory.py done NAME       -> remembers that the story is made
+python factory.py next            -> name of the reel to post now: the oldest finished one that is not on Instagram yet (nothing when none, or when one was posted today)
+python factory.py posted NAME URL -> remembers that the reel is on Instagram, so it is never posted twice"""
+import sys,os,json,yaml,subprocess,glob,re,time
 H=os.path.dirname(os.path.abspath(__file__));os.chdir(H);cmd=sys.argv[1];name=sys.argv[2] if len(sys.argv)>2 else '';d=f'stories/{name}';py=sys.executable
 STATE=json.load(open('factory.json'));order=open('stories/ORDER.txt').read().split()
+wait=[s for s in STATE['made'] if s not in STATE.setdefault('posted',{})];today=time.strftime('%Y-%m-%d',time.gmtime(time.time()+19800))      # India
 story=lambda:yaml.safe_load(open(d+'/story.yaml'))
 def out(*a,**k):return subprocess.run([str(x) for x in a],capture_output=True,text=True,**k)
 if cmd=='pick':
     if os.environ.get('STORY'):print(os.environ['STORY']);sys.exit()
-    try:q=json.load(urllib.request.urlopen(os.environ.get('TRPILOT_URL','https://trpilot.vercel.app')+'/api/automation/health',timeout=40))['health']['counts']['queuedStories']
-    except Exception as e:q=0;print('TR pilot did not answer:',repr(e)[:80],file=sys.stderr)
-    left=[s for s in order if s not in STATE['made']];print('waiting in TR pilot:',q,' stories left:',len(left),file=sys.stderr)
+    q=len(wait)
+    left=[s for s in order if s not in STATE['made']];print('waiting for their post:',q,' stories left:',len(left),file=sys.stderr)
     if q<int(os.environ.get('KEEP',10)) and left:print(left[0])
 elif cmd=='voice':
     f=d+'/vo/full1.wav';M=sys.argv[3];again=os.path.exists(d+'/vo/one.flac') and os.path.exists(d+'/vo/align.json')      # recorded by an earlier run
@@ -63,4 +65,8 @@ elif cmd=='check':
     if mb>280:bad.append('file too big')
     if kinds!={'video','audio'}:bad.append('sound or picture missing')
     print(f'{sec:.1f} s, {mb:.0f} MB, {lu} LUFS');bad and sys.exit('; '.join(bad))
-elif cmd=='done':STATE['made'][name]=time.strftime('%Y-%m-%d');json.dump(STATE,open('factory.json','w'),indent=1)
+elif cmd=='done':STATE['made'].setdefault(name,today);json.dump(STATE,open('factory.json','w'),indent=1)
+elif cmd=='next':
+    if any(v['date']==today for v in STATE['posted'].values()):print('one reel is already posted today',file=sys.stderr)
+    elif wait:print(wait[0])
+elif cmd=='posted':STATE['posted'][name]={'date':today,'url':sys.argv[3]};json.dump(STATE,open('factory.json','w'),indent=1)
