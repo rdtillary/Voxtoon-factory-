@@ -1,5 +1,5 @@
 """Batch 5 (25 Dec 2026): templated test / info / myth reels built from data tables (WAT, SRT, OIR, myths, SSB test facts). Same IO-room style as batch 4.
-python tools/batches/batch5_gen.py reels        -> reels/v2d-*/reel.yaml (manual: true, started by hand once the voices are checked)
+python tools/batches/batch5_gen.py reels        -> reels/v2d-*/reel.yaml (automatic (rd approved the types on 25 Dec 2026))
 python tools/batches/batch5_gen.py voice_jobs   -> voice only"""
 import os, sys, yaml
 OUT = sys.argv[1]; R = []
@@ -40,7 +40,7 @@ def reel(name, kind, title, lines, caption, app=None, end=None, board=None, piq=
     t = {"app": a, "look": {"wall": WALL[wall][0], "curtain": WALL[wall][1], "hero": HEROES[hero], "io": IOS[io]}}
     if board: t["boardTitle"], t["boardSub"], t["roll"] = board; t["rollHide"] = True  # rows stay blank until their cue (no spoilers)
     if piq: t["piq"] = piq
-    R.append((name, {"title": title, "type": kind, "manual": True, "voice": "Sadaltager", "tempo": 1.08, "hold": 1.6, "cast": {"io": {"voice": "Charon"}, "hero": {"voice": voice}},
+    R.append((name, {"title": title, "type": kind, "voice": "Sadaltager", "tempo": 1.08, "hold": 1.6, "cast": {"io": {"voice": "Charon"}, "hero": {"voice": voice}},
                      "cover": {"frame": frame, "top": top, "big": big, "sub": "SSB ARENA"}, "caption": caption + "\n\n" + TAGS, "texts": {"iop": t}, "lines": lines}, ref))
 
 
