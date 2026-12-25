@@ -1,0 +1,22 @@
+# INS Nireekshak and the fishing boat Saint Nicholas off Kochi, 1 April 2020. Every fact below is in the listed reports.
+name: saint-nicholas
+title: "Ghar se nikle, aur poora desh band ho gaya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1610412
+- https://business-standard.com/article/pti-stories/navy-rescues-10-fishermen-stranded-in-sea-off-kochi-coast-120040201390_1.html
+notes: "Left Kochi on 12 March; ten crew; home port Kolachel; could not enter Kochi because of the lockdown; 300 litres fuel, water and food moved by the ship crane without contact."
+cover: w_sea_fishnavy
+lines:
+- {say: "ये दस लोग|मछली पकड़ने निकले थे,|और जब लौटे,|तो पूरा देश|बंद हो चुका था।", cap: "Ye *10 *log|*machhli pakadne nikle the,|aur jab *laute,|to *poora *desh|*band ho chuka tha.", shots: ["w_sea_fishboat@dusty", {block: "w_sea_fishboat@dusty:c", at: 2}], mood: danger, big: "DESH BAND"}
+- {say: "तो बीच समुद्र में|इनकी मदद किसने की?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To beech *samudra mein|inki *madad *kisne ki?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fishboat@dusty:b", {block: "w_sea_ship@dawn", at: 2}, {block: "w_sea_fishboat@dusty", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "बारह March 2020 को|Kochi से निकली|ये boat,|नाम Saint Nicholas।", cap: "*12 *March *2020 ko|*Kochi se nikli|ye boat,|naam *Saint *Nicholas.", shots: ["w_sea_fishboat@dawn", {block: "w_sea_fishboat@dawn:b", at: 2}], mood: dark, big: "12 MARCH"}
+- {say: "बीस दिन बाद|तेल ख़त्म होने को था,|पानी भी,|और खाना भी।", cap: "*20 *din baad|*tel *khatam hone ko tha,|*paani bhi,|aur *khaana bhi.", shots: ["w_sea_overboard@dusty:b", {block: "w_sea_fishboat@blue", at: 1}], mood: danger, big: "20 DIN"}
+- {say: "Kochi से तेल लेना था,|पर lockdown में|वो अंदर|आ ही नहीं सकते थे।", cap: "*Kochi se *tel lena tha,|par *lockdown mein|wo *andar|aa hi *nahi sakte the.", shots: ["w_hills_street", {block: "w_hills_street@dusty:b", at: 2}], mood: danger, big: "LOCKDOWN"}
+- {say: "एक April को|गश्त पर निकले|INS Nireekshak ने|इस boat को|देख लिया।", cap: "*1 *April ko|*gasht par nikle|*INS *Nireekshak ne|is *boat ko|*dekh liya.", shots: ["w_sea_ship@dawn:c", {block: "w_sea_lookout", at: 2}], mood: drive, big: "NIREEKSHAK"}
+- {say: "पर corona का डर था,|कोई किसी को|छू नहीं सकता था,|तो काम आई|जहाज़ की crane।", cap: "Par *corona ka *darr tha,|koi kisi ko|*chhoo nahi sakta tha,|to kaam aayi|jahaaz ki *crane.", shots: ["w_sea_fishnavy", {block: "w_sea_fishnavy:b", at: 2}], mood: drive, big: "CRANE"}
+- {say: "Crane से उतरा|तीन सौ litre तेल,|पानी और राशन,|इतना कि वो|घर पहुँच सकें।", cap: "*Crane se utra|*300 *litre *tel,|*paani aur *raashan,|itna ki wo|*ghar pahunch sakein.", shots: ["w_sea_fishnavy@dawn", {block: "w_sea_fishnavy@dawn:b", at: 2}], mood: hope, big: "300 LITRE"}
+- {say: "देश बंद था,|पर समुद्र में|नौसेना|जाग रही थी।", cap: "*Desh *band tha,|par *samudra mein|*nausena|*jaag rahi thi.", shots: ["w_sea_flag", {block: "w_sea_salute@dawn", at: 1}], mood: hope, big: "NAUSENA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Saint Nicholas, April 2020, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1610412

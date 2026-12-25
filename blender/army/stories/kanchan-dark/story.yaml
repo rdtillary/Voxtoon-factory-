@@ -1,0 +1,22 @@
+# MV Kanchan off Umargam, Gujarat, 21 July 2021. Every fact below is in the listed reports.
+name: kanchan-dark
+title: "Na engine, na bijli, aur jahaaz jhukne laga"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1737631
+- https://www.tribuneindia.com/news/nation/12-crew-of-cargo-ship-mv-kanchan-stranded-off-gujarat-coast-saved-286666
+notes: "Contaminated fuel stopped the engine, no electricity; steel coils aboard; anchored and leaning to starboard; MV Hermeez diverted through the International Safety Net, 12 crew taken off at night."
+cover: w_sea_drift
+lines:
+- {say: "जहाज़ की बिजली गई,|engine बंद हुआ,|और फिर|वो एक तरफ़|झुकने लगा।", cap: "Jahaaz ki *bijli gayi,|*engine *band hua,|aur phir|wo *ek *taraf|*jhukne laga.", shots: ["w_sea_drift@rain:c", {block: "w_sea_tilt@night", at: 2}], mood: danger, big: "BIJLI GAYI"}
+- {say: "तो अँधेरे में|इन बारह लोगों को किसने निकाला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *andhere mein|in *12 logon ko *kisne nikala?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_drift@night", {block: "w_sea_ship@night", at: 2}, {block: "w_sea_drift@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "इक्कीस July 2021,|Gujarat के Umargam के पास,|जहाज़ का नाम Kanchan,|और उस पर|बारह लोग।", cap: "*21 *July *2021,|Gujarat ke *Umargam ke paas,|jahaaz ka naam *Kanchan,|aur us par|*12 *log.", shots: ["w_sea_drift@dusty", {block: "w_sea_drift@dusty:b", at: 3}], mood: dark, big: "12 LOG"}
+- {say: "गड़बड़ तेल में थी,|उसी ने engine को|रोक दिया,|और ऊपर से|मौसम भी ख़राब था।", cap: "*Gadbad *tel mein thi,|usi ne *engine ko|*rok diya,|aur upar se|*mausam bhi *kharaab tha.", shots: ["w_sea_engine", {block: "w_sea_drift@rain", at: 2}], mood: danger, big: "GADBAD TEL"}
+- {say: "अंदर भरा था steel,|हज़ारों kilo,|और शाम तक|जहाज़ दाईं तरफ़|झुक चुका था।", cap: "Andar bhara tha *steel,|*hazaaron *kilo,|aur *shaam tak|jahaaz *daayin taraf|*jhuk chuka tha.", shots: ["w_sea_tilt@blue", {block: "w_sea_tilt@blue:b", at: 2}], mood: danger, big: "STEEL"}
+- {say: "Mumbai में|Coast Guard ने|आस पास के जहाज़ों को|message भेजा,|कौन सबसे पास है?", cap: "*Mumbai mein|*Coast *Guard ne|aas paas ke *jahaazon ko|*message bheja,|*kaun sabse *paas hai?", shots: ["w_sea_control:b", {block: "w_sea_control", at: 3}], mood: drive, big: "MESSAGE"}
+- {say: "जवाब दिया|जहाज़ Hermeez ने,|उसने फ़ौरन|रास्ता बदला,|और अँधेरे में चल पड़ा।", cap: "*Jawab diya|jahaaz *Hermeez ne,|usne *fauran|*raasta *badla,|aur *andhere mein chal pada.", shots: ["w_sea_cargo@night", {block: "w_sea_lookout@night", at: 2}], mood: drive, big: "HERMEEZ"}
+- {say: "ऊँची लहरों के बीच,|उसी रात,|बारह के बारह लोग|सुरक्षित|उतार लिए गए।", cap: "*Oonchi *lehron ke beech,|*usi *raat,|*12 ke *12 log|*surakshit|utaar liye gaye.", shots: ["w_sea_boarders@night:b", {block: "w_sea_rescued@night", at: 2}], mood: hope, big: "12 KE 12"}
+- {say: "जहाज़ अँधेरे में था,|पर वो बारह लोग|अकेले नहीं थे।", cap: "Jahaaz *andhere mein tha,|par wo *12 *log|*akele *nahi the.", shots: ["w_sea_ship@dawn:b"], mood: hope, big: "AKELE NAHI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: MV Kanchan, July 2021, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1737631

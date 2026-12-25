@@ -1,0 +1,23 @@
+# Navy helicopters over flooded Vijayawada, September 2024. Every fact below is in the listed reports.
+name: vijayawada-drop
+title: "Chhat par baithe log, aur upar se khaana"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2051252
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2051821
+- https://theprint.in/india/airdropping-of-food-water-begins-in-flood-hit-vijayawada/2250456
+notes: "Two ALH, two Chetak and a Dornier; 22 rescued and more than 1,000 kg food dropped by 3 September; 1,820 kg food and 22 kg medicines by 4 September; ten relief teams; Ajit Singh Nagar."
+cover: w_flood_supply
+lines:
+- {say: "नीचे चारों तरफ़ पानी,|ऊपर एक helicopter,|और छत पर|खाने का packet|गिर रहा था।", cap: "Neeche *charon taraf *paani,|upar ek *helicopter,|aur *chhat par|*khaane ka *packet|gir raha tha.", shots: ["w_flood_supply", {block: "w_flood_supply:b", at: 2}], mood: danger, big: "CHHAT PAR"}
+- {say: "तो छतों पर बैठे लोगों तक|खाना कैसे पहुँचा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *chhaton par baithe logon tak|*khaana *kaise pahuncha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_stranded@dawn", {block: "w_flood_choppers@dusty", at: 2}, {block: "w_flood_supply:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "September 2024,|Andhra Pradesh का Vijayawada,|कई दिन की बारिश|और पूरे मोहल्ले|पानी के अंदर।", cap: "*September *2024,|Andhra Pradesh ka *Vijayawada,|*kai *din ki baarish|aur *poore *mohalle|paani ke andar.", shots: ["w_flood_flood@dusty", {block: "w_flood_street", at: 2}], mood: dark, big: "VIJAYAWADA"}
+- {say: "घर में न बिजली थी,|न पीने का पानी,|और बाहर|सड़क पर|नदी बह रही थी।", cap: "Ghar mein na *bijli thi,|na *peene ka *paani,|aur *bahar|*sadak par|*nadi beh rahi thi.", shots: ["w_flood_gorge@dusty", {block: "w_flood_stranded@dusty", at: 2}], mood: danger, big: "NA BIJLI"}
+- {say: "राज्य ने मदद माँगी,|और Visakhapatnam से|नौसेना के|चार helicopter|उड़ पड़े।", cap: "Rajya ne *madad maangi,|aur *Visakhapatnam se|*nausena ke|*4 *helicopter|ud pade.", shots: ["w_plain_scramble@rain", {block: "w_flood_choppers@rain", at: 2}], mood: drive, big: "4 HELICOPTER"}
+- {say: "जहाँ boat जा सकती थी,|वहाँ boat गई,|और जहाँ नहीं,|वहाँ रस्सी से|लोग उठाए गए।", cap: "Jahan *boat ja sakti thi,|wahan *boat gayi,|aur jahan *nahi,|wahan *rassi se|log *uthaye gaye.", shots: ["w_flood_boat", {block: "w_flood_winch", at: 2}], mood: drive, big: "RASSI SE"}
+- {say: "Pilot छत के ऊपर|helicopter रोकते,|और नीचे|खाना गिराते,|बार बार।", cap: "*Pilot *chhat ke upar|helicopter *rokte,|aur neeche|*khaana girate,|*baar *baar.", shots: ["w_flood_cockpit", {block: "w_flood_supply@dawn", at: 2}], mood: drive, big: "BAAR BAAR"}
+- {say: "दो दिन में|अठारह सौ kilo खाना,|और बाईस kilo दवाई|आसमान से पहुँची।", cap: "*2 *din mein|*1800 *kilo *khaana,|aur *22 *kilo *dawai|*aasmaan se pahunchi.", shots: ["w_flood_choppers@dawn", {block: "w_flood_checkup@dusty", at: 2}], mood: hope, big: "1800 KILO"}
+- {say: "जब सब रास्ते|बंद हो गए,|तो रास्ता|ऊपर से बना।", cap: "Jab *sab *raaste|*band ho gaye,|to raasta|*upar se bana.", shots: ["w_flood_airlift", {block: "w_plain_salute@dawn", at: 1}], mood: hope, big: "UPAR SE RAASTA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vijayawada, September 2024, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2051252

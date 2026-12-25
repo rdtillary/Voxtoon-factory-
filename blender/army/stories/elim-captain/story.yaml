@@ -1,0 +1,22 @@
+# Captain of the tanker MT Elim, off Goa, 6 June 2021. Every fact below is in the listed reports.
+name: elim-captain
+title: "Beech samudra mein captain hi beemaar"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1724978
+- https://business-standard.com/amp/article/current-affairs/icg-airlifts-s-korean-in-need-of-medical-attention-from-oil-tanker-off-goa-121060600620_1.html
+notes: "Call at 0430 hrs; 50-year-old South Korean captain; 109 nautical miles south west of Goa; C-158 sailed at 0530; Chetak with an aircrew diver; hospital in Vasco, condition stable."
+cover: w_sea_shipwinch
+lines:
+- {say: "जो captain|पूरे जहाज़ को|सँभालता है,|बीच समुद्र में|उसी की हालत बिगड़ गई।", cap: "Jo *captain|poore *jahaaz ko|*sambhaalta hai,|*beech *samudra mein|*usi ki haalat *bigad gayi.", shots: ["w_sea_cargo@rain:c", {block: "w_sea_cargo@rain", at: 2}], mood: danger, big: "CAPTAIN"}
+- {say: "तो captain को|ज़मीन तक कैसे लाए?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *captain ko|*zameen tak *kaise laaye?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_cargo@rain:b", {block: "w_plain_scramble@dawn", at: 2}, {block: "w_sea_cargo@rain", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "छह June 2021,|सुबह के साढ़े चार बजे,|Goa से|दो सौ kilometer दूर,|tanker का नाम Elim।", cap: "*6 *June *2021,|subah ke *saadhe *4 baje,|*Goa se|*200 *kilometer door,|tanker ka naam *Elim.", shots: ["w_sea_cargo@blue", {block: "w_sea_control", at: 2}], mood: dark, big: "4:30 AM"}
+- {say: "Captain South Korea के थे,|उम्र पचास साल,|और जहाज़ पर|इलाज का|कोई रास्ता नहीं।", cap: "Captain *South *Korea ke the,|umar *50 *saal,|aur jahaaz par|*ilaaj ka|*koi raasta *nahi.", shots: ["w_sea_cargo@dusty:c", {block: "w_sea_lookout@dusty:b", at: 2}], mood: danger, big: "50 SAAL"}
+- {say: "Mumbai से जवाब गया,|जहाज़ को|Goa की तरफ़ मोड़ो,|हम आ रहे हैं।", cap: "*Mumbai se jawab gaya,|jahaaz ko|*Goa ki taraf *modo,|*hum *aa rahe hain.", shots: ["w_sea_control:b", {block: "w_sea_cargo@dawn:b", at: 2}], mood: drive, big: "GOA KI TARAF"}
+- {say: "एक घंटे के अंदर|Coast Guard का जहाज़|निकल चुका था,|और उसके बाद|एक Chetak helicopter।", cap: "*Ek *ghante ke andar|*Coast *Guard ka jahaaz|*nikal chuka tha,|aur uske baad|ek *Chetak helicopter.", shots: ["w_sea_ship@blue", {block: "w_plain_scramble@dusty", at: 2}], mood: drive, big: "CHETAK"}
+- {say: "Monsoon की हवा|helicopter को धकेल रही थी,|पर pilot ने उसे|जहाज़ के ऊपर|टिकाए रखा।", cap: "*Monsoon ki hawa|helicopter ko *dhakel rahi thi,|par *pilot ne use|jahaaz ke *upar|*tikaye rakha.", shots: ["w_sea_cockpit@rain", {block: "w_sea_shipwinch@rain", at: 2}], mood: danger, big: "MONSOON"}
+- {say: "एक गोताख़ोर नीचे उतरा,|captain को ऊपर लाया,|और कुछ ही देर में|वो Goa के अस्पताल में थे।", cap: "Ek *gotakhor neeche utra,|*captain ko *upar laaya,|aur *kuchh hi der mein|wo *Goa ke *aspataal mein the.", shots: ["w_sea_shipwinch@rain:b", {block: "w_plain_hospital", at: 2}], mood: hope, big: "GOA ASPATAAL"}
+- {say: "देश कोई भी हो,|समुद्र में|मुसीबत आए,|तो भारत|पहुँचता है।", cap: "*Desh *koi bhi ho,|*samudra mein|*museebat aaye,|to *Bharat|*pahunchta hai.", shots: ["w_sea_flag@dawn:b", {block: "w_sea_salute@dawn", at: 1}], mood: hope, big: "BHARAT"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Goa, June 2021, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1724978

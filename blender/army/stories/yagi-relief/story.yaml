@@ -1,0 +1,23 @@
+# Operation Sadbhav after typhoon Yagi, 15 September 2024. Every fact below is in the listed reports.
+name: yagi-relief
+title: "Ek raat mein jahaaz bhara, aur nikal pada"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2055263
+- https://theprint.in/india/india-launches-op-sadbhav-to-help-typhoon-hit-myanmar-laos-and-vietnam-sends-aid/2268941
+- https://business-standard.com/india-news/operation-sadbhav-india-sends-aid-to-typhoon-hit-myanmar-vietnam-laos-124091600550_1.html
+notes: "Naval ships loaded overnight at Visakhapatnam with drinking water, rations and medicines for Yangon; INS Satpura with 10 tonnes for Myanmar; Air Force plane with 35 tonnes for Vietnam and 10 tonnes for Laos."
+cover: w_flood_flood
+lines:
+- {say: "तूफ़ान आया|तीन देशों में,|और एक ही रात में|भारत का जहाज़|भरकर तैयार था।", cap: "*Toofaan aaya|*3 *deshon mein,|aur *ek hi *raat mein|*Bharat ka *jahaaz|bhar kar *taiyaar tha.", shots: ["w_flood_flood@rain:b", {block: "w_flood_flood@rain:c", at: 2}], mood: danger, big: "3 DESH"}
+- {say: "तो इतनी जल्दी|मदद कैसे पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itni *jaldi|*madad *kaise pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_stranded@rain:b", {block: "w_sea_ferry", at: 2}, {block: "w_flood_flood@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "September 2024,|typhoon Yagi|Myanmar, Laos|और Vietnam से|टकराया।", cap: "*September *2024,|*typhoon *Yagi|*Myanmar, *Laos|aur *Vietnam se|*takraya.", shots: ["w_flood_street@rain", {block: "w_flood_gorge@rain:b", at: 2}], mood: dark, big: "TYPHOON YAGI"}
+- {say: "नदियाँ शहरों में घुसीं,|लाखों लोग घिरे,|और सबसे पहले|जो ख़त्म हुआ,|वो था साफ़ पानी।", cap: "Nadiyan *shehron mein ghusin,|*laakhon log *ghire,|aur sabse pehle|jo *khatam hua,|wo tha *saaf *paani.", shots: ["w_flood_stranded", {block: "w_flood_street@dusty:b", at: 2}], mood: danger, big: "SAAF PAANI"}
+- {say: "भारत ने|operation शुरू किया,|नाम रखा|Sadbhav।", cap: "*Bharat ne|*operation shuru kiya,|naam rakha|*Sadbhav.", shots: ["w_plain_brief@night", {block: "w_plain_flag@dawn", at: 2}], mood: drive, big: "SADBHAV"}
+- {say: "Visakhapatnam में|पूरी रात काम चला,|पानी, राशन, दवाई,|सब जहाज़ पर|चढ़ाया गया।", cap: "*Visakhapatnam mein|*poori *raat kaam chala,|*paani, *raashan, *dawai,|sab *jahaaz par|*chadhaya gaya.", shots: ["w_plain_convoy@night", {block: "w_sea_ferry@night", at: 2}], mood: drive, big: "POORI RAAT"}
+- {say: "दस ton सामान लेकर|INS Satpura|Myanmar के लिए|रवाना हुआ।", cap: "*10 *ton *samaan lekar|*INS *Satpura|*Myanmar ke liye|*ravaana hua.", shots: ["w_sea_ship@dawn:c", {block: "w_sea_ship@dawn", at: 2}], mood: drive, big: "INS SATPURA"}
+- {say: "और वायु सेना का|बड़ा विमान|Vietnam उड़ा,|पैंतीस ton मदद|लेकर।", cap: "Aur *vaayu *sena ka|*bada *vimaan|*Vietnam uda,|*35 *ton *madad|lekar.", shots: ["w_plain_board@dawn", {block: "w_sea_flightj@dawn", at: 2}], mood: hope, big: "35 TON"}
+- {say: "पड़ोस में मुसीबत हो,|तो अच्छा पड़ोसी|सुबह का|इंतज़ार नहीं करता।", cap: "*Pados mein *museebat ho,|to *achha *padosi|*subah ka|*intezaar *nahi karta.", shots: ["w_sea_flag@dawn", {block: "w_sea_salute@dawn", at: 1}], mood: hope, big: "ACHHA PADOSI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Visakhapatnam, September 2024, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2055263

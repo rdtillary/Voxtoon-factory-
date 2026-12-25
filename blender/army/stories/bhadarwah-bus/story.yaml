@@ -1,0 +1,23 @@
+# Casualty evacuation from the Bhadarwah sector, Jammu, 13 June 2018. Every fact below is in the listed reports.
+name: bhadarwah-bus
+title: "8800 feet par bus haadsa, 2 chhote helicopter"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1535466
+- https://www.punekarnews.in/?p=24083
+- https://aviation-defence-universe.com/iaf-evacuates-casualties-from-jammu
+notes: "8,800 ft; Chetak took a woman of 23 with a broken pelvis and a man of 32 with a spine injury to Jammu; a third patient had convulsions and went to Udhampur in a Cheetah."
+cover: w_hills_heliland
+lines:
+- {say: "आठ हज़ार आठ सौ feet,|एक bus का हादसा,|और एक लड़की|जिसकी कई हड्डियाँ|टूट चुकी थीं।", cap: "*8800 *feet,|ek *bus ka *haadsa,|aur ek *ladki|jiski *kai *haddiyan|*toot chuki thin.", shots: ["w_hills_street@dawn:b", {block: "w_rock_carhelp@dusty", at: 2}], mood: danger, big: "8800 FEET"}
+- {say: "तो इतनी ऊँचाई से|इन्हें कैसे निकाला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itni *oonchai se|inhe *kaise nikala?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_street@dusty", {block: "w_hills_choppers@dawn", at: 2}, {block: "w_hills_street@dawn:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तेरह June 2018,|Jammu का Bhadarwah,|ऊँचे पहाड़,|और पतली|घुमावदार सड़कें।", cap: "*13 *June *2018,|Jammu ka *Bhadarwah,|*oonche pahaad,|aur *patli|*ghumaavdaar sadkein.", shots: ["w_hills_convoy@dawn", {block: "w_valley_gorge@dawn", at: 2}], mood: dark, big: "BHADARWAH"}
+- {say: "एक और आदमी था,|रीढ़ की हड्डी में चोट,|उसे ज़रा सा भी|हिलाना|ख़तरनाक था।", cap: "Ek *aur aadmi tha,|*reedh ki haddi mein *chot,|use *zara sa bhi|*hilana|*khatarnaak tha.", shots: ["w_hills_ward", {block: "w_hills_people@dusty", at: 2}], mood: danger, big: "REEDH KI HADDI"}
+- {say: "तो वायु सेना ने|अपना छोटा सा|Chetak helicopter|भेजा।", cap: "To *vaayu *sena ne|apna *chhota sa|*Chetak helicopter|*bheja.", shots: ["w_hills_choppers", {block: "w_hills_cockpit", at: 2}], mood: drive, big: "CHETAK"}
+- {say: "Wing Commander Vishal Mehta|उस ऊँचाई पर उतरे,|दोनों को लिटाया,|और Jammu की तरफ़|उड़ गए।", cap: "*Wing *Commander *Vishal *Mehta|us *oonchai par utre,|dono ko *litaya,|aur *Jammu ki taraf|*ud gaye.", shots: ["w_hills_heliland", {block: "w_hills_heliland:b", at: 2}], mood: drive, big: "JAMMU"}
+- {say: "फिर तीसरे मरीज़ की|हालत अचानक बिगड़ी,|उसे दौरे|पड़ने लगे।", cap: "Phir *teesre mareez ki|haalat *achanak *bigdi,|use *daure|*padne lage.", shots: ["w_hills_hospital@dusty", {block: "w_hills_ward", at: 1}], mood: danger, big: "HAALAT BIGDI"}
+- {say: "एक और helicopter,|एक Cheetah,|उसे लेकर|सबसे पास|Udhampur पहुँचा।", cap: "Ek *aur helicopter,|ek *Cheetah,|use lekar|*sabse *paas|*Udhampur pahuncha.", shots: ["w_rock_choppers:b", {block: "w_hills_hospital", at: 2}], mood: hope, big: "CHEETAH"}
+- {say: "छोटे से helicopter,|और उनमें|बहुत बड़ी|हिम्मत।", cap: "*Chhote se helicopter,|aur unme|*bahut *badi|*himmat.", shots: ["w_hills_flag@dawn", {block: "w_hills_salute", at: 1}], mood: hope, big: "HIMMAT"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Bhadarwah, June 2018, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1535466

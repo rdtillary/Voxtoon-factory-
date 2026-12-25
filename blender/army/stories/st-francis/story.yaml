@@ -1,0 +1,22 @@
+# Fishing boat St Francis off Veraval, Gujarat, 1 May 2024. Every fact below is in the listed reports.
+name: st-francis
+title: "Raat, 130 km door, aur sir par gehri chot"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2019433
+- https://bharatshakti.in/indian-coast-guards-swift-action-saves-injured-fisherman-off-gujarat-coast/
+notes: "Fisherman fell in rough sea and hurt his head, about 130 km west of Veraval; C-153 was on patrol, turned and took him off at night to a hospital in Veraval."
+cover: w_sea_fishaid
+lines:
+- {say: "एक तेज़ लहर,|एक ज़ोर का झटका,|और वो मछुआरा|सिर के बल|गिर पड़ा।", cap: "Ek *tez *lehar,|ek zor ka *jhatka,|aur wo *machhuara|*sir ke bal|*gir pada.", shots: ["w_sea_fishboat@rain:c", {block: "w_sea_fishboat@night:c", at: 2}], mood: danger, big: "SIR KI CHOT"}
+- {say: "तो इतनी दूर|रात में कौन पहुँचा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itni *door|*raat mein *kaun pahuncha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fishboat@night:b", {block: "w_sea_lookout@night", at: 2}, {block: "w_sea_fishboat@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "एक May 2024 की रात,|Gujarat के Veraval से|एक सौ तीस kilometer|अंदर समुद्र में।", cap: "*1 *May *2024 ki raat,|Gujarat ke *Veraval se|*130 *kilometer|*andar samudra mein.", shots: ["w_sea_lookout@night:b", {block: "w_sea_fishboat@blue:b", at: 2}], mood: dark, big: "VERAVAL"}
+- {say: "चोट गहरी थी,|बाहर घना अँधेरा,|और boat से|किनारे जाने में|पूरी रात लग जाती।", cap: "Chot *gehri thi,|bahar *ghana *andhera,|aur *boat se|kinaare jaane mein|*poori *raat lag jaati.", shots: ["w_sea_wreck@night", {block: "w_sea_overboard@night", at: 1}], mood: danger, big: "POORI RAAT"}
+- {say: "Radio पर पुकार गई,|और Veraval में|Coast Guard ने|उसे सुन लिया।", cap: "*Radio par *pukaar gayi,|aur *Veraval mein|*Coast *Guard ne|use *sun liya.", shots: ["w_sea_control:b", {block: "w_sea_control", at: 2}], mood: drive, big: "PUKAAR"}
+- {say: "उसी वक़्त|जहाज़ सी एक सौ तिरपन|गश्त पर था,|उसने फ़ौरन|अपना रास्ता बदला।", cap: "*Usi *waqt|jahaaz *C *153|*gasht par tha,|usne *fauran|apna *raasta *badla.", shots: ["w_sea_ship@night", {block: "w_sea_ship@night:c", at: 2}], mood: drive, big: "C 153"}
+- {say: "अँधेरा, ऊँची लहरें,|और दो नावें|जिन्हें एक दूसरे के|बिल्कुल पास|आना था।", cap: "*Andhera, *oonchi *lehrein,|aur *2 *naavein|jinhe *ek *doosre ke|*bilkul *paas|aana tha.", shots: ["w_sea_zodiac@night:b", {block: "w_sea_fishaid@night:b", at: 2}], mood: danger, big: "BILKUL PAAS"}
+- {say: "फिर भी|उसे सँभालकर उतारा,|और Veraval के|अस्पताल तक|पहुँचा दिया।", cap: "*Phir *bhi|use *sambhaal kar utaara,|aur *Veraval ke|*aspataal tak|*pahuncha diya.", shots: ["w_sea_rescued@night", {block: "w_plain_hospital@night", at: 2}], mood: hope, big: "ASPATAAL"}
+- {say: "Coast Guard कहता है,|वयम् रक्षामः,|यानी|हम रक्षा करते हैं।", cap: "*Coast *Guard kehta hai,|*Vayam *Rakshamah,|yaani|*hum *raksha karte hain.", shots: ["w_sea_flag@dawn:b", {block: "w_sea_salute@dawn", at: 1}], mood: hope, big: "VAYAM RAKSHAMAH"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Veraval, May 2024, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2019433

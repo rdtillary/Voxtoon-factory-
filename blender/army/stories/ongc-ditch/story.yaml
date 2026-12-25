@@ -1,0 +1,22 @@
+# Pawan Hans helicopter working for ONGC, Mumbai High, 28 June 2022. Every fact below is in the listed reports.
+name: ongc-ditch
+title: "Rig par utarna tha, helicopter paani mein gir gaya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1837686
+- https://maritime-executive.com/article/four-killed-in-helicopter-crash-near-ongc-offshore-oil-rig
+notes: "Two pilots and seven others aboard; OSV Malviya-16 picked up four, a lifeboat of rig Sagar Kiran one, Navy Sea King and ALH four in critical condition who died; over within two hours."
+cover: w_sea_rig
+lines:
+- {say: "समुद्र के बीच|एक oil rig,|उस पर उतरता helicopter,|और अचानक|वो सीधा पानी में चला गया।", cap: "*Samudra ke beech|ek *oil *rig,|us par utarta *helicopter,|aur *achanak|wo seedha *paani mein chala gaya.", shots: ["w_sea_rig@dusty", {block: "w_sea_rig@rain:b", at: 3}], mood: danger, big: "PAANI MEIN"}
+- {say: "तो इन नौ लोगों तक|पहले कौन पहुँचा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To in *9 *logon tak|pehle *kaun pahuncha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_overboard@dusty:b", {block: "w_sea_lookout@rain", at: 2}, {block: "w_sea_rig@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "अट्ठाईस June 2022,|Mumbai High,|जहाँ समुद्र के नीचे से|तेल निकाला जाता है।", cap: "*28 *June *2022,|*Mumbai *High,|jahan samudra ke neeche se|*tel nikala jaata hai.", shots: ["w_sea_rig", {block: "w_sea_flight@dusty", at: 2}], mood: dark, big: "MUMBAI HIGH"}
+- {say: "Helicopter में नौ लोग थे,|दो pilot,|और सात|rig पर जाने वाले।", cap: "Helicopter mein *9 *log the,|*2 *pilot,|aur *7|*rig par jaane waale.", shots: ["w_sea_cockpit@dusty", {block: "w_sea_overboard@rain", at: 2}], mood: danger, big: "9 LOG"}
+- {say: "Mumbai में|Coast Guard को|ख़तरे का signal मिला,|और फ़ौरन|सबको ख़बर दी गई।", cap: "*Mumbai mein|*Coast *Guard ko|*khatre ka *signal mila,|aur *fauran|sabko *khabar di gayi.", shots: ["w_sea_control", {block: "w_sea_control:b", at: 2}], mood: drive, big: "SIGNAL"}
+- {say: "सबसे पास था|एक जहाज़, Malviya सोलह,|उसने ख़राब मौसम में|चार लोगों को|पानी से निकाल लिया।", cap: "Sabse *paas tha|ek jahaaz, *Malviya *16,|usne *kharaab mausam mein|*4 *logon ko|paani se *nikaal liya.", shots: ["w_sea_ship@rain", {block: "w_sea_fishaid@rain:b", at: 2}], mood: drive, big: "MALVIYA 16"}
+- {say: "Rig से भी|एक lifeboat उतरी,|और एक और आदमी को|बचा लाई।", cap: "*Rig se bhi|ek *lifeboat utri,|aur *ek aur aadmi ko|*bacha laayi.", shots: ["w_sea_rig@dusty:b", {block: "w_sea_rescued@dusty", at: 2}], mood: hope, big: "LIFEBOAT"}
+- {say: "नौसेना के helicopter|बाक़ी चार को|लेकर उड़े,|पर उनकी जान|नहीं बच सकी।", cap: "*Nausena ke helicopter|*baaki *4 ko|lekar ude,|par unki *jaan|*nahi bach saki.", shots: ["w_sea_shipwinch@dusty", {block: "w_sea_shipheli@dusty", at: 2}], mood: sad}
+- {say: "दो घंटे में|नौ के नौ लोग|पानी से बाहर थे,|और पाँच|घर लौट सके।", cap: "*2 *ghante mein|*9 ke *9 log|paani se *bahar the,|aur *5|*ghar laut sake.", shots: ["w_sea_rescued@dawn:b", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "2 GHANTE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Mumbai High, June 2022, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1837686

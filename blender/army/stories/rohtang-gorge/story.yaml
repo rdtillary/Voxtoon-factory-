@@ -1,0 +1,22 @@
+# Three Israeli nationals flown from Kullu to Chandigarh, 5 June 2018. Every fact below is in the listed reports.
+name: rohtang-gorge
+title: "Rohtang ke raaste par gaadi khaai mein"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1534416
+- https://business-standard.com/amp/article/pti-stories/iaf-rescues-three-israelis-from-himachal-whose-vehicle-had-fallen-down-a-gorge-118060501175_1.html
+notes: "Vehicle fell into a gorge on the way to Rohtang Pass; one of the three died; ALH Mk III of the Himalayan Dragons from Sarsawa; Wing Commander Anil Yadav; embassy official and doctor aboard."
+cover: w_rock_lostcar
+lines:
+- {say: "Rohtang का रास्ता,|एक मोड़,|और गाड़ी|सीधा खाई में|जा गिरी।", cap: "*Rohtang ka raasta,|ek *mod,|aur *gaadi|seedha *khaai mein|ja *giri.", shots: ["w_rock_lostcar@dusty", {block: "w_rock_lostcar", at: 2}], mood: danger, big: "KHAAI"}
+- {say: "तो उन्हें अस्पताल तक|कैसे पहुँचाया गया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To unhe *aspataal tak|*kaise pahunchaya gaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_rock_lostcar@dusty:b", {block: "w_rock_choppers", at: 2}, {block: "w_rock_lostcar@dusty", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "June 2018,|Himachal Pradesh,|गाड़ी में थे|Israel से आए हुए|मुसाफ़िर।", cap: "*June *2018,|*Himachal Pradesh,|gaadi mein the|*Israel se aaye hue|*musaafir.", shots: ["w_valley_gorge@dusty", {block: "w_rock_people", at: 2}], mood: dark, big: "HIMACHAL"}
+- {say: "घर से हज़ारों kilometer दूर,|चोट गहरी थी,|और बड़ा अस्पताल|Chandigarh में था।", cap: "Ghar se *hazaaron *kilometer door,|*chot *gehri thi,|aur *bada *aspataal|*Chandigarh mein tha.", shots: ["w_hills_ward", {block: "w_hills_convoy@dusty", at: 2}], mood: danger, big: "CHOT GEHRI"}
+- {say: "सड़क से जाते,|तो पहाड़ी मोड़ों पर|घंटों लगते,|और हर झटका|दर्द बढ़ाता।", cap: "*Sadak se jaate,|to *pahaadi *modon par|*ghanton lagte,|aur *har *jhatka|*dard badhata.", shots: ["w_rock_convoy", {block: "w_valley_gorge:b", at: 2}], mood: danger, big: "GHANTON"}
+- {say: "तब वायु सेना की|Himalayan Dragons unit को|बुलाया गया,|जो Sarsawa में रहती है।", cap: "Tab *vaayu *sena ki|*Himalayan *Dragons *unit ko|bulaya gaya,|jo *Sarsawa mein rehti hai.", shots: ["w_plain_scramble", {block: "w_plain_brief@dawn", at: 2}], mood: drive, big: "HIMALAYAN DRAGONS"}
+- {say: "Wing Commander|Anil Yadav का helicopter|पहले Kullu उतरा,|साथ में doctor,|और embassy के एक अफ़सर।", cap: "*Wing *Commander|*Anil *Yadav ka helicopter|pehle *Kullu utra,|saath mein *doctor,|aur *embassy ke ek *afsar.", shots: ["w_rock_heliland@dawn", {block: "w_rock_cockpit", at: 2}], mood: drive, big: "KULLU"}
+- {say: "तीनों को|Chandigarh पहुँचाया गया,|पर उनमें से एक|की जान|नहीं बच सकी।", cap: "*Teenon ko|*Chandigarh *pahunchaya gaya,|par unme se *ek|ki *jaan|*nahi bach saki.", shots: ["w_rock_choppers@dawn:b", {block: "w_plain_hospital", at: 2}], mood: sad}
+- {say: "वो हमारे देश के नहीं थे,|पर उस दिन|हमारे मेहमान थे।", cap: "Wo hamare *desh ke *nahi the,|par us din|hamare *mehmaan the.", shots: ["w_rock_flag@dawn", {block: "w_plain_salute@dawn", at: 1}], mood: hope, big: "MEHMAAN"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_rock_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Kullu, June 2018, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1534416

@@ -1,0 +1,22 @@
+# Fishing boat Sengalamman off Kakinada, 6 to 7 August 2024. Every fact below is in the listed reports.
+name: sengalamman
+title: "21 saal ka ladka, 183 km door, jala hua"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2042741
+- https://www.thestatesman.com/india/indian-coast-guard-rescues-21-year-old-fisherman-1503329287.html
+notes: "21-year-old with second-degree burns on the left side; 183 km off Kakinada; ICGS Samudra Paheredar at midnight, ship doctor treated him; moved to C-430; Government Hospital Kakinada."
+cover: w_sea_fishaid
+lines:
+- {say: "इक्कीस साल का लड़का,|शरीर का एक हिस्सा|जल चुका था,|और doctor|एक सौ तिरासी kilometer दूर।", cap: "*21 *saal ka *ladka,|shareer ka *ek *hissa|*jal chuka tha,|aur *doctor|*183 *kilometer door.", shots: ["w_sea_fishboat@blue", {block: "w_sea_fishboat@blue:c", at: 2}], mood: danger, big: "183 KM"}
+- {say: "तो आधी रात को|उसे किसने बचाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *aadhi *raat ko|use *kisne bachaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fishboat@night", {block: "w_sea_ship@night:b", at: 2}, {block: "w_sea_fishboat@blue:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "छह August 2024,|Andhra Pradesh के|Kakinada का समुद्र,|boat का नाम|Sengalamman।", cap: "*6 *August *2024,|Andhra Pradesh ke|*Kakinada ka samudra,|boat ka naam|*Sengalamman.", shots: ["w_sea_fishboat@dawn:c", {block: "w_sea_fishboat@dusty:b", at: 2}], mood: dark, big: "KAKINADA"}
+- {say: "जलने का दर्द,|खारा पानी,|और boat पर|दवाई के नाम पर|लगभग कुछ नहीं।", cap: "*Jalne ka *dard,|*khaara paani,|aur boat par|*dawai ke naam par|lagbhag *kuchh *nahi.", shots: ["w_sea_overboard@dusty:b", {block: "w_sea_wreck@dusty", at: 1}], mood: danger, big: "DARD"}
+- {say: "ख़बर Chennai पहुँची,|और वहाँ से|Coast Guard के जहाज़|Samudra Paheredar को|मोड़ा गया।", cap: "Khabar *Chennai pahunchi,|aur wahan se|*Coast *Guard ke jahaaz|*Samudra *Paheredar ko|*moda gaya.", shots: ["w_sea_control", {block: "w_sea_ship@blue:b", at: 2}], mood: drive, big: "SAMUDRA PAHEREDAR"}
+- {say: "रात के बारह बजे,|अँधेरे समुद्र में,|जहाज़ ने|उस छोटी सी boat को|ढूँढ लिया।", cap: "Raat ke *12 *baje,|*andhere samudra mein,|jahaaz ne|us *chhoti si *boat ko|*dhoondh liya.", shots: ["w_sea_lookout@night", {block: "w_sea_ship@night", at: 2}], mood: drive, big: "RAAT 12 BAJE"}
+- {say: "जहाज़ पर doctor था,|उसने वहीं|इलाज शुरू किया,|किनारे तक|इंतज़ार नहीं किया।", cap: "Jahaaz par *doctor tha,|usne *wahin|*ilaaj *shuru kiya,|kinaare tak|*intezaar *nahi kiya.", shots: ["w_sea_fishaid@night", {block: "w_sea_rescued@night:b", at: 2}], mood: hope, big: "DOCTOR"}
+- {say: "फिर एक तेज़ boat|उसे लेकर|Kakinada की तरफ़ दौड़ी,|सीधा|सरकारी अस्पताल।", cap: "Phir ek *tez *boat|use lekar|*Kakinada ki taraf *daudi,|seedha|*sarkaari *aspataal.", shots: ["w_sea_zodiac@night", {block: "w_plain_hospital@night", at: 2}], mood: hope, big: "ASPATAAL"}
+- {say: "घर से कोई|कितना भी दूर हो,|कोई न कोई|पहरे पर होता है।", cap: "Ghar se koi|*kitna bhi *door ho,|*koi na *koi|*pehre par hota hai.", shots: ["w_sea_flag@dawn", {block: "w_sea_ship@dawn", at: 1}], mood: hope, big: "PEHRE PAR"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Sengalamman, August 2024, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2042741

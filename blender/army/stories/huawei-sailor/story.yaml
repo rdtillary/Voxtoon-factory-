@@ -1,0 +1,22 @@
+# Medical evacuation from the tanker Hua Wei 8 off Mumbai, 14 October 2023. Every fact below is in the listed reports.
+name: huawei-sailor
+title: "China ka naavik, aur Bharat ki boat"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1967751
+- https://timesofoman.com/article/137244
+notes: "49-year-old Chinese crew member with a stroke and paralysis of one side; ship on the way from New Mangalore to Bin Qasim, 122 nautical miles from Mumbai; C-439 took him off at 0830 hrs in very low visibility."
+cover: w_sea_cargo
+lines:
+- {say: "एक Chinese नाविक,|आधा शरीर सुन्न,|और सामने जो देश था,|वो था|भारत।", cap: "Ek *Chinese *naavik,|*aadha *shareer *sunn,|aur saamne jo desh tha,|wo tha|*Bharat.", shots: ["w_sea_cargo@dusty:b", {block: "w_sea_cargo@blue:c", at: 2}], mood: danger, big: "CHINESE NAAVIK"}
+- {say: "तो कोहरे में|उसे कैसे निकाला गया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *kohre mein|use *kaise nikala gaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_cargo@dusty", {block: "w_sea_ship@dusty:b", at: 2}, {block: "w_sea_cargo@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तेरह October 2023 की रात,|tanker Hua Wei|Mangalore से|Pakistan|जा रहा था।", cap: "*13 *October *2023 ki raat,|tanker *Hua *Wei|*Mangalore se|*Pakistan|ja raha tha.", shots: ["w_sea_cargo@night", {block: "w_sea_cargo@night:b", at: 2}], mood: dark, big: "13 OCTOBER"}
+- {say: "उनचास साल के|एक नाविक को|stroke आया,|और उसके शरीर का|एक हिस्सा काम छोड़ गया।", cap: "*49 *saal ke|ek *naavik ko|*stroke aaya,|aur uske shareer ka|*ek *hissa kaam *chhod gaya.", shots: ["w_sea_lookout@night:b", {block: "w_sea_wreck@night", at: 3}], mood: danger, big: "STROKE"}
+- {say: "जहाज़ ने|Mumbai में|मदद माँगी,|वहाँ से वो|सवा दो सौ kilometer दूर था।", cap: "Jahaaz ne|*Mumbai mein|*madad maangi,|wahan se wo|*225 *kilometer door tha.", shots: ["w_sea_control", {block: "w_sea_control:b", at: 2}], mood: dark, big: "225 KM"}
+- {say: "Stroke में|हर minute क़ीमती है,|और उस सुबह|इतना कोहरा था|कि कुछ दिखता नहीं था।", cap: "*Stroke mein|*har *minute keemti hai,|aur us *subah|itna *kohra tha|ki *kuchh dikhta *nahi tha.", shots: ["w_sea_lookout@storm", {block: "w_sea_lookout@storm:b", at: 2}], mood: danger, big: "KOHRA"}
+- {say: "फिर भी|Coast Guard का जहाज़|सी चार सौ उनतालीस|निकला,|और उस tanker तक पहुँचा।", cap: "Phir bhi|*Coast *Guard ka jahaaz|*C *439|*nikla,|aur us *tanker tak pahuncha.", shots: ["w_sea_ship@dusty", {block: "w_sea_boarders@dusty:b", at: 3}], mood: drive, big: "C 439"}
+- {say: "सुबह साढ़े आठ बजे|मरीज़ को उतारा गया,|और Mumbai के|बंदरगाह पर|पहुँचा दिया गया।", cap: "Subah *saadhe *8 baje|*mareez ko utaara gaya,|aur *Mumbai ke|*bandargaah par|*pahuncha diya gaya.", shots: ["w_sea_rescued@dawn", {block: "w_plain_hospital@dawn", at: 2}], mood: hope, big: "8:30 AM"}
+- {say: "बीमार का|कोई देश नहीं होता,|बस एक|ज़िंदगी होती है।", cap: "*Beemaar ka|*koi *desh *nahi hota,|bas ek|*zindagi hoti hai.", shots: ["w_sea_flag@dusty", {block: "w_sea_salute@dawn", at: 1}], mood: hope, big: "EK ZINDAGI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Mumbai, October 2023, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1967751

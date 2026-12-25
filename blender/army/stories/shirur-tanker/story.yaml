@@ -1,0 +1,22 @@
+# LPG tanker in the Gangavali river after the Shirur landslide, July 2024. Every fact below is in the listed reports.
+name: shirur-tanker
+title: "Gas se bhara tanker nadi mein beh gaya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2038379
+- https://udayavani.com/english-news/ankola-lpg-tanker-swept-by-landslide-safely-emptied-residents-heave-a-sigh-of-relief
+notes: "Landslide on 16 July 2024, National Highway 66 closed; twelve divers and six hydrographers from Karwar with NDRF; tanker hauled ashore by 17 July and drained; search for a missing truck with sonar from 19 July."
+cover: w_valley_tankriver
+lines:
+- {say: "पहाड़ गिरा,|और gas से भरा|एक पूरा tanker|नदी में|बह गया।", cap: "*Pahaad *gira,|aur *gas se bhara|ek poora *tanker|*nadi mein|*beh gaya.", shots: ["w_valley_tankriver@rain:c", {block: "w_valley_gorge@rain:c", at: 3}], mood: danger, big: "GAS TANKER"}
+- {say: "तो gas से भरे tanker को|किसने निकाला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *gas se bhare *tanker ko|*kisne nikala?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_valley_gorge@dusty", {block: "w_hills_convoy@rain:b", at: 2}, {block: "w_valley_tankriver@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "सोलह July 2024,|Karnataka का Shirur,|कई दिन की बारिश के बाद|पहाड़ का एक हिस्सा|highway पर आ गिरा।", cap: "*16 *July *2024,|Karnataka ka *Shirur,|kai din ki *baarish ke baad|*pahaad ka ek hissa|*highway par aa *gira.", shots: ["w_hills_march@rain", {block: "w_hills_people@rain", at: 2}], mood: dark, big: "SHIRUR"}
+- {say: "सड़क बंद,|कई लोग लापता,|और नदी में|वो tanker,|जो फट सकता था।", cap: "*Sadak *band,|kai log *laapata,|aur *nadi mein|wo *tanker,|jo *phat sakta tha.", shots: ["w_hills_convoy@rain", {block: "w_valley_tankriver@dusty:b", at: 3}], mood: danger, big: "LAAPATA"}
+- {say: "पास के गाँव वालों की|साँस अटकी हुई थी,|क्योंकि gas निकली|तो बहुत कुछ|जल सकता था।", cap: "Paas ke *gaon waalon ki|*saans atki hui thi,|kyunki *gas nikli|to *bahut *kuchh|*jal sakta tha.", shots: ["w_hills_village@rain", {block: "w_hills_village@dusty:b", at: 2}], mood: danger, big: "SAANS ATKI"}
+- {say: "Karwar से|नौसेना के|बारह गोताख़ोर पहुँचे,|रबर की boat लेकर।", cap: "*Karwar se|*nausena ke|*12 *gotakhor pahunche,|*rubber ki *boat lekar.", shots: ["w_hills_brief@rain:b", {block: "w_flood_boat@rain:b", at: 2}], mood: drive, big: "12 GOTAKHOR"}
+- {say: "नदी का बहाव तेज़ था,|पर NDRF के साथ मिलकर|उन्होंने tanker को|रस्सों से बाँधा|और खींचना शुरू किया।", cap: "Nadi ka *bahaav *tez tha,|par *NDRF ke saath milkar|unhone *tanker ko|*rasson se bandha|aur *kheenchna shuru kiya.", shots: ["w_valley_tankriver@rain", {block: "w_hills_pull@rain", at: 3}], mood: drive, big: "KHEENCHO"}
+- {say: "सत्रह July तक|tanker किनारे पर था,|फिर धीरे धीरे|सारी gas|निकाल दी गई।", cap: "*17 *July tak|tanker *kinaare par tha,|phir *dheere *dheere|*saari *gas|nikaal di gayi.", shots: ["w_valley_tankriver:b", {block: "w_hills_people", at: 2}], mood: hope, big: "KINAARE PAR"}
+- {say: "और बाक़ी लापता लोगों की|तलाश|उसके बाद भी|चलती रही।", cap: "Aur baaki *laapata logon ki|*talaash|uske *baad bhi|*chalti rahi.", shots: ["w_valley_gorge@dawn:b", {block: "w_hills_flag@dawn", at: 1}], mood: sad}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Shirur, July 2024, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2038379

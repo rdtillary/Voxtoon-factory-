@@ -279,6 +279,45 @@ def raid():
             m=sit(a,b,.48,(-22,22)[i%2],i,jawan,fn,uni='navy',hat='helmet');R=rifle();held(R.e,lambda t,a=a,b=b,fn=fn:fn(t)@Matrix.Translation((a,b-.32,.70))@Matrix.Rotation(rad((60,-60)[a>0]),4,'Z')@Matrix.Rotation(rad(-20),4,'X'))
         sit(0,1.5,.62,0,6,jawan,fn,uni='navy',hat='helmet')
     q=lambda t,a,b,c:(a,b+v*t-v*D*.5,c);cams(a=[(0,q(0,14,-20,7),q(0,0,6,1)),(D*.35,q(D*.35,4.2,-5.4,2.1),q(D*.35,1,8,1.4)),(D*.7,q(D*.7,-3.4,-4.2,1.8),q(D*.7,-3,16,2.5)),(D,q(D,5,-10,5),q(D,-2,8,2.5))],b=[(0,q(0,3.0,6.5,1.7),q(0,.3,2,1.0)),(D,q(D,2.4,6.8,1.6),q(D,.6,2,1.0))],lens=17,base=lambda t:(0,v*t-v*D*.5,0),floor=1.4,shake=.05);end()
+def zodiac(ship_=False):
+    """unarmed rescue team in an orange rubber boat on its way to a fishing boat (boarders: to a cargo ship)"""
+    sky(SKY);v=7;y0=-v*D*.5
+    if ship_:put(merchant(150,(.05,.09,.16)),-52,96,24,0)
+    else:T=trawler(17,(.03,.16,.30));held(T.e,lambda t:Matrix.Translation((-11,40,.15*math.sin(t*1.1)-.1))@Matrix.Rotation(rad(62),4,'Z')@Matrix.Rotation(.06*math.sin(t*1.2),4,'Y'))
+    put(warship(100,'',True),70,150,-38,0)
+    K=rboat((.55,.13,.02));fn=lambda t:Matrix.Translation((0,3+v*t+y0,-.16+.10*math.sin(t*2.6)))@Matrix.Rotation(math.pi,4,'Z')@Matrix.Rotation(-.08-.06*math.sin(t*2.6+.9),4,'X')@Matrix.Rotation(.04*math.sin(t*2.1),4,'Y');held(K.e,fn);wake(K)
+    for i,(a,b) in enumerate(((-.62,-1.1),(.62,-.7),(-.62,.0),(.62,.5))):lifejacket(sit(a,b,.48,(-22,22)[i%2],i,jawan,fn,uni='navy',hat='helmet'))
+    lifejacket(sit(0,1.5,.62,0,6,jawan,fn,uni='navy',hat='helmet'))
+    if SKY in('night','blue'):lamp((0,30,16),5200,(1,.86,.62),1.2);lamp((3,y0+4,5),260,(1,.86,.66),.4)
+    q=lambda t,a,b,c:(a,b+v*t+y0,c);cams(a=[(0,q(0,7,-13,4.4),q(0,-1,10,1.6)),(4,q(4,5.4,-10.5,3.4),q(4,-1,10,1.6))],b=[(0,q(0,3.4,7.4,1.9),q(0,.2,2.4,1.0)),(4,q(4,2.4,7.8,1.7),q(4,.3,2.2,1.0))],c=[(0,q(0,-9,-6,13),q(0,0,9,0)),(4,q(4,-7,-7,12),q(4,0,9,0))],lens=17,base=lambda t:(0,v*t+y0,0),floor=1.3,shake=.04);end(.1)
+def tilt():
+    """a cargo ship or tanker leans over hard and sits low, no smoke, no containers"""
+    sky(SKY);K=merchant(130,(.24,.05,.03),False);p=dirty('pipe',(.45,.16,.05),.6);[K.cyl(.32,(x,-46,K.D+.9),(x,24,K.D+.9),p,10) for x in(-1.6,0,1.6)];[K.box((0,y,K.D+.5),(6.5,.3,.9),p) for y in range(-44,25,10)]
+    held(K.e,lambda t:Matrix.Translation((0,10,-2.2+.3*math.sin(t*.8)))@Matrix.Rotation(rad(17+1.3*math.sin(t*.7)),4,'Y')@Matrix.Rotation(rad(-1.6),4,'X'))
+    if SKY in('night','blue'):lamp((30,-40,34),16000,(1,.86,.62),2)
+    air();cams(a=[(0,(58,-78,17),(0,2,6)),(4,(50,-72,14),(0,2,6))],b=[(0,(-40,-54,8),(0,2,6)),(4,(-36,-58,7),(0,2,6))],c=[(0,(48,-14,52),(0,4,2)),(4,(42,-20,54),(0,4,2))],lens=17,floor=2.);end(.05)
+def boarders():zodiac(True)
+def gastanker():
+    """tank lorry: orange cab, long silver tank"""
+    K=Kit('gt');b=dirty('gtc',(.55,.16,.02),.6,.3);s_=dirty('gts',(.60,.60,.57),.45,.5);r=shade('gtr',(.55,.04,.03),.5);k=shade('tyre',(.018,.018,.019),.9);g=shade('glass',(.02,.03,.045),.06,.3);d=shade('chass',(.03,.03,.032),.6)
+    K.pris([(-5.6,.9),(-5.65,2.0),(-5.35,3.0),(-3.7,3.05),(-3.7,.9)],2.4,b,.08);K.pris([(-5.67,2.05),(-5.42,2.85),(-5.38,2.83),(-5.60,2.03)],2.1,g,.01);[K.box((s*1.21,-4.6,2.35),(.02,1.0,.7),g) for s in(-1,1)]
+    K.box((0,.6,.95),(1.1,10.6,.26),d);K.cyl(1.22,(0,-3.1,2.3),(0,5.6,2.3),s_,36);K.ball((0,-3.1,2.3),(1.22,.5,1.22),s_);K.ball((0,5.6,2.3),(1.22,.5,1.22),s_);K.cyl(1.235,(0,.6,2.3),(0,1.5,2.3),r,36);K.cyl(.32,(0,1,3.4),(0,1,3.75),d,16)
+    for s in(-1,1):
+        for y in(-4.7,-1.9,3.4,4.6):K.cyl(.54,(s*.80,y,.54),(s*1.16,y,.54),k,24);K.cyl(.26,(s*1.10,y,.54),(s*1.18,y,.54),b,14)
+    return K
+def tankriver():
+    """a gas tanker lies in the river, soldiers pull it out with a thick rope, a rubber boat beside it"""
+    sky(SKY);mud(5,120);bank=dirty('bankm',(.17,.105,.06),.97,.5);r=np.random.default_rng(3)
+    for x,y,sx,sy in((0,-9,19,11),(-13,-6,9,7),(14,-8,9,8)):G=Kit('bk');G.ball((0,0,0),(sx,sy,1.5),bank);put(G,x,y,0,-1.02)
+    for i in range(26):G=Kit('rk');q=r.uniform(.2,.75);G.ball((0,0,0),(q,q*.8,q*.6),dirty('bkr',(.22,.19,.16),.95,.8));put(G,r.uniform(-15,15),r.uniform(-.6,1.6),r.uniform(0,360),.05)
+    z=.40;K=gastanker();held(K.e,lambda t:Matrix.Translation((.8,11-.10*t,-1.25+.04*math.sin(t*1.3)))@Matrix.Rotation(rad(28),4,'Z')@Matrix.Rotation(rad(11),4,'Y')@Matrix.Rotation(rad(9),4,'X'))
+    for i in range(7):
+        y=-2.4-i*1.05;s=(-1,1)[i%2];jawan(lambda t,i=i:dict(hip=(0,.12,-.16+.03*math.sin(t*4)),lean=-16,head=(6,0),hands={'l':((.05,-.50,1.02),(-.3,-.8,.2),(-1,0,0)),'r':((-.05,-.36,1.00),(.3,-.8,.2),(1,0,0))},feet={'l':(.13,-.36,0,-8,6),'r':(-.13,.14,0,8,-6)}),at(s*.17,y,z,180),uni=('navy','army')[i%2],hat='helmet')
+    m=shade('ropem',(.75,.30,.03),.7);cyl(.03,(0,-1.0,z+1.0),(-1.0,7.2,.7),m,8);cyl(.022,(0,-1.0,z+1.0),(0,-9.6,z+.9),m,8)
+    B=rboat((.55,.13,.02));fb=lambda t:Matrix.Translation((-5.2,12.5+.1*math.sin(t),-.02+.08*math.sin(t*1.7)))@Matrix.Rotation(rad(-70),4,'Z')@Matrix.Rotation(.04*math.sin(t*1.4),4,'Y');held(B.e,fb)
+    for i,(a,b) in enumerate(((-.62,-.9),(.62,-.4),(0,1.3))):lifejacket(sit(a,b,.48,(-22,22,0)[i],i,jawan,fb,uni='navy',hat='helmet'))
+    if SKY in('night','blue'):lamp((-6,-2,7),1800,(1,.84,.6),.8)
+    air();cams(a=[(0,(7.6,-12,4.6),(0,4,.9)),(4,(6.0,-10.6,3.8),(0,4,.9))],b=[(0,(-6.6,-1.4,2.7),(-.4,9,.8)),(4,(-5.6,-2.4,2.5),(-.4,9,.8))],c=[(0,(9,2,6.5),(-1,9,.5)),(4,(7.8,.8,5.8),(-1,9,.5))],lens=17,floor=.8);end()
 def custody():
     """men with raised hands sit on deck, commandos around them"""
     sky(SKY);K=Kit('dk');d=dirty('deck2',(.15,.09,.065),.8,.6);g=dirty('navy2',(.50,.49,.44),.6);K.box((0,6,4.9),(26,60,.2),d);[K.cyl(.035,(s*12.6,y,5),(s*12.6,y,6.1),g,6) for s in(-1,1) for y in range(-20,34,2)];[K.cyl(.03,(s*12.6,-22,z),(s*12.6,34,z),g,6) for s in(-1,1) for z in(5.55,6.08)];K.box((0,26,10),(20,8,10),g,.2);[K.box((x,21.9,z),(1.2,.2,1.0),shade('glass',(.02,.03,.045),.06,.3)) for x in np.linspace(-8,8,8) for z in(8,11.5,14)];K.box((0,13,5.8),(12,7,1.6),d,.2)
@@ -924,6 +963,6 @@ def citadel():
     person(idle(3,(-10,20),0,hands=lambda t:{'l':((.12,-.40,1.25),(0,-1,.6),(0,0,1)),'r':((-.08,-.18,1.52),(.2,-.1,1),(1,0,0))}),at(.55,1.5,z,-150),4);person(idle(5,(8,0)),at(-.75,1.2,z,150),1)
     lamp((0,.4,z+2.25),46,(1,.70,.38),.12);lamp((0,2.2,z+2.1),12,(1,.12,.06),.1);cams(a=[(0,(.5,-2.6,z+1.8),(-.1,1.4,z+1.05)),(4,(.2,-1.8,z+1.7),(-.1,1.6,z+1.05))],b=[(0,(-1.0,-1.9,z+1.35),(1.9,.6,z+.95)),(4,(-1.1,-1.2,z+1.35),(1.9,.9,z+.95))],lens=15,floor=.2,shake=.006);end(.55)
 import env as env_,scene as scene_
-ACT=dict(listing=listing,spray=spray,rig=rig,engine=engine,supply=supply,skiff=skiff,drift=drift,cargo=cargo,lostcar=lostcar,carhelp=carhelp,wildfire=wildfire,bambi=bambi,plough=plough,control=control,citadel=citadel,incabin=incabin,childlift=childlift,rescued=rescued,lookout=lookout,barge=barge,digout=digout,langar=langar,stranded=stranded,checkup=checkup,street=street,cockpit=cockpit,lower=lower,ward=ward,scramble=scramble,tarini=tarini,fishboat=fishboat,fishaid=fishaid,fishnavy=fishaid,fireship=fireship,firehose=firehose,shipwinch=shipwinch,overboard=overboard,ropeway=ropeway,snowcars=snowcars,paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
+ACT=dict(tilt=tilt,zodiac=zodiac,boarders=boarders,tankriver=tankriver,listing=listing,spray=spray,rig=rig,engine=engine,supply=supply,skiff=skiff,drift=drift,cargo=cargo,lostcar=lostcar,carhelp=carhelp,wildfire=wildfire,bambi=bambi,plough=plough,control=control,citadel=citadel,incabin=incabin,childlift=childlift,rescued=rescued,lookout=lookout,barge=barge,digout=digout,langar=langar,stranded=stranded,checkup=checkup,street=street,cockpit=cockpit,lower=lower,ward=ward,scramble=scramble,tarini=tarini,fishboat=fishboat,fishaid=fishaid,fishnavy=fishaid,fireship=fireship,firehose=firehose,shipwinch=shipwinch,overboard=overboard,ropeway=ropeway,snowcars=snowcars,paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
 if __name__=='__main__':
     t=time.time();ACT[ACTION]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)

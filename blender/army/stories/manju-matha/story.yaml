@@ -1,0 +1,22 @@
+# Fishing boat Manju Matha off Mangaluru, 29 June 2026. Every fact below is in the listed reports.
+name: manju-matha
+title: "Remote se chalne waala lifebuoy"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2279313
+- https://www.onmanorama.com/news/kerala/2026/06/30/coast-guard-rescues-six-fishermen-from-sinking-boat-off-mangaluru.html
+notes: "Call at about 1600 hrs, 33 nautical miles off Surathkal; hull damage and flooding; ICGS Sachet; remote-operated lifebuoys; all six safe by 1800 hrs."
+cover: w_sea_overboard
+lines:
+- {say: "इन लोगों तक|कोई boat नहीं पहुँच सकती थी,|तो भेजा गया|एक lifebuoy,|जो remote से चलता है।", cap: "In logon tak|*koi *boat nahi pahunch sakti thi,|to bheja gaya|ek *lifebuoy,|jo *remote se chalta hai.", shots: ["w_sea_overboard@rain:b", {block: "w_sea_overboard", at: 3}], mood: danger, big: "REMOTE LIFEBUOY"}
+- {say: "तो इन छह लोगों तक|मदद कैसे पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To in *6 logon tak|madad *kaise pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fishboat@rain:c", {block: "w_sea_lookout@rain:b", at: 2}, {block: "w_sea_overboard@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "उनतीस June 2026,|Karnataka का Mangaluru,|शाम के चार बजे|radio पर|एक आवाज़ आई।", cap: "*29 *June *2026,|Karnataka ka *Mangaluru,|shaam ke *4 *baje|*radio par|ek *awaaz aayi.", shots: ["w_sea_ship@dusty", {block: "w_sea_control:b", at: 2}], mood: dark, big: "MANGALURU"}
+- {say: "मछली पकड़ने वाली boat,|नाम Manju Matha,|नीचे से टूट चुकी थी,|और पानी|भरता जा रहा था।", cap: "*Machhli pakadne waali boat,|naam *Manju *Matha,|neeche se *toot chuki thi,|aur *paani|*bharta ja raha tha.", shots: ["w_sea_fishboat@rain", {block: "w_sea_fishboat@rain:b", at: 2}], mood: danger, big: "PAANI BHAR RAHA"}
+- {say: "अंदर छह मछुआरे,|किनारा साठ kilometer दूर,|और सामने|ऊँची लहरें।", cap: "Andar *6 *machhuare,|kinaara *60 *kilometer door,|aur saamne|*oonchi *lehrein.", shots: ["w_sea_overboard@dusty", {block: "w_sea_lookout@dusty", at: 2}], mood: danger, big: "6 MACHHUARE"}
+- {say: "Coast Guard का|जहाज़ Sachet|उसी तरफ़ मुड़ा,|पर हवा इतनी तेज़ थी|कि पास जाना ख़तरा था।", cap: "*Coast *Guard ka|jahaaz *Sachet|usi taraf *muda,|par *hawa itni tez thi|ki *paas jaana *khatra tha.", shots: ["w_sea_ship@rain", {block: "w_sea_cockpit@rain", at: 3}], mood: drive, big: "SACHET"}
+- {say: "तब जहाज़ से|वो lifebuoy पानी में उतरा,|और लहरों को काटते हुए|मछुआरों तक|पहुँच गया।", cap: "Tab *jahaaz se|wo *lifebuoy paani mein utra,|aur *lehron ko kaat-te hue|machhuaron tak|*pahunch gaya.", shots: ["w_sea_overboard:b", {block: "w_sea_zodiac@dusty", at: 2}], mood: drive, big: "PAHUNCH GAYA"}
+- {say: "शाम छह बजे तक,|सिर्फ़ दो घंटे में,|छह के छह लोग|जहाज़ पर थे।", cap: "Shaam *6 *baje tak,|sirf *2 *ghante mein,|*6 ke *6 log|*jahaaz par the.", shots: ["w_sea_rescued@dusty:b", {block: "w_sea_fishaid@dusty", at: 2}], mood: hope, big: "2 GHANTE"}
+- {say: "Machine ने रास्ता बनाया,|पर हिम्मत|उन जवानों की थी।", cap: "*Machine ne raasta banaya,|par *himmat|un *jawanon ki thi.", shots: ["w_sea_flag@dawn"], mood: hope, big: "HIMMAT"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Mangaluru, June 2026, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2279313

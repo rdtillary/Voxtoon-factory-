@@ -1,0 +1,22 @@
+# Naval teams in Jamnagar and Rajkot, 13 September 2021. Every fact below is in the listed reports.
+name: jamnagar-boats
+title: "Sheher ki sadkon par Navy ki boat"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1754723
+- https://zeenews.india.com/india/gujarat-floods-iaf-navy-ndrf-called-in-for-rescue-operations-in-rajkot-jamnagar-2393834.html
+notes: "Teams of INS Valsura in Jamnagar and divers of INS Sardar Patel sent to Rajkot, Gemini boats, life vests, first aid kits; many people moved including old people and women; food packets."
+cover: w_flood_boat
+lines:
+- {say: "ये समुद्र नहीं है,|ये एक शहर की सड़क है,|और इस पर|नौसेना की boat|चल रही है।", cap: "Ye *samudra *nahi hai,|ye ek *sheher ki *sadak hai,|aur is par|*nausena ki *boat|chal rahi hai.", shots: ["w_flood_boat", {block: "w_flood_boat:b", at: 3}], mood: danger, big: "SHEHER KI SADAK"}
+- {say: "तो शहर के अंदर|नौसेना कैसे पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *sheher ke andar|*nausena *kaise pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_street@dusty", {block: "w_flood_boat@dawn", at: 2}, {block: "w_flood_boat:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तेरह September 2021,|Gujarat के|Jamnagar और Rajkot,|जहाँ इतनी बारिश हुई|कि सब डूब गया।", cap: "*13 *September *2021,|Gujarat ke|*Jamnagar aur *Rajkot,|jahan *itni *baarish hui|ki *sab doob gaya.", shots: ["w_flood_street@rain:b", {block: "w_flood_flood@rain", at: 3}], mood: dark, big: "JAMNAGAR"}
+- {say: "लोग घरों में बंद थे,|बुज़ुर्ग सीढ़ियाँ|नहीं उतर सकते थे,|और पानी|चढ़ रहा था।", cap: "Log *gharon mein *band the,|*buzurg *seedhiyan|nahi utar sakte the,|aur *paani|*chadh raha tha.", shots: ["w_flood_stranded@rain", {block: "w_flood_stranded", at: 2}], mood: danger, big: "PAANI CHADH RAHA"}
+- {say: "Jamnagar में ही है|INS Valsura,|नौसेना का|training केंद्र।", cap: "*Jamnagar mein hi hai|*INS *Valsura,|*nausena ka|*training kendra.", shots: ["w_plain_flag", {block: "w_plain_brief", at: 2}], mood: dark, big: "INS VALSURA"}
+- {say: "वहाँ से जवान|Gemini boat लेकर निकले,|life jacket,|दवाई,|और खाने के packet।", cap: "Wahan se *jawan|*Gemini *boat lekar nikle,|*life *jacket,|*dawai,|aur khaane ke *packet.", shots: ["w_plain_convoy@rain:b", {block: "w_flood_boat@dusty", at: 2}], mood: drive, big: "GEMINI BOAT"}
+- {say: "उसी शाम|INS Sardar Patel से|गोताख़ोरों की एक team|Rajkot के लिए|निकल पड़ी।", cap: "Usi *shaam|*INS *Sardar *Patel se|*gotakhoron ki ek *team|*Rajkot ke liye|nikal padi.", shots: ["w_plain_scramble@blue", {block: "w_flood_choppers", at: 2}], mood: drive, big: "GOTAKHOR"}
+- {say: "घर घर जाकर|बुज़ुर्गों और औरतों को|boat में बिठाया,|और सूखी ज़मीन तक|पहुँचाया।", cap: "*Ghar *ghar jaakar|*buzurgon aur *auraton ko|*boat mein bithaya,|aur *sookhi zameen tak|*pahunchaya.", shots: ["w_flood_checkup", {block: "w_flood_boat@dawn:b", at: 2}], mood: hope, big: "GHAR GHAR"}
+- {say: "समुद्र के सिपाही,|उस दिन|शहर के काम आए।", cap: "*Samudra ke *sipaahi,|us din|*sheher ke *kaam aaye.", shots: ["w_flood_airlift@dawn", {block: "w_plain_salute@dawn", at: 1}], mood: hope, big: "SAMUDRA KE SIPAAHI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Gujarat, September 2021, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1754723

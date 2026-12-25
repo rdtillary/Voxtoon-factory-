@@ -1,0 +1,23 @@
+# Hijack of the Sri Lankan trawler Lorenzo Putha 04, 27 to 29 January 2024. Every fact below is in the listed reports.
+name: lorenzo-putha
+title: "3 desh, 3 luteri, aur 6 machhuare"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2000673
+- https://news.navy.lk/operation-news/2024/01/29/202401291900
+- https://news.usni.org/2024/01/30/indian-navy-repels-3-somali-pirate-hijackings
+notes: "955 nautical miles east of Mogadishu; three pirates; INS Sharda and a Sea Guardian drone; information through IFC IOR; stopped by the Seychelles ship Topaz on 29 January; all six safe."
+cover: w_sea_skiff
+lines:
+- {say: "तीन लुटेरे|एक छोटी सी boat पर चढ़े,|छह मछुआरों को पकड़ा,|और उन्हें|समुद्र में ले चले।", cap: "*3 *lutere|ek *chhoti si *boat par chadhe,|*6 *machhuaron ko pakda,|aur unhe|*samudra mein le chale.", shots: ["w_sea_skiff@dusty", {block: "w_sea_fishboat@dusty", at: 2}], mood: danger, big: "3 LUTERE"}
+- {say: "तो इन मछुआरों को|किसने छुड़ाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To in *machhuaron ko|*kisne *chhudaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_skiff@dawn", {block: "w_sea_control", at: 2}, {block: "w_sea_skiff@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "सत्ताईस January 2024,|Somalia से बहुत दूर,|Sri Lanka की boat|Lorenzo Putha।", cap: "*27 *January *2024,|*Somalia se *bahut door,|*Sri *Lanka ki boat|*Lorenzo *Putha.", shots: ["w_sea_fishboat@dawn:c", {block: "w_sea_fishboat@dawn", at: 2}], mood: dark, big: "SOMALIA"}
+- {say: "किनारा|सत्रह सौ kilometer दूर था,|और इतने बड़े समुद्र में|एक छोटी सी boat|ढूँढनी थी।", cap: "Kinaara|*1700 *kilometer door tha,|aur itne *bade samudra mein|ek *chhoti si boat|*dhoondhni thi.", shots: ["w_sea_patrol", {block: "w_sea_flight", at: 2}], mood: danger, big: "1700 KM"}
+- {say: "भारत की नौसेना ने|Kochi से|INS Sharda को रवाना किया,|और ऊपर से|एक drone लगाया।", cap: "*Bharat ki nausena ne|*Kochi se|*INS *Sharda ko ravaana kiya,|aur *upar se|ek *drone lagaya.", shots: ["w_sea_ship", {block: "w_sea_ship:b", at: 2}], mood: drive, big: "INS SHARDA"}
+- {say: "Delhi के पास|एक centre है,|जहाँ कई देश मिलकर|समुद्र पर|नज़र रखते हैं।", cap: "*Delhi ke paas|ek *centre hai,|jahan *kai *desh milkar|samudra par|*nazar rakhte hain.", shots: ["w_sea_control", {block: "w_sea_control:b", at: 2}], mood: dark, big: "KAI DESH"}
+- {say: "वहीं से ख़बर|Seychelles पहुँची,|और उनके जहाज़ Topaz ने|boat को|रास्ते में रोक लिया।", cap: "Wahin se *khabar|*Seychelles pahunchi,|aur unke jahaaz *Topaz ne|boat ko|*raaste mein *rok liya.", shots: ["w_sea_raid@dawn", {block: "w_sea_raid", at: 2}], mood: drive, big: "TOPAZ"}
+- {say: "तीनों लुटेरों ने|हथियार डाल दिए,|और छह के छह मछुआरे|सुरक्षित थे।", cap: "*Teenon luteron ne|*hathiyaar daal diye,|aur *6 ke *6 machhuare|*surakshit the.", shots: ["w_sea_custody@dawn", {block: "w_sea_rescued@dawn", at: 2}], mood: hope, big: "6 KE 6"}
+- {say: "समुद्र बहुत बड़ा है,|पर जब देश साथ हों,|तो लुटेरे|छुप नहीं सकते।", cap: "Samudra *bahut *bada hai,|par jab *desh *saath hon,|to *lutere|*chhup *nahi sakte.", shots: ["w_sea_flag:b", {block: "w_sea_salute", at: 2}], mood: hope, big: "DESH SAATH"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Lorenzo Putha 04, January 2024, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2000673

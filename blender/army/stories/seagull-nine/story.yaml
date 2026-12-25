@@ -1,0 +1,22 @@
+# Tanker Seagull 9 off Paradip, Odisha, 27 September 2026. Every fact below is in the listed reports.
+name: seagull-nine
+title: "9000 ton tel, aur tanker palatne waala tha"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2316037
+- https://maritime-executive.com/article/indian-coast-guard-stops-flooding-on-product-tanker-in-distress
+notes: "About 37 nautical miles off Paradip; 23 crew; 9,000 t palm oil; engine failure and flooded ballast tank; ICGS Vishwast; two damaged pipes blanked, a third contained; Dornier; tug Dolphin; sheen gone on 28 September."
+cover: w_sea_tilt
+lines:
+- {say: "नौ हज़ार ton तेल|से भरा tanker,|उसमें पानी घुस रहा था,|और वो|पलटने वाला था।", cap: "*9000 *ton *tel|se bhara *tanker,|usme *paani ghus raha tha,|aur wo|*palatne waala tha.", shots: ["w_sea_tilt@rain", {block: "w_sea_tilt@rain:b", at: 2}], mood: danger, big: "9000 TON"}
+- {say: "तो डूबते tanker को|सीधा कैसे किया गया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *doobte *tanker ko|seedha *kaise kiya gaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_tilt@dawn", {block: "w_sea_ship@rain:b", at: 2}, {block: "w_sea_tilt@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "सत्ताईस September 2026,|Odisha का Paradip,|सुबह साढ़े सात बजे|जहाज़ Seagull nine से|मदद की पुकार आई।", cap: "*27 *September *2026,|Odisha ka *Paradip,|subah *saadhe *7 baje|jahaaz *Seagull *nine se|*madad ki pukaar aayi.", shots: ["w_sea_cargo@dawn", {block: "w_sea_control", at: 3}], mood: dark, big: "SEAGULL 9"}
+- {say: "Engine बंद था,|नीचे की एक tank|पानी से भर रही थी,|और अंदर|तेईस लोग थे।", cap: "*Engine *band tha,|neeche ki ek *tank|*paani se bhar rahi thi,|aur andar|*23 *log the.", shots: ["w_sea_tilt@dusty", {block: "w_sea_drift@dawn:c", at: 2}], mood: danger, big: "23 LOG"}
+- {say: "Coast Guard का|जहाज़ Vishwast पहुँचा,|और एक special team|उसी झुके हुए जहाज़ पर|चढ़ गई।", cap: "*Coast *Guard ka|jahaaz *Vishwast pahuncha,|aur ek *special *team|usi *jhuke hue jahaaz par|*chadh gayi.", shots: ["w_sea_ship@dawn", {block: "w_sea_boarders@dusty", at: 2}], mood: drive, big: "VISHWAST"}
+- {say: "Pump उतारे गए,|पानी बाहर फेंका,|और टूटे हुए pipe|एक एक करके|बंद किए।", cap: "*Pump utaare gaye,|paani *bahar phenka,|aur *toote hue *pipe|*ek *ek karke|*band kiye.", shots: ["w_sea_engine:b", {block: "w_sea_engine", at: 2}], mood: drive, big: "PUMP"}
+- {say: "ऊपर से|Dornier विमान नज़र रखे था,|कि तेल समुद्र में|न फैल जाए।", cap: "Upar se|*Dornier vimaan *nazar rakhe tha,|ki *tel samudra mein|*na *phail jaaye.", shots: ["w_sea_flight@dawn", {block: "w_sea_cockpit@dawn", at: 1}], mood: dark, big: "DORNIER"}
+- {say: "जहाज़ सँभल गया,|तेईस के तेईस लोग|सुरक्षित रहे,|और एक tug|उसे खींचकर ले गई।", cap: "Jahaaz *sambhal gaya,|*23 ke *23 log|*surakshit rahe,|aur ek *tug|use *kheench kar le gayi.", shots: ["w_sea_rescued", {block: "w_sea_cargo@dawn:c", at: 2}], mood: hope, big: "23 KE 23"}
+- {say: "लोग भी बचे,|और समुद्र भी|साफ़ रहा।", cap: "*Log bhi bache,|aur *samudra bhi|*saaf raha.", shots: ["w_sea_salute@dawn"], mood: hope, big: "SAMUDRA SAAF"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Seagull 9, September 2026, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2316037
