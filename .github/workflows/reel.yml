@@ -50,6 +50,10 @@ jobs:
             busy=0
             [ "$mode" = "auto-chain" ] || busy=$(gh api "repos/${{ github.repository }}/actions/workflows/reel.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }} and (.status == "in_progress" or .status == "queued"))] | length')
             if [ "$busy" != "0" ]; then echo "another run is busy; next hour"; echo "reels=[]" >> "$GITHUB_OUTPUT"; exit 0; fi
+            queued=$(curl -fsS "${{ vars.TRPILOT_URL || 'https://trpilot.vercel.app' }}/api/reels" | jq -r '.summary.queuedCount // 0' 2>/dev/null || echo 0)
+            room=$(( ${{ vars.TRPILOT_MAX_QUEUED || '20' }} - queued ))   # keep at most ~20 reels waiting in TR pilot (free storage)
+            if [ "$room" -le 0 ]; then echo "TR pilot has $queued reels waiting; making more when it drops"; echo "reels=[]" >> "$GITHUB_OUTPUT"; exit 0; fi
+            [ "$room" -lt "$MAX_REELS" ] && MAX_REELS=$room
             list=$(ls reels | while read r; do has_release "$r" || echo "$r"; done | tr '\n' ',')
           elif [ -n "${{ github.event.inputs.reels }}" ]; then
             list="${{ github.event.inputs.reels }}"

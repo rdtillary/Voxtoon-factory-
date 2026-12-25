@@ -7,7 +7,7 @@
   python tools/build.py story  reels/<name> work/<name>     # web/ folder with plan.js, lips.js, story.js ready to render
   python tools/build.py all    reels/<name> work/<name>     # all of the above
 """
-import hashlib, json, os, re, shutil, subprocess, sys
+import hashlib, urllib.error, json, os, re, shutil, subprocess, sys
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,8 +37,12 @@ def vo_lines(y):
     return out
 
 
-def line_hash(d):
-    return hashlib.sha1(json.dumps([MODEL, d["voice"], d["tags"], d["text"]], ensure_ascii=False).encode()).hexdigest()[:16]
+# fallback voice models: each has its own daily quota, and a retired model (HTTP 404) is skipped
+MODELS = [m.strip() for m in os.environ.get("TTS_MODELS", MODEL + ",gemini-3.8-flash-lite-tts").split(",") if m.strip()]
+
+
+def line_hash(d, model=MODEL):
+    return hashlib.sha1(json.dumps([model, d["voice"], d["tags"], d["text"]], ensure_ascii=False).encode()).hexdigest()[:16]
 
 
 def cmd_lines(y, rd, wd):
@@ -56,23 +60,31 @@ def cmd_tts(y, rd, wd):
     os.makedirs(CACHE, exist_ok=True)
     od = os.path.join(wd, "vo_lines"); os.makedirs(od, exist_ok=True)
     own = os.path.join(rd, "voice")  # optional: your own recordings, voice/L03.wav replaces line 3
-    ks, state, made = None, {"i": 0}, 0
+    ks, state, made, dead = None, {"i": 0}, 0, set()
     for d in L:
         dst = os.path.join(od, d["id"] + ".wav")
         mine = os.path.join(own, d["id"] + ".wav")
         if os.path.exists(mine):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mine, "-ac", "1", "-ar", "24000", dst], check=True); print(d["id"], "own recording"); continue
-        c = os.path.join(CACHE, line_hash(d) + ".wav")
-        if not os.path.exists(c):
+        c = next((x for x in (os.path.join(CACHE, line_hash(d, m) + ".wav") for m in MODELS) if os.path.exists(x)), None)
+        if not c:
             if ks is None:
                 ks = G.keys()
                 if not ks:
                     sys.exit("No Gemini keys: add the repo secret GEMINI_API_KEYS (comma separated)")
             print(f"{d['id']} ({d['voice']}) TTS ...", flush=True)
-            try:
-                pcm = G.trim(G.synth(d, MODEL, ks, state))
-            except RuntimeError as e:
-                print("TTS:", e, "- every key is at its limit, try later"); sys.exit(75)
+            pcm = None
+            while models_left := [m for m in MODELS if m not in dead]:
+                m = models_left[0]
+                try:
+                    pcm = G.trim(G.synth(d, m, ks, state)); break
+                except RuntimeError as e:
+                    print(f"TTS {m}:", e, "- trying the next voice model"); dead.add(m); state["i"] = 0
+                except urllib.error.HTTPError as e:
+                    print(f"TTS {m}: HTTP {e.code} - trying the next voice model"); dead.add(m); state["i"] = 0
+            if pcm is None:
+                print("TTS: every key of every voice model is at its limit, try later"); sys.exit(75)
+            c = os.path.join(CACHE, line_hash(d, m) + ".wav")
             G.write(c, pcm); made += 1
         else:
             print(d["id"], "cached")
