@@ -4,3 +4,21 @@ voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'ge
   gemini-2.5-flash-preview-tts key 6 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
   gemini-2.5-flash-preview-tts key 7 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
 stories/antil-su30/vo/full1.wav gemini-2.5-flash-preview-tts 43.88
+voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+  gemini-2.5-flash-preview-tts key 1 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-2.5-flash-preview-tts key 2 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-2.5-flash-preview-tts key 3 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-2.5-flash-preview-tts key 4 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-2.5-flash-preview-tts key 5 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-2.5-flash-preview-tts key 6 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-2.5-flash-preview-tts key 7 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+stories/antil-su30/vo/full1.wav gemini-2.5-flash-preview-tts RuntimeError('no key left')
+  gemini-2.5-pro-preview-tts key 1 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'GenerateContentInputTokensPerModelPerMinute-FreeTier']
+  gemini-2.5-pro-preview-tts key 2 429 ['GenerateContentInputTokensPerModelPerMinute-FreeTier', 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-2.5-pro-preview-tts key 3 429 ['GenerateContentInputTokensPerModelPerMinute-FreeTier', 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+  gemini-2.5-pro-preview-tts key 4 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'GenerateContentInputTokensPerModelPerMinute-FreeTier']
+  gemini-2.5-pro-preview-tts key 5 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'GenerateContentInputTokensPerModelPerMinute-FreeTier']
+  gemini-2.5-pro-preview-tts key 6 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'GenerateContentInputTokensPerModelPerMinute-FreeTier']
+  gemini-2.5-pro-preview-tts key 7 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'GenerateContentInputTokensPerModelPerMinute-FreeTier']
+stories/antil-su30/vo/full1.wav gemini-2.5-pro-preview-tts RuntimeError('no key left')
+stories/antil-su30/vo/full1.wav gemini-3.1-flash-tts-preview 48.68
