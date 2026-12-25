@@ -1,0 +1,22 @@
+# Oxygen on Wheels, Naval Dockyard Visakhapatnam, Palasa, 25 May 2021. Every fact below is in the listed reports.
+name: oxygen-wheels
+title: "Navy ne truck par oxygen ka karkhana laga diya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1721810
+- https://www.thehansindia.com/andhra-pradesh/naval-dockyard-helps-srikakulam-district-overcome-oxygen-scarcity-691176
+notes: "PSA oxygen plant on a mobile platform made by Naval Dockyard Visakhapatnam, launched 20 May 2021; at Palasa Covid Care Centre, Srikakulam, 25 May 2021; joined to the hospital pipeline; oxygen round the clock for up to 12 patients; staff trained."
+cover: w_plain_convoy
+lines:
+- {say: "अस्पताल में|मरीज़ों की साँसें|अटकी थीं,|और नौसेना|oxygen का|पूरा कारख़ाना|truck पर ले आई।", cap: "*Aspataal mein|*mareezon ki *saansein|*atki thi,|aur *Navy|*oxygen ka|*poora *karkhana|*truck par le aayi.", shots: ["w_plain_patient", {block: "w_plain_convoy", at: 2}], mood: danger, big: "TRUCK PAR KARKHANA"}
+- {say: "तो truck पर|oxygen|बनती कैसे है?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *truck par|*oxygen|*banti *kaise hai?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_convoy:b", {block: "w_plain_hospital:b", at: 2}, {block: "w_plain_patient:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "May 2021,|Andhra Pradesh का|पलासा।|Covid की दूसरी लहर|और cylinder|कम पड़ रहे थे।", cap: "*May *2021,|*Andhra *Pradesh ka|*Palasa.|*Covid ki *doosri *lehar|aur *cylinder|*kam pad rahe the.", shots: ["w_plain_hospital", {block: "w_plain_people", at: 2}], mood: dark, big: "DOOSRI LEHAR"}
+- {say: "Visakhapatnam के|नौसेना dockyard में|जहाज़ ठीक करने वाले हाथ|इस बार|कुछ और|बना रहे थे।", cap: "*Visakhapatnam ke|*Navy *dockyard mein|*jahaaz *theek karne waale *haath|*is *baar|*kuchh *aur|*bana rahe the.", shots: ["w_sea_engine", {block: "w_sea_ship@dawn", at: 2}], mood: still, big: "KUCHH AUR"}
+- {say: "हवा में|oxygen तो होती ही है।|मशीन बस|बाक़ी gas को|अलग कर देती है,|और साफ़ oxygen|बचा लेती है।", cap: "*Hawa mein|*oxygen to *hoti hi hai.|*Machine bas|*baaki *gas ko|*alag kar deti hai,|aur *saaf *oxygen|*bacha leti hai.", shots: ["w_plain_engine", {block: "w_plain_village", at: 2}], mood: still, big: "HAWA SE OXYGEN"}
+- {say: "उन्होंने वही मशीन|पहियों पर|चढ़ा दी,|ताकि वो|छोटे गाँव तक|जा सके।", cap: "Unhonne *wahi *machine|*pahiyon par|*chadha di,|taaki wo|*chhote *gaanv tak|*ja sake.", shots: ["w_plain_convoy@dawn", {block: "w_hills_convoy", at: 2}], mood: drive, big: "PAHIYON PAR"}
+- {say: "पच्चीस May को|वो पलासा पहुँची|और अस्पताल की|pipe से|जुड़ गई।", cap: "*25 *May ko|wo *Palasa pahunchi|aur *aspataal ki|*pipe se|*jud gayi.", shots: ["w_plain_convoy@dusty", {block: "w_plain_hospital@dawn", at: 2}], mood: drive, big: "25 MAY"}
+- {say: "अब दिन रात|बिना रुके|बारह मरीज़ों तक को|oxygen मिल सकती थी।|बिना cylinder|बदले।", cap: "Ab *din *raat|*bina *ruke|*12 *mareezon tak ko|*oxygen mil sakti thi.|*Bina *cylinder|*badle.", shots: ["w_plain_patient@dawn", {block: "w_plain_hospital@dusty", at: 2}], mood: hope, big: "12 MAREEZ, DIN RAAT"}
+- {say: "जहाज़ बनाने वाले हाथ|उस दिन|साँसें|बना रहे थे।", cap: "*Jahaaz *banaane waale *haath|*us *din|*saansein|*bana rahe the.", shots: ["w_sea_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "SAANSEIN BANAAYI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Palasa mein Oxygen on Wheels, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1721810

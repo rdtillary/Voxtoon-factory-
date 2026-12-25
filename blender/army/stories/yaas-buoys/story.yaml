@@ -1,0 +1,22 @@
+# Navy teams after Cyclone Yaas, West Bengal, 26 and 27 May 2021. Every fact below is in the listed reports.
+name: yaas-buoys
+title: "Khabar aayi ki naav doob gayi, wahan kuchh aur nikla"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1722299
+- https://www.deccanherald.com/india/cyclone-yaas-indian-navys-7-teams-remain-at-forefront-of-relief-activities-in-west-bengal-990850.html
+notes: "Cyclone Yaas landfall 26 May 2021; seven Navy teams, two diving and five flood relief, in Digha and Fraserganj; Narayanpur village about 30 km away in heavy rain; search for survivors of a reported capsized boat, which was three displaced navigational buoys; road clearing and aid."
+cover: w_sea_zodiac@rain
+lines:
+- {say: "ख़बर आई|कि तूफ़ान में|एक नाव पलट गई है।|गोताखोर भागे,|पर वहाँ नाव थी ही नहीं।", cap: "*Khabar aayi|ki *toofaan mein|ek *naav *palat gayi hai.|*Gotakhor *bhaage,|par wahan *naav thi hi *nahi.", shots: ["w_sea_zodiac@rain", {block: "w_flood_boat", at: 2}], mood: danger, big: "NAAV THI HI NAHI"}
+- {say: "तो वहाँ|आख़िर|मिला क्या?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *wahan|*aakhir|*mila *kya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_boat@storm:b", {block: "w_sea_lookout:b", at: 2}, {block: "w_sea_zodiac@rain:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "छब्बीस May 2021,|पश्चिम बंगाल।|तूफ़ान यास|तट से|टकरा चुका था।", cap: "*26 *May *2021,|*West *Bengal.|*Toofaan *Yaas|*tat se|*takra chuka tha.", shots: ["w_flood_boat@storm", {block: "w_flood_street", at: 2}], mood: dark, big: "TOOFAAN YAAS"}
+- {say: "दीघा और|फ्रेज़रगंज में|नौसेना की|सात teams थीं।|दो सिर्फ़|गोताखोरों की।", cap: "*Digha aur|*Fraserganj mein|*Navy ki|*7 *teams thi.|*Do sirf|*gotakhoron ki.", shots: ["w_flood_convoy", {block: "w_flood_boat@dusty", at: 2}], mood: still, big: "7 TEAMS"}
+- {say: "तेज़ बारिश में|एक team|तीस kilometer दूर|नारायणपुर गाँव|पहुँची।", cap: "*Tez *baarish mein|ek *team|*30 *kilometer *door|*Narayanpur *gaanv|*pahunchi.", shots: ["w_flood_street:b", {block: "w_flood_stranded", at: 2}], mood: drive, big: "NARAYANPUR"}
+- {say: "तभी बताया गया|कि एक नाव डूबी है,|और लोग|पानी में हैं।|एक पल|गँवाए बिना|तलाश शुरू हुई।", cap: "*Tabhi bataya gaya|ki *ek *naav *doobi hai,|aur *log|*paani mein hain.|*Ek *pal|*gawaaye bina|*talaash shuru hui.", shots: ["w_sea_overboard@rain", {block: "w_sea_zodiac", at: 2}], mood: danger, big: "TALAASH SHURU"}
+- {say: "पास पहुँचे|तो दिखा|कि वो नाव नहीं,|जहाज़ों को रास्ता दिखाने वाले|तीन पीपे थे,|जो तूफ़ान में|बह गए थे।", cap: "*Paas pahunche|to *dikha|ki wo *naav *nahi,|*jahaazon ko *raasta dikhaane waale|*teen *peepe the,|jo *toofaan mein|*beh gaye the.", shots: ["w_sea_lookout", {block: "w_flood_boat@dawn", at: 2}], mood: still, big: "3 PEEPE"}
+- {say: "कोई डूबा नहीं था।|Team ने|राहत की साँस ली,|और फिर|रास्ते साफ़ करने|लग गई।", cap: "*Koi *dooba *nahi tha.|*Team ne|*raahat ki *saans li,|aur phir|*raaste *saaf karne|*lag gayi.", shots: ["w_flood_convoy@dawn", {block: "w_plain_people@dawn", at: 2}], mood: hope, big: "KOI DOOBA NAHI"}
+- {say: "झूठी ख़बर पर भी|पूरी ताक़त से भागना,|क्योंकि|अगली बार|वो सच|हो सकती है।", cap: "*Galat *khabar par bhi|*poori *taakat se bhaagna,|kyunki|*agli *baar|wo *sach|*ho sakti hai.", shots: ["w_sea_zodiac@dawn", {block: "w_plain_salute@dawn", at: 2}], mood: hope, big: "AGLI BAAR SACH"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Digha mein Navy ki team, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1722299

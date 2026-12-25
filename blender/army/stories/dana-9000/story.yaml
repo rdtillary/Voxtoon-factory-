@@ -1,0 +1,22 @@
+# Navy relief after Cyclone Dana, Odisha, October 2024. Every fact below is in the listed reports.
+name: dana-9000
+title: "Toofaan ke baad 9000 plate khaana"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2068585
+- https://thenewsmill.com/2024/10/indian-navy-mobilise-relief-efforts-in-response-to-devastation-caused-by-cyclone-dana-in-odisha/
+notes: "Cyclone Dana, Odisha, October 2024; villages Kanhapur, Bagapatia, Satabhaya and others; relief camps at Batipada and Talchua; 9,000 meals; medical camp for about 400 people; two mobile teams for far villages."
+cover: w_plain_langar
+lines:
+- {say: "घर उजड़ गए,|चूल्हे बुझ गए,|और फिर|नौसेना ने|रसोई लगा दी।", cap: "*Ghar *ujad gaye,|*choolhe *bujh gaye,|aur *phir|*Navy ne|*rasoi laga di.", shots: ["w_flood_boat", {block: "w_plain_langar", at: 2}], mood: danger, big: "CHOOLHE BUJH GAYE"}
+- {say: "तो नौ हज़ार plate|वहाँ तक|पहुँची कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *9000 *plate|*wahan tak|*pahunchi *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_supply:b", {block: "w_plain_langar:b", at: 2}, {block: "w_flood_boat:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "October 2024,|Odisha का तट।|समुद्री तूफ़ान दाना|टकराकर|गुज़र चुका था।", cap: "*October *2024,|*Odisha ka *tat.|*Samudri *toofaan *Dana|*takraakar|*guzar chuka tha.", shots: ["w_flood_boat@storm", {block: "w_flood_street", at: 2}], mood: dark, big: "TOOFAAN DANA"}
+- {say: "पीछे छूटे|पानी में डूबे रास्ते|और भूखे परिवार।", cap: "*Peeche *chhoote|*paani mein *doobe *raaste|aur *bhookhe *parivaar.", shots: ["w_flood_street:b", {block: "w_flood_stranded", at: 2}], mood: danger, big: "BHOOKHE PARIVAAR"}
+- {say: "नौसेना ने|दो गाँवों में|राहत camp लगाए,|और बड़े बर्तनों में|खाना चढ़ा दिया।", cap: "*Navy ne|*do *gaanvon mein|*raahat *camp lagaaye,|aur *bade *bartanon mein|*khaana *chadha diya.", shots: ["w_plain_langar@dawn", {block: "w_plain_people", at: 2}], mood: drive, big: "RAAHAT CAMP"}
+- {say: "जहाँ लोग|आ नहीं सकते थे,|वहाँ दो teams|खाना और दवा लेकर|ख़ुद पहुँचीं।", cap: "*Jahan *log|*aa *nahi sakte the,|*wahan *do *teams|*khaana aur *dawa lekar|*khud pahunchi.", shots: ["w_flood_boat:b", {block: "w_flood_people", at: 2}], mood: drive, big: "KHUD PAHUNCHE"}
+- {say: "चार सौ के क़रीब|लोगों का|इलाज हुआ,|वहीं गाँव में।", cap: "*400 ke *kareeb|*logon ka|*ilaaj hua,|*wahin *gaanv mein.", shots: ["w_plain_hospital", {block: "w_plain_people", at: 2}], mood: still, big: "400 KA ILAAJ"}
+- {say: "और देखते देखते|गिनती पहुँची|नौ हज़ार plate|खाने तक।", cap: "Aur *dekhte *dekhte|*ginti pahunchi|*9000 *plate|*khaane tak.", shots: ["w_plain_langar:b", {block: "w_plain_village@dawn", at: 2}], mood: hope, big: "9000 PLATE"}
+- {say: "तूफ़ान|कुछ घंटों का होता है।|उसके बाद|जो साथ खड़ा रहे,|वही अपना होता है।", cap: "*Toofaan|*kuchh *ghanton ka hota hai.|*Uske *baad|jo *saath *khada rahe,|*wahi *apna hota hai.", shots: ["w_plain_people@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "WAHI APNA HAI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Odisha mein Navy ka medical camp, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2068585

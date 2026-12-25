@@ -1,0 +1,22 @@
+# Coast Guard team on Mt Mukut, 7 October 2026. Every fact below is in the listed reports.
+name: mukut-cg
+title: "Samudra ke jawan 7045 meter oopar kyun gaye"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2322315
+- https://ddnews.gov.in/en/indian-coast-guard-team-scales-mount-mukut-ahead-of-planned-everest-expedition-in-2027/
+notes: "17 member Coast Guard team with the Himalayan Mountaineering Institute; expedition from 15 September 2026; Base Camp I on 1 October; summit 7,045 m on 7 October 2026; last phase of 18 months of training for Everest in 2027, golden jubilee of the Coast Guard."
+cover: w_snow_summit
+lines:
+- {say: "जिनका घर समुद्र है,|वो पहुँच गए|सात हज़ार meter ऊँचे|बर्फ़ के पहाड़ पर।", cap: "*Jinka *ghar *samudra hai,|wo *pahunch gaye|*7000 *meter *oonche|*barf ke *pahaad par.", shots: ["w_snow_summit", {block: "w_sea_patrol", at: 2}], mood: danger, big: "SAMUDRA SE PAHAAD"}
+- {say: "तो समुद्र वाले|पहाड़ पर|क्या कर रहे थे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *samudra waale|*pahaad par|*kya kar rahe the?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_patrol:b", {block: "w_snow_climbers:b", at: 2}, {block: "w_snow_summit:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "ये हैं|Indian Coast Guard के|सत्रह जवान।|September 2026 में|वो Uttarakhand से|निकले।", cap: "Ye hain|*Indian *Coast *Guard ke|*17 *jawan.|*September *2026 mein|wo *Uttarakhand se|*nikle.", shots: ["w_sea_line", {block: "w_hills_convoy", at: 2}], mood: dark, big: "17 JAWAN"}
+- {say: "समुद्र के किनारे|हवा भरपूर होती है।|पहाड़ पर|फेफड़े हर साँस के लिए|लड़ते हैं।", cap: "*Samudra ke kinaare|*hawa *bharpoor hoti hai.|*Pahaad par|*phephde *har *saans ke liye|*ladte hain.", shots: ["w_sea_flag", {block: "w_snow_climbers", at: 2}], mood: still, big: "HAR SAANS"}
+- {say: "इसलिए|अठारह महीने तक|उन्होंने|थोड़ा थोड़ा करके|शरीर को सिखाया।", cap: "Isliye|*18 *mahine tak|unhonne|*thoda *thoda karke|*shareer ko *sikhaya.", shots: ["w_snow_line", {block: "w_rock_march", at: 2}], mood: drive, big: "18 MAHINE"}
+- {say: "एक October को|base camp लगा।|उसके बाद|मौसम ने|पूरा इम्तिहान लिया।", cap: "*1 *October ko|*base *camp laga.|*Uske *baad|*mausam ne|*poora *imtihaan liya.", shots: ["w_snow_post", {block: "w_snow_climbers@storm", at: 2}], mood: danger, big: "MAUSAM KA IMTIHAAN"}
+- {say: "और सात October को|वो 7045 meter ऊँची|मुकुट चोटी पर|खड़े थे।", cap: "Aur *7 *October ko|wo *7045 *meter oonchi|*Mukut *choti par|*khade the.", shots: ["w_snow_summit@dawn", {block: "w_snow_flag@dawn", at: 2}], mood: hope, big: "MUKUT FATAH"}
+- {say: "पर ये मंज़िल नहीं,|सिर्फ़ तैयारी थी।|2027 में|Coast Guard के|पचास साल पूरे होंगे।", cap: "Par ye *manzil *nahi,|sirf *taiyaari thi.|*2027 mein|*Coast *Guard ke|*50 *saal *poore honge.", shots: ["w_sea_ship", {block: "w_sea_salute", at: 2}], mood: still, big: "SIRF TAIYAARI"}
+- {say: "और उस साल|उनका निशाना है|Everest।|समुद्र से|दुनिया की छत तक।", cap: "Aur *us *saal|unka *nishaana hai|*Everest.|*Samudra se|*duniya ki *chhat tak.", shots: ["w_snow_climbers@dawn", {block: "w_snow_salute@dawn", at: 2}], mood: hope, big: "AGLA NISHAANA: EVEREST"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Dehradun mein Coast Guard team ka swagat, ICG / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2322315

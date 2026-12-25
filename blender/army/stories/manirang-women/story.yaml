@@ -1,0 +1,22 @@
+# All women tri services team, Mt Manirang, 15 August 2021. Every fact below is in the listed reports.
+name: manirang-women
+title: "15 August ko 21,625 feet par tiranga"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1747405
+- https://www.indianbureaucracy.com/mod-summit-of-mt-manirang-by-all-women-mountaineering-team/
+notes: "Flagged off 1 August 2021 from New Delhi; 15 women; Wg Cdr Bhavana Mehra; Mt Manirang 21,625 ft on the Kinnaur Spiti border; summit 15 August 2021; Manirang pass was an early trade route."
+cover: w_snow_summit@dawn
+lines:
+- {say: "पंद्रह औरतें,|और सामने|छह हज़ार meter से ऊँचा|बर्फ़ का पहाड़।", cap: "*15 *auratein,|aur *saamne|*6000 *meter se *ooncha|*barf ka *pahaad.", shots: ["w_snow_climbers", {block: "w_snow_summit", at: 2}], mood: danger, big: "15 AURATEIN"}
+- {say: "तो ये औरतें|वहाँ तक|पहुँचीं कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To ye *auratein|*wahan tak|*pahunchi *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_climbers:b", {block: "w_snow_summit:b", at: 2}, {block: "w_snow_climbers", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "एक August 2021,|Delhi से|थल सेना, नौसेना|और वायु सेना की|एक साझा team चली।", cap: "*1 *August *2021,|*Delhi se|*Army, *Navy|aur *Air *Force ki|ek *saajha *team chali.", shots: ["w_plain_convoy", {block: "w_plain_line@dawn", at: 2}], mood: dark, big: "TEENO SENAEIN"}
+- {say: "आगे थीं|Wing Commander|भावना मेहरा।|मंज़िल थी|Himachal का मनीरंग,|21,625 feet।", cap: "*Aage thi|Wing Commander|*Bhavana *Mehra.|*Manzil thi|*Himachal ka *Manirang,|*21,625 *feet.", shots: ["w_hills_convoy", {block: "w_snow_line", at: 2}], mood: still, big: "BHAVANA MEHRA"}
+- {say: "ये पहाड़|किन्नौर और स्पीति के बीच|दीवार की तरह खड़ा है।|कभी इसके पास से|व्यापारी गुज़रते थे।", cap: "Ye *pahaad|*Kinnaur aur *Spiti ke beech|*deewar ki tarah *khada hai.|*Kabhi iske *paas se|*vyapaari *guzarte the.", shots: ["w_rock_march", {block: "w_snow_climbers@blue", at: 2}], mood: still, big: "KINNAUR AUR SPITI"}
+- {say: "ऊपर हवा पतली,|पैरों के नीचे बर्फ़,|और हर क़दम पर|साँस फूलती है।", cap: "*Oopar *hawa *patli,|*pairon ke neeche *barf,|aur *har *qadam par|*saans *phoolti hai.", shots: ["w_snow_climbers@storm", {block: "w_snow_march", at: 2}], mood: danger, big: "HAR QADAM"}
+- {say: "पर उनके दिमाग़ में|एक तारीख़ थी।|देश की आज़ादी का|पचहत्तरवाँ|स्वतंत्रता दिवस।", cap: "Par unke *dimaag mein|*ek *taareekh thi.|*Desh ki *aazaadi ka|*75th|*swatantrata *diwas.", shots: ["w_snow_post@dawn", {block: "w_snow_climbers@dawn", at: 2}], mood: drive, big: "EK TAAREEKH"}
+- {say: "और ठीक|पंद्रह August को|वो चोटी पर थीं।|हाथ में|तिरंगा।", cap: "Aur *theek|*15 *August ko|wo *choti par thi.|*Haath mein|*tiranga.", shots: ["w_snow_summit@dawn", {block: "w_snow_flag@dawn", at: 2}], mood: hope, big: "15 AUGUST"}
+- {say: "तीन सेनाएँ,|एक रस्सी,|और सबसे ऊपर|भारत का झंडा।", cap: "*Teen *senaein,|*ek *rassi,|aur *sabse *oopar|*Bharat ka *jhanda.", shots: ["w_snow_flag", {block: "w_snow_salute@dawn", at: 2}], mood: hope, big: "EK RASSI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Manirang par poori team, IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1747405

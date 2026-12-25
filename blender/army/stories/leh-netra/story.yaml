@@ -1,0 +1,22 @@
+# Op Netra 1.0, 153 General Hospital, Leh, 27 to 30 April 2026. Every fact below is in the listed reports.
+name: leh-netra
+title: "15 log jo kuchh nahi dekh paate the"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2257028
+- https://www.newsonair.gov.in/indian-army-successfully-concludes-its-four-day-advanced-surgical-eye-camp-op-netra-1-0-in-leh/
+notes: "Four day eye camp at Leh; 950 screened from seven districts of Ladakh including Chushul, Hanle, Turtuk; Brig Sanjay Kumar Mishra; 214 procedures, 197 cataract; sight back to 15 completely visually impaired patients; equipment flown in by the Air Force."
+cover: w_rock_hospital
+lines:
+- {say: "पंद्रह लोग,|जिन्हें कुछ भी|दिखाई नहीं देता था।|चार दिन बाद|वो देख सकते थे।", cap: "*15 *log,|jinhein *kuchh bhi|*dikhaai *nahi deta tha.|*4 *din baad|wo *dekh sakte the.", shots: ["w_rock_patient", {block: "w_rock_hospital", at: 2}], mood: danger, big: "15 LOG"}
+- {say: "तो उनकी आँखों में|रोशनी|लौटी कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To unki *aankhon mein|*roshni|*lauti *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_rock_hospital:b", {block: "w_rock_loadplane:b", at: 2}, {block: "w_rock_patient:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "जगह थी लेह।|April 2026 में|सेना के अस्पताल ने|आँखों का|एक बड़ा camp लगाया।", cap: "*Jagah thi *Leh.|*April *2026 mein|*Army ke *aspataal ne|*aankhon ka|ek *bada *camp lagaya.", shots: ["w_rock_hospital@dawn", {block: "w_rock_people", at: 2}], mood: dark, big: "LEH, APRIL 2026"}
+- {say: "लोग वहाँ से आए|जहाँ से|शहर पहुँचना ही|एक सफ़र है।|चुशुल, हानले,|तुरतुक।", cap: "*Log *wahan se aaye|*jahan se|*sheher *pahunchna hi|ek *safar hai.|*Chushul, *Hanle,|*Turtuk.", shots: ["w_rock_convoy", {block: "w_rock_village", at: 2}], mood: still, big: "CHUSHUL, HANLE, TURTUK"}
+- {say: "बड़ी मशीनें|इतनी ऊँचाई पर|कहाँ से आतीं?|वायु सेना उन्हें|उड़ाकर लाई।", cap: "*Badi *machinein|*itni *oonchai par|*kahan se *aati?|*Vayu *Sena unhein|*udaakar laayi.", shots: ["w_rock_loadplane", {block: "w_rock_flight", at: 2}], mood: drive, big: "MACHINEIN UDKAR AAYI"}
+- {say: "चार दिन में|साढ़े नौ सौ लोगों की|जाँच हुई।|आगे थे|Brigadier|संजय कुमार मिश्रा।", cap: "*4 *din mein|*950 *logon ki|*jaanch hui.|*Aage the|Brigadier|*Sanjay *Kumar *Mishra.", shots: ["w_rock_people", {block: "w_rock_hospital:c", at: 2}], mood: drive, big: "950 KI JAANCH"}
+- {say: "और 214 operation।|ज़्यादातर|मोतियाबिंद के,|यानी आँख के lens पर|जमी धुंध|हटाने के।", cap: "Aur *214 *operation.|*Zyadatar|*motiyabind ke,|yaani *aankh ke *lens par|*jami *dhundh|*hataane ke.", shots: ["w_rock_patient@dawn", {block: "w_rock_brief", at: 2}], mood: still, big: "214 OPERATION"}
+- {say: "फिर पट्टियाँ खुलीं।|किसी ने|फिर से|अपनों का चेहरा|देखा।", cap: "Phir *pattiyan *khuli.|*Kisi ne|*phir se|*apnon ka *chehra|*dekha.", shots: ["w_rock_patient:b", {block: "w_rock_people@dawn", at: 2}], mood: hope, big: "PATTIYAN KHULI"}
+- {say: "सरहद की रखवाली|सिर्फ़ बंदूक से|नहीं होती।|कभी|किसी की आँखों में|रोशनी लौटाकर भी|होती है।", cap: "*Sarhad ki *rakhwaali|sirf *bandook se|*nahi hoti.|*Kabhi|*kisi ki *aankhon mein|*roshni *lautaakar bhi|*hoti hai.", shots: ["w_rock_salute@dawn", {block: "w_rock_flag@dawn", at: 2}], mood: hope, big: "ROSHNI LAUTI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_rock_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Leh mein aankh ka operation, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2257028

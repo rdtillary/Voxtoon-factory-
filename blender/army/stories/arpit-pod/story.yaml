@@ -1,0 +1,22 @@
+# ARPIT airborne rescue pod, 3 BRD, June 2020. Every fact below is in the listed reports.
+name: arpit-pod
+title: "60 lakh ki machine, 60 hazaar mein"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1630268
+- https://www.aviation-defence-universe.com/indian-air-force-makes-isolated-transportation-easier-by-making-airborne-rescue-pod/
+notes: "Airborne Rescue Pod for Isolated Transportation; first prototype at 3 Base Repair Depot; indigenous materials; Rs 60,000 against imported systems up to Rs 60 lakh; clear perspex; constant negative pressure; HEPA filters; long arm gloves; 7 being inducted."
+cover: w_plain_loadplane
+lines:
+- {say: "बाहर से मँगाओ|तो साठ लाख।|वायु सेना ने|वही काम|साठ हज़ार में कर दिया।", cap: "*Bahar se mangao|to *60 *lakh.|*Vayu *Sena ne|*wahi *kaam|*60 *hazaar mein kar diya.", shots: ["w_plain_hospital", {block: "w_plain_loadplane", at: 2}], mood: danger, big: "60 LAKH YA 60 HAZAAR"}
+- {say: "तो साठ हज़ार में|वो machine|बनी कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *60 *hazaar mein|wo *machine|*bani *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_hospital:b", {block: "w_plain_board", at: 2}, {block: "w_plain_hospital", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "साल था 2020।|Covid फैल रहा था,|और दूर पहाड़ों पर|मरीज़ फँसे थे।", cap: "*Saal tha *2020.|*Covid *phail raha tha,|aur door *pahaadon par|*mareez *phanse the.", shots: ["w_rock_village", {block: "w_rock_choppers", at: 2}], mood: dark, big: "SAAL 2020"}
+- {say: "मुश्किल ये थी|कि बंद plane के अंदर|एक मरीज़ की साँस से|पूरा crew|बीमार हो सकता था।", cap: "*Mushkil ye thi|ki *band *plane ke andar|ek *mareez ki *saans se|*poora *crew|*beemar ho sakta tha.", shots: ["w_plain_cockpit", {block: "w_plain_patient", at: 2}], mood: danger, big: "BAND PLANE"}
+- {say: "वायु सेना के|एक repair depot ने|साफ़ plastic का|एक बंद बिस्तर|बनाया।|नाम रखा अर्पित।", cap: "*Vayu *Sena ke|ek *repair *depot ne|*saaf *plastic ka|ek *band *bistar|banaya.|*Naam rakha *ARPIT.", shots: ["w_plain_engine", {block: "w_plain_patient:b", at: 2}], mood: drive, big: "NAAM: ARPIT"}
+- {say: "उसके अंदर|हवा का दबाव|हमेशा कम रहता है।|यानी हवा|अंदर तो जाती है,|पर बिना छने|बाहर नहीं आती।", cap: "Uske andar|*hawa ka *dabaav|*hamesha *kam rehta hai.|Yaani *hawa|*andar to jaati hai,|par *bina *chhane|*bahar *nahi aati.", shots: ["w_plain_patient@dawn", {block: "w_plain_hospital@dawn", at: 2}], mood: still, big: "HAWA KA KHEL"}
+- {say: "किनारों पर|लंबे दस्ताने लगे थे,|ताकि doctor|मरीज़ को छुए बिना|इलाज कर सके।", cap: "*Kinaaron par|*lambe *dastaane lage the,|taaki *doctor|*mareez ko *chhue *bina|*ilaaj kar sake.", shots: ["w_plain_patient@dusty", {block: "w_plain_brief", at: 2}], mood: drive, big: "BINA CHHUE ILAAJ"}
+- {say: "और हर सामान|अपने देश का था।|वायु सेना ने|ऐसे सात अर्पित|अपनाए।", cap: "Aur *har *saamaan|*apne *desh ka tha.|*Vayu *Sena ne|*aise *7 *ARPIT|*apnaaye.", shots: ["w_plain_loadplane:b", {block: "w_plain_flight", at: 2}], mood: hope, big: "7 ARPIT"}
+- {say: "बड़ा काम|हमेशा बड़े पैसे से नहीं होता।|कभी कभी|सही दिमाग़|काफ़ी होता है।", cap: "*Bada *kaam|hamesha *bade *paise se *nahi hota.|*Kabhi *kabhi|*sahi *dimaag|*kaafi hota hai.", shots: ["w_plain_heliland@dawn", {block: "w_plain_salute@dawn", at: 2}], mood: hope, big: "SAHI DIMAAG"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: ARPIT aur Chinook, IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1630268

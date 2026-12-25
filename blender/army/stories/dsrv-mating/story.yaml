@@ -1,0 +1,22 @@
+# Navy DSRV maiden trials, 15 October 2018. Every fact below is in the listed reports.
+name: dsrv-mating
+title: "Samudra ke neeche phansi submarine se bahar kaise aate hain"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1549938
+- https://www.deccanherald.com/amp/story/india%2Fnavy-augments-submarine-rescue-698520.html
+notes: "Deep Submergence Rescue Vehicle; crew of three, 14 rescued at a time; 15 October 2018 mated with a bottomed submarine at over 300 feet and moved people across; dived to 666 m, a record for a manned vessel in Indian waters; can be flown by heavy transport aircraft."
+cover: w_sea_dsrv
+lines:
+- {say: "मान लो|एक submarine|समुद्र के तले पर|फँस गई।|बाहर निकले|तो पानी का दबाव|जान ले लेगा।", cap: "*Maan lo|ek *submarine|*samudra ke *tale par|*phans gayi.|*Bahar nikle|to *paani ka *dabaav|*jaan le lega.", shots: ["w_sea_dsrv:c", {block: "w_sea_dive", at: 2}], mood: danger, big: "BAHAR MAUT"}
+- {say: "तो इतनी गहराई में|दरवाज़ा|खुलता कैसे है?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *itni *gehraai mein|*darwaza|*khulta *kaise hai?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_dsrv:b", {block: "w_sea_dive:b", at: 2}, {block: "w_sea_dsrv", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "साल 2018 तक|ऐसे बचाव के लिए|हमें दूसरे देशों की तरफ़|देखना पड़ता था।", cap: "*Saal *2018 tak|*aise *bachaav ke liye|hamein *doosre *deshon ki taraf|*dekhna padta tha.", shots: ["w_sea_ship@dawn", {block: "w_sea_citadel", at: 2}], mood: dark, big: "SAAL 2018"}
+- {say: "फिर आई DSRV।|एक छोटी|बचाव submarine,|जिसे तीन लोग चलाते हैं।", cap: "Phir aayi *DSRV.|Ek *chhoti|*bachaav *submarine,|jise *teen *log chalaate hain.", shots: ["w_sea_dsrv", {block: "w_sea_control", at: 2}], mood: still, big: "NAAM: DSRV"}
+- {say: "पंद्रह October 2018,|पानी के|तीन सौ feet नीचे|एक असली submarine|तले पर बैठी थी।", cap: "*15 *October *2018,|*paani ke|*300 *feet *neeche|ek *asli *submarine|*tale par *baithi thi.", shots: ["w_sea_dive", {block: "w_sea_dsrv:c", at: 2}], mood: dark, big: "300 FEET NEECHE"}
+- {say: "DSRV|धीरे से|उसके दरवाज़े पर बैठी।|बीच का पानी|बाहर निकाला गया,|और दोनों|एक दूसरे से|चिपक गईं।", cap: "*DSRV|*dheere se|uske *darwaze par *baithi.|*Beech ka *paani|*bahar nikaala gaya,|aur *dono|*ek *doosre se|*chipak gayi.", shots: ["w_sea_dsrv:b", {block: "w_sea_engine", at: 2}], mood: drive, big: "DONO CHIPAK GAYI"}
+- {say: "फिर दरवाज़े खुले।|लोग एक submarine से|दूसरी में गए,|और कोई|भीगा तक नहीं।", cap: "Phir *darwaze *khule.|*Log *ek *submarine se|*doosri mein gaye,|aur *koi|*bheega tak *nahi.", shots: ["w_sea_citadel:b", {block: "w_sea_dsrv", at: 2}], mood: hope, big: "KOI BHEEGA NAHI"}
+- {say: "एक बार में|चौदह लोग|बच सकते हैं।|परीक्षण में ये|666 meter तक|नीचे गई।", cap: "*Ek *baar mein|*14 *log|*bach sakte hain.|*Pareekshan mein ye|*666 *meter tak|*neeche gayi.", shots: ["w_sea_dive:c", {block: "w_sea_newcarrier", at: 2}], mood: drive, big: "666 METER"}
+- {say: "ज़रूरत पड़ने पर|इसे हवाई जहाज़ से|दूर तक|ले जाया जा सकता है।|नीचे अब|कोई अकेला नहीं।", cap: "*Zaroorat padne par|ise *hawai *jahaaz se|*door tak|*le jaaya ja sakta hai.|*Neeche ab|*koi *akela *nahi.", shots: ["w_plain_loadplane", {block: "w_sea_salute@dawn", at: 2}], mood: hope, big: "KOI AKELA NAHI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: paani ke neeche submarine, DSRV se, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1549938

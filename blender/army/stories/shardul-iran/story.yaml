@@ -1,0 +1,22 @@
+# INS Shardul, Operation Samudra Setu, Bandar Abbas to Porbandar, June 2020. Every fact below is in the listed reports.
+name: shardul-iran
+title: "Jang ka jahaaz, 233 musafir, Iran se ghar"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1631061
+- https://maritime-executive.com/article/indian-navy-evacuates-stranded-citizens-from-iran
+notes: "Operation Samudra Setu; INS Shardul took 233 Indians from Bandar Abbas in Iran to Porbandar, 11 June 2020; medical screening at the jetty, buses to quarantine; 3,107 brought home till then from Maldives, Sri Lanka and Iran."
+cover: w_sea_ship
+lines:
+- {say: "Iran में फँसे|233 भारतीय।|न flight,|न रास्ता।|फिर दूर समुद्र में|एक जंगी जहाज़ दिखा।", cap: "*Iran mein *phanse|*233 *Bhartiya.|Na *flight,|na *raasta.|Phir *door *samudra mein|ek *jangi *jahaaz *dikha.", shots: ["w_sea_ship", {block: "w_sea_fishboat", at: 2}], mood: danger, big: "233 BHARTIYA"}
+- {say: "तो flights बंद थीं,|फिर वो|घर कैसे आए?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *flights *band thi,|phir wo|*ghar *kaise aaye?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_ship:b", {block: "w_sea_stitched:b", at: 2}, {block: "w_sea_ship", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "June 2020।|Covid की वजह से|दुनिया बंद थी।|Bandar Abbas में|हमारे लोग|कई दिनों से|अटके थे।", cap: "*June *2020.|*Covid ki wajah se|*duniya *band thi.|*Bandar *Abbas mein|*hamare *log|*kai *dinon se|*atke the.", shots: ["w_desert_people", {block: "w_desert_street", at: 2}], mood: dark, big: "BANDAR ABBAS"}
+- {say: "नौसेना ने|समुद्र सेतु चलाया,|यानी|समुद्र पर|एक पुल।", cap: "*Navy ne|*Samudra *Setu chalaya,|yaani|*samudra par|ek *pul.", shots: ["w_sea_control", {block: "w_sea_ferry", at: 2}], mood: still, big: "SAMUDRA SETU"}
+- {say: "INS शार्दूल|tank और सैनिक|ढोने के लिए बना है।|इस बार|उसमें घर लौटने वालों के|बिस्तर लगे।", cap: "*INS *Shardul|*tank aur *sainik|*dhone ke liye bana hai.|*Is *baar|usmein *ghar *lautne waalon ke|*bistar lage.", shots: ["w_sea_ship@dawn", {block: "w_sea_engine", at: 2}], mood: drive, big: "INS SHARDUL"}
+- {say: "सबसे बड़ा डर था|बीमारी का।|एक बीमार,|और पूरा जहाज़|ख़तरे में।|इसलिए|हर एक की जाँच हुई।", cap: "*Sabse *bada *dar tha|*beemari ka.|*Ek *beemar,|aur *poora *jahaaz|*khatre mein.|Isliye|*har *ek ki *jaanch hui.", shots: ["w_sea_rescued@dusty", {block: "w_sea_rescued", at: 2}], mood: danger, big: "SABSE BADA DAR"}
+- {say: "फिर अरब सागर में|घर की तरफ़|सफ़र।|Deck पर|हवा थी,|और आँखों में|किनारा।", cap: "Phir *Arab *Saagar mein|*ghar ki taraf|*safar.|*Deck par|*hawa thi,|aur *aankhon mein|*kinaara.", shots: ["w_sea_ship@dusty:b", {block: "w_sea_lookout@dawn", at: 2}], mood: drive, big: "GHAR KI TARAF"}
+- {say: "ग्यारह June को|Gujarat का|पोरबंदर दिखा।|233 लोग|भारत की ज़मीन पर|उतरे।", cap: "*11 *June ko|*Gujarat ka|*Porbandar *dikha.|*233 *log|*Bharat ki *zameen par|*utre.", shots: ["w_sea_ferry@dawn", {block: "w_plain_people@dawn", at: 2}], mood: hope, big: "PORBANDAR"}
+- {say: "तब तक|तीन देशों से|3107 लोग|ऐसे ही|घर आ चुके थे।|समुद्र पर|पुल बन चुका था।", cap: "*Tab tak|*teen *deshon se|*3107 *log|*aise hi|*ghar aa chuke the.|*Samudra par|*pul *ban chuka tha.", shots: ["w_sea_flag@dawn", {block: "w_sea_salute@dawn", at: 2}], mood: hope, big: "3107 LOG GHAR AAYE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Porbandar mein utarte log, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1631061

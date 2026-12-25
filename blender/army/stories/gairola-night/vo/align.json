@@ -1,0 +1,429 @@
+{
+ "sec": 43.02704166666667,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Raat ke andhere mein",
+   "say": "रात के अँधेरे में",
+   "a": 0.12,
+   "b": 1.1,
+   "ok": 0.92
+  },
+  {
+   "line": 1,
+   "cap": "*do *plane,",
+   "say": "दो plane,",
+   "a": 1.24,
+   "b": 1.68,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "beech mein",
+   "say": "बीच में",
+   "a": 1.982,
+   "b": 2.382,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*tel ka ek *pipe,",
+   "say": "तेल का एक pipe,",
+   "a": 2.502,
+   "b": 3.274,
+   "ok": 0.98
+  },
+  {
+   "line": 1,
+   "cap": "aur *achanak",
+   "say": "और अचानक",
+   "a": 3.426,
+   "b": 3.926,
+   "ok": 1.0
+  },
+  {
+   "line": 1,
+   "cap": "ek *jhatka.",
+   "say": "एक झटका।",
+   "a": 4.006,
+   "b": 4.426,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "To *dono *haath",
+   "say": "तो दोनों हाथ",
+   "a": 4.848,
+   "b": 5.508,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "*bhare the,",
+   "say": "भरे थे,",
+   "a": 5.568,
+   "b": 5.928,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "phir *baaki kaam",
+   "say": "फिर बाक़ी काम",
+   "a": 6.14,
+   "b": 6.72,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "*kisne *kiya?",
+   "say": "किसने किया?",
+   "a": 6.8,
+   "b": 7.24,
+   "ok": 1.0
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.642,
+   "b": 8.722,
+   "ok": 0.88
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.782,
+   "b": 9.682,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.804,
+   "b": 10.604,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "*8 *June *2020,",
+   "say": "आठ June 2020,",
+   "a": 11.126,
+   "b": 12.326,
+   "ok": 0.95
+  },
+  {
+   "line": 3,
+   "cap": "Squadron Leader",
+   "say": "Squadron Leader",
+   "a": 12.608,
+   "b": 13.288,
+   "ok": 0.95
+  },
+  {
+   "line": 3,
+   "cap": "*Vivek *Gairola",
+   "say": "विवेक गैरोला",
+   "a": 13.368,
+   "b": 14.048,
+   "ok": 0.86
+  },
+  {
+   "line": 3,
+   "cap": "*Sukhoi *30 mein",
+   "say": "Sukhoi 30 में",
+   "a": 14.25,
+   "b": 15.03,
+   "ok": 0.77
+  },
+  {
+   "line": 3,
+   "cap": "*hawa mein hi",
+   "say": "हवा में ही",
+   "a": 15.11,
+   "b": 15.55,
+   "ok": 1.0
+  },
+  {
+   "line": 3,
+   "cap": "*tel bhar rahe the.",
+   "say": "तेल भर रहे थे।",
+   "a": 15.63,
+   "b": 16.29,
+   "ok": 1.0
+  },
+  {
+   "line": 4,
+   "cap": "*Pipe ka *munh",
+   "say": "Pipe का मुँह",
+   "a": 16.722,
+   "b": 17.282,
+   "ok": 0.88
+  },
+  {
+   "line": 4,
+   "cap": "*plane ki *naak ke",
+   "say": "plane की नाक के",
+   "a": 17.342,
+   "b": 17.982,
+   "ok": 0.92
+  },
+  {
+   "line": 4,
+   "cap": "*neeche chala gaya,",
+   "say": "नीचे चला गया,",
+   "a": 18.042,
+   "b": 18.642,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "aur *plane",
+   "say": "और plane",
+   "a": 18.884,
+   "b": 19.264,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "*oopar *uchhal pada.",
+   "say": "ऊपर उछल पड़ा।",
+   "a": 19.424,
+   "b": 20.064,
+   "ok": 0.98
+  },
+  {
+   "line": 5,
+   "cap": "*Aas *paas",
+   "say": "आस पास",
+   "a": 20.556,
+   "b": 20.936,
+   "ok": 0.97
+  },
+  {
+   "line": 5,
+   "cap": "aur bhi *plane the,",
+   "say": "और भी plane थे,",
+   "a": 21.076,
+   "b": 21.696,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "unhonne *dheere *dheere",
+   "say": "उन्होंने धीरे धीरे",
+   "a": 21.948,
+   "b": 22.728,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "apna *plane",
+   "say": "अपना plane",
+   "a": 22.808,
+   "b": 23.228,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "*peeche kheench liya.",
+   "say": "पीछे खींच लिया।",
+   "a": 23.308,
+   "b": 23.968,
+   "ok": 0.94
+  },
+  {
+   "line": 6,
+   "cap": "*Stick itni *bhaari thi",
+   "say": "Stick इतनी भारी थी",
+   "a": 24.41,
+   "b": 25.29,
+   "ok": 0.96
+  },
+  {
+   "line": 6,
+   "cap": "ki *dono *haath",
+   "say": "कि दोनों हाथ",
+   "a": 25.37,
+   "b": 25.93,
+   "ok": 0.97
+  },
+  {
+   "line": 6,
+   "cap": "*lagaane pade.",
+   "say": "लगाने पड़े।",
+   "a": 25.99,
+   "b": 26.47,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "To *radio aur *raftaar",
+   "say": "तो radio और रफ़्तार",
+   "a": 26.85,
+   "b": 27.85,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "*peeche baithe *saathi ne",
+   "say": "पीछे बैठे साथी ने",
+   "a": 27.93,
+   "b": 28.85,
+   "ok": 0.98
+  },
+  {
+   "line": 7,
+   "cap": "*sambhaali,",
+   "say": "सँभाली,",
+   "a": 28.91,
+   "b": 29.23,
+   "ok": 0.83
+  },
+  {
+   "line": 7,
+   "cap": "aur *plane",
+   "say": "और plane",
+   "a": 29.462,
+   "b": 29.822,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "*unhonne.",
+   "say": "उन्होंने।",
+   "a": 29.942,
+   "b": 30.222,
+   "ok": 1.0
+  },
+  {
+   "line": 8,
+   "cap": "Sabse *paas ka",
+   "say": "सबसे पास का",
+   "a": 30.704,
+   "b": 31.344,
+   "ok": 1.0
+  },
+  {
+   "line": 8,
+   "cap": "*airbase chuna,",
+   "say": "airbase चुना,",
+   "a": 31.424,
+   "b": 31.944,
+   "ok": 0.93
+  },
+  {
+   "line": 8,
+   "cap": "aur *andhere mein",
+   "say": "और अँधेरे में",
+   "a": 32.176,
+   "b": 32.776,
+   "ok": 0.91
+  },
+  {
+   "line": 8,
+   "cap": "*plane ko",
+   "say": "plane को",
+   "a": 32.856,
+   "b": 33.156,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "*surakshit *utaara.",
+   "say": "सुरक्षित उतारा।",
+   "a": 33.236,
+   "b": 33.876,
+   "ok": 0.98
+  },
+  {
+   "line": 9,
+   "cap": "Unhein",
+   "say": "उन्हें",
+   "a": 34.296,
+   "b": 34.476,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "*Vayu *Sena *Medal mila.",
+   "say": "वायु सेना medal मिला।",
+   "a": 34.556,
+   "b": 35.476,
+   "ok": 0.94
+  },
+  {
+   "line": 9,
+   "cap": "Har *achha *leader",
+   "say": "हर अच्छा leader",
+   "a": 35.818,
+   "b": 36.458,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "jaanta hai",
+   "say": "जानता है",
+   "a": 36.518,
+   "b": 36.918,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "ki *kaun *sa *kaam",
+   "say": "कि कौन सा काम",
+   "a": 37.03,
+   "b": 37.73,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "*saathi ko dena hai.",
+   "say": "साथी को देना है।",
+   "a": 37.83,
+   "b": 38.51,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 38.922,
+   "b": 39.542,
+   "ok": 0.97
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 39.602,
+   "b": 40.182,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 40.544,
+   "b": 41.484,
+   "ok": 0.96
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 41.696,
+   "b": 42.216,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 42.296,
+   "b": 42.916,
+   "ok": 0.95
+  }
+ ]
+}

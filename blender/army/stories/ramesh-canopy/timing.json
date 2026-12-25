@@ -1,0 +1,206 @@
+{
+ "fps": 30,
+ "frames": 1346,
+ "lines": [
+  {
+   "id": "L01",
+   "f0": 0,
+   "n": 127,
+   "vo": 0.07407407407407407,
+   "sec": 3.867
+  },
+  {
+   "id": "L02",
+   "f0": 127,
+   "n": 165,
+   "vo": 4.322222222222222,
+   "sec": 5.043
+  },
+  {
+   "id": "L03",
+   "f0": 292,
+   "n": 162,
+   "vo": 9.82037037037037,
+   "sec": 4.809
+  },
+  {
+   "id": "L04",
+   "f0": 454,
+   "n": 143,
+   "vo": 15.205555555555556,
+   "sec": 4.18
+  },
+  {
+   "id": "L05",
+   "f0": 597,
+   "n": 107,
+   "vo": 19.977777777777778,
+   "sec": 3.104
+  },
+  {
+   "id": "L06",
+   "f0": 704,
+   "n": 111,
+   "vo": 23.537037037037038,
+   "sec": 3.289
+  },
+  {
+   "id": "L07",
+   "f0": 815,
+   "n": 152,
+   "vo": 27.244444444444444,
+   "sec": 4.615
+  },
+  {
+   "id": "L08",
+   "f0": 967,
+   "n": 113,
+   "vo": 32.32407407407407,
+   "sec": 3.289
+  },
+  {
+   "id": "L09",
+   "f0": 1080,
+   "n": 123,
+   "vo": 36.077777777777776,
+   "sec": 3.744
+  },
+  {
+   "id": "L10",
+   "f0": 1203,
+   "n": 143,
+   "vo": 40.194444444444436,
+   "sec": 3.68
+  }
+ ],
+ "shots": [
+  {
+   "block": "w_plain_sukgale@night",
+   "line": 1,
+   "f0": 0,
+   "n": 54,
+   "id": "01"
+  },
+  {
+   "block": "w_plain_sukgale@night:c",
+   "at": 2,
+   "line": 1,
+   "f0": 54,
+   "n": 73,
+   "id": "01c"
+  },
+  {
+   "block": "w_plain_sukgale@night:b",
+   "at": 2,
+   "line": 2,
+   "f0": 127,
+   "n": 73,
+   "id": "01b"
+  },
+  {
+   "block": "w_plain_sukgale@night",
+   "at": 4,
+   "line": 2,
+   "f0": 200,
+   "n": 92,
+   "id": "02"
+  },
+  {
+   "block": "w_plain_sukfly@night",
+   "line": 3,
+   "f0": 292,
+   "n": 54,
+   "id": "03"
+  },
+  {
+   "block": "w_plain_fcockpit@night",
+   "at": 2,
+   "line": 3,
+   "f0": 346,
+   "n": 108,
+   "id": "04"
+  },
+  {
+   "block": "w_plain_sukshake@night",
+   "line": 4,
+   "f0": 454,
+   "n": 54,
+   "id": "05"
+  },
+  {
+   "block": "w_plain_alarm@night",
+   "at": 2,
+   "line": 4,
+   "f0": 508,
+   "n": 89,
+   "id": "06"
+  },
+  {
+   "block": "w_plain_control@night",
+   "at": 2,
+   "line": 5,
+   "f0": 597,
+   "n": 107,
+   "id": "07"
+  },
+  {
+   "block": "w_plain_sukcity@night",
+   "line": 6,
+   "f0": 704,
+   "n": 54,
+   "id": "08"
+  },
+  {
+   "block": "w_plain_sukcity@night:b",
+   "at": 2,
+   "line": 6,
+   "f0": 758,
+   "n": 57,
+   "id": "08b"
+  },
+  {
+   "block": "w_plain_alarm@night:b",
+   "line": 7,
+   "f0": 815,
+   "n": 54,
+   "id": "08bb"
+  },
+  {
+   "block": "w_plain_sukfly@night:c",
+   "at": 2,
+   "line": 7,
+   "f0": 869,
+   "n": 98,
+   "id": "08c"
+  },
+  {
+   "block": "w_plain_sukland@night",
+   "line": 8,
+   "f0": 967,
+   "n": 54,
+   "id": "09"
+  },
+  {
+   "block": "w_plain_sukland@night:b",
+   "at": 2,
+   "line": 8,
+   "f0": 1021,
+   "n": 59,
+   "id": "09b"
+  },
+  {
+   "block": "photo",
+   "line": 9,
+   "f0": 1080,
+   "n": 123,
+   "id": "10"
+  },
+  {
+   "block": "w_plain_flag",
+   "line": 10,
+   "f0": 1203,
+   "n": 143,
+   "id": "11"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+# INS Ikshak and P-8I off Mauritius, 16 December 2026. Every fact below is in the listed reports.
+name: ikshak-meth
+title: "500 crore ka nasha, beech samudra mein"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2351793
+- https://thedefensepost.com/2026/12/19/indian-navy-recovers-54-million-in-meth-from-boat-off-mauritius/
+notes: "16 December 2026; request from Mauritius; P-8I found the dhow about 450 nautical miles north-east of Port Louis; INS Ikshak with Mauritius National Coast Guard commandos; ship helicopter saw packets being thrown into the sea; 18 packets, about 360 kg crystal methamphetamine, over Rs 500 crore."
+cover: w_sea_skiff
+lines:
+- {say: "नाव वाले|पाँच सौ करोड़ का माल|समुद्र में|फेंक रहे थे,|क्योंकि ऊपर|नौसेना आ चुकी थी।", cap: "*Naav waale|*500 *crore ka *maal|*samudra mein|*phenk rahe the,|kyunki *oopar|*Navy aa chuki thi.", shots: ["w_sea_skiff", {block: "w_sea_shipheli", at: 2}], mood: danger, big: "500 CRORE"}
+- {say: "तो समुद्र में फेंके|packet|मिले कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *samudra mein *phenke|*packet|*mile *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_shipheli:b", {block: "w_sea_skiff:b", at: 2}, {block: "w_sea_skiff", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "सोलह December 2026,|हिंद महासागर।|Mauritius ने|भारत से|मदद माँगी।", cap: "*16 *December *2026,|*Hind *Mahasagar.|*Mauritius ne|*Bharat se|*madad maangi.", shots: ["w_sea_ship", {block: "w_sea_control", at: 2}], mood: dark, big: "16 DECEMBER 2026"}
+- {say: "ख़बर थी|कि एक नाव में|नशे की|बहुत बड़ी खेप है।|पर इतने बड़े समुद्र में|एक नाव ढूँढना?", cap: "*Khabar thi|ki *ek *naav mein|*nashe ki|*bahut *badi *khep hai.|Par *itne *bade *samudra mein|*ek *naav *dhoondhna?", shots: ["w_sea_skiff@dusty", {block: "w_sea_lookout", at: 2}], mood: still, big: "EK NAAV"}
+- {say: "नौसेना का|P-8I विमान उड़ा।|किनारे से|आठ सौ kilometer दूर|उसने नाव को|पकड़ लिया।", cap: "*Navy ka|*P-8I *vimaan uda.|*Kinaare se|*800 *kilometer *door|usne *naav ko|*pakad liya.", shots: ["w_sea_flight", {block: "w_sea_flight@dusty:b", at: 2}], mood: drive, big: "P-8I"}
+- {say: "फिर|INS इक्षक|पूरी रफ़्तार से चला।|उस पर|Mauritius के commando भी|सवार थे।", cap: "Phir|*INS *Ikshak|*poori *raftaar se chala.|*Us par|*Mauritius ke *commando bhi|*sawaar the.", shots: ["w_sea_ship:b", {block: "w_sea_boarders", at: 2}], mood: drive, big: "INS IKSHAK"}
+- {say: "जहाज़ के helicopter ने|ऊपर से देखा|कि नाव वाले|packet पानी में|फेंक रहे हैं।", cap: "*Jahaaz ke *helicopter ne|*oopar se dekha|ki *naav waale|*packet *paani mein|*phenk rahe hain.", shots: ["w_sea_shipheli@dusty", {block: "w_sea_skiff@dawn", at: 2}], mood: danger, big: "SABOOT PAANI MEIN"}
+- {say: "पर सबूत|डूबा नहीं।|अठारह packet,|क़रीब 360 kilo|नशा|समुद्र से निकाला गया।", cap: "Par *saboot|*dooba *nahi.|*18 *packet,|*kareeb *360 *kilo|*nasha|*samudra se *nikaala gaya.", shots: ["w_sea_raid", {block: "w_sea_zodiac", at: 2}], mood: hope, big: "18 PACKET, 360 KILO"}
+- {say: "ज़रा सोचो|कितने घर|उजड़ने से|बच गए।|समुद्र पर|हमारी नज़र है।", cap: "Zara *socho|*kitne *ghar|*ujadne se|*bach gaye.|*Samudra par|*hamari *nazar hai.", shots: ["w_sea_custody", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "HAMARI NAZAR HAI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INS Ikshak par pakda gaya nasha, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351793

@@ -1,0 +1,22 @@
+# Coast Guard medical evacuation, fishing boat Pushkar Raj, 3 April 2024. Every fact below is in the listed reports.
+name: pushkar-raj
+title: "50 km door samudra mein, pair toot chuka tha"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2017127
+- https://www.aviation-defence-universe.com/indian-coast-guard-evacuates-critically-injured-crew-from-a-fishing-boat-in-gulf-of-khambat
+notes: "Fisherman aged 37; fishing boat Pushkar Raj; 50 km from the coast in the Gulf of Khambhat; 3 April 2024; interceptor boat C-409 diverted by the rescue sub centre at Pipavav; fracture in left foot, ankle parted; first aid on the way; government hospital, stable."
+cover: w_sea_fishboat
+lines:
+- {say: "चारों तरफ़ समुद्र,|और नाव पर|एक मछुआरा|जिसका टख़ना|टूटकर अलग हो चुका था।", cap: "*Chaaron taraf *samudra,|aur *naav par|ek *machhuara|jiska *takhna|*tootkar *alag ho chuka tha.", shots: ["w_sea_fishboat", {block: "w_sea_fishaid:c", at: 2}], mood: danger, big: "TAKHNA TOOTA"}
+- {say: "तो पचास kilometer दूर|मदद|कितनी जल्दी पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *50 *kilometer *door|*madad|*kitni *jaldi *pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fishaid:b", {block: "w_sea_patrol:b", at: 2}, {block: "w_sea_fishboat:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "तीन April 2024,|खंभात की खाड़ी।|नाव का नाम था|पुष्कर राज।", cap: "*3 *April *2024,|*Khambhat ki *khaadi.|*Naav ka *naam tha|*Pushkar *Raj.", shots: ["w_sea_fishboat@dawn", {block: "w_sea_lookout@dawn", at: 2}], mood: dark, big: "PUSHKAR RAJ"}
+- {say: "किनारा|पचास kilometer दूर था।|अपनी रफ़्तार से|नाव को पहुँचने में|घंटों लगते।", cap: "*Kinaara|*50 *kilometer *door tha.|*Apni *raftaar se|*naav ko pahunchne mein|*ghanton lagte.", shots: ["w_sea_fishboat:b", {block: "w_sea_lookout", at: 2}], mood: danger, big: "50 KILOMETER"}
+- {say: "ख़बर|पीपावाव के|Coast Guard station पहुँची।|वहाँ से|समुद्र में गश्त करती boat को|रास्ता बदलने का|हुक्म मिला।", cap: "*Khabar|*Pipavav ke|*Coast *Guard *station pahunchi.|Wahan se|*samudra mein *gasht karti *boat ko|*raasta *badalne ka|*hukm mila.", shots: ["w_sea_control", {block: "w_sea_patrol", at: 2}], mood: drive, big: "HUKM MILA"}
+- {say: "Boat का नंबर था|C-409।|वो पूरी रफ़्तार से|मुड़ गई।", cap: "*Boat ka *number tha|*C-409.|Wo *poori *raftaar se|*mud gayi.", shots: ["w_sea_patrol@dawn", {block: "w_sea_skiff", at: 2}], mood: drive, big: "C-409"}
+- {say: "सैंतीस साल का|वो मछुआरा|दर्द में था।|जवानों ने उसे|बिना झटका दिए|उठाया।", cap: "*37 *saal ka|wo *machhuara|*dard mein tha.|*Jawanon ne use|*bina *jhatka diye|*uthaya.", shots: ["w_sea_fishaid", {block: "w_sea_rescued", at: 2}], mood: still, big: "BINA JHATKA"}
+- {say: "रास्ते में ही|पट्टी हुई,|दवा मिली,|और इलाज|शुरू हो गया।", cap: "*Raaste mein hi|*patti hui,|*dawa mili,|aur *ilaaj|*shuru ho gaya.", shots: ["w_sea_rescued@dusty", {block: "w_sea_patrol@dusty", at: 2}], mood: drive, big: "RAASTE MEIN ILAAJ"}
+- {say: "सरकारी अस्पताल में|उसकी हालत|ठीक थी।|समुद्र में भी|कोई अकेला|नहीं होता।", cap: "*Sarkari *aspataal mein|uski *haalat|*theek thi.|*Samudra mein bhi|*koi *akela|*nahi hota.", shots: ["w_plain_hospital@dawn", {block: "w_sea_salute@dawn", at: 2}], mood: hope, big: "KOI AKELA NAHI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: machhuare ko utaarte Coast Guard jawan, ICG / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2017127

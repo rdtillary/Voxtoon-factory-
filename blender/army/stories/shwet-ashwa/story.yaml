@@ -1,0 +1,22 @@
+# Shwet Ashwa, Corps of Military Police, July 2018. Every fact below is in the listed reports.
+name: shwet-ashwa
+title: "527 naam, 5 bike, 3250 kilometer"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1538608
+- https://www.5dariyanews.com/amp/235328-Shwet-Ashwa-Drass-Expedition
+notes: "Motorcycle display team of the Corps of Military Police; five riders; Bengaluru 2 July 2018 to Drass 24 July; more than 3,250 km, eight states; heavy rain at Mumbai and Jaipur; Delhi 13 July; Manali, Sarchu, Leh; homage to the 527 soldiers of the Kargil war."
+cover: w_hills_riders
+lines:
+- {say: "पाँच motorcycle,|आठ राज्य,|और मंज़िल पर|इंतज़ार करते|527 नाम।", cap: "*5 *motorcycle,|*8 *rajya,|aur *manzil par|*intezaar karte|*527 *naam.", shots: ["w_hills_riders", {block: "w_rock_flag", at: 2}], mood: danger, big: "527 NAAM"}
+- {say: "तो बाईस दिन तक|वो किसके लिए|चलते रहे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *22 *din tak|wo *kiske *liye|*chalte rahe?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_bike:b", {block: "w_rock_riders:b", at: 2}, {block: "w_hills_riders:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "दो July 2018,|Bengaluru।|सेना की|श्वेत अश्व team ने|अपनी bikes|start कीं।", cap: "*2 *July *2018,|*Bengaluru.|*Army ki|*Shwet *Ashwa *team ne|*apni *bikes|*start ki.", shots: ["w_plain_riders", {block: "w_plain_line@dawn", at: 2}], mood: dark, big: "SHWET ASHWA"}
+- {say: "ये वही team है|जो चलती bike पर|खड़े होकर|करतब दिखाती है।|पर इस बार|करतब नहीं,|सलाम था।", cap: "Ye *wahi *team hai|jo *chalti *bike par|*khade hokar|*kartab dikhaati hai.|Par *is *baar|*kartab *nahi,|*salaam tha.", shots: ["w_plain_bike", {block: "w_plain_riders:b", at: 2}], mood: still, big: "IS BAAR SALAAM"}
+- {say: "पश्चिमी घाट के मोड़,|फिर Mumbai में|मूसलाधार बारिश,|और Jaipur में भी|पानी ही पानी।", cap: "*Western *Ghats ke *mod,|phir *Mumbai mein|*moosladhaar *baarish,|aur *Jaipur mein bhi|*paani hi *paani.", shots: ["w_hills_riders@rain", {block: "w_hills_bike@rain", at: 2}], mood: danger, big: "MOOSLADHAAR BAARISH"}
+- {say: "ढाई हज़ार kilometer बाद|वो Delhi पहुँचे।|पर असली रास्ता|अभी बाक़ी था।", cap: "*2500 *kilometer baad|wo *Delhi pahunche.|Par *asli *raasta|*abhi *baaki tha.", shots: ["w_plain_riders@dawn", {block: "w_plain_bike@dusty", at: 2}], mood: drive, big: "ASLI RAASTA BAAKI"}
+- {say: "मनाली, सरचू, लेह।|पतली हवा,|टूटी सड़कें,|और engine भी|साँस लेने को|तरसते हैं।", cap: "*Manali, *Sarchu, *Leh.|*Patli *hawa,|*tooti *sadkein,|aur *engine bhi|*saans lene ko|*taraste hain.", shots: ["w_rock_riders", {block: "w_rock_bike@dusty", at: 2}], mood: danger, big: "ENGINE KI SAANS"}
+- {say: "सवा तीन हज़ार kilometer|पार करके|रास्ता द्रास तक जाता है,|जहाँ Kargil युद्ध के|527 शहीदों के|नाम हैं।", cap: "*3250 *kilometer|*paar karke|*raasta *Drass tak jaata hai,|jahan *Kargil *yuddh ke|*527 *shaheedon ke|*naam hain.", shots: ["w_rock_riders@dawn", {block: "w_rock_salute", at: 2}], mood: hope, big: "DRASS"}
+- {say: "कुछ सफ़र|जीतने के लिए नहीं,|याद रखने के लिए|होते हैं।", cap: "*Kuchh *safar|*jeetne ke liye *nahi,|*yaad *rakhne ke liye|*hote hain.", shots: ["w_rock_salute@dawn", {block: "w_rock_flag@dawn", at: 2}], mood: sad, big: "YAAD RAKHNE KE LIYE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_rock_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: India Gate par Shwet Ashwa team, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1538608

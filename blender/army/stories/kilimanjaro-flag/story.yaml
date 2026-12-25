@@ -1,0 +1,22 @@
+# Uday Kumar, HMI expedition, Kilimanjaro, 8 August 2024. Every fact below is in the listed reports.
+name: kilimanjaro-flag
+title: "Baisakhi par Africa ki sabse oonchi choti"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2044054
+- https://www.thestatesman.com/india/mods-divyangjan-expedition-team-unfurls-7800-sq-ft-tricolor-atop-uhuru-summit-of-mt-kilimanjaro-1503330203.html
+notes: "Himalayan Mountaineering Institute team led by Gp Capt Jai Kishan; Uday Kumar, an amputee, on crutches; Kibu Hut 15,500 ft on 7 August; started 0300 h on 8 August; ten hours; loose scree; Uhuru Peak 5,895 m at 1300 h; 7,800 sq ft flag."
+cover: w_rock_march
+lines:
+- {say: "एक पैर नहीं,|हाथ में बैसाखी,|और सामने|Africa का|सबसे ऊँचा पहाड़।", cap: "*Ek *pair *nahi,|haath mein *baisakhi,|aur *saamne|*Africa ka|*sabse *ooncha *pahaad.", shots: ["w_rock_march", {block: "w_snow_summit", at: 2}], mood: danger, big: "EK PAIR NAHI"}
+- {say: "तो बैसाखी पर|वो इतना ऊपर|कैसे पहुँचे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *baisakhi par|wo *itna *oopar|*kaise *pahunche?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_rock_march:b", {block: "w_rock_flag:b", at: 2}, {block: "w_rock_march", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "उनका नाम है|उदय कुमार।|साल 2024,|मंज़िल थी|Kilimanjaro।", cap: "Unka *naam hai|*Uday *Kumar.|*Saal *2024,|*manzil thi|*Kilimanjaro.", shots: ["w_rock_people", {block: "w_rock_convoy", at: 2}], mood: dark, big: "UDAY KUMAR"}
+- {say: "Team को|Group Captain जय किशन|लेकर चले थे।|साथ में था|7800 वर्ग feet का|तिरंगा।", cap: "*Team ko|Group Captain *Jai *Kishan|lekar chale the.|*Saath mein tha|*7800 *square *feet ka|*tiranga.", shots: ["w_rock_brief", {block: "w_rock_march@dawn", at: 2}], mood: still, big: "7800 SQ FT TIRANGA"}
+- {say: "आठ August,|रात के तीन बजे,|आख़िरी चढ़ाई|शुरू हुई।", cap: "*8 *August,|*raat ke *teen *baje,|*aakhri *chadhai|*shuru hui.", shots: ["w_rock_march@night", {block: "w_rock_post@night", at: 2}], mood: dark, big: "RAAT KE 3 BAJE"}
+- {say: "रास्ते में|खुले पत्थर थे।|एक क़दम ऊपर रखो,|तो आधा क़दम|नीचे फिसलो।", cap: "*Raaste mein|*khule *patthar the.|*Ek *qadam *oopar rakho,|to *aadha *qadam|*neeche *phislo.", shots: ["w_rock_rope", {block: "w_cliff_cliffup", at: 2}], mood: danger, big: "KHULE PATTHAR"}
+- {say: "जहाँ दो पैर वाले|थक जाते हैं,|वहाँ उदय|एक पैर और|दो बैसाखियों पर|दस घंटे चढ़ते रहे।", cap: "*Jahan *do *pair waale|*thak jaate hain,|wahan *Uday|*ek *pair aur|*do *baisakhiyon par|*das *ghante *chadhte rahe.", shots: ["w_snow_climbers@dawn", {block: "w_rock_march@dusty", at: 2}], mood: drive, big: "10 GHANTE"}
+- {say: "दोपहर एक बजे,|5895 meter पर,|वो|Africa की छत पर|खड़े थे।", cap: "*Dopahar *ek *baje,|*5895 *meter par,|wo|*Africa ki *chhat par|*khade the.", shots: ["w_snow_summit@dawn", {block: "w_snow_flag", at: 2}], mood: hope, big: "AFRICA KI CHHAT"}
+- {say: "और वहाँ|वो विशाल तिरंगा|खोला गया।|अगली बार|मुश्किल लगे,|तो उदय को|याद करना।", cap: "Aur *wahan|wo *vishaal *tiranga|*khola gaya.|*Agli *baar|*mushkil lage,|to *Uday ko|*yaad karna.", shots: ["w_rock_flag@dawn", {block: "w_rock_salute@dawn", at: 2}], mood: hope, big: "UDAY KO YAAD KARNA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_rock_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Kilimanjaro par tiranga, HMI / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2044054

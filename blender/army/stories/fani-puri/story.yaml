@@ -1,0 +1,22 @@
+# Navy after Cyclone Fani, Puri, May 2019. Every fact below is in the listed reports.
+name: fani-puri
+title: "Toofaan ke baad Puri tak pahuncha kaun?"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1571598
+- https://www.aviation-defence-universe.com/indian-navy-launches-massive-rescue-and-rehabilitation-effort/
+notes: "Extremely severe cyclone Fani, May 2019; Dornier flights showed the destruction around Puri; admiral surveyed at first light on 4 May; INS Chilka as relief base; Ranvijay, Kadmatt and Airavat with three helicopters off Puri; relief packs with food, medicine, chain saws; community kitchen."
+cover: w_sea_ship
+lines:
+- {say: "सड़कें पेड़ों से बंद,|और एक पूरा शहर|दुनिया से|कटा हुआ।", cap: "*Sadkein *pedon se *band,|aur ek *poora *sheher|*duniya se|*kata hua.", shots: ["w_flood_street", {block: "w_flood_stranded", at: 2}], mood: danger, big: "KATA HUA SHEHER"}
+- {say: "तो जब हर रास्ता|बंद था,|मदद किधर से आई?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To jab *har *raasta|*band tha,|*madad *kidhar se aayi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_shipheli:b", {block: "w_flood_supply:b", at: 2}, {block: "w_flood_street:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "May 2019,|समुद्री तूफ़ान फ़ानी|Odisha के पुरी|शहर से|टकराया।", cap: "*May *2019,|*samudri *toofaan *Fani|*Odisha ke *Puri|*sheher se|*takraaya.", shots: ["w_flood_boat@storm", {block: "w_sea_ship@storm", at: 2}], mood: dark, big: "TOOFAAN FANI"}
+- {say: "अगली सुबह|नौसेना का विमान|ऊपर से गुज़रा।|नीचे|मीलों तक|टूटी छतें थीं।", cap: "*Agli *subah|*Navy ka *vimaan|*oopar se guzra.|*Neeche|*meelon tak|*tooti *chhatein thi.", shots: ["w_flood_flight", {block: "w_flood_choppers", at: 2}], mood: sad, big: "TOOTI CHHATEIN"}
+- {say: "ज़मीन का रास्ता|मुश्किल था,|तो नौसेना|समुद्र के रास्ते आई।", cap: "*Zameen ka *raasta|*mushkil tha,|to *Navy|*samudra ke *raaste aayi.", shots: ["w_sea_ship", {block: "w_sea_newcarrier", at: 2}], mood: drive, big: "SAMUDRA KA RAASTA"}
+- {say: "तीन जंगी जहाज़,|रणविजय, कदमत|और ऐरावत,|पुरी के सामने|खड़े हो गए।", cap: "*Teen *jangi *jahaaz,|*Ranvijay, *Kadmatt|aur *Airavat,|*Puri ke *saamne|*khade ho gaye.", shots: ["w_sea_ferry", {block: "w_sea_ship@dawn", at: 2}], mood: drive, big: "3 JANGI JAHAAZ"}
+- {say: "उनके helicopters|सबसे पहले पहुँचे।|और किनारे पर|राहत के|बड़े बड़े बक्से|उतरने लगे।", cap: "Unke *helicopters|*sabse *pehle *pahunche.|Aur *kinaare par|*raahat ke|*bade *bade *bakse|*utarne lage.", shots: ["w_flood_supply", {block: "w_sea_shipheli", at: 2}], mood: drive, big: "SABSE PEHLE"}
+- {say: "बक्सों में|खाना था, दवा थी,|और पेड़ काटने की|मशीनें भी,|ताकि रास्ते|खुल सकें।", cap: "*Bakson mein|*khaana tha, *dawa thi,|aur *ped *kaatne ki|*machinein bhi,|taaki *raaste|*khul sakein.", shots: ["w_plain_langar", {block: "w_plain_people", at: 2}], mood: still, big: "RAASTE KHULE"}
+- {say: "जहाज़|सिर्फ़ जंग के लिए|नहीं बनते।|कभी कभी|वो पूरे शहर का|सहारा बनते हैं।", cap: "*Jahaaz|sirf *jang ke liye|*nahi bante.|*Kabhi *kabhi|wo *poore *sheher ka|*sahaara bante hain.", shots: ["w_sea_flag@dawn", {block: "w_plain_village@dawn", at: 2}], mood: hope, big: "POORE SHEHER KA SAHAARA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Fani ke baad Puri, hawa se, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1571598

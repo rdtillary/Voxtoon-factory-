@@ -1,0 +1,22 @@
+# NIM and JIM&WS team, Mt Aconcagua, 22 February 2026. Every fact below is in the listed reports.
+name: aconcagua-6
+title: "Minus 30 mein South America ki chhat par"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2232045
+- https://www.newsonair.gov.in/indian-mountaineers-summit-mount-aconcagua-in-argentina
+notes: "Six members led by Col Hem Chandra Singh; flagged off 5 February 2026; reached Argentina 8 February; Bonete Peak 5,050 m first; minus 20 to minus 30; summit of Aconcagua 22 February at 14:10 h; highest in South America."
+cover: w_snow_summit@dawn
+lines:
+- {say: "भारत से|हज़ारों kilometer दूर,|हड्डी जमा देने वाली ठंड,|और छह हिंदुस्तानी|चोटी की तरफ़।", cap: "*Bharat se|*hazaaron *kilometer *door,|*haddi *jama dene waali *thand,|aur *6 *hindustani|*choti ki taraf.", shots: ["w_snow_climbers", {block: "w_snow_summit", at: 2}], mood: danger, big: "6 HINDUSTANI"}
+- {say: "तो उन्होंने पहले|दूसरा पहाड़|क्यों चढ़ा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To unhonne *pehle|*doosra *pahaad|*kyun *chadha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_rock_march:b", {block: "w_snow_climbers:b", at: 2}, {block: "w_snow_climbers", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "February 2026,|Argentina।|सामने था|अकोनकागुआ,|South America का|सबसे ऊँचा पहाड़।", cap: "*February *2026,|*Argentina.|*Saamne tha|*Aconcagua,|*South *America ka|*sabse *ooncha *pahaad.", shots: ["w_rock_march", {block: "w_plain_flight", at: 2}], mood: dark, big: "ACONCAGUA"}
+- {say: "आगे थे|Colonel|हेम चंद्र सिंह।|साथ में|सेना के जवान|और पहाड़ के उस्ताद।", cap: "*Aage the|Colonel|*Hem *Chandra *Singh.|*Saath mein|*Army ke *jawan|aur *pahaad ke *ustaad.", shots: ["w_rock_brief", {block: "w_snow_line", at: 2}], mood: still, big: "HEM CHANDRA SINGH"}
+- {say: "पर वो सीधे|ऊपर नहीं गए।|पहले|पाँच हज़ार meter की|एक छोटी चोटी चढ़ी।", cap: "Par wo *seedhe|*oopar *nahi gaye.|*Pehle|*5000 *meter ki|ek *chhoti *choti chadhi.", shots: ["w_rock_march@dawn", {block: "w_rock_flag", at: 2}], mood: drive, big: "PEHLE CHHOTI CHOTI"}
+- {say: "क्योंकि शरीर को|पतली हवा की|आदत डालनी पड़ती है।|जल्दबाज़ी यहाँ|जान ले लेती है।", cap: "Kyunki *shareer ko|*patli *hawa ki|*aadat daalni padti hai.|*Jaldbaazi yahan|*jaan le leti hai.", shots: ["w_snow_post", {block: "w_snow_climbers@blue", at: 2}], mood: still, big: "JALDBAAZI NAHI"}
+- {say: "फिर आई|तेज़ हवा|और minus तीस degree तक|की ठंड।", cap: "Phir *aayi|*tez *hawa|aur *minus *30 *degree tak|ki *thand.", shots: ["w_snow_climbers@storm", {block: "w_snow_march@storm", at: 2}], mood: danger, big: "MINUS 30"}
+- {say: "बाईस February,|दोपहर दो बजकर|दस minute।|छह के छह नाम|इतिहास में|दर्ज हो गए।", cap: "*22 *February,|*dopahar *do bajkar|*10 *minute.|*6 ke *6 *naam|*itihaas mein|*darj ho gaye.", shots: ["w_snow_summit@dawn", {block: "w_snow_flag@dawn", at: 2}], mood: hope, big: "DOPAHAR 2:10"}
+- {say: "बड़ी मंज़िल से पहले|छोटी मंज़िल|जीत लो।|शरीर भी सीखता है,|और हौसला भी।", cap: "*Badi *manzil se pehle|*chhoti *manzil|*jeet lo.|*Shareer bhi *seekhta hai,|aur *hausla bhi.", shots: ["w_rock_flag@dawn", {block: "w_snow_salute@dawn", at: 2}], mood: hope, big: "PEHLE CHHOTI MANZIL"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Aconcagua ki choti par team, NIM / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2232045
