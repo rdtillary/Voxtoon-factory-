@@ -62,6 +62,7 @@ jobs:
           if [ -z "$mode" ] || [ "$mode" = "auto" ] || [ "$mode" = "auto-chain" ]; then
             list=$(echo "$list" | tr ',' '\n' | while read r; do grep -qs '^manual: *true' "reels/$r/reel.yaml" || echo "$r"; done | tr '\n' ',')
           fi
+          list=$(python3 tools/mix_types.py "$list")   # alternate reel types (info, drama, test...) so TR pilot's queue is mixed
           json=$(echo "$list" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -v '^$' | grep -v '^_' | while read r; do [ -f "reels/$r/reel.yaml" ] && echo "$r"; done | head -n "$MAX_REELS" | jq -R . | jq -sc .)
           echo "reels=$json" >> "$GITHUB_OUTPUT"; echo "Reels: $json"
       - name: Tools
@@ -198,6 +199,9 @@ jobs:
         run: |
           r="${{ matrix.reel }}"
           title=$(python3 -c "import yaml,sys;y=yaml.safe_load(open('reels/$r/reel.yaml',encoding='utf-8'));print(y.get('trpilot_title') or y.get('title') or '$r')")
+          export TRPILOT_TYPE=$(python3 -c "import yaml;print(yaml.safe_load(open('reels/$r/reel.yaml',encoding='utf-8')).get('type') or 'story')")
+          export TRPILOT_CAPTION_FILE="work/$r/out/caption.txt"
+          idx=$(echo '${{ needs.prep.outputs.reels }}' | jq --arg r "$r" 'index($r) // 0'); sleep $(( idx * 40 ))   # keep the picked (type-mixed) order in TR pilot's queue
           node tools/trpilot_upload.mjs "work/$r/out/$r.mp4" "$title"
 
   cleanup:
