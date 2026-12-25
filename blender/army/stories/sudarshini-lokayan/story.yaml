@@ -1,0 +1,23 @@
+# INS Sudarshini, Lokayan 26, January to November 2026. Every fact below is in the listed reports.
+name: sudarshini-lokayan
+title: "Hawa ke sahaare do baar Atlantic paar"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2216522
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2255252
+- https://newsable.asianetnews.com/india/ins-sudarshini-returns-to-kochi-after-historic-22000-mile-expedition-articleshow-6o8kr4d
+notes: "Three-masted barque; left Kochi 20 January 2026; first Indian naval ship at Las Palmas, 23 April; Sail 250 in New York in July; back at Kochi on 2 November 2026; about 22,000 nautical miles, two Atlantic crossings, one stretch 18 days under sail; 214 days at sea."
+cover: w_sea_barque
+lines:
+- {say: "कपड़े के पाल,|रस्सियाँ, हवा,|और सामने|पूरा Atlantic महासागर।", cap: "*Kapde ke *paal,|*rassiyan, *hawa,|aur *saamne|*poora *Atlantic *mahasagar.", shots: ["w_sea_barque", {block: "w_sea_barque:c", at: 2}], mood: danger, big: "POORA ATLANTIC"}
+- {say: "तो आज के ज़माने में|पाल वाला जहाज़|क्यों चलाना?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *aaj ke *zamaane mein|*paal waala *jahaaz|*kyun *chalana?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_barque:b", {block: "w_sea_stitched:b", at: 2}, {block: "w_sea_barque", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "बीस January 2026,|Kochi।|नौसेना का|INS सुदर्शिनी|दुनिया के सफ़र पर|निकला।", cap: "*20 *January *2026,|*Kochi.|*Navy ka|*INS *Sudarshini|*duniya ke *safar par|*nikla.", shots: ["w_sea_barque@dawn", {block: "w_sea_ship@dawn", at: 2}], mood: dark, big: "INS SUDARSHINI"}
+- {say: "ये training का|जहाज़ है।|यहाँ नए अफ़सर|सीखते हैं कि|समुद्र|असल में|कैसा होता है।", cap: "Ye *training ka|*jahaaz hai.|*Yahan *naye *afsar|*seekhte hain ki|*samudra|*asal mein|*kaisa hota hai.", shots: ["w_sea_lookout", {block: "w_plain_brief", at: 2}], mood: still, big: "NAYE AFSAR"}
+- {say: "मशीन के सहारे|कोई भी जहाज़|चला सकता है।|पर हवा को|पढ़ना पड़ता है।", cap: "*Machine ke *sahaare|*koi bhi *jahaaz|*chala sakta hai.|Par *hawa ko|*padhna padta hai.", shots: ["w_sea_engine", {block: "w_sea_barque@dusty", at: 2}], mood: still, big: "HAWA KO PADHNA"}
+- {say: "फिर वो हिस्सा आया|जहाँ अठारह दिन तक|कोई किनारा नहीं,|सिर्फ़ लहरें|और पाल।", cap: "Phir *wo *hissa aaya|jahan *18 *din tak|*koi *kinaara *nahi,|sirf *lehrein|aur *paal.", shots: ["w_sea_barque@night:c", {block: "w_sea_lookout@dusty", at: 2}], mood: danger, big: "18 DIN, KINAARA NAHI"}
+- {say: "France, New York,|और दर्जन भर बंदरगाह।|हर जगह|तिरंगे को देखने|लोग आए।", cap: "*France, *New *York,|aur *darjan bhar *bandargaah.|*Har *jagah|*tirange ko *dekhne|*log aaye.", shots: ["w_sea_flag", {block: "w_plain_people@dawn", at: 2}], mood: hope, big: "FRANCE SE NEW YORK"}
+- {say: "दो November को|वो घर लौटा।|क़रीब बाईस हज़ार|nautical miles,|214 दिन|पानी पर।", cap: "*2 *November ko|wo *ghar *lauta.|*Kareeb *22,000|*nautical *miles,|*214 *din|*paani par.", shots: ["w_sea_barque@blue", {block: "w_plain_salute", at: 2}], mood: hope, big: "22,000 NAUTICAL MILES"}
+- {say: "जिसने हवा से|दोस्ती कर ली,|उसे|कोई तूफ़ान|डरा नहीं सकता।", cap: "Jisne *hawa se|*dosti kar li,|use|*koi *toofaan|*dara *nahi sakta.", shots: ["w_sea_barque@dawn:c", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "HAWA SE DOSTI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INS Sudarshini, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2216522

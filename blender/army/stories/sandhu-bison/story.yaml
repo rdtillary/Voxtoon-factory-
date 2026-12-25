@@ -1,0 +1,22 @@
+# Wg Cdr Jaspreet Singh Sandhu, MiG-21 Bison, 25 January 2024, Vayu Sena Medal. Every fact below is in the listed reports.
+name: sandhu-bison
+title: "Runway par plane mudna band, sirf ek pal"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2045206
+- https://aviation-defence-universe.com/president-confers-vayu-sena-medal-gallantry-on-wing-commander-jaspreet-singh-sandhu-29033-flying-pilot
+notes: "25 January 2024; airframe and engine check sortie on Bison; after landing the tail chute caused a sharp yaw to the right; left rudder blocked; cross wind; drifted right; full brakes, switched off; stopped on the right lane without damage; a radio antenna connector was blocking the rudder link."
+cover: w_desert_bisland
+lines:
+- {say: "Plane उतर चुका था,|ख़तरा टल चुका था,|तभी वो|अपने आप|runway से बाहर|मुड़ने लगा।", cap: "*Plane *utar chuka tha,|*khatra *tal chuka tha,|*tabhi wo|*apne *aap|*runway se *bahar|*mudne laga.", shots: ["w_desert_bisland", {block: "w_desert_alarm", at: 2}], mood: danger, big: "APNE AAP MUDA"}
+- {say: "तो plane को|सीधा|किया कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *plane ko|*seedha|*kiya *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_desert_bisland:b", {block: "w_desert_alarm:b", at: 2}, {block: "w_desert_bisland", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "25 January 2024।|Wing Commander|जसप्रीत सिंह संधू|MiG-21 Bison को|जाँचने के लिए|उड़ा रहे थे।", cap: "*25 *January *2024.|Wing Commander|*Jaspreet *Singh *Sandhu|*MiG-21 *Bison ko|*jaanchne ke liye|*uda rahe the.", shots: ["w_desert_bisfly", {block: "w_desert_fcockpit", at: 2}], mood: dark, big: "JASPREET SINGH SANDHU"}
+- {say: "उड़ान ठीक रही।|पहिए ज़मीन से लगे,|और उन्होंने|रफ़्तार घटाने वाला|parachute खोला।", cap: "*Udaan *theek rahi.|*Pahiye *zameen se lage,|aur unhone|*raftaar *ghataane waala|*parachute *khola.", shots: ["w_desert_bisland@dawn:b", {block: "w_desert_bisfly@dawn:c", at: 2}], mood: still, big: "PARACHUTE KHOLA"}
+- {say: "झटका लगा।|Plane तेज़ी से|दाईं तरफ़|घूम गया।|उन्होंने बायाँ pedal|दबाया।", cap: "*Jhatka laga.|*Plane *tezi se|*daayin taraf|*ghoom gaya.|Unhone *baayan *pedal|*dabaya.", shots: ["w_desert_alarm", {block: "w_desert_bisland@dusty", at: 2}], mood: danger, big: "JHATKA"}
+- {say: "Pedal|हिला ही नहीं।|पूरी ताक़त लगाई,|फिर भी|नहीं।|ऊपर से हवा भी|तिरछी थी।", cap: "*Pedal|*hila hi *nahi.|*Poori *taakat lagayi,|*phir bhi|*nahi.|Oopar se *hawa bhi|*tirchhi thi.", shots: ["w_desert_alarm@dusty:b", {block: "w_desert_control", at: 2}], mood: danger, big: "PEDAL JAAM"}
+- {say: "सोचने को|बस एक पल था।|पूरा brake,|और engine बंद।", cap: "*Sochne ko|bas *ek *pal tha.|*Poora *brake,|aur *engine *band.", shots: ["w_desert_fcockpit@dawn", {block: "w_desert_bisland:c", at: 2}], mood: drive, big: "EK PAL"}
+- {say: "Plane|runway के|दाएँ हिस्से पर|रुक गया।|एक खरोंच|तक नहीं।", cap: "*Plane|*runway ke|*daayein *hisse par|*ruk gaya.|*Ek *kharonch|tak *nahi.", shots: ["w_desert_bisland@dawn", {block: "w_desert_scramble", at: 2}], mood: hope, big: "EK KHARONCH NAHI"}
+- {say: "बाद में पता चला,|radio का|एक छोटा सा पुर्ज़ा|pedal में|अटका था।|उन्हें|वायु सेना medal मिला।", cap: "*Baad mein *pata chala,|*radio ka|ek *chhota sa *purza|*pedal mein|*atka tha.|Unhein|*Vayu *Sena *Medal mila.", shots: ["w_desert_salute@dawn", {block: "w_desert_flag@dawn", at: 2}], mood: hope, big: "CHHOTA SA PURZA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_desert_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka MiG-21 (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1973505

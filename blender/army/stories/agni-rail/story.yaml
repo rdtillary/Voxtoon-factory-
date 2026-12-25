@@ -1,0 +1,22 @@
+# Agni-Prime from a rail based mobile launcher, 24 September 2025. Every fact below is in the listed reports.
+name: agni-rail
+title: "Train se nikli missile, 2000 km tak"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2170979
+- https://www.business-standard.com/india-news/india-test-fires-agni-prime-missile-from-rail-based-mobile-platform-125092500174_1.html
+notes: "DRDO with the Strategic Forces Command; 24 September 2025; Agni-Prime, range up to 2,000 km; first launch from a specially designed rail based mobile launcher that moves on the railway network; short reaction time, reduced visibility; tracked by ground stations."
+cover: w_plain_raillaunch
+lines:
+- {say: "पटरी पर खड़ी|एक train,|और उसके डिब्बे से|निकली|दो हज़ार kilometer तक|जाने वाली missile।", cap: "*Patri par khadi|ek *train,|aur uske *dibbe se|*nikli|*2000 *kilometer tak|jaane waali *missile.", shots: ["w_plain_raillaunch", {block: "w_plain_control", at: 2}], mood: danger, big: "TRAIN SE MISSILE"}
+- {say: "तो missile को|train में|रखा ही क्यों?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *missile ko|*train mein|*rakha hi *kyun?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_raillaunch:b", {block: "w_plain_control:b", at: 2}, {block: "w_plain_raillaunch", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "चौबीस September 2025।|नाम अग्नि Prime।|साथ थी DRDO|और देश की|Strategic Forces Command।", cap: "*24 *September *2025.|*Naam *Agni *Prime.|Saath thi *DRDO|aur *desh ki|*Strategic *Forces *Command.", shots: ["w_plain_brief", {block: "w_plain_raillaunch@dawn:c", at: 2}], mood: dark, big: "AGNI PRIME"}
+- {say: "एक जगह रखी missile को|दुश्मन का satellite|ढूँढ सकता है,|और हमला करके|ख़त्म कर सकता है।", cap: "*Ek *jagah rakhi *missile ko|*dushman ka *satellite|*dhoondh sakta hai,|aur *hamla karke|*khatm kar sakta hai.", shots: ["w_sea_station", {block: "w_plain_control@night", at: 2}], mood: danger, big: "EK JAGAH KHATRA"}
+- {say: "पर भारत में|रेल की पटरियाँ|हज़ारों kilometer|फैली हैं।|सोचो,|उसमें एक train|कैसे ढूँढोगे?", cap: "Par *Bharat mein|*rail ki *patriyan|*hazaaron *kilometer|*phaili hain.|*Socho,|usmein *ek *train|*kaise *dhoondhoge?", shots: ["w_plain_village", {block: "w_plain_raillaunch@dusty:c", at: 2}], mood: still, big: "KAISE DHOONDHOGE"}
+- {say: "यही सोच थी।|ये launcher|आम पटरियों पर|कहीं भी|जा सकता है।", cap: "*Yahi *soch thi.|Ye *launcher|*aam *patriyon par|*kahin bhi|*ja sakta hai.", shots: ["w_hills_convoy", {block: "w_plain_brief@night", at: 2}], mood: drive, big: "KAHIN BHI"}
+- {say: "हुक्म मिलते ही|छत खुलती है,|missile खड़ी होती है,|और बहुत कम समय में|निकल जाती है।", cap: "*Hukm milte hi|*chhat khulti hai,|*missile *khadi hoti hai,|aur *bahut *kam *samay mein|*nikal jaati hai.", shots: ["w_plain_raillaunch@night", {block: "w_plain_control@dawn", at: 2}], mood: drive, big: "BAHUT KAM SAMAY"}
+- {say: "उस दिन|ज़मीन के stations ने|उसे आख़िर तक|देखा।|निशाना|एकदम सही था।", cap: "*Us *din|*zameen ke *stations ne|use *aakhir tak|*dekha.|*Nishaana|*ekdam *sahi tha.", shots: ["w_plain_control", {block: "w_plain_rocket@night", at: 2}], mood: hope, big: "EKDAM SAHI"}
+- {say: "ये काम|दुनिया के|गिने चुने देश|कर पाए हैं।|अब उनमें|भारत भी है।", cap: "Ye *kaam|*duniya ke|*gine *chune *desh|*kar paaye hain.|*Ab unmein|*Bharat bhi hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "AB BHARAT BHI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Agni-Prime ka test, 2021 (file photo), DRDO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1782960

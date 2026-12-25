@@ -1,0 +1,22 @@
+# Sgt Shyam Veer Singh, Garud, Dachigam forest, 21 August 2021, Vayu Sena Medal. Every fact below is in the listed reports.
+name: shyamveer-garud
+title: "Jhaadi se goli chali, faasla sirf 10 meter"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1851887
+- https://aviation-defence-universe.com/president-confers-vayu-sena-medal-gallantry-on-924678-sergeant-shyam-veer-singh-indian-air-force-garud
+notes: "96 hour operation up to 13,000 feet in the Dachigam reserve forest, Tral, Pulwama; scout of the Garud team; 21 August 2021 about 0630 hours a terrorist came out of cover firing; he answered, moved to a better position and engaged from ten metres; category A terrorist."
+cover: w_jungle_post@dawn
+lines:
+- {say: "घना जंगल,|सुबह के साढ़े छह,|और दस meter दूर|झाड़ी के पीछे|कोई बंदूक ताने|बैठा था।", cap: "*Ghana *jungle,|*subah ke *6:30,|aur *10 *meter *door|*jhaadi ke *peeche|*koi *bandook taane|*baitha tha.", shots: ["w_jungle_march@dawn", {block: "w_jungle_post@dawn", at: 2}], mood: danger, big: "10 METER DOOR"}
+- {say: "तो सबसे आगे|चलने वाला|बचा कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *sabse *aage|*chalne waala|*bacha *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_jungle_march:b", {block: "w_hills_post@dawn:b", at: 2}, {block: "w_jungle_march@dawn:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "21 August 2021,|कश्मीर का त्राल।|Sergeant|श्याम वीर सिंह|Garud team के|scout थे।", cap: "*21 *August *2021,|*Kashmir ka *Tral.|Sergeant|*Shyam *Veer *Singh|*Garud *team ke|*scout the.", shots: ["w_hills_march", {block: "w_hills_brief@dawn", at: 2}], mood: dark, big: "SHYAM VEER SINGH"}
+- {say: "Scout|यानी सबसे आगे|चलने वाला।|ख़तरा सबसे पहले|उसी को मिलता है।", cap: "*Scout|yaani *sabse *aage|*chalne waala.|*Khatra *sabse *pehle|*usi ko *milta hai.", shots: ["w_jungle_march", {block: "w_hills_march@dusty", at: 2}], mood: still, big: "SABSE AAGE"}
+- {say: "ये operation|96 घंटे का था।|तेरह हज़ार feet तक की|चढ़ाई,|कंधे पर|पूरा सामान।", cap: "Ye *operation|*96 *ghante ka tha.|*13,000 *feet tak ki|*chadhai,|*kandhe par|*poora *saamaan.", shots: ["w_rock_march", {block: "w_rock_post@night", at: 2}], mood: drive, big: "96 GHANTE"}
+- {say: "तभी एक आतंकवादी|आड़ से निकला|और team पर|गोलियाँ|बरसाने लगा।", cap: "*Tabhi *ek *aatankwadi|*aad se *nikla|aur *team par|*goliyan|*barsaane laga.", shots: ["w_jungle_ambush", {block: "w_hills_ambush", at: 2}], mood: danger, big: "GOLIYAN"}
+- {say: "श्याम वीर पीछे नहीं,|आगे बढ़े।|दौड़कर|बेहतर जगह पहुँचे,|और दस meter से|उसे रोक दिया।", cap: "*Shyam *Veer *peeche *nahi,|*aage badhe.|*Daudkar|*behtar *jagah pahunche,|aur *10 *meter se|use *rok diya.", shots: ["w_jungle_post", {block: "w_rock_post@dawn", at: 2}], mood: drive, big: "AAGE BADHE"}
+- {say: "बाद में पता चला,|वो|जैश ए मोहम्मद का|बड़ा आतंकवादी था,|category A|का।", cap: "*Baad mein *pata chala,|wo|*Jaish *e *Mohammad ka|*bada *aatankwadi tha,|*category *A|*ka.", shots: ["w_hills_control", {block: "w_hills_heliland", at: 2}], mood: still, big: "BADA AATANKWADI"}
+- {say: "उन्हें|वायु सेना medal मिला।|जो सबसे आगे चलता है,|वही बाक़ियों को|घर लौटाता है।", cap: "Unhein|*Vayu *Sena *Medal mila.|Jo *sabse *aage *chalta hai,|*wahi *baakiyon ko|*ghar *lautaata hai.", shots: ["w_hills_salute@dawn", {block: "w_hills_flag@dawn", at: 2}], mood: hope, big: "SABSE AAGE CHALNE WAALA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_jungle_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Garud commando (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2264454

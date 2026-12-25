@@ -1,0 +1,22 @@
+# Emergency landing on Purvanchal Expressway, Sultanpur, 22 April 2026. Every fact below is in the listed reports.
+name: sultanpur-sadak
+title: "Jis sadak par cars chalti hain, wahan Jaguar utra"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2254796
+- https://newsonair.gov.in/up-iaf-conducts-take-off-and-landing-exercise-on-purvanchal-expressway/
+notes: "Emergency landing facility on the Purvanchal Expressway, Sultanpur, 22 April 2026, by day and by night; Jaguar, Mirage-2000, Su-30 MKI, C-295, An-32, Mi-17 V5 and Garud commandos."
+cover: w_plain_jagland
+lines:
+- {say: "कल तक|जिस सड़क पर|cars चल रही थीं,|आज वहाँ|fighter plane|उतर रहा था।", cap: "*Kal tak|jis *sadak par|*cars chal rahi thi,|*aaj *wahan|*fighter *plane|*utar raha tha.", shots: ["w_plain_jagland", {block: "w_plain_jagcity", at: 2}], mood: danger, big: "SADAK PAR FIGHTER"}
+- {say: "तो सड़क पर|fighter plane|उतारने की|ज़रूरत क्या थी?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *sadak par|*fighter *plane|*utaarne ki|*zaroorat *kya thi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_jagland:b", {block: "w_plain_jets", at: 2}, {block: "w_plain_jagland", at: 5}], mood: danger, big: "KAISE?"}
+- {say: "बाईस April 2026,|Uttar Pradesh का|Sultanpur।|जगह थी|पूर्वांचल expressway।", cap: "*22 *April *2026,|*Uttar *Pradesh ka|*Sultanpur.|*Jagah thi|*Purvanchal *Expressway.", shots: ["w_plain_people", {block: "w_plain_convoy", at: 2}], mood: dark, big: "PURVANCHAL EXPRESSWAY"}
+- {say: "वजह सीधी है।|जंग में|दुश्मन|सबसे पहले|runway पर|बम गिराता है।", cap: "*Wajah *seedhi hai.|*Jang mein|*dushman|*sabse *pehle|*runway par|*bam giraata hai.", shots: ["w_plain_bombed", {block: "w_plain_bombed@dusty:b", at: 2}], mood: danger, big: "PEHLA NISHAANA RUNWAY"}
+- {say: "और बिना runway के|दुनिया का|सबसे अच्छा plane भी|बस एक|मशीन है।", cap: "Aur *bina *runway ke|*duniya ka|*sabse *achha *plane bhi|bas *ek|*machine hai.", shots: ["w_plain_takeoff", {block: "w_plain_scramble", at: 2}], mood: still, big: "BINA RUNWAY"}
+- {say: "इसलिए सड़क का|एक सीधा हिस्सा|इतना मज़बूत बनाया गया|कि वो|runway बन सके।", cap: "Isliye *sadak ka|ek *seedha *hissa|*itna *mazboot banaya gaya|ki wo|*runway *ban sake.", shots: ["w_plain_convoy@dawn", {block: "w_plain_sukland:b", at: 2}], mood: still, big: "SADAK BANI RUNWAY"}
+- {say: "जगुआर, Sukhoi,|Mirage,|और बड़े transport plane।|एक के बाद एक|सब आए।", cap: "*Jaguar, *Sukhoi,|*Mirage,|aur *bade *transport *plane.|*Ek ke *baad *ek|*sab aaye.", shots: ["w_plain_sukland", {block: "w_plain_land", at: 2}], mood: drive, big: "EK KE BAAD EK"}
+- {say: "फिर सूरज डूबा,|और वही काम|रात के अँधेरे में|दोहराया गया।", cap: "Phir *suraj *dooba,|aur *wahi *kaam|*raat ke *andhere mein|*dohraya gaya.", shots: ["w_plain_jagland@night", {block: "w_plain_control@night", at: 2}], mood: danger, big: "RAAT MEIN BHI"}
+- {say: "अब दुश्मन|कितने runway तोड़ेगा?|यहाँ तो|सड़कें भी|उड़ान भरती हैं।", cap: "*Ab *dushman|*kitne *runway *todega?|*Yahan to|*sadkein bhi|*udaan bharti hain.", shots: ["w_plain_jagland@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "SADKEIN BHI UDTI HAIN"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Purvanchal Expressway par Jaguar, IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2254796

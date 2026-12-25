@@ -1,0 +1,23 @@
+# Cpl Jyoti Prakash Nirala, Garud, Chanderger, 18 November 2017, Ashoka Chakra. Every fact below is in the listed reports.
+name: nirala-ashok
+title: "Goli lagi, phir bhi wo hata nahi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1517885
+- https://yourstory.com/2018/01/jyoti-prakash-nirala-ashok-chakra/
+- https://en.wikipedia.org/wiki/Jyoti_Prakash_Nirala
+notes: "Garud team and 13 Rashtriya Rifles, village Chanderger, Bandipora, 18 November 2017; six terrorists rushed out of the house shooting and throwing grenades; Corporal Jyoti Prakash Nirala blocked the escape; shot, kept firing; all six killed; Ashoka Chakra posthumously."
+cover: w_hills_cordon@night
+lines:
+- {say: "छह आतंकवादी|एक घर से निकले,|गोलियाँ चलाते हुए।|और उनके रास्ते में|एक जवान|खड़ा था।", cap: "*6 *aatankwadi|ek *ghar se *nikle,|*goliyan *chalaate hue.|Aur unke *raaste mein|*ek *jawan|*khada tha.", shots: ["w_hills_cordon@night", {block: "w_hills_cordon@night:b", at: 2}], mood: danger, big: "RAASTE MEIN EK JAWAN"}
+- {say: "तो गोली लगने के बाद|उन्होंने|क्या किया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *goli lagne ke *baad|unhone|*kya *kiya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_cordon:b", {block: "w_hills_ambush:b", at: 2}, {block: "w_hills_cordon@night:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "18 November 2017,|कश्मीर का|बांदीपुरा।|Corporal|ज्योति प्रकाश निराला,|वायु सेना के Garud।", cap: "*18 *November *2017,|*Kashmir ka|*Bandipora.|Corporal|*Jyoti *Prakash *Nirala,|*Vayu *Sena ke *Garud.", shots: ["w_hills_convoy@dawn", {block: "w_hills_village", at: 2}], mood: dark, big: "JYOTI PRAKASH NIRALA"}
+- {say: "ख़बर थी|कि एक घर में|आतंकवादी छिपे हैं।|Garud और सेना ने|चुपचाप|घर को घेर लिया।", cap: "*Khabar thi|ki *ek *ghar mein|*aatankwadi *chhipe hain.|*Garud aur *Army ne|*chupchaap|*ghar ko *gher liya.", shots: ["w_hills_cordon@dusty:c", {block: "w_hills_post", at: 2}], mood: still, big: "GHAR KO GHERA"}
+- {say: "निराला ने|वो जगह चुनी|जहाँ से|भागने का रास्ता|जाता था।|सबसे क़रीब,|सबसे ख़तरनाक।", cap: "*Nirala ne|*wo *jagah *chuni|jahan se|*bhaagne ka *raasta|*jaata tha.|*Sabse *kareeb,|*sabse *khatarnaak.", shots: ["w_hills_brief", {block: "w_hills_march@dusty", at: 2}], mood: still, big: "SABSE KHATARNAAK JAGAH"}
+- {say: "अचानक दरवाज़ा खुला।|Grenade फटे,|गोलियाँ चलीं,|और छहों|उनकी तरफ़|दौड़े।", cap: "*Achaanak *darwaza *khula.|*Grenade *phate,|*goliyan *chali,|aur *chhahon|*unki *taraf|*daude.", shots: ["w_hills_cordon", {block: "w_rock_ambush", at: 2}], mood: danger, big: "DARWAZA KHULA"}
+- {say: "निराला को|गोली लगी।|पर वो हटे नहीं।|घायल होकर भी|वो|गोली चलाते रहे।", cap: "*Nirala ko|*goli lagi.|Par wo *hate *nahi.|*Ghaayal hokar bhi|wo|*goli *chalaate rahe.", shots: ["w_hills_ambush", {block: "w_hills_cordon@dawn:b", at: 2}], mood: danger, big: "HATE NAHI"}
+- {say: "एक भी आतंकवादी|भाग नहीं सका।|पर निराला|अपनी चोटों से|नहीं बच पाए।", cap: "*Ek bhi *aatankwadi|*bhaag *nahi saka.|Par *Nirala|*apni *choton se|*nahi bach paaye.", shots: ["w_hills_heliland@dusty", {block: "w_hills_flag", at: 2}], mood: sad, big: "EK BHI BHAAG NA SAKA"}
+- {say: "उन्हें मिला|अशोक चक्र,|शांति के समय का|सबसे बड़ा|वीरता सम्मान।|नाम|याद रखना।", cap: "Unhein mila|*Ashoka *Chakra,|*shaanti ke *samay ka|*sabse *bada|*veerta *sammaan.|*Naam|*yaad *rakhna.", shots: ["w_hills_salute@dawn", {block: "w_hills_flag@dawn", at: 2}], mood: sad, big: "NAAM YAAD RAKHNA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Garud commando (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2264454

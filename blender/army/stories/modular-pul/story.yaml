@@ -1,0 +1,22 @@
+# 46 metre Modular Bridge, 27 February 2024. Every fact below is in the listed reports.
+name: modular-pul
+title: "Truck se nikla 46 meter ka pul"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2009375
+- https://www.tribuneindia.com/news/india/1st-of-41-indigenous-modular-bridges-inducted-into-army-595225
+notes: "46 metre Modular Bridge inducted 27 February 2024; designed by DRDO, made by L&T; mechanically launched single span; each set seven carrier and two launcher vehicles; 41 sets over four years, Rs 2,585 crore; replaces the hand launched Medium Girder Bridge."
+cover: w_hills_cross
+lines:
+- {say: "सामने खाई,|पीछे tanks की क़तार,|और पुल|दुश्मन ने|उड़ा दिया है।|अब?", cap: "*Saamne *khaai,|*peeche *tanks ki *qataar,|aur *pul|*dushman ne|*uda diya hai.|*Ab?", shots: ["w_hills_gorge", {block: "w_plain_tanks", at: 2}], mood: danger, big: "PUL UDA DIYA"}
+- {say: "तो बिना खंभे के|पुल|हवा में कैसे टिका?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *bina *khambhe ke|*pul|*hawa mein *kaise *tika?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_bridge:b", {block: "w_hills_cross:b", at: 2}, {block: "w_hills_gorge:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "जंग में|यही होता है।|नदी पार करने से पहले ही|आधी लड़ाई|हार जाते हैं।", cap: "*Jang mein|*yahi hota hai.|*Nadi *paar karne se *pehle hi|*aadhi *ladaai|*haar jaate hain.", shots: ["w_plain_burning", {block: "w_hills_gorge:b", at: 2}], mood: dark, big: "AADHI LADAAI"}
+- {say: "पहले जवान|लोहे के टुकड़े|हाथों से जोड़ते थे।|भारी काम,|और ऊपर से|गोलीबारी का डर।", cap: "*Pehle *jawan|*lohe ke *tukde|*haathon se *jodte the.|*Bhaari *kaam,|aur oopar se|*golibaari ka *dar.", shots: ["w_hills_bridge", {block: "w_hills_ambush", at: 2}], mood: danger, big: "HAATHON SE PUL"}
+- {say: "फिर February 2024 में|सेना को|नया पुल मिला।|46 meter लंबा,|भारत में बना।", cap: "Phir *February *2024 mein|*Army ko|*naya *pul mila.|*46 *meter *lamba,|*Bharat mein *bana.", shots: ["w_plain_convoy", {block: "w_plain_brief", at: 2}], mood: drive, big: "46 METER"}
+- {say: "ये गाड़ियों पर|चलता है।|नौ गाड़ियाँ आती हैं,|और मशीन|पुल को|आगे सरका देती है।", cap: "Ye *gaadiyon par|*chalta hai.|*9 *gaadiyan aati hain,|aur *machine|*pul ko|*aage *sarka deti hai.", shots: ["w_hills_convoy", {block: "w_hills_bridge@dusty", at: 2}], mood: drive, big: "9 GAADIYAN"}
+- {say: "बीच में|कोई खंभा नहीं।|एक ही छलाँग में|खाई|पार।", cap: "*Beech mein|*koi *khambha *nahi.|*Ek hi *chhalaang mein|*khaai|*paar.", shots: ["w_hills_cross", {block: "w_hills_gorge@dawn", at: 2}], mood: still, big: "EK CHHALAANG"}
+- {say: "Tank गुज़रे,|गाड़ियाँ गुज़रीं,|और फिर|पुल को समेटकर|साथ ले गए।", cap: "*Tank *guzre,|*gaadiyan *guzri,|aur *phir|*pul ko *sametkar|*saath le gaye.", shots: ["w_hills_cross@dawn", {block: "w_hills_convoy@dawn", at: 2}], mood: drive, big: "PUL SAATH LE GAYE"}
+- {say: "रास्ता न मिले|तो बना लो।|सेना के engineers|यही करते हैं।|ऐसे 41 पुल|आ रहे हैं।", cap: "*Raasta *na mile|to *bana lo.|*Army ke *engineers|*yahi karte hain.|*Aise *41 *pul|*aa rahe hain.", shots: ["w_hills_salute@dawn", {block: "w_hills_flag@dawn", at: 2}], mood: hope, big: "RAASTA BANA LO"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Modular Bridge ki gaadi, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2009375

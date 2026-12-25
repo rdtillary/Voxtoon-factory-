@@ -1,0 +1,22 @@
+# No. 4 Squadron Oorials, last MiG-21 sortie, Uttarlai, 30 October 2023. Every fact below is in the listed reports.
+name: oorials-mig21
+title: "57 saal ek hi fighter plane, phir aakhri udaan"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1973505
+- https://www.tribuneindia.com/news/india/indian-air-force-retires-one-more-mig-21-squadron-558200
+notes: "No. 4 Squadron, the Oorials, Air Force Station Uttarlai, Barmer; MiG-21 since 1966; MiG-21 was the first supersonic fighter of the IAF; combined flypast of MiG-21 and Su-30 MKI on 30 October 2023, the last MiG-21 sortie of the squadron; two MiG-21 squadrons left after it."
+cover: w_desert_bisfly
+lines:
+- {say: "जिस plane को|दादा ने उड़ाया,|उसी plane को|पोते की उम्र के pilot|उड़ा रहे थे।|और आज|आख़िरी बार।", cap: "Jis *plane ko|*dada ne *udaaya,|*usi *plane ko|*pote ki *umar ke *pilot|*uda rahe the.|Aur *aaj|*aakhri *baar.", shots: ["w_desert_bisfly", {block: "w_desert_bisland", at: 2}], mood: danger, big: "DADA SE POTE TAK"}
+- {say: "तो सत्तावन साल|कोई एक plane|कैसे चलाता है?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *57 *saal|*koi *ek *plane|*kaise *chalaata hai?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_desert_bisfly:b", {block: "w_desert_bisland:b", at: 2}, {block: "w_desert_bisfly", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "तीस October 2023,|राजस्थान का बाड़मेर।|Air Force station|उत्तरलाई।", cap: "*30 *October *2023,|*Rajasthan ka *Barmer.|*Air *Force *station|*Uttarlai.", shots: ["w_desert_people", {block: "w_desert_takeoff", at: 2}], mood: dark, big: "UTTARLAI"}
+- {say: "यहाँ थी|number चार squadron,|जिसे ऊरियल्स कहते हैं।|1966 से|उनके पास|MiG-21 था।", cap: "*Yahan thi|*Number *4 *Squadron,|jise *Oorials kehte hain.|*1966 se|unke *paas|*MiG-21 tha.", shots: ["w_desert_bisfly:c", {block: "w_desert_brief", at: 2}], mood: still, big: "1966 SE"}
+- {say: "MiG-21|वायु सेना का|पहला fighter था|जो आवाज़ से भी|तेज़ उड़ता था।", cap: "*MiG-21|*Vayu *Sena ka|*pehla *fighter tha|jo *awaaz se bhi|*tez udta tha.", shots: ["w_desert_biscity", {block: "w_desert_fcockpit", at: 2}], mood: drive, big: "AWAAZ SE TEZ"}
+- {say: "1971 का युद्ध,|Kargil,|हर बड़ी लड़ाई में|ये plane|मौजूद|रहा।", cap: "*1971 ka *yuddh,|*Kargil,|*har *badi *ladaai mein|ye *plane|*maujood|*raha.", shots: ["w_desert_jets", {block: "w_rock_bisfly", at: 2}], mood: danger, big: "1971 SE KARGIL"}
+- {say: "पर वक़्त|किसी के लिए नहीं रुकता।|उस दिन|उसकी जगह लेने वाला|Sukhoi भी|साथ उड़ा।", cap: "Par *waqt|*kisi ke liye *nahi rukta.|*Us *din|uski *jagah lene waala|*Sukhoi bhi|*saath uda.", shots: ["w_desert_sukfly", {block: "w_desert_bisfly@dawn", at: 2}], mood: still, big: "SUKHOI SAATH UDA"}
+- {say: "पहिए|आख़िरी बार|रेगिस्तान को छुए,|और इंजन|ख़ामोश हो गया।", cap: "*Pahiye|*aakhri *baar|*registaan ko *chhue,|aur *engine|*khaamosh ho gaya.", shots: ["w_desert_bisland@dawn", {block: "w_desert_people@dawn", at: 2}], mood: sad, big: "ENGINE KHAAMOSH"}
+- {say: "बूढ़ा सिपाही|चला गया।|पर जिन pilots को|उसने बनाया,|वो अब|नई उड़ान पर हैं।", cap: "*Boodha *sipaahi|*chala gaya.|Par jin *pilots ko|usne *banaya,|wo *ab|*nayi *udaan par hain.", shots: ["w_desert_sukfly@dawn:b", {block: "w_desert_salute@dawn", at: 2}], mood: hope, big: "NAYI UDAAN"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_desert_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka MiG-21, IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1973505

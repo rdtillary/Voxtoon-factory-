@@ -1,0 +1,22 @@
+# Soldier rescued after the Sikkim flood, 4 October 2023. Every fact below is in the listed reports.
+name: teesta-jawan
+title: "Baadh 18 km baha le gayi, phir bhi zinda"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1965603
+- https://www.theweek.in/news/india/2023/10/04/sikkim-flash-flood-one-of-23-missing-soldiers-rescued-search-on-for-others.html
+notes: "Glacial lake outburst at South Lhonak, night of 3 to 4 October 2023; Teesta rose 50 to 60 feet; at Burdang near Singtam 23 soldiers and 39 vehicles were swept away or buried; silt 30 to 40 feet; one soldier found alive by villagers 18 km downstream that evening; Army, NDRF, BRO searched with dogs and radar."
+cover: w_hills_digout
+lines:
+- {say: "रात के अँधेरे में|नदी|साठ feet तक ऊपर उठी,|और तेईस जवानों को|बहा ले गई।", cap: "*Raat ke *andhere mein|*nadi|*60 *feet tak *oopar uthi,|aur *23 *jawanon ko|*baha le gayi.", shots: ["w_valley_boat@night", {block: "w_hills_convoy@night:b", at: 2}], mood: danger, big: "23 JAWAN"}
+- {say: "तो वो जवान|बचा कैसे,|और बाक़ी?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *wo *jawan|*bacha *kaise,|aur *baaki?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_valley_boat:b", {block: "w_hills_digout:b", at: 2}, {block: "w_valley_boat@night:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "चार October 2023,|Sikkim।|ऊँचे पहाड़ पर|एक बर्फ़ीली झील|फूट गई थी।", cap: "*4 *October *2023,|*Sikkim.|*Oonche *pahaad par|ek *barfeeli *jheel|*phoot gayi thi.", shots: ["w_snow_post@night", {block: "w_valley_bridge@night", at: 2}], mood: dark, big: "JHEEL PHOOT GAYI"}
+- {say: "नीचे तीस्ता के किनारे|फ़ौज की गाड़ियाँ|रात भर के लिए|रुकी थीं।|किसी को|भागने का|वक़्त नहीं मिला।", cap: "*Neeche *Teesta ke kinaare|*fauj ki *gaadiyan|*raat bhar ke liye|*ruki thi.|*Kisi ko|*bhaagne ka|*waqt *nahi mila.", shots: ["w_hills_convoy@night", {block: "w_hills_post@night", at: 2}], mood: danger, big: "WAQT NAHI MILA"}
+- {say: "उनतालीस गाड़ियाँ|कीचड़ में दब गईं।|कीचड़|तीस से चालीस feet|गहरा था।", cap: "*39 *gaadiyan|*keechad mein *dab gayi.|*Keechad|*30 se *40 *feet|*gehra tha.", shots: ["w_hills_digout@rain", {block: "w_hills_digout:b", at: 2}], mood: sad, big: "39 GAADIYAN"}
+- {say: "फिर उसी शाम|अठारह kilometer नीचे|गाँव वालों ने|किसी को देखा।|वो एक जवान था।|ज़िंदा।", cap: "Phir *usi *shaam|*18 *kilometer *neeche|*gaanv waalon ne|*kisi ko *dekha.|Wo *ek *jawan tha.|*Zinda.", shots: ["w_valley_boat", {block: "w_hills_people@dawn", at: 2}], mood: hope, big: "18 KM NEECHE, ZINDA"}
+- {say: "उन्होंने उसे|बाहर निकाला,|और वो|इलाज तक|पहुँच गया।|फ़ौज ने कहा,|हालत ठीक है।", cap: "Unhone use|*bahar *nikaala,|aur wo|*ilaaj tak|*pahunch gaya.|*Fauj ne kaha,|*haalat *theek hai.", shots: ["w_hills_village@dawn", {block: "w_hills_hospital", at: 2}], mood: hope, big: "HAALAT THEEK HAI"}
+- {say: "पर उसके कई साथी|घर नहीं लौटे।|जवान दिन रात|कीचड़ हटाते रहे।", cap: "Par uske *kai *saathi|*ghar *nahi laute.|*Jawan *din *raat|*keechad *hataate rahe.", shots: ["w_hills_digout@dusty", {block: "w_hills_flag", at: 2}], mood: sad, big: "GHAR NAHI LAUTE"}
+- {say: "जो जवान|हमें बाढ़ से|निकालते हैं,|उस दिन|उनमें से एक को|गाँव ने निकाला।", cap: "Jo *jawan|*hamein *baadh se|*nikaalte hain,|*us *din|unmein se *ek ko|*gaanv ne *nikaala.", shots: ["w_hills_salute@dawn", {block: "w_hills_flag@dawn", at: 2}], mood: hope, big: "GAANV NE BACHAYA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Sikkim mein talaash karte jawan, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1965603

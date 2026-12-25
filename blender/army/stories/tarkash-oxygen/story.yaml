@@ -1,0 +1,22 @@
+# INS Tarkash, oxygen from Qatar, 12 May 2021. Every fact below is in the listed reports.
+name: tarkash-oxygen
+title: "Jangi jahaaz par hawa laadkar laaye"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1718006
+- https://www.deccanherald.com/india/indian-naval-ship-tarkash-brings-medical-oxygen-to-mumbai-from-qatar-985097.html
+notes: "Operation Samudra Setu II; INS Tarkash reached Mumbai on 12 May 2021 with two containers of 20 tonnes liquid medical oxygen each and 230 cylinders from Qatar; containers through the French mission, cylinders a gift of Indians in Qatar."
+cover: w_sea_ship
+lines:
+- {say: "जिस जहाज़ पर|missiles रखी जाती हैं,|उस पर|इस बार|साँसें लदी थीं।", cap: "Jis *jahaaz par|*missiles *rakhi jaati hain,|*us par|*is *baar|*saansein *ladi thi.", shots: ["w_sea_ship", {block: "w_sea_launch", at: 2}], mood: danger, big: "SAANSEIN LADI THI"}
+- {say: "तो समुद्र पार से|oxygen|आई कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *samudra *paar se|*oxygen|*aayi *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_cargo:b", {block: "w_sea_ship:b", at: 2}, {block: "w_sea_ship", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "May 2021।|Covid की दूसरी लहर|चल रही थी,|और अस्पताल|oxygen माँग रहे थे।", cap: "*May *2021.|*Covid ki *doosri *lehar|chal rahi thi,|aur *aspataal|*oxygen *maang rahe the.", shots: ["w_plain_hospital", {block: "w_plain_patient", at: 2}], mood: dark, big: "DOOSRI LEHAR"}
+- {say: "नौसेना ने|अपने जहाज़|चारों तरफ़ भेजे।|INS तरकश|Qatar|पहुँचा।", cap: "*Navy ne|*apne *jahaaz|*chaaron taraf *bheje.|*INS *Tarkash|*Qatar|*pahuncha.", shots: ["w_sea_ship@dawn", {block: "w_sea_ferry", at: 2}], mood: drive, big: "INS TARKASH"}
+- {say: "Oxygen को|इतना ठंडा किया जाता है|कि वो|पानी जैसी|बन जाए।|तब वो tank में|आती है।", cap: "*Oxygen ko|*itna *thanda kiya jaata hai|ki wo|*paani jaisi|*ban jaaye.|*Tab wo *tank mein|*aati hai.", shots: ["w_plain_loadplane", {block: "w_sea_engine", at: 2}], mood: still, big: "PAANI JAISI OXYGEN"}
+- {say: "बीस बीस ton के|दो tank|जहाज़ के|पिछले हिस्से पर|बाँधे गए।|और साथ में|230 cylinder।", cap: "*20 *20 *ton ke|*do *tank|*jahaaz ke|*pichhle *hisse par|*baandhe gaye.|Aur *saath mein|*230 *cylinder.", shots: ["w_sea_cargo", {block: "w_sea_ship:c", at: 2}], mood: drive, big: "40 TON OXYGEN"}
+- {say: "Cylinder|किसी सरकार ने नहीं,|Qatar में रहने वाले|हिंदुस्तानियों ने|भेजे थे।", cap: "*Cylinder|*kisi *sarkar ne *nahi,|*Qatar mein *rehne waale|*Hindustaniyon ne|*bheje the.", shots: ["w_desert_people", {block: "w_desert_convoy", at: 2}], mood: hope, big: "HINDUSTANIYON NE BHEJE"}
+- {say: "बारह May को|Mumbai में|जहाज़ लगा,|और oxygen|Maharashtra के हाथों में|सौंपी गई।", cap: "*12 *May ko|*Mumbai mein|*jahaaz laga,|aur *oxygen|*Maharashtra ke *haathon mein|*saunpi gayi.", shots: ["w_sea_ship@dusty:b", {block: "w_plain_convoy", at: 2}], mood: drive, big: "MUMBAI PAHUNCHI"}
+- {say: "उस महीने|हमने सीखा|कि सबसे क़ीमती cargo|सोना नहीं,|साँस|होती है।", cap: "*Us *mahine|humne *seekha|ki *sabse *keemti *cargo|*sona *nahi,|*saans|*hoti hai.", shots: ["w_sea_salute@dawn", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "SABSE KEEMTI SAANS"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INS Tarkash par oxygen ke tank, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1718006

@@ -1,0 +1,22 @@
+# Flt Lt Pradeep Murugan, Garud, Pulwama, 30 to 31 May 2022, Vayu Sena Medal. Every fact below is in the listed reports.
+name: murugan-garud
+title: "11 ghante ghera, phir subah 4 baje"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1948706
+- https://www.indianbureaucracy.com/president-confers-vayu-sena-medal-on-ft-lt-pradeep-murugan/
+notes: "30 May 2022, Pulwama; cordon by 1700 hours, 12 houses inside; fired upon, escape foiled; Garud bullet proof vehicle placed in front of the target house; about 0400 on 31 May terrorists rushed out with a grenade; he left cover and engaged from 30 to 40 metres."
+cover: w_hills_cordon@night
+lines:
+- {say: "पूरी रात|एक घर घिरा रहा।|फिर सुबह चार बजे|अंदर से|एक grenade|बाहर आया।", cap: "*Poori *raat|*ek *ghar *ghira raha.|Phir *subah *4 *baje|*andar se|*ek *grenade|*bahar aaya.", shots: ["w_hills_cordon@night", {block: "w_hills_village@night", at: 2}], mood: danger, big: "SUBAH 4 BAJE"}
+- {say: "तो सुबह चार बजे|उस घर से|कौन निकला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *subah *4 *baje|us *ghar se|*kaun *nikla?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_cordon@night:b", {block: "w_hills_post@night:b", at: 2}, {block: "w_hills_cordon@night", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "30 May 2022,|कश्मीर का|पुलवामा।|Flight Lieutenant|प्रदीप मुरुगन की|Garud team|वहाँ पहुँची।", cap: "*30 *May *2022,|*Kashmir ka|*Pulwama.|Flight Lieutenant|*Pradeep *Murugan ki|*Garud *team|*wahan pahunchi.", shots: ["w_hills_convoy", {block: "w_hills_brief", at: 2}], mood: dark, big: "PRADEEP MURUGAN"}
+- {say: "शाम पाँच बजे तक|बारह घर|घेरे में थे।|पर आतंकवादी|किस घर में हैं,|कोई नहीं जानता था।", cap: "*Shaam *5 *baje tak|*12 *ghar|*ghere mein the.|Par *aatankwadi|*kis *ghar mein hain,|*koi *nahi jaanta tha.", shots: ["w_hills_village@dusty", {block: "w_hills_post@dusty", at: 2}], mood: still, big: "12 GHAR"}
+- {say: "फिर गोली चली।|उन्होंने भागने की|कोशिश की,|पर जवाब इतना तेज़ था|कि वापस|अंदर जाना पड़ा।", cap: "Phir *goli *chali.|Unhone *bhaagne ki|*koshish ki,|par *jawaab *itna *tez tha|ki *waapas|*andar jaana pada.", shots: ["w_hills_cordon@dusty", {block: "w_hills_ambush@dusty", at: 2}], mood: danger, big: "GOLI CHALI"}
+- {say: "अब घर|पता चल गया था।|मुरुगन ने|बुलेटप्रूफ़ गाड़ी|ठीक उसके सामने|लगा दी।", cap: "*Ab *ghar|*pata chal gaya tha.|*Murugan ne|*bulletproof *gaadi|*theek uske *saamne|*laga di.", shots: ["w_hills_cordon@dusty:b", {block: "w_hills_convoy@night", at: 2}], mood: drive, big: "GAADI SAAMNE"}
+- {say: "रात लंबी थी।|हर खिड़की,|हर दरवाज़े पर|नज़र।|पलक झपकने की|इजाज़त नहीं।", cap: "*Raat *lambi thi.|*Har *khidki,|*har *darwaze par|*nazar.|*Palak *jhapakne ki|*ijaazat *nahi.", shots: ["w_hills_cordon@night:c", {block: "w_hills_post@night", at: 2}], mood: still, big: "RAAT LAMBI THI"}
+- {say: "अँधेरे में|वो गोली चलाते दौड़े।|मुरुगन|अपनी आड़ छोड़कर|सामने आए,|और एक आतंकवादी को|वहीं रोक दिया।", cap: "*Andhere mein|wo *goli chalaate *daude.|*Murugan|*apni *aad *chhodkar|*saamne aaye,|aur *ek *aatankwadi ko|*wahin *rok diya.", shots: ["w_rock_ambush@night", {block: "w_hills_cordon@blue:b", at: 2}], mood: danger, big: "AAD CHHODI"}
+- {say: "उनकी हिम्मत का|सम्मान हुआ।|उन्हें|वायु सेना medal मिला।|सब्र भी|एक हथियार है।", cap: "*Unki *himmat ka|*sammaan hua.|Unhein|*Vayu *Sena *Medal mila.|*Sabr bhi|*ek *hathiyaar hai.", shots: ["w_hills_salute@dawn", {block: "w_hills_flag@dawn", at: 2}], mood: hope, big: "SABR BHI HATHIYAAR"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Garud commando (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2264454

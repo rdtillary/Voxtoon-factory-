@@ -1,0 +1,22 @@
+# HTT-40 Ankur, Air Force Station Tambaram, 22 December 2026. Every fact below is in the listed reports.
+name: ankur-htt40
+title: "Air Chief ne khud udaaya naya plane"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2353100
+- https://www.siasat.com/iaf-inducts-indigenous-htt-40-basic-trainer-aircraft-ankur-3606001/
+notes: "HTT-40 basic trainer by HAL, named Ankur, inducted 22 December 2026 at Tambaram; Chief of the Air Staff Air Chief Marshal Ashutosh Dixit and Air Marshal S Shrinivas flew the two Ankur aircraft in the flypast; goes to the Flight Instructors School."
+cover: w_plain_fcockpit
+lines:
+- {say: "नया plane|वायु सेना को सौंपना था।|और उसे उड़ाने|ख़ुद|Air Chief|बैठ गए।", cap: "*Naya *plane|*Vayu *Sena ko *saunpna tha.|Aur use *udaane|*khud|*Air *Chief|*baith gaye.", shots: ["w_plain_fcockpit", {block: "w_plain_takeoff", at: 2}], mood: danger, big: "KHUD AIR CHIEF"}
+- {say: "तो इस छोटे plane में|ऐसा क्या है?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To is *chhote *plane mein|*aisa *kya hai?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_flight:b", {block: "w_plain_fcockpit:b", at: 2}, {block: "w_plain_fcockpit", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "22 December 2026,|Tamil Nadu का|तांबरम।|Plane का नाम है|अंकुर।", cap: "*22 *December *2026,|*Tamil *Nadu ka|*Tambaram.|*Plane ka *naam hai|*Ankur.", shots: ["w_plain_people", {block: "w_plain_brief@dawn", at: 2}], mood: dark, big: "NAAM: ANKUR"}
+- {say: "अंकुर मतलब|पहली कोंपल।|वायु सेना के|नए pilots की उड़ान|इसी से|शुरू होगी।", cap: "*Ankur *matlab|*pehli *kompal.|*Vayu *Sena ke|*naye *pilots ki *udaan|*isi se|*shuru hogi.", shots: ["w_plain_scramble@dawn", {block: "w_plain_board", at: 2}], mood: still, big: "PEHLI UDAAN"}
+- {say: "पहली बार|हवा में जाने वाला|cadet डरता है।|Plane ऐसा चाहिए|जो उसकी ग़लती|माफ़ कर दे।", cap: "*Pehli *baar|*hawa mein jaane waala|*cadet *darta hai.|*Plane *aisa chahiye|jo uski *galti|*maaf kar de.", shots: ["w_plain_alarm", {block: "w_plain_flight", at: 2}], mood: danger, big: "GALTI MAAF KARE"}
+- {say: "अब तक|ऐसे plane|बाहर से भी|आते थे।|ये HAL ने|भारत में बनाया।", cap: "*Ab tak|*aise *plane|*bahar se bhi|*aate the.|Ye *HAL ne|*Bharat mein *banaya.", shots: ["w_plain_engine", {block: "w_plain_takeoff@dawn", at: 2}], mood: still, big: "BHARAT MEIN BANA"}
+- {say: "उस दिन|दो अंकुर|साथ उड़े।|एक में Air Chief थे,|दूसरे में|training command के मुखिया।", cap: "*Us *din|*do *Ankur|*saath ude.|*Ek mein *Air *Chief the,|*doosre mein|*Training *Command ke *mukhiya.", shots: ["w_plain_jets", {block: "w_plain_flight@dawn", at: 2}], mood: drive, big: "DO ANKUR"}
+- {say: "जो plane|सबसे बड़ा अफ़सर|ख़ुद उड़ा ले,|उस पर|नया cadet भी|भरोसा करेगा।", cap: "Jo *plane|*sabse *bada *afsar|*khud *uda le,|us par|*naya *cadet bhi|*bharosa karega.", shots: ["w_plain_land", {block: "w_plain_fcockpit@dawn", at: 2}], mood: hope, big: "BHAROSA"}
+- {say: "हो सकता है|उसकी अगली seat पर|कल|तुम बैठो।", cap: "*Ho sakta hai|uski *agli *seat par|*kal|*tum *baitho.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "KAL TUM BAITHO"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: desi trainer Ankur, IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353100

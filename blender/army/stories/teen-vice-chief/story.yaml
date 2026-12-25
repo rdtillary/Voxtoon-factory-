@@ -1,0 +1,22 @@
+# Three Vice Chiefs fly in Tejas, Jodhpur, 9 September 2024. Every fact below is in the listed reports.
+name: teen-vice-chief
+title: "Teeno senaon ke number do, ek saath aasmaan mein"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2053222
+- https://www.newsonair.gov.in/vice-chiefs-of-all-three-armed-forces-fly-indigenous-lca-tejas
+notes: "9 September 2024, Jodhpur, exercise Tarang Shakti; Air Marshal A P Singh flew the lead fighter; Lt Gen N S Raja Subramani and Vice Admiral Krishna Swaminathan flew in Tejas two seaters; first time the three vice chiefs flew on one occasion."
+cover: w_desert_tejfly
+lines:
+- {say: "एक थल सेना का,|एक नौसेना का,|एक वायु सेना का।|तीनों अपनी सेना के|दूसरे सबसे बड़े अफ़सर,|और तीनों हवा में।", cap: "*Ek *Army ka,|*ek *Navy ka,|*ek *Air *Force ka.|*Teeno *apni *sena ke|*doosre *sabse *bade *afsar,|aur *teeno *hawa mein.", shots: ["w_desert_tejfly", {block: "w_desert_tejfly:c", at: 2}], mood: danger, big: "TEENO HAWA MEIN"}
+- {say: "तो इतने बड़े अफ़सर|fighter plane में|बैठे क्यों?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *itne *bade *afsar|*fighter *plane mein|*baithe *kyun?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_desert_tejfly:b", {block: "w_desert_fcockpit:b", at: 2}, {block: "w_desert_tejfly", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "नौ September 2024,|Jodhpur।|कई देशों की|वायु सेनाएँ|यहाँ अभ्यास कर रही थीं।", cap: "*9 *September *2024,|*Jodhpur.|*Kai *deshon ki|*vayu *senaein|*yahan *abhyaas kar rahi thi.", shots: ["w_desert_jets", {block: "w_desert_brief", at: 2}], mood: dark, big: "JODHPUR"}
+- {say: "आगे वाला तेजस|Air Marshal|ए पी सिंह|ख़ुद उड़ा रहे थे।", cap: "*Aage waala *Tejas|Air Marshal|*A *P *Singh|*khud *uda rahe the.", shots: ["w_desert_tejfly@dawn", {block: "w_desert_fcockpit", at: 2}], mood: drive, big: "AIR MARSHAL A P SINGH"}
+- {say: "दूसरे तेजस में|Lieutenant General|राजा सुब्रमणि थे,|और एक में|Vice Admiral|कृष्णा स्वामीनाथन।", cap: "*Doosre *Tejas mein|Lieutenant General|*Raja *Subramani the,|aur *ek mein|Vice Admiral|*Krishna *Swaminathan.", shots: ["w_desert_tejcity", {block: "w_desert_scramble", at: 2}], mood: still, big: "ARMY AUR NAVY BHI"}
+- {say: "ज़रा सोचो,|जिसने पूरी ज़िंदगी|ज़मीन या समुद्र पर|काटी हो,|उसे fighter plane|कैसा लगता होगा?", cap: "Zara *socho,|jisne *poori *zindagi|*zameen ya *samudra par|*kaati ho,|use *fighter *plane|*kaisa lagta hoga?", shots: ["w_desert_tanks", {block: "w_sea_ship@dawn", at: 2}], mood: still, big: "KAISA LAGTA HOGA"}
+- {say: "पर संदेश साफ़ था।|आज की जंग|कोई एक सेना|अकेले|नहीं जीतती।", cap: "Par *sandesh *saaf tha.|*Aaj ki *jang|*koi *ek *sena|*akele|*nahi jeetti.", shots: ["w_desert_convoy", {block: "w_desert_tejfly@dusty:b", at: 2}], mood: drive, big: "AKELE NAHI"}
+- {say: "और plane|भारत का अपना।|अगर बड़े अफ़सर|उस पर|अपनी जान का भरोसा करें,|तो और क्या|सबूत चाहिए?", cap: "Aur *plane|*Bharat ka *apna.|Agar *bade *afsar|us par|*apni *jaan ka *bharosa karein,|to *aur *kya|*saboot chahiye?", shots: ["w_desert_tejland", {block: "w_desert_tejfly@dawn:c", at: 2}], mood: hope, big: "AUR KYA SABOOT"}
+- {say: "तीन वर्दियाँ,|एक आसमान।|ऐसा|पहली बार|हुआ था।", cap: "*Teen *vardiyan,|*ek *aasmaan.|*Aisa|*pehli *baar|*hua tha.", shots: ["w_desert_salute@dawn", {block: "w_desert_flag@dawn", at: 2}], mood: hope, big: "PEHLI BAAR"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_desert_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Tejas ki wo udaan, IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2053222

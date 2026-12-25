@@ -1,0 +1,24 @@
+# Gp Capt Shubhanshu Shukla, International Space Station, June to July 2025, Ashoka Chakra. Every fact below is in the listed reports.
+name: shukla-space
+title: "NDA ka cadet jo antariksh tak pahuncha"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2144844
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2218540
+- https://en.wikipedia.org/wiki/Shubhanshu_Shukla
+- https://www.businesstoday.in/india/story/republic-day-honour-president-murmu-confers-ashoka-chakra-to-axiom-4-pilot-shubhanshu-shukla-512853-2026-01-26
+notes: "Cleared NDA, moved by the Kargil war; commissioned June 2006 in the fighter stream; over 2,000 flying hours; launched 25 June 2025; docked 26 June; first Indian on the ISS; back on 15 July 2025; 41 years after the first Indian in space; Ashoka Chakra on Republic Day 2026."
+cover: w_sea_station
+lines:
+- {say: "धरती से|चार सौ kilometer ऊपर,|एक भारतीय फ़ौजी|खिड़की से|अपना देश|देख रहा था।", cap: "*Dharti se|*400 *kilometer *oopar,|ek *Bhartiya *fauji|*khidki se|*apna *desh|*dekh raha tha.", shots: ["w_sea_station", {block: "w_sea_station:c", at: 2}], mood: danger, big: "400 KM OOPAR"}
+- {say: "तो एक आम लड़का|वहाँ तक|पहुँचा कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To ek *aam *ladka|*wahan tak|*pahuncha *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_rocket:b", {block: "w_plain_sukfly:b", at: 2}, {block: "w_sea_station:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "नाम है|शुभांशु शुक्ला।|Kargil युद्ध ने|उन्हें इतना छुआ|कि उन्होंने|NDA का exam दे दिया।", cap: "*Naam hai|*Shubhanshu *Shukla.|*Kargil *yuddh ne|unhein *itna *chhua|ki unhone|*NDA ka *exam de diya.", shots: ["w_plain_march", {block: "w_plain_flag", at: 2}], mood: dark, big: "SHUBHANSHU SHUKLA"}
+- {say: "2006 में|वायु सेना में|fighter pilot बने।|MiG, Jaguar, Sukhoi,|दो हज़ार घंटे से ज़्यादा|उड़ान।", cap: "*2006 mein|*Vayu *Sena mein|*fighter *pilot bane.|*MiG, *Jaguar, *Sukhoi,|*2000 *ghante se *zyada|*udaan.", shots: ["w_plain_sukfly", {block: "w_plain_fcockpit", at: 2}], mood: drive, big: "FIGHTER PILOT"}
+- {say: "फिर आया|पच्चीस June 2025।|Rocket के ऊपर|एक छोटे से यान में|वो बैठे थे।", cap: "Phir aaya|*25 *June *2025.|*Rocket ke oopar|ek *chhote se *yaan mein|wo *baithe the.", shots: ["w_plain_rocket@dawn", {block: "w_plain_control", at: 2}], mood: danger, big: "25 JUNE 2025"}
+- {say: "अगले दिन|उनका यान|space station से जुड़ा।|वहाँ पहुँचने वाले|वो पहले भारतीय थे।", cap: "*Agle *din|unka *yaan|*space *station se *juda.|*Wahan *pahunchne waale|wo *pehle *Bhartiya the.", shots: ["w_sea_station:b", {block: "w_plain_control@night", at: 2}], mood: drive, big: "PEHLE BHARTIYA"}
+- {say: "इकतालीस साल बाद|कोई भारतीय|अंतरिक्ष में था।|वहाँ उन्होंने|भारत के प्रयोग|किए।", cap: "*41 *saal baad|*koi *Bhartiya|*antariksh mein tha.|*Wahan unhone|*Bharat ke *prayog|*kiye.", shots: ["w_sea_station:c", {block: "w_plain_people@night", at: 2}], mood: still, big: "41 SAAL BAAD"}
+- {say: "पंद्रह July को|वो समुद्र में उतरे।|और छह महीने बाद|उनके सीने पर|अशोक चक्र था।", cap: "*15 *July ko|wo *samudra mein *utre.|Aur *6 *mahine baad|unke *seene par|*Ashoka *Chakra tha.", shots: ["w_sea_chutepod", {block: "w_sea_chutepod@dawn:b", at: 2}], mood: hope, big: "ASHOKA CHAKRA"}
+- {say: "एक form,|एक exam,|एक फ़ैसला।|आसमान भी|आख़िरी मंज़िल|नहीं है।", cap: "*Ek *form,|*ek *exam,|*ek *faisla.|*Aasmaan bhi|*aakhri *manzil|*nahi hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "EK FAISLA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Wing Commander Shubhanshu Shukla, PMO / GODL-India"}   # https://commons.wikimedia.org/wiki/File:Wing_Commander_Shubhanshu_Shukla.jpg

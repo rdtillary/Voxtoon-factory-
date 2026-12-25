@@ -1,0 +1,22 @@
+# LCA Navy lands on INS Vikrant, 6 February 2023. Every fact below is in the listed reports.
+name: lca-vikrant
+title: "Desi plane, desi jahaaz, pehli landing"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1896759
+- https://zeenews.india.com/aviation/historical-after-lca-navy-mig-29k-fighter-jet-makes-maiden-landing-on-ins-vikrant-watch-video-2570875.html
+notes: "6 February 2023, LCA (Navy) and MiG-29K landed on INS Vikrant, flown by naval test pilots; Vikrant designed by the Navy, built at Cochin Shipyard, commissioned 2 September 2022; air trials since 13 December 2022."
+cover: w_sea_carrier
+lines:
+- {say: "नीचे समुद्र,|सामने एक|छोटी सी पट्टी,|और वो भी|हिल रही थी।|यहीं plane उतारना था।", cap: "*Neeche *samudra,|*saamne ek|*chhoti si *patti,|aur *wo bhi|*hil rahi thi.|*Yahin *plane *utaarna tha.", shots: ["w_sea_carrier", {block: "w_sea_fcockpit", at: 2}], mood: danger, big: "HILTI HUI PATTI"}
+- {say: "तो चलते जहाज़ पर|plane|रुकता कैसे है?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *chalte *jahaaz par|*plane|*rukta *kaise hai?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_carrier:b", {block: "w_sea_fcockpit:b", at: 2}, {block: "w_sea_carrier", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "छह February 2023,|INS विक्रांत।|भारत में बना|पहला विमान वाहक|जहाज़।", cap: "*6 *February *2023,|*INS *Vikrant.|*Bharat mein *bana|*pehla *vimaan *vaahak|*jahaaz.", shots: ["w_sea_newcarrier", {block: "w_sea_ship@dawn", at: 2}], mood: dark, big: "INS VIKRANT"}
+- {say: "और उसकी तरफ़|आ रहा था|भारत का ही बना|हल्का लड़ाकू विमान,|नौसेना वाला तेजस।", cap: "Aur uski taraf|*aa raha tha|*Bharat ka hi *bana|*halka *ladaaku *vimaan,|*Navy waala *Tejas.", shots: ["w_sea_tejfly", {block: "w_sea_tejfly:c", at: 2}], mood: drive, big: "NAVY WAALA TEJAS"}
+- {say: "ज़मीन पर runway|kilometers लंबा होता है।|यहाँ जगह|उसका|छोटा सा हिस्सा है।", cap: "*Zameen par *runway|*kilometers *lamba hota hai.|*Yahan *jagah|uska|*chhota sa *hissa hai.", shots: ["w_plain_tejland", {block: "w_sea_carrier:c", at: 2}], mood: still, big: "CHHOTA SA HISSA"}
+- {say: "इसलिए deck पर|मोटे तार|बिछे होते हैं।|Plane के पीछे|एक hook होता है,|जो तार को|पकड़ लेता है।", cap: "Isliye *deck par|*mote *taar|*bichhe hote hain.|*Plane ke *peeche|ek *hook hota hai,|jo *taar ko|*pakad leta hai.", shots: ["w_sea_newcarrier:b", {block: "w_sea_carrier@dawn", at: 2}], mood: still, big: "HOOK AUR TAAR"}
+- {say: "और pilot को|उतरते वक़्त|पूरा ज़ोर|लगाए रखना पड़ता है।|तार छूटा,|तो उसी पल|वापस उड़ना होगा।", cap: "Aur *pilot ko|*utarte *waqt|*poora *zor|*lagaaye rakhna padta hai.|*Taar *chhoota,|to *usi *pal|*waapas *udna hoga.", shots: ["w_sea_fcockpit@dawn", {block: "w_sea_tejfly@dawn", at: 2}], mood: danger, big: "TAAR CHHOOTA TO?"}
+- {say: "पहिए deck से लगे,|hook ने|तार पकड़ा,|और plane|कुछ ही second में|रुक गया।", cap: "*Pahiye *deck se *lage,|*hook ne|*taar *pakda,|aur *plane|*kuchh hi *second mein|*ruk gaya.", shots: ["w_sea_carrier@dawn:b", {block: "w_sea_newcarrier@dawn", at: 2}], mood: hope, big: "RUK GAYA"}
+- {say: "अपना जहाज़,|अपना plane,|अपना pilot।|उस दिन|तीनों एक साथ|इतिहास में उतरे।", cap: "*Apna *jahaaz,|*apna *plane,|*apna *pilot.|*Us *din|*teeno *ek *saath|*itihaas mein *utre.", shots: ["w_sea_skijump@dawn", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "TEENO APNE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INS Vikrant par LCA Navy, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1896759

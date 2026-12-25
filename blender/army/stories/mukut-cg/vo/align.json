@@ -1,0 +1,405 @@
+{
+ "sec": 47.26745833333333,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Jinka *ghar *samudra hai,",
+   "say": "जिनका घर समुद्र है,",
+   "a": 0.14,
+   "b": 1.26,
+   "ok": 0.98
+  },
+  {
+   "line": 1,
+   "cap": "wo *pahunch gaye",
+   "say": "वो पहुँच गए",
+   "a": 1.622,
+   "b": 2.282,
+   "ok": 0.78
+  },
+  {
+   "line": 1,
+   "cap": "*7000 *meter *oonche",
+   "say": "सात हज़ार meter ऊँचे",
+   "a": 2.442,
+   "b": 3.622,
+   "ok": 0.87
+  },
+  {
+   "line": 1,
+   "cap": "*barf ke *pahaad par.",
+   "say": "बर्फ़ के पहाड़ पर।",
+   "a": 3.742,
+   "b": 4.582,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "To *samudra waale",
+   "say": "तो समुद्र वाले",
+   "a": 4.964,
+   "b": 5.704,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "*pahaad par",
+   "say": "पहाड़ पर",
+   "a": 5.784,
+   "b": 6.124,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "*kya kar rahe the?",
+   "say": "क्या कर रहे थे?",
+   "a": 6.204,
+   "b": 6.844,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.276,
+   "b": 8.438,
+   "ok": 0.89
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.518,
+   "b": 9.418,
+   "ok": 0.96
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.458,
+   "b": 10.258,
+   "ok": 0.94
+  },
+  {
+   "line": 3,
+   "cap": "Ye hain",
+   "say": "ये हैं",
+   "a": 10.958,
+   "b": 11.238,
+   "ok": 0.84
+  },
+  {
+   "line": 3,
+   "cap": "*Indian *Coast *Guard ke",
+   "say": "Indian Coast Guard के",
+   "a": 11.398,
+   "b": 12.278,
+   "ok": 0.93
+  },
+  {
+   "line": 3,
+   "cap": "*17 *jawan.",
+   "say": "सत्रह जवान।",
+   "a": 12.358,
+   "b": 12.978,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "*September *2026 mein",
+   "say": "September 2026 में",
+   "a": 13.41,
+   "b": 14.83,
+   "ok": 0.76
+  },
+  {
+   "line": 3,
+   "cap": "wo *Uttarakhand se",
+   "say": "वो Uttarakhand से",
+   "a": 15.052,
+   "b": 15.792,
+   "ok": 0.88
+  },
+  {
+   "line": 3,
+   "cap": "*nikle.",
+   "say": "निकले।",
+   "a": 15.852,
+   "b": 16.112,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "*Samudra ke kinaare",
+   "say": "समुद्र के किनारे",
+   "a": 16.692,
+   "b": 17.532,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "*hawa *bharpoor hoti hai.",
+   "say": "हवा भरपूर होती है।",
+   "a": 17.632,
+   "b": 18.652,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "*Pahaad par",
+   "say": "पहाड़ पर",
+   "a": 19.014,
+   "b": 19.434,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "*phephde *har *saans ke liye",
+   "say": "फेफड़े हर साँस के लिए",
+   "a": 19.534,
+   "b": 20.594,
+   "ok": 0.86
+  },
+  {
+   "line": 4,
+   "cap": "*ladte hain.",
+   "say": "लड़ते हैं।",
+   "a": 20.654,
+   "b": 21.034,
+   "ok": 0.98
+  },
+  {
+   "line": 5,
+   "cap": "Isliye",
+   "say": "इसलिए",
+   "a": 21.434,
+   "b": 21.754,
+   "ok": 0.94
+  },
+  {
+   "line": 5,
+   "cap": "*18 *mahine tak",
+   "say": "अठारह महीने तक",
+   "a": 21.914,
+   "b": 22.714,
+   "ok": 0.88
+  },
+  {
+   "line": 5,
+   "cap": "unhonne",
+   "say": "उन्होंने",
+   "a": 22.794,
+   "b": 23.034,
+   "ok": 0.98
+  },
+  {
+   "line": 5,
+   "cap": "*thoda *thoda karke",
+   "say": "थोड़ा थोड़ा करके",
+   "a": 23.134,
+   "b": 23.874,
+   "ok": 0.98
+  },
+  {
+   "line": 5,
+   "cap": "*shareer ko *sikhaya.",
+   "say": "शरीर को सिखाया।",
+   "a": 23.974,
+   "b": 24.734,
+   "ok": 0.97
+  },
+  {
+   "line": 6,
+   "cap": "*1 *October ko",
+   "say": "एक October को",
+   "a": 25.334,
+   "b": 25.954,
+   "ok": 0.81
+  },
+  {
+   "line": 6,
+   "cap": "*base *camp laga.",
+   "say": "base camp लगा।",
+   "a": 26.054,
+   "b": 26.714,
+   "ok": 0.89
+  },
+  {
+   "line": 6,
+   "cap": "*Uske *baad",
+   "say": "उसके बाद",
+   "a": 26.994,
+   "b": 27.434,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "*mausam ne",
+   "say": "मौसम ने",
+   "a": 27.514,
+   "b": 27.914,
+   "ok": 0.96
+  },
+  {
+   "line": 6,
+   "cap": "*poora *imtihaan liya.",
+   "say": "पूरा इम्तिहान लिया।",
+   "a": 27.994,
+   "b": 28.874,
+   "ok": 0.96
+  },
+  {
+   "line": 7,
+   "cap": "Aur *7 *October ko",
+   "say": "और सात October को",
+   "a": 29.314,
+   "b": 30.234,
+   "ok": 0.81
+  },
+  {
+   "line": 7,
+   "cap": "wo *7045 *meter oonchi",
+   "say": "वो 7045 meter ऊँची",
+   "a": 30.334,
+   "b": 32.014,
+   "ok": 0.84
+  },
+  {
+   "line": 7,
+   "cap": "*Mukut *choti par",
+   "say": "मुकुट चोटी पर",
+   "a": 32.114,
+   "b": 32.814,
+   "ok": 0.8
+  },
+  {
+   "line": 7,
+   "cap": "*khade the.",
+   "say": "खड़े थे।",
+   "a": 32.894,
+   "b": 33.234,
+   "ok": 0.98
+  },
+  {
+   "line": 8,
+   "cap": "Par ye *manzil *nahi,",
+   "say": "पर ये मंज़िल नहीं,",
+   "a": 33.754,
+   "b": 34.614,
+   "ok": 0.9
+  },
+  {
+   "line": 8,
+   "cap": "sirf *taiyaari thi.",
+   "say": "सिर्फ़ तैयारी थी।",
+   "a": 34.854,
+   "b": 35.614,
+   "ok": 0.96
+  },
+  {
+   "line": 8,
+   "cap": "*2027 mein",
+   "say": "2027 में",
+   "a": 36.094,
+   "b": 37.054,
+   "ok": 0.91
+  },
+  {
+   "line": 8,
+   "cap": "*Coast *Guard ke",
+   "say": "Coast Guard के",
+   "a": 37.134,
+   "b": 37.654,
+   "ok": 0.93
+  },
+  {
+   "line": 8,
+   "cap": "*50 *saal *poore honge.",
+   "say": "पचास साल पूरे होंगे।",
+   "a": 37.754,
+   "b": 38.754,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "Aur *us *saal",
+   "say": "और उस साल",
+   "a": 39.174,
+   "b": 39.714,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "unka *nishaana hai",
+   "say": "उनका निशाना है",
+   "a": 39.834,
+   "b": 40.594,
+   "ok": 0.98
+  },
+  {
+   "line": 9,
+   "cap": "*Everest.",
+   "say": "Everest।",
+   "a": 40.734,
+   "b": 41.114,
+   "ok": 0.88
+  },
+  {
+   "line": 9,
+   "cap": "*Samudra se",
+   "say": "समुद्र से",
+   "a": 41.454,
+   "b": 41.934,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "*duniya ki *chhat tak.",
+   "say": "दुनिया की छत तक।",
+   "a": 42.054,
+   "b": 42.914,
+   "ok": 0.96
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 43.274,
+   "b": 43.894,
+   "ok": 0.93
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 43.954,
+   "b": 44.554,
+   "ok": 0.97
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 44.874,
+   "b": 45.794,
+   "ok": 0.94
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 45.914,
+   "b": 46.434,
+   "ok": 0.98
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 46.494,
+   "b": 47.174,
+   "ok": 0.87
+  }
+ ]
+}

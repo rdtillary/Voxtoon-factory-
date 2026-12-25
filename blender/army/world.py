@@ -910,8 +910,8 @@ def barge():
     if SKY in('night','blue'):lamp((0,-8,24),5200,(1,.72,.42),1.5)
     air();cams(a=[(0,(66,-76,20),(0,14,7)),(4,(52,-70,14),(0,14,7))],b=[(0,(-34,-40,9),(0,10,9)),(4,(-30,-46,8),(0,10,9))],lens=17,floor=2.);end(.1)
 def digout():
-    """soldiers dig a buried car out of the snow"""
-    sky(SKY);sn=shade('snowcap',(.86,.89,.94),.8);put(car((.35,.04,.03)),0,2,8);put(car((.05,.10,.22)),4.2,9,-6)
+    """soldiers dig a buried car out of the snow; everywhere else out of brown mud, with olive army cars"""
+    sky(SKY);sw=WORLD=='snow';sn=shade('snowcap',(.86,.89,.94),.8) if sw else dirty('mudcap',(.17,.12,.075),.85);put(car((.35,.04,.03) if sw else (.07,.09,.035),sw),0,2,8);put(car((.05,.10,.22) if sw else (.07,.09,.035),sw),4.2,9,-6)
     for i,(x,y,a,b,c) in enumerate(((-1.4,2.2,1.0,2.6,.75),(1.5,2.4,1.1,2.4,.7),(0,-.1,1.6,1.0,.6),(.2,4.9,1.7,1.3,.95),(5.6,9,1.2,2.7,.9),(2.9,9.4,.9,2.4,.6))):K=Kit('dr');K.ball((0,0,0),(a,b,c),sn);put(K,x,y,0,gz(x,y)-.08)
     k=shade('chass',(.03,.03,.032),.6);w=dirty('wood3',(.24,.15,.08),.7)
     for i,(x,y,a) in enumerate(((-2.3,-.2,140),(2.2,-.4,214),(-2.9,2.6,96),(2.9,2.6,262))):

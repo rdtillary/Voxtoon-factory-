@@ -1,0 +1,23 @@
+# Navy divers train for the Gaganyaan crew module, Kochi, 2023; TV-D1 recovery 21 October 2023. Every fact below is in the listed reports.
+name: gaganyaan-divers
+title: "Antariksh se girta yaan, aur neeche Navy"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1936874
+- https://en.wikipedia.org/wiki/Test_Vehicle_Abort_Mission-1
+- https://www.isro.gov.in/ISRO%5FEN/CrewRecoveryTrainingPlan_Gaganyaan.html
+notes: "First batch of recovery divers and Marine Commandos trained two weeks at the Water Survival Training Facility, Kochi, phase 1 done July 2023; test vehicle flight TV-D1 on 21 October 2023, crew module came down in the Bay of Bengal under parachutes and was recovered by INS Shakti in rough seas."
+cover: w_sea_capsule
+lines:
+- {say: "सोचो,|अंतरिक्ष से लौटता यान|समुद्र में गिरा।|अंदर इंसान हैं,|और लहरें|उसे डुबा सकती हैं।", cap: "*Socho,|*antariksh se *lautta *yaan|*samudra mein *gira.|*Andar *insaan hain,|aur *lehrein|use *duba sakti hain.", shots: ["w_sea_chutepod", {block: "w_sea_capsule", at: 2}], mood: danger, big: "ANDAR INSAAN HAIN"}
+- {say: "तो इतने बड़े समुद्र में|उसे पकड़ेगा कौन?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *itne *bade *samudra mein|use *pakdega *kaun?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_capsule:b", {block: "w_sea_zodiac:b", at: 2}, {block: "w_sea_chutepod:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "भारत का|गगनयान mission|हमारे astronauts को|अंतरिक्ष भेजेगा,|और लौटना होगा|समुद्र में।", cap: "*Bharat ka|*Gaganyaan *mission|*hamare *astronauts ko|*antariksh *bhejega,|aur *lautna hoga|*samudra mein.", shots: ["w_plain_rocket", {block: "w_sea_station", at: 2}], mood: dark, big: "GAGANYAAN"}
+- {say: "इसलिए 2023 में|Kochi में|नौसेना के गोताखोर|और marine commandos|एक ख़ास training में|उतरे।", cap: "Isliye *2023 mein|*Kochi mein|*Navy ke *gotakhor|aur *Marine *Commandos|ek *khaas *training mein|*utre.", shots: ["w_sea_dive", {block: "w_sea_capsule@night", at: 2}], mood: drive, big: "KHAAS TRAINING"}
+- {say: "नक़ली यान,|नक़ली लहरें,|और एक सवाल।|यान को|पलटने से पहले|कैसे थामें?", cap: "*Naqli *yaan,|*naqli *lehrein,|aur *ek *sawaal.|*Yaan ko|*palatne se *pehle|*kaise *thaamein?", shots: ["w_sea_capsule@rain", {block: "w_sea_overboard", at: 2}], mood: danger, big: "KAISE THAAMEIN"}
+- {say: "जवाब था|हवा से भरा एक घेरा।|गोताखोर उसे|यान के चारों तरफ़|बाँध देते हैं,|और वो|तैरता रहता है।", cap: "*Jawaab tha|*hawa se *bhara ek *ghera.|*Gotakhor use|*yaan ke *chaaron taraf|*baandh dete hain,|aur wo|*tairta rehta hai.", shots: ["w_sea_capsule:c", {block: "w_sea_capsule@dawn", at: 2}], mood: still, big: "HAWA KA GHERA"}
+- {say: "फिर 21 October 2023,|असली इम्तिहान।|Rocket उड़ा,|और यान|parachute से|बंगाल की खाड़ी में|उतरा।", cap: "Phir *21 *October *2023,|*asli *imtihaan.|*Rocket uda,|aur *yaan|*parachute se|*Bengal ki *khaadi mein|*utra.", shots: ["w_plain_rocket@dusty:b", {block: "w_sea_chutepod:b", at: 2}], mood: danger, big: "ASLI IMTIHAAN"}
+- {say: "समुद्र उछल रहा था,|फिर भी|INS शक्ति की team ने|उसे|ढूँढकर|निकाल लिया।", cap: "*Samudra *uchhal raha tha,|*phir bhi|*INS *Shakti ki *team ne|use|*dhoondhkar|*nikaal liya.", shots: ["w_sea_zodiac", {block: "w_sea_ship@dusty", at: 2}], mood: hope, big: "NIKAAL LIYA"}
+- {say: "जब कोई भारतीय|अपने यान से लौटेगा,|तो सबसे पहले|जो हाथ बढ़ेगा,|वो एक फ़ौजी का|होगा।", cap: "Jab *koi *Bhartiya|*apne *yaan se *lautega,|to *sabse *pehle|jo *haath *badhega,|wo *ek *fauji ka|hoga.", shots: ["w_sea_salute@dawn", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "PEHLA HAATH FAUJI KA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Kochi mein yaan ke saath Navy ke gotakhor, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1936874

@@ -1,0 +1,22 @@
+# Military Combat Parachute System, October 2025. Every fact below is in the listed reports.
+name: jump-32000
+title: "32,000 feet se chhalaang"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2179628
+- https://www.thestatesman.com/india/drdos-indigenous-mcps-sets-record-with-32000-ft-combat-freefall-jump-1503499879.html/amp
+notes: "DRDO Military Combat Parachute System; combat free fall from 32,000 feet by Indian Air Force test jumpers; the only one in use with the Indian forces that can open above 25,000 feet; slower descent, better steering; works with NavIC."
+cover: w_hills_freefall
+lines:
+- {say: "जितनी ऊँचाई पर|यात्री विमान उड़ते हैं,|वहाँ से|वायु सेना के जवान|बाहर कूद गए।", cap: "*Jitni *oonchai par|*yaatri *vimaan udte hain,|*wahan se|*Vayu *Sena ke *jawan|*bahar *kood gaye.", shots: ["w_hills_freefall", {block: "w_plain_flight", at: 2}], mood: danger, big: "32,000 FEET"}
+- {say: "तो उतनी ऊँचाई से|कूदकर|ज़िंदा कैसे उतरे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *utni *oonchai se|*koodkar|*zinda *kaise *utre?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_freefall:b", {block: "w_plain_paradrop:b", at: 2}, {block: "w_hills_freefall", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "October 2025।|DRDO ने|एक नया parachute|बनाया था।|अब उसे|परखना था।", cap: "*October *2025.|*DRDO ne|ek *naya *parachute|*banaya tha.|*Ab use|*parakhna tha.", shots: ["w_plain_board", {block: "w_plain_brief", at: 2}], mood: dark, big: "OCTOBER 2025"}
+- {say: "32 हज़ार feet पर|हवा इतनी पतली है|कि बिना oxygen|इंसान|होश खो देता है।", cap: "*32,000 *feet par|*hawa *itni *patli hai|ki *bina *oxygen|*insaan|*hosh *kho deta hai.", shots: ["w_plain_flight@dawn", {block: "w_hills_freefall@dawn", at: 2}], mood: danger, big: "HOSH KHO DETE HAIN"}
+- {say: "ठंड इतनी|कि खुली उँगलियाँ|जम जाएँ।|और फिर भी|वो|plane के दरवाज़े पर|खड़े थे।", cap: "*Thand *itni|ki *khuli *ungliyan|*jam jaayein.|Aur *phir bhi|wo|*plane ke *darwaze par|*khade the.", shots: ["w_plain_flight:b", {block: "w_plain_cockpit", at: 2}], mood: danger, big: "PLANE KA DARWAZA"}
+- {say: "छलाँग।|नीचे धरती|धीरे धीरे बड़ी होती है।|कान में|सिर्फ़ हवा की|आवाज़।", cap: "*Chhalaang.|*Neeche *dharti|*dheere *dheere *badi hoti hai.|*Kaan mein|sirf *hawa ki|*awaaz.", shots: ["w_plain_freefall", {block: "w_rock_freefall:b", at: 2}], mood: drive, big: "SIRF HAWA"}
+- {say: "फिर parachute खुला।|इसे मोड़ा जा सकता है,|ताकि जवान|दूर से उड़कर|सही जगह पर|उतरे।", cap: "Phir *parachute *khula.|Ise *moda ja sakta hai,|taaki *jawan|*door se udkar|*sahi *jagah par|*utre.", shots: ["w_plain_paradrop", {block: "w_hills_paradrop", at: 2}], mood: drive, big: "PARACHUTE KHULA"}
+- {say: "आज हमारी सेनाओं के पास|यही अकेला|parachute है|जो 25 हज़ार feet से|ऊपर खुल सकता है।", cap: "*Aaj *hamari *senaon ke paas|*yahi *akela|*parachute hai|jo *25,000 *feet se|*oopar *khul sakta hai.", shots: ["w_hills_paradrop@dawn", {block: "w_plain_control", at: 2}], mood: hope, big: "YAHI AKELA"}
+- {say: "और रास्ता दिखाने वाला|satellite भी|अपना है।|कपड़ा अपना, धागा अपना,|हौसला|अपना।", cap: "Aur *raasta *dikhaane waala|*satellite bhi|*apna hai.|*Kapda *apna, *dhaaga *apna,|*hausla|*apna.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "HAUSLA APNA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: desi parachute ka test, DRDO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2179628

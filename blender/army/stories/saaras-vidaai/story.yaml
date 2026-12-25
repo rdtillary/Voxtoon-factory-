@@ -1,0 +1,22 @@
+# UH-3H helicopter farewell, INS Dega, 28 June 2024. Every fact below is in the listed reports.
+name: saaras-vidaai
+title: "17 saal logon ko bachaya, phir vidaai"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2029416
+- https://www.thestatesman.com/india/indian-navy-bids-farewell-to-uh-3h-helicopter-1503314967.html
+notes: "UH-3H helicopters came in 2007 with INS Jalashwa; INAS 350 named Saaras, commissioned 24 March 2009 at INS Dega, Visakhapatnam; disaster relief, search and rescue, special operations; de-inducted 28 June 2024 after 17 years; replaced by Sea King 42C."
+cover: w_sea_shipwinch
+lines:
+- {say: "सत्रह साल तक|ये helicopter|डूबते लोगों के ऊपर|आकर रुका।|आज इसकी|विदाई थी।", cap: "*17 *saal tak|ye *helicopter|*doobte *logon ke oopar|*aakar *ruka.|*Aaj iski|*vidaai thi.", shots: ["w_sea_shipwinch", {block: "w_sea_shipheli@dawn", at: 2}], mood: sad, big: "17 SAAL KA SAATH"}
+- {say: "तो एक helicopter को|इतनी इज़्ज़त से|विदा क्यों किया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To ek *helicopter ko|*itni *izzat se|*vida *kyun kiya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_shipheli:b", {block: "w_plain_heliland:b", at: 2}, {block: "w_sea_shipwinch:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "साल 2007।|जहाज़ जलाश्व के साथ|ये समुद्र पार से|भारत आए।|नाम मिला|सारस।", cap: "*Saal *2007.|*Jahaaz *Jalashwa ke saath|ye *samudra *paar se|*Bharat aaye.|*Naam mila|*Saaras.", shots: ["w_sea_ship", {block: "w_sea_shipheli", at: 2}], mood: dark, big: "NAAM: SAARAS"}
+- {say: "घर बना|Visakhapatnam,|जहाँ का समुद्र|हर साल|तूफ़ान लाता है।", cap: "*Ghar bana|*Visakhapatnam,|jahan ka *samudra|*har *saal|*toofaan laata hai.", shots: ["w_sea_ship@storm", {block: "w_plain_heliland", at: 2}], mood: still, big: "VISAKHAPATNAM"}
+- {say: "जब सड़कें डूबतीं,|और नाव भी|नहीं पहुँचती,|तब आसमान से|इसकी आवाज़|आती थी।", cap: "Jab *sadkein *doobti,|aur *naav bhi|*nahi pahunchti,|*tab *aasmaan se|iski *awaaz|*aati thi.", shots: ["w_flood_choppers", {block: "w_flood_stranded", at: 2}], mood: drive, big: "AASMAAN SE AWAAZ"}
+- {say: "कभी खाना गिराया,|कभी दवा,|और कभी|रस्सी से|किसी की पूरी दुनिया|ऊपर खींच ली।", cap: "*Kabhi *khaana giraya,|*kabhi *dawa,|aur *kabhi|*rassi se|*kisi ki *poori *duniya|*oopar *kheench li.", shots: ["w_flood_supply", {block: "w_flood_lower", at: 2}], mood: hope, big: "RASSI SE ZINDAGI"}
+- {say: "28 June 2024 को|INS डेगा पर|वो लोग आए|जिन्होंने|इसे उड़ाया था,|अपने परिवारों के साथ।", cap: "*28 *June *2024 ko|*INS *Dega par|*wo *log aaye|jinhone|ise *udaaya tha,|*apne *parivaaron ke saath.", shots: ["w_plain_people", {block: "w_plain_scramble@dawn", at: 2}], mood: still, big: "PURAANE SAATHI"}
+- {say: "अब एक सारस|हमेशा के लिए|Visakhapatnam में|खड़ा रहेगा,|ताकि बच्चे|उसे देख सकें।", cap: "*Ab ek *Saaras|*hamesha ke liye|*Visakhapatnam mein|*khada rahega,|taaki *bachche|use *dekh sakein.", shots: ["w_plain_heliland@dawn", {block: "w_plain_cockpit@dawn", at: 2}], mood: still, big: "HAMESHA KE LIYE"}
+- {say: "मशीनें|बूढ़ी हो जाती हैं।|पर जिन्हें उन्होंने बचाया,|वो आज भी|ज़िंदा हैं।", cap: "*Machinein|*boodhi ho jaati hain.|Par *jinhein unhone *bachaya,|wo *aaj bhi|*zinda hain.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "WO AAJ BHI ZINDA HAIN"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Navy ka UH-3H helicopter, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2029416
