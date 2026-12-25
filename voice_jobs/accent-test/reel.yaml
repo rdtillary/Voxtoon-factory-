@@ -1,0 +1,9 @@
+title: accent test
+voice: Sadaltager
+cast: {io: {voice: Charon}, hero: {voice: Achird}}
+lines:
+- {who: hero, say: "Myself... from Rohtak, sir.", shot: iop_hero}
+- {who: hero, say: "Good morning sir, may I come in?", shot: iop_hero}
+- {who: io, say: "NCC का motto क्या है?", shot: iop_io}
+- {say: "Call letter, admit card, दस photos, formals, और sports shoes।", shot: iop_board}
+- {who: io, say: "Comment करो PRO!", shot: iop_io}
