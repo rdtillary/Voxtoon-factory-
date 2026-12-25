@@ -1,0 +1,22 @@
+# Boat Soe Wai Yan Htoo, near Barren Island, November 2024. Every fact below is in the listed reports.
+name: andaman-5500
+title: "Ek shak, aur 5500 kilo drugs"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2077225
+- https://maritime-executive.com/article/indian-coast-guard-makes-its-largest-ever-drug-bust-seizing-nearly-six-tons
+notes: "Dornier saw the boat on 24 November 2024 near Barren Island; fast patrol vessel; six crew; satellite phone; about 5,500 kg methamphetamine in 2 kg packets, more than 3,000 packets by early count (so packets number is left out)."
+cover: w_sea_fishboat
+lines:
+- {say: "एक छोटी सी boat,|छह लोग,|और अंदर छुपे थे|साढ़े पाँच हज़ार kilo|drugs।", cap: "Ek *chhoti si *boat,|*6 log,|aur andar *chhupe the|*5500 *kilo|*drugs.", shots: ["w_sea_fishboat@dawn:b", {block: "w_sea_custody:b", at: 2}], mood: danger, big: "5500 KILO"}
+- {say: "तो इतनी बड़ी खेप|पकड़ी कैसे गई?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itni badi *khep|*pakdi *kaise gayi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_patrol@dawn", {block: "w_sea_fishboat@dawn", at: 2}, {block: "w_sea_fishboat@dawn:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "November 2024,|Andaman के पास|Barren Island,|जहाँ भारत का|active volcano है।", cap: "*November *2024,|*Andaman ke paas|*Barren *Island,|jahan *Bharat ka|*active *volcano hai.", shots: ["w_sea_patrol", {block: "w_sea_flight@dawn:b", at: 3}], mood: dark, big: "BARREN ISLAND"}
+- {say: "Coast Guard का Dornier|रोज़ की गश्त पर था,|और pilot को|एक boat|अजीब लगी।", cap: "*Coast *Guard ka *Dornier|roz ki *gasht par tha,|aur *pilot ko|ek boat|*ajeeb lagi.", shots: ["w_sea_cockpit@dawn", {block: "w_sea_fishboat:c", at: 3}], mood: still, big: "AJEEB BOAT"}
+- {say: "उन्होंने radio पर कहा,|speed कम करो,|पर boat ने|रफ़्तार और|बढ़ा दी।", cap: "Unhone *radio par kaha,|*speed *kam karo,|par boat ne|raftaar *aur|*badha di.", shots: ["w_sea_flight@dawn", {block: "w_sea_mboats@dawn", at: 2}], mood: danger, big: "SPEED BADHI"}
+- {say: "Pilot ने|Port Blair को बताया,|और वहाँ से|एक तेज़ जहाज़|उसके पीछे निकला।", cap: "Pilot ne|*Port *Blair ko bataya,|aur wahan se|ek *tez *jahaaz|uske *peeche nikla.", shots: ["w_sea_control", {block: "w_sea_ship", at: 2}], mood: drive, big: "PEECHHA"}
+- {say: "Boat पकड़ी गई,|और जब तलाशी ली,|तो packet पर packet|निकलते गए,|सब नशे के।", cap: "Boat *pakdi gayi,|aur jab *talaashi li,|to *packet par *packet|nikalte gaye,|*sab *nashe ke.", shots: ["w_sea_raid@dawn", {block: "w_sea_fishnavy@dawn", at: 2}], mood: drive, big: "TALAASHI"}
+- {say: "कुल मिलाकर|करीब साढ़े पाँच हज़ार kilo,|Coast Guard के इतिहास की|सबसे बड़ी|पकड़।", cap: "Kul mila kar|kareeb *5500 *kilo,|*Coast *Guard ke itihaas ki|*sabse *badi|*pakad.", shots: ["w_sea_custody@dawn", {block: "w_sea_custody", at: 2}], mood: hope, big: "SABSE BADI PAKAD"}
+- {say: "और ये सब शुरू हुआ|एक pilot के|शक से।", cap: "Aur ye sab shuru hua|ek *pilot ke|*shak se.", shots: ["w_sea_salute@dawn"], mood: hope, big: "EK SHAK"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Andaman, November 2024, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2077225

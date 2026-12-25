@@ -1,0 +1,22 @@
+# Night evacuation from Leh to Palam, October 2026. Every fact below is in the listed reports.
+name: leh-hercules
+title: "Raat, pahaad, aur ek plane mein ek mareez"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2324922
+- https://newsonair.gov.in/iaf-airlifts-critically-ill-civilian-from-leh-to-palam-displaying-operational-readiness/
+notes: "C-130J, late at night, difficult weather, critically ill civilian aged 30, Leh to Palam, then AIIMS. Leh airfield is about 10,700 ft up."
+cover: w_plain_board
+lines:
+- {say: "एक आम इंसान|मौत से लड़ रहा था,|और उसके लिए|देर रात को|Air Force ने पूरा plane भेजा।", cap: "Ek *aam *insaan|*maut se lad raha tha,|aur uske liye|der *raat ko|*Air *Force ne *poora *plane bheja.", shots: ["w_hills_ward@night", {block: "w_plain_flight@night", at: 3}], mood: danger, big: "EK ZINDAGI"}
+- {say: "तो इतनी रात को|उसे Delhi कैसे पहुँचाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itni *raat ko|use *Delhi *kaise pahunchaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_hospital@night", {block: "w_rock_land@night", at: 2}, {block: "w_hills_ward@night:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "October 2026,|Leh,|चारों तरफ़ ऊँचे पहाड़,|और एक तीस साल का मरीज़|जिसकी हालत नाज़ुक थी।", cap: "*October *2026,|*Leh,|charon taraf *oonche *pahaad,|aur ek *30 *saal ka mareez|jiski haalat *naazuk thi.", shots: ["w_rock_village@night", {block: "w_hills_ward:b", at: 3}], mood: dark, big: "LEH"}
+- {say: "उसे Delhi के|बड़े hospital की|ज़रूरत थी,|पर सड़क से|वहाँ पहुँचने में दिन लग जाते।", cap: "Use *Delhi ke|*bade *hospital ki|zaroorat thi,|par *sadak se|wahan pahunchne mein *din lag jaate.", shots: ["w_rock_snowcars@night", {block: "w_rock_convoy@night", at: 3}], mood: danger, big: "DELHI DOOR"}
+- {say: "तो Air Force को|ख़बर गई,|और बहुत कम वक़्त में|C-130 Hercules|तैयार हो गया।", cap: "To *Air *Force ko|*khabar gayi,|aur *bahut *kam waqt mein|*C-130 *Hercules|*taiyaar ho gaya.", shots: ["w_plain_brief@night:b", {block: "w_plain_scramble@night", at: 2}], mood: drive, big: "C-130 HERCULES"}
+- {say: "अँधेरा था,|मौसम ख़राब था,|और पहाड़ों के बीच|उड़ना था,|बहुत सँभलकर।", cap: "*Andhera tha,|*mausam *kharaab tha,|aur *pahaadon ke beech|udna tha,|bahut *sambhal kar.", shots: ["w_snow_flight@night", {block: "w_rock_cockpit@night", at: 3}], mood: danger, big: "MAUSAM KHARAAB"}
+- {say: "Leh में|मरीज़ को plane में चढ़ाया गया,|देखभाल शुरू हुई,|और plane|वापस हवा में था।", cap: "*Leh mein|mareez ko plane mein *chadhaya gaya,|*dekhbhaal shuru hui,|aur plane|wapas *hawa mein tha.", shots: ["w_plain_board@night", {block: "w_plain_board@night:b", at: 2}], mood: drive}
+- {say: "Plane Delhi में|Palam पर उतरा,|और वहाँ से मरीज़ को|सीधे AIIMS|ले जाया गया।", cap: "Plane *Delhi mein|*Palam par utra,|aur wahan se mareez ko|*seedhe *AIIMS|le jaaya gaya.", shots: ["w_plain_land@night", {block: "w_plain_hospital@night", at: 2}], mood: hope, big: "PALAM"}
+- {say: "न कोई VIP,|न कोई बड़ा नाम,|बस एक|भारतीय की जान।", cap: "Na koi *VIP,|na koi *bada *naam,|bas ek|*bhartiya ki *jaan.", shots: ["w_plain_flight@dawn", {block: "w_plain_salute@dawn", at: 2}], mood: hope, big: "EK JAAN"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Leh to Palam, October 2026, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2324922

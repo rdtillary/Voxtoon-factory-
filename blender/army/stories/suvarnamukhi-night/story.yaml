@@ -1,0 +1,22 @@
+# Night rescue from a flooded river, Vizianagaram, 27 September 2021. Every fact below is in the listed reports.
+name: suvarnamukhi-night
+title: "Pehla helicopter khaali laut gaya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1758876
+- https://www.deccanchronicle.com/nation/current-affairs/280921/vizags-navy-chopper-rescues-ap-man-stranded-in-flooded-river.html
+notes: "Cyclone Gulab flood. First helicopter (ALH from INS Dega) could not find him in rain and dark; Seaking 42C with night vision went about 11 PM. Taken to hospital. Name left out."
+cover: w_flood_flood
+lines:
+- {say: "रात का अँधेरा,|उफनती हुई नदी,|बीच में फँसा एक आदमी,|और उसे ढूँढने गया helicopter|ख़ाली लौट आया।", cap: "*Raat ka *andhera,|ufanti hui *nadi,|beech mein phansa *ek *aadmi,|aur use dhoondhne gaya *helicopter|*khaali laut aaya.", shots: ["w_flood_flood@night:b", {block: "w_flood_choppers@night:b", at: 3}], mood: danger, big: "KHAALI LAUTA"}
+- {say: "तो उस अँधेरे में|वो आदमी कैसे मिला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To us *andhere mein|wo aadmi *kaise mila?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_flood@night", {block: "w_flood_choppers@night", at: 2}, {block: "w_flood_flood@night:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "सत्ताईस September 2021,|Andhra Pradesh में|cyclone Gulab के बाद|नदियाँ भर चुकी थीं।", cap: "*27 *September *2021,|*Andhra *Pradesh mein|*cyclone *Gulab ke baad|*nadiyan bhar chuki thin.", shots: ["w_flood_street@rain", {block: "w_flood_gorge:c", at: 2}], mood: dark, big: "CYCLONE GULAB"}
+- {say: "एक आदमी|नदी के बीचोबीच|फँस गया,|और चारों तरफ़|पानी बढ़ रहा था।", cap: "Ek *aadmi|nadi ke *beechobeech|*phans gaya,|aur charon taraf|*paani *badh raha tha.", shots: ["w_flood_stranded:c", {block: "w_flood_flood@rain:b", at: 3}], mood: danger}
+- {say: "Navy का पहला helicopter|पहुँच तो गया,|पर तेज़ बारिश|और अँधेरे में|वो आदमी दिखा ही नहीं।", cap: "*Navy ka *pehla helicopter|pahunch to gaya,|par tez *baarish|aur *andhere mein|wo aadmi *dikha *hi *nahi.", shots: ["w_flood_cockpit@night", {block: "w_flood_choppers@rain", at: 2}], mood: dark, big: "DIKHA NAHI"}
+- {say: "पर Navy ने हार नहीं मानी,|रात के ग्यारह बजे|एक और helicopter भेजा,|Seaking,|जो अँधेरे में देख सकता है।", cap: "Par Navy ne *haar *nahi *maani,|raat ke *11 baje|ek *aur helicopter bheja,|*Seaking,|jo *andhere mein *dekh sakta hai.", shots: ["w_plain_scramble@night", {block: "w_plain_heliland@night", at: 2}], mood: drive, big: "SEAKING"}
+- {say: "Night vision goggles से|pilots ने|पूरी नदी छान मारी,|और आख़िर|वो आदमी मिल गया।", cap: "*Night *vision *goggles se|pilots ne|*poori *nadi chhaan maari,|aur aakhir|wo aadmi *mil *gaya.", shots: ["w_flood_cockpit@night:b", {block: "w_flood_flood@night", at: 3}], mood: drive, big: "MIL GAYA"}
+- {say: "Helicopter नदी के|बहुत क़रीब आया,|उसे ऊपर खींचा गया,|और अंदर ही|first aid दी गई।", cap: "Helicopter nadi ke|*bahut *qareeb aaya,|use *upar kheencha gaya,|aur *andar hi|*first *aid di gayi.", shots: ["w_flood_winch@night", {block: "w_flood_checkup@night", at: 3}], mood: drive}
+- {say: "उसी रात|वो hospital पहुँच गया,|ज़िंदा।", cap: "Usi raat|wo *hospital pahunch gaya,|*zinda.", shots: ["w_hills_ward"], mood: hope, big: "ZINDA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vizianagaram, September 2021, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1758876

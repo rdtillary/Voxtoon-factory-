@@ -727,6 +727,77 @@ def langar():
     tent(-3.6,4.2,18,(.10,.13,.06),1.5);tent(2.8,4.8,-14,(.10,.13,.06),1.5)
     if SKY in('night','blue','storm'):lamp((0,.2,gz(0,0)+2.5),150,(1,.74,.42),.2)
     air();cams(a=[(0,(4.6,-5.4,2.7),(0,-.2,1.0)),(4,(2.9,-4.6,2.0),(0,-.1,1.05))],b=[(0,(-3.4,-.4,1.7),(.4,-.1,1.05)),(4,(-3.0,-1.1,1.7),(.4,-.1,1.05))],lens=17);end(.05)
+def bucketheli(pos,yaw,L=7.5,pour=True,seed=5):
+    """helicopter with a red water bucket on a rope; the water falls as long as the shot lasts"""
+    h=chopper();held(h,lambda t:Matrix.Translation(pos(t))@Matrix.Rotation(rad(yaw),4,'Z')@Matrix.Rotation(rad(5+1.5*math.sin(t*.9)),4,'X')@Matrix.Rotation(rad(2.5*math.sin(t*1.1)),4,'Y'))
+    k=shade('chass',(.03,.03,.032),.6);red=shade('bambi',(.75,.10,.02),.6);bp=lambda t:Vector(pos(t))+Vector((.35*math.sin(t*1.2),.4+.3*math.sin(t*.9),-L));K=Kit('bk');K.cyl(.62,(0,0,0),(0,0,1.25),red,24,.85);K.cyl(.88,(0,0,1.2),(0,0,1.28),k,24)
+    [K.cyl(.012,(.82*math.cos(a),.82*math.sin(a),1.25),(0,0,2.7),k,5) for a in(0,1.05,2.1,3.14,4.19,5.24)];held(K.e,lambda t:Matrix.Translation(bp(t)))
+    c=cyl(.02,(0,0,0),(0,0,1),k,6);c.rotation_mode='QUATERNION'
+    for f in range(-1,N+3,2):t=max(f-1,0)/FPS;a=bp(t)+Vector((0,0,2.7));b=Vector(pos(t))+Vector((0,0,-1.2));c.location=a;c.rotation_quaternion=(b-a).to_track_quat('Z','Y');c.scale=(1,1,(b-a).length);[c.keyframe_insert(q,frame=f) for q in('location','rotation_quaternion','scale')]
+    if not pour:return bp
+    w=soft('pour',(.70,.80,.88),.34,.03 if SKY in('night','blue') else .10,1.1);P=smoke_shapes(w,'w');r=np.random.default_rng(seed);life=2.1;n=110
+    for i in range(n):
+        o=bpy.data.objects.new('wtr',P[i%len(P)]);sc.collection.objects.link(o);ph=i/n*life;j=r.normal(0,.62,2);r0=r.uniform(0,6.3,3);sz=r.uniform(.7,1.25)
+        for f in range(-1,N+6,3):
+            t=f/FPS;age=(t+ph)%life;p=bp(t-age);s=sz*(.40+1.15*age)*min(1,(life-age)*4)*min(1,age*12+.15);z=p.z-2.2*age-3.6*age*age
+            o.location=(p.x+j[0]*(.3+age),p.y+j[1]*(.3+age),max(z,gz(p.x,p.y)));o.scale=(s*.42,s*.42,s*1.55);o.rotation_euler=r0
+            if age<3.2/FPS:o.scale=(.001,)*3
+            for q in('location','scale'):o.keyframe_insert(q,frame=f)
+        linear(o)
+    return bp
+def bambi():
+    """a helicopter drops water on a forest fire; over open water it fills the bucket"""
+    sky(SKY)
+    if WORLD in('sea','flood'):
+        pos=lambda t:(0,3-1.2*t,8.4+.25*math.sin(t*1.3)+1.6*max(0,t/D-.45));bucketheli(pos,0,8.0,False)
+        air();cams(a=[(0,(15,-17,8),(0,2,5)),(4,(10,-15,4.5),(0,-1,5))],b=[(0,(3.6,-5.5,2.2),(0,2,2.2)),(4,(4.4,-9.5,3.0),(0,-1,3))],lens=17,floor=1.);end();return
+    F=((-9,34,2.6),(3,30,3.0),(13,38,2.4),(-19,46,3.0),(22,52,3.2),(-3,52,3.4),(-30,60,3.0))
+    for i,(x,y,s_) in enumerate(F):puff_smoke(x,y,.2,10,s_*.8,5.0,(3.4,1.6),(.21,.20,.19),fire=i<6,dens=.34,seed=i+2)
+    g0=gz(2,30);pos=lambda t:(9-3.2*t,29+.5*math.sin(t*.5),g0+22+.4*math.sin(t*1.2));bucketheli(pos,-78)
+    for i,(x,y,a) in enumerate(((-1.6,2.4,170),(.2,3.4,190),(1.9,2.2,200))):jawan(idle(i,(-14,0)),still(x,y,a),hat='hat')
+    air();cams(a=[(0,(17,-6,g0+17),(5,29,g0+10)),(4,(11,-2,g0+14),(-1,30,g0+9))],b=[(0,(1.4,-3.2,1.5),(2,24,g0+9)),(4,(.2,-2.4,1.7),(-1,26,g0+9))],c=[(0,(-17,14,g0+31),(3,30,g0+8)),(4,(-15,18,g0+28),(-1,30,g0+7))],lens=17,floor=1.);end()
+def plough():
+    """a yellow snow cutter opens a buried mountain road, vehicles wait behind it"""
+    sky(SKY);yl=dirty('ploughy',(.62,.33,.015),.55);k=shade('tyre',(.018,.018,.019),.9);d=shade('chass',(.03,.03,.032),.6);g=shade('glass',(.02,.03,.045),.06,.3);sn=shade('snowcap',(.86,.89,.94),.8);r=np.random.default_rng(6);v=.8;SP=smoke_shapes(sn,'sn')
+    def lump(x,y,z,a,b,c_):o=bpy.data.objects.new('lump',SP[int(r.integers(5))]);sc.collection.objects.link(o);o.location=(x,y,gz(x,y)+z);o.scale=(a*.85,b*.85,c_*.8);o.rotation_euler=(0,0,r.uniform(0,6.3))
+    for s in(-1,1):
+        for i in range(40):lump(s*(3.1+r.uniform(0,.6)),-16+i*1.05,.05,r.uniform(1.1,1.7),r.uniform(1.0,1.7),r.uniform(.9,1.6))
+    for i in range(26):lump((i%3-1)*1.5+r.uniform(-.3,.3),-16+(i//3)*1.15+r.uniform(-.3,.3),0,r.uniform(1.0,1.6),r.uniform(1.0,1.6),r.uniform(.5,1.0))
+    K=Kit('plough');K.pris([(-1.1,.75),(-1.1,1.55),(2.7,1.75),(2.7,.75)],1.9,yl,.05);K.box((0,.1,2.25),(1.75,1.7,1.5),yl,.06);K.box((0,-.78,2.38),(1.55,.05,1.0),g);[K.box((s*.89,.1,2.38),(.03,1.3,.95),g) for s in(-1,1)];K.box((0,.1,3.05),(1.9,1.9,.10),yl,.03);K.cyl(.10,(.5,.2,3.1),(.5,.2,3.32),glow('beacon',(1,.40,.02),14),14)
+    [K.box((s*.6,-.90,2.98),(.24,.08,.16),glow('headl',(1,.92,.75),6)) for s in(-1,1)]
+    for s in(-1,1):
+        for y in(-.55,1.9):K.cyl(.66,(s*.88,y,.66),(s*1.30,y,.66),k,28);K.cyl(.30,(s*1.24,y,.66),(s*1.33,y,.66),yl,16)
+    K.box((0,-2.05,.95),(2.9,.10,1.5),yl,.03);[K.box((s*1.45,-2.45,.85),(.08,.95,1.4),yl,.02) for s in(-1,1)];K.box((0,-2.4,1.62),(2.9,.8,.08),yl,.02);[K.box((s*.5,-1.6,.8),(.16,1.1,.2),d) for s in(-1,1)];K.cyl(.17,(.7,-2.2,1.6),(1.0,-2.2,2.6),yl,16,.14)
+    drive(K,0,-2.4,0,v);R=Kit('rot');R.cyl(.12,(-1.36,0,0),(1.36,0,0),d,12)
+    for i in range(16):a=i*1.1;x=-1.25+i*.167;R.box((x,.27*math.cos(a),.27*math.sin(a)),(.10,.40,.40),dirty('rotr',(.45,.06,.02),.5),.01,(a,0,0))
+    held(R.e,lambda t:Matrix.Translation((0,-4.85-v*t,gz(0,-4.85-v*t)+.62))@Matrix.Rotation(-t*9,4,'X'))
+    w=soft('snowjet',(.90,.93,.97),.8,.10,.9);P=smoke_shapes(w,'j');n=70;life=1.5
+    for i in range(n):
+        o=bpy.data.objects.new('sj',P[i%len(P)]);sc.collection.objects.link(o);ph=i/n*life;j=r.normal(0,.35,3);sz=r.uniform(.6,1.2);r0=r.uniform(0,6.3,3)
+        for f in range(-1,N+6,3):
+            t=f/FPS;u=(t+ph)%life;y0=-4.6-v*(t-u);s=sz*(.14+.85*u)*min(1,(life-u)*3);o.location=(1.05+5.4*u+j[0]*u,y0+j[1]*u*2,gz(3,y0)+2.65+4.6*u-4.4*u*u+j[2]*u);o.scale=(s,s,s)if u>3.2/FPS else(.001,)*3;o.rotation_euler=r0
+            for q in('location','scale'):o.keyframe_insert(q,frame=f)
+        linear(o)
+    drive(truck(),0,7.5,0,v);drive(car((.35,.04,.03)),.1,14.5,0,v)
+    for i,(x,y) in enumerate(((-1.75,1.2),(1.75,2.6))):jawan(walk(v,1.2,i*.5,9),march(x,y,0,v))
+    air();cams(a=[(0,(-7.5,-15,5.2),(0,-3.5,1.4)),(4,(-5.6,-15.5,3.8),(0,-6,1.5))],b=[(0,(-1.9,-11.5,2.3),(.6,-4,1.5)),(4,(-1.7,-14.2,2.4),(.6,-7,1.5))],c=[(0,(9,8,15),(0,-2,0)),(4,(8,2,13),(0,-5,0))],lens=17,floor=1.);end()
+def lostcar(help_=False):
+    """one car alone on a high plateau, its three people beside it; carhelp: soldiers come to them"""
+    sky(SKY);put(car((.50,.05,.03),1 if WORLD=='snow' else 0),0,0,24);wv=lambda i:lambda t:{'r':((-.36,-.18,1.80+.06*math.sin(t*6+i)),(-.1,-.1,1),(0,-1,0))}
+    for i,(x,y,a) in enumerate(((-1.75,-1.2,-20),(1.9,-1.7,30),(2.7,-.3,40))):Man(idle(i,(6,0) if help_ else (-6,0),hands=None if help_ or i==1 else wv(i)),still(x,y,a),suitcol=((.06,.12,.30),(.42,.28,.05),(.10,.22,.14))[i],goggles=False,trouser=(.05,.05,.06),cap=((.12,.10,.10),(.45,.06,.10),(.30,.26,.20))[i])
+    if help_:
+        v=.75
+        for i,(x,y) in enumerate(((-.7,-7.2),(.5,-7.8),(1.7,-7.0))):jawan(walk(v,1.2,i*.37,9),march(x,y,180,v))
+    air()
+    if help_:cams(a=[(0,(-5.6,-10.5,2.9),(.3,-2.4,1.0)),(4,(-4.4,-8.8,2.3),(.5,-1.6,1.0))],b=[(0,(6.4,-7.6,2.0),(.3,-3.0,1.0)),(4,(6.6,-6.0,2.0),(.6,-1.6,1.0))],c=[(0,(-3,-12,9),(0,-2,0)),(4,(-1,-11,8),(.3,-2,0))],lens=20)
+    else:cams(a=[(0,(6.5,-9.5,3.0),(.3,0,1.0)),(4,(4.6,-8.2,2.2),(.4,-.2,1.05))],b=[(0,(-4.8,-5.6,1.5),(.4,-.4,1.1)),(4,(-3.4,-6.2,1.5),(.6,-.4,1.1))],c=[(0,(9,-15,17),(0,2,0)),(4,(7,-19,22),(0,4,0))],lens=18)
+    end()
+def carhelp():lostcar(True)
+def wildfire():
+    """a forest on fire, nobody there yet"""
+    sky(SKY)
+    for i,(x,y,s_) in enumerate(((-8,30,2.4),(2,26,2.2),(11,33,2.6),(-17,40,2.6),(19,44,2.8),(-3,46,3.0),(-28,54,2.6),(29,56,2.6))):puff_smoke(x,y,.2,9,s_*.8,5.0,(2.4,.9),(.21,.20,.19),fire=i<7,dens=.34,seed=i+3)
+    air();cams(a=[(0,(3,2,6.5),(0,30,5)),(4,(-1,6,5.5),(-1,32,5))],b=[(0,(-9,14,2.6),(1,30,3.6)),(4,(-7,15.5,2.8),(3,30,3.6))],c=[(0,(18,4,24),(0,34,3)),(4,(14,8,21),(-1,34,3))],lens=18,floor=1.);end()
 def room(w,d,h,wall,floor,z):
     """a closed room, open towards the camera (-y)"""
     K=Kit('rm');m=shade('rmw%d'%int(wall[1]*100),wall,.8);K.box((0,0,-.3),(w,d,.6),shade('rmf%d'%int(floor[1]*100),floor,.5));K.box((0,d/2,h/2),(w,.16,h),m);[K.box((s*w/2,0,h/2),(.16,d,h),m) for s in(-1,1)];K.box((0,0,h+.05),(w,d,.1),m);put(K,0,0,0,z);return K
@@ -759,6 +830,6 @@ def citadel():
     person(idle(3,(-10,20),0,hands=lambda t:{'l':((.12,-.40,1.25),(0,-1,.6),(0,0,1)),'r':((-.08,-.18,1.52),(.2,-.1,1),(1,0,0))}),at(.55,1.5,z,-150),4);person(idle(5,(8,0)),at(-.75,1.2,z,150),1)
     lamp((0,.4,z+2.25),46,(1,.70,.38),.12);lamp((0,2.2,z+2.1),12,(1,.12,.06),.1);cams(a=[(0,(.5,-2.6,z+1.8),(-.1,1.4,z+1.05)),(4,(.2,-1.8,z+1.7),(-.1,1.6,z+1.05))],b=[(0,(-1.0,-1.9,z+1.35),(1.9,.6,z+.95)),(4,(-1.1,-1.2,z+1.35),(1.9,.9,z+.95))],lens=15,floor=.2,shake=.006);end(.55)
 import env as env_,scene as scene_
-ACT=dict(control=control,citadel=citadel,incabin=incabin,childlift=childlift,rescued=rescued,lookout=lookout,barge=barge,digout=digout,langar=langar,stranded=stranded,checkup=checkup,street=street,cockpit=cockpit,lower=lower,ward=ward,scramble=scramble,tarini=tarini,fishboat=fishboat,fishaid=fishaid,fishnavy=fishaid,fireship=fireship,firehose=firehose,shipwinch=shipwinch,overboard=overboard,ropeway=ropeway,snowcars=snowcars,paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
+ACT=dict(lostcar=lostcar,carhelp=carhelp,wildfire=wildfire,bambi=bambi,plough=plough,control=control,citadel=citadel,incabin=incabin,childlift=childlift,rescued=rescued,lookout=lookout,barge=barge,digout=digout,langar=langar,stranded=stranded,checkup=checkup,street=street,cockpit=cockpit,lower=lower,ward=ward,scramble=scramble,tarini=tarini,fishboat=fishboat,fishaid=fishaid,fishnavy=fishaid,fireship=fireship,firehose=firehose,shipwinch=shipwinch,overboard=overboard,ropeway=ropeway,snowcars=snowcars,paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
 if __name__=='__main__':
     t=time.time();ACT[ACTION]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)

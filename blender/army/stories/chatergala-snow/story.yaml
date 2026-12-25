@@ -1,0 +1,22 @@
+# Chatergala Pass, Bhaderwah, J&K, 23 to 26 January 2026. Every fact below is in the listed reports.
+name: chatergala-snow
+title: "40 ghante, 38 kilometer baraf"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2218921
+- https://www.thestatesman.com/india/40-soldiers-20-civilians-rescued-by-bro-from-deep-snow-in-jk-1503547178.html
+notes: "Snowfall 23 January, work began morning 24 January, nearly 40 hours, 38 km under 5 to 6 ft of snow, 20 civilians and 40 soldiers of 4 Rashtriya Rifles, finished 02:30 on 26 January. 118 RCC, 35 BRTF, Project Sampark."
+cover: w_snow_plough
+lines:
+- {say: "छह feet बर्फ़ के नीचे|दबी हुई सड़क,|और उसके पार फँसे|साठ लोग।", cap: "*6 *feet *baraf ke neeche|dabi hui *sadak,|aur uske paar phanse|*60 *log.", shots: ["w_snow_plough:c", {block: "w_snow_stranded:b", at: 2}], mood: danger, big: "60 LOG PHANSE"}
+- {say: "तो इतनी बर्फ़ में|रास्ता कैसे खुला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itni *baraf mein|*raasta *kaise khula?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_stranded@storm", {block: "w_snow_plough:b", at: 2}, {block: "w_snow_plough", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तेईस January 2026,|Jammu का Chatergala Pass,|साढ़े दस हज़ार feet,|जहाँ लगातार|बर्फ़ गिरती रही।", cap: "*23 *January *2026,|Jammu ka *Chatergala *Pass,|*10500 *feet,|jahan *lagataar|*baraf girti rahi.", shots: ["w_snow_street@storm", {block: "w_snow_snowcars@storm", at: 2}], mood: dark, big: "CHATERGALA"}
+- {say: "फँसे हुए लोगों में|बीस आम लोग थे,|और चालीस जवान|Rashtriya Rifles के।", cap: "Phanse hue logon mein|*20 *aam *log the,|aur *40 *jawan|*Rashtriya *Rifles ke.", shots: ["w_snow_stranded", {block: "w_snow_march@storm:b", at: 2}], mood: danger, big: "40 JAWAN"}
+- {say: "अगली सुबह|Border Roads की team|machines लेकर निकली,|और सामने थी|अड़तीस kilometer बर्फ़।", cap: "Agli subah|*Border *Roads ki team|*machines lekar nikli,|aur saamne thi|*38 *kilometer baraf.", shots: ["w_snow_brief@day", {block: "w_snow_plough@dawn", at: 2}], mood: drive, big: "38 KM BARAF"}
+- {say: "ये machine बर्फ़ को|काटती है,|और घुमाकर|दूर फेंक देती है,|पर धीरे धीरे।", cap: "Ye *machine baraf ko|*kaatti hai,|aur *ghuma kar|*door phenk deti hai,|par *dheere *dheere.", shots: ["w_snow_plough:b", {block: "w_snow_plough", at: 3}], mood: still, big: "KAISE CHALTI HAI"}
+- {say: "दिन गया, रात गई,|पर काम रुका नहीं,|लगातार|चालीस घंटे।", cap: "Din gaya, *raat gayi,|par kaam *ruka *nahi,|*lagataar|*40 *ghante.", shots: ["w_snow_digout@day", {block: "w_snow_plough@night:b", at: 1}], mood: drive, big: "40 GHANTE"}
+- {say: "पच्चीस तारीख़ की शाम|रास्ता खुल गया,|और रात ढाई बजे तक|सब लोग|बाहर आ चुके थे।", cap: "*25 taareekh ki shaam|*raasta *khul gaya,|aur raat *2:30 baje tak|*sab log|*bahar aa chuke the.", shots: ["w_snow_convoy@dawn", {block: "w_snow_convoy@night", at: 2}], mood: hope, big: "RAASTA KHULA"}
+- {say: "और वो सुबह थी|छब्बीस January की,|Republic Day।", cap: "Aur wo subah thi|*26 *January ki,|*Republic *Day.", shots: ["w_snow_flag", {block: "w_snow_salute@dawn", at: 2}], mood: hope, big: "REPUBLIC DAY"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Chatergala Pass, January 2026, BRO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2218921

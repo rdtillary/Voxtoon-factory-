@@ -1,0 +1,22 @@
+# Research ship Sindhu Sadhana, off Karwar, 26 to 27 July 2023. Every fact below is in the listed reports.
+name: sindhu-sadhana
+title: "Scientists ka jahaaz patthar ki taraf beh raha tha"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1943410
+- https://maritime-executive.com/article/indian-coast-guard-rescues-scientists-when-research-ship-breaks-down
+notes: "NIO research vessel, engine failure, about 20 nautical miles from Karwar, drifting up to 3 knots towards the coast. PIB: 36 on board including 8 scientists. Towed to Goa by the Coast Guard."
+cover: w_sea_ferry
+lines:
+- {say: "छत्तीस लोग,|एक बंद engine,|और एक जहाज़|जो बहते हुए|सीधा किनारे की तरफ़ जा रहा था।", cap: "*36 *log,|ek *band *engine,|aur ek *jahaaz|jo *behte hue|seedha *kinaare ki taraf ja raha tha.", shots: ["w_sea_ferry@storm:b", {block: "w_sea_wreck@storm", at: 2}], mood: danger, big: "36 LOG"}
+- {say: "तो इस जहाज़ को|किसने बचाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To is *jahaaz ko|*kisne bachaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_ferry@storm", {block: "w_sea_ship@rain", at: 2}, {block: "w_sea_ferry@storm:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "July 2023,|Karnataka का Karwar,|और समुद्र में था|Sindhu Sadhana,|भारत का research जहाज़।", cap: "*July *2023,|Karnataka ka *Karwar,|aur samudra mein tha|*Sindhu *Sadhana,|Bharat ka *research jahaaz.", shots: ["w_sea_ferry@rain", {block: "w_sea_ferry@dawn", at: 2}], mood: dark, big: "SINDHU SADHANA"}
+- {say: "उस पर|आठ scientists भी थे,|जो समुद्र को|पढ़ने निकले थे,|और अचानक engine बंद हो गया।", cap: "Us par|*8 *scientists bhi the,|jo *samudra ko|*padhne nikle the,|aur achanak *engine *band ho gaya.", shots: ["w_sea_control:b", {block: "w_sea_citadel", at: 3}], mood: danger, big: "8 SCIENTISTS"}
+- {say: "डर दो बातों का था,|एक, जहाज़ टकरा जाता|तो छत्तीस जानें ख़तरे में,|और दो, तेल समुद्र में फैल जाता।", cap: "Darr *2 baaton ka tha,|ek, jahaaz *takra jaata|to *36 *jaanein khatre mein,|aur do, *tel samudra mein *phail jaata.", shots: ["w_sea_wreck@storm:b", {block: "w_sea_wreck@rain:b", at: 3}], mood: still, big: "2 KHATRE"}
+- {say: "Coast Guard को ख़बर मिली,|और उन्होंने फ़ौरन|एक जहाज़ भेजा,|जिसमें उनकी|technical team भी थी।", cap: "*Coast *Guard ko khabar mili,|aur unhone *fauran|ek *jahaaz bheja,|jisme unki|*technical *team bhi thi.", shots: ["w_sea_control", {block: "w_sea_ship@storm", at: 2}], mood: drive, big: "COAST GUARD"}
+- {say: "Engine वहाँ|ठीक नहीं हो सका,|हवा तेज़ थी,|लहरें ऊँची थीं,|तो एक ही रास्ता बचा था।", cap: "Engine wahan|*theek *nahi ho saka,|*hawa tez thi,|*lehrein oonchi thin,|to *ek *hi *raasta bacha tha.", shots: ["w_sea_mboats@storm", {block: "w_sea_lookout@rain", at: 2}], mood: dark}
+- {say: "मोटी रस्सी बाँधी गई,|और Coast Guard का जहाज़|उसे खींचते हुए|Goa की तरफ़|ले चला।", cap: "Moti *rassi baandhi gayi,|aur *Coast *Guard ka jahaaz|use *kheenchte hue|*Goa ki taraf|le chala.", shots: ["w_sea_fishaid@rain:b", {block: "w_sea_ship@rain:b", at: 2}], mood: drive, big: "GOA KI TARAF"}
+- {say: "छत्तीस लोग सुरक्षित,|जहाज़ भी,|और समुद्र भी।", cap: "*36 log *surakshit,|*jahaaz bhi,|aur *samudra bhi.", shots: ["w_sea_rescued@dawn"], mood: hope, big: "SAB SURAKSHIT"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Sindhu Sadhana, July 2023, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1943410

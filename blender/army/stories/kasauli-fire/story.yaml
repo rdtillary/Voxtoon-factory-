@@ -1,0 +1,22 @@
+# Kasauli forest fire, Himachal Pradesh, 26 May 2026. Every fact below is in the listed reports.
+name: kasauli-fire
+title: "Raat ke andhere mein aasmaan se paani"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2266935
+- https://www.aviation-defence-universe.com/iaf-deploys-air-assets-for-sustained-fire-suppression-operations-in-kasauli/
+notes: "About 10 hectares; a Cheetah to look first, then Mi-17 V5 with Bambi Bucket; water from Sukhna Lake, 2,000 to 2,500 litres a trip, more than 93,000 litres; first IAF night Bambi operation, with night vision goggles."
+cover: w_hills_bambi
+lines:
+- {say: "जंगल में भयंकर आग,|और उसे बुझाने के लिए|एक helicopter,|जो झील से|बाल्टी भरकर पानी ला रहा है।", cap: "Jungle mein bhayankar *aag,|aur use *bujhaane ke liye|ek *helicopter,|jo *jheel se|*baalti bhar kar *paani la raha hai.", shots: ["w_hills_bambi", {block: "w_sea_bambi:b", at: 3}], mood: danger, big: "JUNGLE KI AAG"}
+- {say: "तो इतनी बड़ी आग|आसमान से कैसे बुझी?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itni badi *aag|*aasmaan se *kaise bujhi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_bambi:b", {block: "w_hills_wildfire:b", at: 2}, {block: "w_hills_bambi", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "छब्बीस May 2026,|Himachal का Kasauli,|जहाँ दस hectare जंगल|आग की लपटों में था।", cap: "*26 *May *2026,|Himachal ka *Kasauli,|jahan *10 *hectare jungle|aag ki *lapton mein tha.", shots: ["w_hills_wildfire", {block: "w_hills_wildfire:c", at: 2}], mood: dark, big: "KASAULI"}
+- {say: "आग बढ़ती जा रही थी,|और सामने थे|लोगों के घर,|और सेना के ठिकाने।", cap: "Aag *badhti ja rahi thi,|aur saamne the|logon ke *ghar,|aur *sena ke thikaane.", shots: ["w_hills_people@dusty", {block: "w_hills_village", at: 2}], mood: danger}
+- {say: "Air Force ने पहले|एक छोटा Cheetah helicopter भेजा,|जिसने ऊपर से|पूरी आग का|जायज़ा लिया।", cap: "*Air *Force ne pehle|ek chhota *Cheetah helicopter bheja,|jisne *upar se|poori aag ka|*jaayza liya.", shots: ["w_hills_scramble", {block: "w_hills_cockpit@dusty", at: 2}], mood: drive, big: "CHEETAH"}
+- {say: "फिर आए Mi-17,|जिनके नीचे लटकी थी|Bambi Bucket,|यानी एक बड़ी सी बाल्टी|जो झील से पानी भरती है।", cap: "Phir aaye *Mi-17,|jinke neeche *latki thi|*Bambi *Bucket,|yaani ek *badi si *baalti|jo *jheel se paani bharti hai.", shots: ["w_hills_choppers", {block: "w_sea_bambi", at: 2}], mood: still, big: "BAMBI BUCKET"}
+- {say: "Chandigarh की Sukhna Lake से|हर चक्कर में|दो हज़ार litre से ज़्यादा पानी,|और सीधे|आग के ऊपर।", cap: "*Chandigarh ki *Sukhna *Lake se|har *chakkar mein|*2000 *litre se zyada paani,|aur *seedhe|*aag ke *upar.", shots: ["w_sea_bambi@dawn:b", {block: "w_hills_bambi:b", at: 2}], mood: drive, big: "2000 LITRE"}
+- {say: "रात हुई तो भी नहीं रुके,|night vision goggles पहनकर|पहली बार|Air Force ने अँधेरे में|ये काम किया।", cap: "*Raat hui to bhi *nahi *ruke,|*night *vision *goggles pehen kar|*pehli *baar|Air Force ne *andhere mein|ye kaam kiya.", shots: ["w_hills_cockpit@night", {block: "w_hills_bambi@night", at: 2}], mood: drive, big: "PEHLI BAAR"}
+- {say: "तिरानवे हज़ार litre पानी गिराकर|आग को रोका गया,|और Kasauli बच गया।", cap: "*93000 *litre paani gira kar|aag ko *roka gaya,|aur *Kasauli *bach gaya.", shots: ["w_hills_choppers@dawn", {block: "w_hills_salute@dawn", at: 2}], mood: hope, big: "93000 LITRE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Kasauli, May 2026, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2266935

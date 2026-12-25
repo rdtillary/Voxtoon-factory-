@@ -1,0 +1,22 @@
+# Three Chinese citizens lost in North Sikkim, 3 September 2020. Every fact below is in the listed reports.
+name: chinese-sikkim
+title: "Bharat ke jawanon ne 3 Chinese nagrikon ko bachaya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1651540
+- https://www.tribuneindia.com/news/nation/3-chinese-nationals-take-a-wrong-turn-reach-sikkim-indian-army-rescues-them-136763
+notes: "Two men and a woman, plateau area of North Sikkim at 17,500 ft, temperatures below zero. Oxygen, food, warm clothes, directions. The Tribune: during the Ladakh stand-off."
+cover: w_rock_lostcar
+lines:
+- {say: "एक तरफ़ सरहद पर|China से तनातनी,|और दूसरी तरफ़|Indian Army ने बचाई|तीन Chinese लोगों की जान।", cap: "Ek taraf sarhad par|*China se *tanatani,|aur doosri taraf|*Indian *Army ne bachayi|*3 *Chinese logon ki jaan.", shots: ["w_snow_post@day", {block: "w_rock_lostcar", at: 3}], mood: danger, big: "3 CHINESE"}
+- {say: "तो Indian Army ने|उनके साथ क्या किया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Indian Army ne|unke saath *kya kiya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_rock_lostcar:c", {block: "w_rock_march@dawn", at: 2}, {block: "w_snow_post@day:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तीन September 2020,|North Sikkim,|साढ़े सत्रह हज़ार feet,|दो आदमी और एक औरत|अपनी car में रास्ता भटक गए।", cap: "*3 *September *2020,|*North *Sikkim,|*17500 *feet,|2 aadmi aur 1 aurat|apni *car mein *raasta *bhatak gaye.", shots: ["w_rock_lostcar@dawn", {block: "w_rock_lostcar:b", at: 3}], mood: dark, big: "17500 FEET"}
+- {say: "वहाँ temperature|zero से नीचे था,|और इतनी ऊँचाई पर|साँस लेना भी|मुश्किल होता है।", cap: "Wahan *temperature|*zero se *neeche tha,|aur itni *oonchai par|*saans lena bhi|*mushkil hota hai.", shots: ["w_snow_people@day", {block: "w_rock_lostcar@dusty:c", at: 2}], mood: danger, big: "ZERO SE NEECHE"}
+- {say: "उन्हीं महीनों में|Ladakh में|दोनों देशों की सेनाएँ|आमने सामने खड़ी थीं।", cap: "Unhi mahinon mein|*Ladakh mein|dono deshon ki *senaayein|*aamne *saamne khadi thin.", shots: ["w_snow_post@day:b", {block: "w_rock_brief@dawn", at: 2}], mood: dark, big: "AAMNE SAAMNE"}
+- {say: "पर जवानों ने|ये नहीं पूछा|कि वो किस देश के हैं,|वो सीधे|मदद लेकर पहुँच गए।", cap: "Par jawanon ne|ye *nahi *poocha|ki wo *kis *desh ke hain,|wo *seedhe|*madad lekar pahunch gaye.", shots: ["w_rock_march", {block: "w_rock_carhelp", at: 3}], mood: drive, big: "SEEDHE MADAD"}
+- {say: "सबसे पहले oxygen दी,|फिर खाना खिलाया,|और ठंड से बचने के लिए|गरम कपड़े दिए।", cap: "Sabse pehle *oxygen di,|phir *khaana khilaya,|aur *thand se bachne ke liye|*garam *kapde diye.", shots: ["w_rock_checkup", {block: "w_rock_langar", at: 2}], mood: hope, big: "OXYGEN"}
+- {say: "फिर उनकी car देखी,|सही रास्ता समझाया,|और वो तीनों|शुक्रिया कहकर|अपने घर लौट गए।", cap: "Phir unki *car dekhi,|*sahi *raasta samjhaya,|aur wo teeno|*shukriya keh kar|apne *ghar laut gaye.", shots: ["w_rock_carhelp:b", {block: "w_rock_convoy@dawn", at: 2}], mood: hope}
+- {say: "क्योंकि भारतीय सेना के लिए|इंसानियत|सबसे पहले है।", cap: "Kyunki *bhartiya *sena ke liye|*insaniyat|*sabse *pehle hai.", shots: ["w_rock_salute@dawn"], mood: hope, big: "INSANIYAT"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_rock_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: North Sikkim, September 2020, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1651540

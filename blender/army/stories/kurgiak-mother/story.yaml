@@ -1,0 +1,22 @@
+# Casualty evacuation from Kurgiak village, Zanskar, 16 February 2018. Every fact below is in the listed reports.
+name: kurgiak-mother
+title: "Baadal band, 2 helicopter aur 2 zindagi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1520817
+- https://www.shethepeople.tv/news/siachen-pioneer-rescues-pregnant-woman
+notes: "Siachen Pioneers, Air Force Station Leh. Patient 35, three months pregnant, dysphagia; name left out. 2 PM, overcast; airborne within 30 minutes; Padam, then 50 km on to Kurgiak; sloping site near the village."
+cover: w_snow_heliland
+lines:
+- {say: "बर्फ़ में बंद एक गाँव,|एक बीमार माँ,|पेट में बच्चा,|और आसमान में|सिर्फ़ बादल।", cap: "*Baraf mein band ek gaon,|ek *beemaar *maa,|pet mein *bachcha,|aur aasmaan mein|sirf *baadal.", shots: ["w_snow_village@storm", {block: "w_snow_choppers@storm", at: 3}], mood: danger, big: "EK MAA"}
+- {say: "तो उस गाँव तक|मदद कैसे पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To us *gaon tak|madad *kaise pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_village", {block: "w_snow_choppers", at: 2}, {block: "w_snow_village@storm:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "सोलह February 2018,|Ladakh का Kurgiak गाँव,|जहाँ सर्दियों में|चारों तरफ़|सिर्फ़ बर्फ़ होती है।", cap: "*16 *February *2018,|Ladakh ka *Kurgiak gaon,|jahan *sardiyon mein|*charon taraf|sirf *baraf hoti hai.", shots: ["w_snow_village:c", {block: "w_snow_village@dawn", at: 2}], mood: dark, big: "KURGIAK"}
+- {say: "तीन महीने की गर्भवती औरत|को ऐसी बीमारी हुई|कि खाना निगलना भी|मुश्किल हो गया।", cap: "*3 mahine ki *garbhvati aurat|ko aisi *beemaari hui|ki *khaana *nigalna bhi|*mushkil ho gaya.", shots: ["w_hills_ward", {block: "w_hills_ward:b", at: 2}], mood: still}
+- {say: "Leh में दोपहर के|दो बज चुके थे,|ऊपर घने बादल थे,|फिर भी आधे घंटे में|दो helicopter उड़ गए।", cap: "*Leh mein dopahar ke|*2 baj chuke the,|upar ghane *baadal the,|phir bhi *aadhe *ghante mein|*2 *helicopter ud gaye.", shots: ["w_rock_scramble", {block: "w_rock_choppers@dusty", at: 3}], mood: drive, big: "30 MINUTE"}
+- {say: "Wing Commander S I Khan|आगे थे,|नीचे पतली सी घाटी थी,|और emergency में उतरने की|कोई जगह नहीं थी।", cap: "*Wing *Commander *SI *Khan|aage the,|neeche *patli si *ghaati thi,|aur *emergency mein utarne ki|koi *jagah *nahi thi.", shots: ["w_snow_cockpit", {block: "w_snow_choppers:b", at: 2}], mood: danger, big: "WG CDR SI KHAN"}
+- {say: "बर्फ़ में गाँव तो मिल गया,|पर मैदान नहीं मिला,|तो pilots ने|एक ढलान पर ही|helicopter उतार दिया।", cap: "Baraf mein gaon to mil gaya,|par *maidaan nahi mila,|to *pilots ne|ek *dhalaan par hi|helicopter *utaar diya.", shots: ["w_snow_heliland", {block: "w_snow_heliland:b", at: 2}], mood: drive, big: "DHALAAN PAR"}
+- {say: "माँ को साँस लेने में|दिक़्क़त हो रही थी,|रोशनी घट रही थी,|और हवा helicopter को|हिला रही थी।", cap: "*Maa ko *saans lene mein|dikkat ho rahi thi,|*roshni ghat rahi thi,|aur *hawa helicopter ko|*hila rahi thi.", shots: ["w_rock_cockpit@dusty", {block: "w_snow_choppers@dawn", at: 2}], mood: danger}
+- {say: "फिर भी वो|वक़्त पर Leh पहुँचे,|और माँ और बच्चा|दोनों बच गए।", cap: "Phir bhi wo|*waqt par *Leh pahunche,|aur *maa aur *bachcha|*dono *bach gaye.", shots: ["w_rock_heliland@dawn", {block: "w_hills_hospital", at: 2}], mood: hope, big: "2 ZINDAGI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Kurgiak rescue, February 2018, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1520817
