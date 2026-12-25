@@ -1,0 +1,397 @@
+{
+ "sec": 49.07904166666667,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*7 *saal ka *bachcha,",
+   "say": "सात साल का बच्चा,",
+   "a": 0.14,
+   "b": 1.1,
+   "ok": 0.92
+  },
+  {
+   "line": 1,
+   "cap": "jiske *shareer mein",
+   "say": "जिसके शरीर में",
+   "a": 1.402,
+   "b": 2.142,
+   "ok": 0.98
+  },
+  {
+   "line": 1,
+   "cap": "*beemari se *ladne waali",
+   "say": "बीमारी से लड़ने वाली",
+   "a": 2.222,
+   "b": 3.262,
+   "ok": 0.93
+  },
+  {
+   "line": 1,
+   "cap": "*fauj",
+   "say": "फ़ौज",
+   "a": 3.362,
+   "b": 3.602,
+   "ok": 0.83
+  },
+  {
+   "line": 1,
+   "cap": "*kamzor thi.",
+   "say": "कमज़ोर थी।",
+   "a": 3.702,
+   "b": 4.262,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "To *Sushant ko",
+   "say": "तो सुशांत को",
+   "a": 4.694,
+   "b": 5.314,
+   "ok": 0.92
+  },
+  {
+   "line": 2,
+   "cap": "*nayi *zindagi *kisne di?",
+   "say": "नई ज़िंदगी किसने दी?",
+   "a": 5.394,
+   "b": 6.354,
+   "ok": 0.94
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.796,
+   "b": 7.978,
+   "ok": 0.87
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.038,
+   "b": 8.958,
+   "ok": 0.97
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.07,
+   "b": 9.95,
+   "ok": 0.95
+  },
+  {
+   "line": 3,
+   "cap": "Naam *Sushant,",
+   "say": "नाम सुशांत,",
+   "a": 10.63,
+   "b": 11.35,
+   "ok": 0.91
+  },
+  {
+   "line": 3,
+   "cap": "*pita *Sena mein *sipahi,",
+   "say": "पिता सेना में सिपाही,",
+   "a": 11.472,
+   "b": 12.592,
+   "ok": 0.93
+  },
+  {
+   "line": 3,
+   "cap": "aur beemari itni *rare",
+   "say": "और बीमारी इतनी rare",
+   "a": 12.834,
+   "b": 13.914,
+   "ok": 0.86
+  },
+  {
+   "line": 3,
+   "cap": "ki *naam bhi",
+   "say": "कि नाम भी",
+   "a": 14.036,
+   "b": 14.536,
+   "ok": 0.84
+  },
+  {
+   "line": 3,
+   "cap": "*kam *hi log jaante hain.",
+   "say": "कम ही लोग जानते हैं।",
+   "a": 14.616,
+   "b": 15.496,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "*Ek *saal ki umar se",
+   "say": "एक साल की उम्र से",
+   "a": 16.036,
+   "b": 16.916,
+   "ok": 0.94
+  },
+  {
+   "line": 4,
+   "cap": "har *chhota *infection",
+   "say": "हर छोटा infection",
+   "a": 17.016,
+   "b": 17.916,
+   "ok": 0.9
+  },
+  {
+   "line": 4,
+   "cap": "uske liye",
+   "say": "उसके लिए",
+   "a": 18.076,
+   "b": 18.456,
+   "ok": 0.95
+  },
+  {
+   "line": 4,
+   "cap": "*jaanleva tha.",
+   "say": "जानलेवा था।",
+   "a": 18.536,
+   "b": 19.116,
+   "ok": 0.96
+  },
+  {
+   "line": 5,
+   "cap": "*Ilaaj *ek hi tha,",
+   "say": "इलाज एक ही था,",
+   "a": 19.696,
+   "b": 20.558,
+   "ok": 0.64
+  },
+  {
+   "line": 5,
+   "cap": "*bone *marrow *transplant,",
+   "say": "bone marrow transplant,",
+   "a": 20.85,
+   "b": 21.85,
+   "ok": 0.66
+  },
+  {
+   "line": 5,
+   "cap": "par *parivaar mein",
+   "say": "पर परिवार में",
+   "a": 22.152,
+   "b": 22.812,
+   "ok": 0.72
+  },
+  {
+   "line": 5,
+   "cap": "*bhai *behen ka",
+   "say": "भाई बहन का",
+   "a": 22.892,
+   "b": 23.452,
+   "ok": 0.61
+  },
+  {
+   "line": 5,
+   "cap": "*match *nahi mila.",
+   "say": "match नहीं मिला।",
+   "a": 23.532,
+   "b": 24.212,
+   "ok": 0.63
+  },
+  {
+   "line": 6,
+   "cap": "Phir mila",
+   "say": "फिर मिला",
+   "a": 24.692,
+   "b": 25.072,
+   "ok": 0.64
+  },
+  {
+   "line": 6,
+   "cap": "ek *anjaan *insaan,",
+   "say": "एक अनजान इंसान,",
+   "a": 25.132,
+   "b": 26.012,
+   "ok": 0.65
+  },
+  {
+   "line": 6,
+   "cap": "jo is *bachche ko",
+   "say": "जो इस बच्चे को",
+   "a": 26.264,
+   "b": 26.904,
+   "ok": 0.71
+  },
+  {
+   "line": 6,
+   "cap": "*jaanta bhi *nahi tha,",
+   "say": "जानता भी नहीं था,",
+   "a": 27.004,
+   "b": 27.784,
+   "ok": 0.75
+  },
+  {
+   "line": 6,
+   "cap": "par *madad ko *taiyaar tha.",
+   "say": "पर मदद को तैयार था।",
+   "a": 27.976,
+   "b": 29.056,
+   "ok": 0.66
+  },
+  {
+   "line": 7,
+   "cap": "*30 *November *2023,",
+   "say": "तीस November 2023,",
+   "a": 29.616,
+   "b": 30.976,
+   "ok": 0.44
+  },
+  {
+   "line": 7,
+   "cap": "Delhi ka *Army *Hospital,",
+   "say": "Delhi का Army Hospital,",
+   "a": 31.216,
+   "b": 32.376,
+   "ok": 0.68
+  },
+  {
+   "line": 7,
+   "cap": "pehle *puraane *cell *mitaaye,",
+   "say": "पहले पुराने cell मिटाए,",
+   "a": 32.558,
+   "b": 33.718,
+   "ok": 0.64
+  },
+  {
+   "line": 7,
+   "cap": "phir *naye",
+   "say": "फिर नए",
+   "a": 33.94,
+   "b": 34.3,
+   "ok": 0.57
+  },
+  {
+   "line": 7,
+   "cap": "uski *ragon mein utaare.",
+   "say": "उसकी रगों में उतारे।",
+   "a": 34.4,
+   "b": 35.34,
+   "ok": 0.71
+  },
+  {
+   "line": 8,
+   "cap": "*Khatra *bahut tha,",
+   "say": "ख़तरा बहुत था,",
+   "a": 35.76,
+   "b": 36.48,
+   "ok": 0.67
+  },
+  {
+   "line": 8,
+   "cap": "par *transplant",
+   "say": "पर transplant",
+   "a": 36.682,
+   "b": 37.282,
+   "ok": 0.64
+  },
+  {
+   "line": 8,
+   "cap": "*safal raha,",
+   "say": "सफल रहा,",
+   "a": 37.362,
+   "b": 37.802,
+   "ok": 0.65
+  },
+  {
+   "line": 8,
+   "cap": "aur *doctoron ke *mutaabik",
+   "say": "और डॉक्टरों के मुताबिक़",
+   "a": 38.034,
+   "b": 39.074,
+   "ok": 0.65
+  },
+  {
+   "line": 8,
+   "cap": "ye *desh mein *pehli *baar tha.",
+   "say": "ये देश में पहली बार था।",
+   "a": 39.134,
+   "b": 40.274,
+   "ok": 0.66
+  },
+  {
+   "line": 9,
+   "cap": "*Pita *desh ki",
+   "say": "पिता देश की",
+   "a": 40.714,
+   "b": 41.314,
+   "ok": 0.59
+  },
+  {
+   "line": 9,
+   "cap": "*hifaazat karte hain,",
+   "say": "हिफ़ाज़त करते हैं,",
+   "a": 41.394,
+   "b": 42.174,
+   "ok": 0.71
+  },
+  {
+   "line": 9,
+   "cap": "aur us din *Sena ne",
+   "say": "और उस दिन सेना ने",
+   "a": 42.376,
+   "b": 43.256,
+   "ok": 0.68
+  },
+  {
+   "line": 9,
+   "cap": "unke *bete ki",
+   "say": "उनके बेटे की",
+   "a": 43.376,
+   "b": 43.996,
+   "ok": 0.64
+  },
+  {
+   "line": 9,
+   "cap": "*hifaazat ki.",
+   "say": "हिफ़ाज़त की।",
+   "a": 44.096,
+   "b": 44.576,
+   "ok": 0.64
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 44.996,
+   "b": 45.596,
+   "ok": 0.51
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 45.676,
+   "b": 46.296,
+   "ok": 0.75
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 46.636,
+   "b": 47.616,
+   "ok": 0.59
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 47.776,
+   "b": 48.276,
+   "ok": 0.68
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 48.356,
+   "b": 48.996,
+   "ok": 0.57
+  }
+ ]
+}

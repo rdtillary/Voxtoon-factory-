@@ -1,0 +1,389 @@
+{
+ "sec": 47.67370833333333,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Ye *jahaaz",
+   "say": "ये जहाज़",
+   "a": 0.1,
+   "b": 0.58,
+   "ok": 0.85
+  },
+  {
+   "line": 1,
+   "cap": "*rassi se *sila hua hai,",
+   "say": "रस्सी से सिला हुआ है,",
+   "a": 0.68,
+   "b": 1.64,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "aur ise",
+   "say": "और इसे",
+   "a": 1.872,
+   "b": 2.152,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*paar karna tha",
+   "say": "पार करना था",
+   "a": 2.252,
+   "b": 2.892,
+   "ok": 1.0
+  },
+  {
+   "line": 1,
+   "cap": "poora *Arab *Saagar.",
+   "say": "पूरा अरब सागर।",
+   "a": 2.992,
+   "b": 3.952,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "To kya ye *jahaaz",
+   "say": "तो क्या ये जहाज़",
+   "a": 4.252,
+   "b": 4.992,
+   "ok": 0.92
+  },
+  {
+   "line": 2,
+   "cap": "*wahan *pahunch *paaya?",
+   "say": "वहाँ पहुँच पाया?",
+   "a": 5.052,
+   "b": 5.732,
+   "ok": 0.92
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.354,
+   "b": 7.434,
+   "ok": 0.83
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 7.514,
+   "b": 8.454,
+   "ok": 1.0
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 8.514,
+   "b": 9.314,
+   "ok": 0.86
+  },
+  {
+   "line": 3,
+   "cap": "Iska *naksha",
+   "say": "इसका नक़्शा",
+   "a": 9.874,
+   "b": 10.414,
+   "ok": 0.82
+  },
+  {
+   "line": 3,
+   "cap": "kisi *computer mein *nahi,",
+   "say": "किसी computer में नहीं,",
+   "a": 10.494,
+   "b": 11.514,
+   "ok": 0.95
+  },
+  {
+   "line": 3,
+   "cap": "*Ajanta ki *gufa mein tha,",
+   "say": "अजंता की गुफ़ा में था,",
+   "a": 11.736,
+   "b": 12.796,
+   "ok": 0.95
+  },
+  {
+   "line": 3,
+   "cap": "*1500 *saal *puraani",
+   "say": "डेढ़ हज़ार साल पुरानी",
+   "a": 13.088,
+   "b": 14.368,
+   "ok": 0.94
+  },
+  {
+   "line": 3,
+   "cap": "ek *tasveer mein.",
+   "say": "एक तस्वीर में।",
+   "a": 14.408,
+   "b": 15.028,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "*Kerala ke *kaarigaron ne",
+   "say": "Kerala के कारीगरों ने",
+   "a": 15.648,
+   "b": 16.728,
+   "ok": 0.95
+  },
+  {
+   "line": 4,
+   "cap": "*lakdi ke *takhte",
+   "say": "लकड़ी के तख़्ते",
+   "a": 16.828,
+   "b": 17.568,
+   "ok": 0.91
+  },
+  {
+   "line": 4,
+   "cap": "*naariyal ki *rassi se",
+   "say": "नारियल की रस्सी से",
+   "a": 17.648,
+   "b": 18.528,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "*haath se *sile.",
+   "say": "हाथ से सिले।",
+   "a": 18.628,
+   "b": 19.208,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "*29 *December *2025,",
+   "say": "उनतीस December 2025,",
+   "a": 19.63,
+   "b": 21.33,
+   "ok": 0.69
+  },
+  {
+   "line": 5,
+   "cap": "Gujarat ka *Porbandar,",
+   "say": "Gujarat का Porbandar,",
+   "a": 21.602,
+   "b": 22.642,
+   "ok": 0.96
+  },
+  {
+   "line": 5,
+   "cap": "*17 *nausainik",
+   "say": "सत्रह नौसैनिक",
+   "a": 22.864,
+   "b": 23.704,
+   "ok": 0.83
+  },
+  {
+   "line": 5,
+   "cap": "aur *bade *paal.",
+   "say": "और बड़े पाल।",
+   "a": 23.884,
+   "b": 24.464,
+   "ok": 0.96
+  },
+  {
+   "line": 6,
+   "cap": "*Aaj ke jahaaz jaisi",
+   "say": "आज के जहाज़ जैसी",
+   "a": 24.966,
+   "b": 25.846,
+   "ok": 0.94
+  },
+  {
+   "line": 6,
+   "cap": "*lohe ki *deewar *nahi,",
+   "say": "लोहे की दीवार नहीं,",
+   "a": 25.926,
+   "b": 26.806,
+   "ok": 0.98
+  },
+  {
+   "line": 6,
+   "cap": "*har *lehar par",
+   "say": "हर लहर पर",
+   "a": 27.166,
+   "b": 27.726,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "*lakdi hilti,",
+   "say": "लकड़ी हिलती,",
+   "a": 27.786,
+   "b": 28.326,
+   "ok": 0.95
+  },
+  {
+   "line": 6,
+   "cap": "aur *rassi *thaame rakhti.",
+   "say": "और रस्सी थामे रखती।",
+   "a": 28.578,
+   "b": 29.578,
+   "ok": 0.84
+  },
+  {
+   "line": 7,
+   "cap": "Raaste ka *malik tha",
+   "say": "रास्ते का मालिक था",
+   "a": 30.06,
+   "b": 30.92,
+   "ok": 0.95
+  },
+  {
+   "line": 7,
+   "cap": "*hawa ka *rukh,",
+   "say": "हवा का रुख़,",
+   "a": 31.02,
+   "b": 31.56,
+   "ok": 0.71
+  },
+  {
+   "line": 7,
+   "cap": "aur wo *chalte rahe,",
+   "say": "और वो चलते रहे,",
+   "a": 31.772,
+   "b": 32.512,
+   "ok": 0.9
+  },
+  {
+   "line": 7,
+   "cap": "*waise hi",
+   "say": "वैसे ही",
+   "a": 32.744,
+   "b": 33.164,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "jaise *puraane *naavik chalte the.",
+   "say": "जैसे पुराने नाविक चलते थे।",
+   "a": 33.224,
+   "b": 34.564,
+   "ok": 0.91
+  },
+  {
+   "line": 8,
+   "cap": "*18 *din baad,",
+   "say": "अठारह दिन बाद,",
+   "a": 35.066,
+   "b": 35.806,
+   "ok": 0.85
+  },
+  {
+   "line": 8,
+   "cap": "*14 *January ko,",
+   "say": "चौदह January को,",
+   "a": 36.028,
+   "b": 36.748,
+   "ok": 0.96
+  },
+  {
+   "line": 8,
+   "cap": "saamne dikha",
+   "say": "सामने दिखा",
+   "a": 37.03,
+   "b": 37.57,
+   "ok": 0.89
+  },
+  {
+   "line": 8,
+   "cap": "*Oman ka",
+   "say": "Oman का",
+   "a": 37.69,
+   "b": 38.07,
+   "ok": 0.83
+  },
+  {
+   "line": 8,
+   "cap": "*Muscat.",
+   "say": "Muscat।",
+   "a": 38.13,
+   "b": 38.47,
+   "ok": 0.88
+  },
+  {
+   "line": 9,
+   "cap": "*Sadiyon *pehle",
+   "say": "सदियों पहले",
+   "a": 38.952,
+   "b": 39.532,
+   "ok": 0.86
+  },
+  {
+   "line": 9,
+   "cap": "*Bharat *isi raaste",
+   "say": "भारत इसी रास्ते",
+   "a": 39.592,
+   "b": 40.472,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "*duniya tak jaata tha,",
+   "say": "दुनिया तक जाता था,",
+   "a": 40.532,
+   "b": 41.352,
+   "ok": 0.88
+  },
+  {
+   "line": 9,
+   "cap": "aur us din",
+   "say": "और उस दिन",
+   "a": 41.604,
+   "b": 42.064,
+   "ok": 0.89
+  },
+  {
+   "line": 9,
+   "cap": "wo *raasta *phir *jaag gaya.",
+   "say": "वो रास्ता फिर जाग गया।",
+   "a": 42.144,
+   "b": 43.244,
+   "ok": 0.83
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 43.666,
+   "b": 44.306,
+   "ok": 0.72
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 44.346,
+   "b": 44.966,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 45.386,
+   "b": 46.206,
+   "ok": 0.83
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 46.386,
+   "b": 46.866,
+   "ok": 0.9
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 46.926,
+   "b": 47.586,
+   "ok": 0.83
+  }
+ ]
+}
