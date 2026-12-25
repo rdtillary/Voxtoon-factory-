@@ -1,0 +1,373 @@
+{
+ "sec": 46.96091666666667,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Poora *desh *lockdown mein",
+   "say": "पूरा देश lockdown में",
+   "a": 0.04,
+   "b": 1.14,
+   "ok": 0.81
+  },
+  {
+   "line": 1,
+   "cap": "ghar ke *andar tha,",
+   "say": "घर के अंदर था,",
+   "a": 1.2,
+   "b": 1.86,
+   "ok": 0.91
+  },
+  {
+   "line": 1,
+   "cap": "aur usi waqt",
+   "say": "और उसी वक़्त",
+   "a": 2.112,
+   "b": 2.772,
+   "ok": 0.79
+  },
+  {
+   "line": 1,
+   "cap": "ek *team",
+   "say": "एक टीम",
+   "a": 2.832,
+   "b": 3.112,
+   "ok": 0.88
+  },
+  {
+   "line": 1,
+   "cap": "ufanti nadi par *pul bana rahi thi.",
+   "say": "उफनती नदी पर पुल बना रही थी।",
+   "a": 3.232,
+   "b": 4.872,
+   "ok": 0.86
+  },
+  {
+   "line": 2,
+   "cap": "To *lockdown mein",
+   "say": "तो lockdown में",
+   "a": 5.272,
+   "b": 5.952,
+   "ok": 0.81
+  },
+  {
+   "line": 2,
+   "cap": "ye *pul *kaise bana?",
+   "say": "ये पुल कैसे बना?",
+   "a": 5.992,
+   "b": 6.812,
+   "ok": 0.82
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.172,
+   "b": 8.264,
+   "ok": 0.81
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.324,
+   "b": 9.184,
+   "ok": 0.92
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.306,
+   "b": 10.126,
+   "ok": 0.79
+  },
+  {
+   "line": 3,
+   "cap": "*March *2020,",
+   "say": "March 2020,",
+   "a": 10.608,
+   "b": 11.508,
+   "ok": 0.81
+  },
+  {
+   "line": 3,
+   "cap": "Arunachal Pradesh ka *Daporijo,",
+   "say": "Arunachal Pradesh का Daporijo,",
+   "a": 11.73,
+   "b": 13.11,
+   "ok": 0.75
+  },
+  {
+   "line": 3,
+   "cap": "jahan *Subansiri nadi par",
+   "say": "जहाँ Subansiri नदी पर",
+   "a": 13.392,
+   "b": 14.512,
+   "ok": 0.87
+  },
+  {
+   "line": 3,
+   "cap": "ek *puraana *pul tha.",
+   "say": "एक पुराना पुल था।",
+   "a": 14.552,
+   "b": 15.292,
+   "ok": 0.87
+  },
+  {
+   "line": 4,
+   "cap": "Usme *daraarein",
+   "say": "उसमें दरारें",
+   "a": 15.692,
+   "b": 16.292,
+   "ok": 0.87
+  },
+  {
+   "line": 4,
+   "cap": "aa chuki thin,",
+   "say": "आ चुकी थीं,",
+   "a": 16.352,
+   "b": 16.852,
+   "ok": 0.87
+  },
+  {
+   "line": 4,
+   "cap": "aur *China sarhad ki taraf ka",
+   "say": "और China सरहद की तरफ़ का",
+   "a": 17.084,
+   "b": 18.304,
+   "ok": 0.84
+  },
+  {
+   "line": 4,
+   "cap": "saara *raashan",
+   "say": "सारा राशन",
+   "a": 18.404,
+   "b": 18.944,
+   "ok": 0.88
+  },
+  {
+   "line": 4,
+   "cap": "*isi pul se jaata tha.",
+   "say": "इसी पुल से जाता था।",
+   "a": 19.126,
+   "b": 20.066,
+   "ok": 0.88
+  },
+  {
+   "line": 5,
+   "cap": "Ye darr *naya *nahi tha,",
+   "say": "ये डर नया नहीं था,",
+   "a": 20.626,
+   "b": 21.546,
+   "ok": 0.87
+  },
+  {
+   "line": 5,
+   "cap": "*1992 mein",
+   "say": "1992 में",
+   "a": 21.828,
+   "b": 22.668,
+   "ok": 0.83
+  },
+  {
+   "line": 5,
+   "cap": "isi jagah",
+   "say": "इसी जगह",
+   "a": 22.788,
+   "b": 23.228,
+   "ok": 0.85
+  },
+  {
+   "line": 5,
+   "cap": "ek *bus",
+   "say": "एक bus",
+   "a": 23.45,
+   "b": 23.77,
+   "ok": 0.93
+  },
+  {
+   "line": 5,
+   "cap": "pul se *gir chuki thi.",
+   "say": "पुल से गिर चुकी थी।",
+   "a": 23.85,
+   "b": 24.71,
+   "ok": 0.86
+  },
+  {
+   "line": 6,
+   "cap": "To *17 *March ko",
+   "say": "तो सत्रह March को",
+   "a": 25.09,
+   "b": 25.95,
+   "ok": 0.85
+  },
+  {
+   "line": 6,
+   "cap": "*Border *Roads ki team ne",
+   "say": "Border Roads की टीम ने",
+   "a": 26.07,
+   "b": 27.01,
+   "ok": 0.84
+  },
+  {
+   "line": 6,
+   "cap": "kaam shuru kiya,",
+   "say": "काम शुरू किया,",
+   "a": 27.09,
+   "b": 27.73,
+   "ok": 0.93
+  },
+  {
+   "line": 6,
+   "cap": "aur ek *hafte baad",
+   "say": "और एक हफ़्ते बाद",
+   "a": 27.992,
+   "b": 28.712,
+   "ok": 0.9
+  },
+  {
+   "line": 6,
+   "cap": "poora desh *band ho gaya.",
+   "say": "पूरा देश बंद हो गया।",
+   "a": 28.794,
+   "b": 29.854,
+   "ok": 0.9
+  },
+  {
+   "line": 7,
+   "cap": "Par kaam *band *nahi hua,",
+   "say": "पर काम बंद नहीं हुआ,",
+   "a": 30.234,
+   "b": 31.294,
+   "ok": 0.9
+  },
+  {
+   "line": 7,
+   "cap": "*corona ke saare *niyam maan kar",
+   "say": "corona के सारे नियम मानकर",
+   "a": 31.516,
+   "b": 32.936,
+   "ok": 0.9
+  },
+  {
+   "line": 7,
+   "cap": "jawan *lohe ke tukde",
+   "say": "जवान लोहे के टुकड़े",
+   "a": 33.218,
+   "b": 34.178,
+   "ok": 0.92
+  },
+  {
+   "line": 7,
+   "cap": "*jodte gaye.",
+   "say": "जोड़ते गए।",
+   "a": 34.258,
+   "b": 34.718,
+   "ok": 0.9
+  },
+  {
+   "line": 8,
+   "cap": "Sirf *27 *din mein",
+   "say": "सिर्फ़ सत्ताईस दिन में",
+   "a": 35.058,
+   "b": 35.978,
+   "ok": 0.87
+  },
+  {
+   "line": 8,
+   "cap": "*naya pul *taiyaar,",
+   "say": "नया पुल तैयार,",
+   "a": 36.058,
+   "b": 36.798,
+   "ok": 0.84
+  },
+  {
+   "line": 8,
+   "cap": "jo pehle",
+   "say": "जो पहले",
+   "a": 37.12,
+   "b": 37.5,
+   "ok": 0.92
+  },
+  {
+   "line": 8,
+   "cap": "*24 *ton uthata tha,",
+   "say": "चौबीस ton उठाता था,",
+   "a": 37.58,
+   "b": 38.52,
+   "ok": 0.87
+  },
+  {
+   "line": 8,
+   "cap": "aur ab *40 *ton.",
+   "say": "और अब चालीस ton।",
+   "a": 38.8,
+   "b": 39.6,
+   "ok": 0.88
+  },
+  {
+   "line": 9,
+   "cap": "Desh *ruka tha,",
+   "say": "देश रुका था,",
+   "a": 40.02,
+   "b": 40.64,
+   "ok": 0.84
+  },
+  {
+   "line": 9,
+   "cap": "par *sarhad ka *raasta",
+   "say": "पर सरहद का रास्ता",
+   "a": 40.94,
+   "b": 41.82,
+   "ok": 0.88
+  },
+  {
+   "line": 9,
+   "cap": "*nahi ruka.",
+   "say": "नहीं रुका।",
+   "a": 41.9,
+   "b": 42.32,
+   "ok": 0.84
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 42.72,
+   "b": 43.32,
+   "ok": 0.86
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 43.38,
+   "b": 44.0,
+   "ok": 0.94
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 44.382,
+   "b": 45.322,
+   "ok": 0.85
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 45.582,
+   "b": 46.102,
+   "ok": 0.94
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 46.182,
+   "b": 46.842,
+   "ok": 0.79
+  }
+ ]
+}

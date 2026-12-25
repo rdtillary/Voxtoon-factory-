@@ -1,0 +1,381 @@
+{
+ "sec": 44.54291666666666,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*16 *bastiyan,",
+   "say": "सोलह बस्तियाँ,",
+   "a": 0.1,
+   "b": 0.86,
+   "ok": 0.81
+  },
+  {
+   "line": 1,
+   "cap": "charon taraf *Godavari ka *paani,",
+   "say": "चारों तरफ़ Godavari का पानी,",
+   "a": 1.082,
+   "b": 2.602,
+   "ok": 0.95
+  },
+  {
+   "line": 1,
+   "cap": "aur *khaana",
+   "say": "और खाना",
+   "a": 2.894,
+   "b": 3.334,
+   "ok": 0.98
+  },
+  {
+   "line": 1,
+   "cap": "pahunchne ka koi raasta nahi.",
+   "say": "पहुँचने का कोई रास्ता नहीं।",
+   "a": 3.414,
+   "b": 4.794,
+   "ok": 0.93
+  },
+  {
+   "line": 2,
+   "cap": "To in *gaon tak",
+   "say": "तो इन गाँवों तक",
+   "a": 5.216,
+   "b": 5.936,
+   "ok": 0.9
+  },
+  {
+   "line": 2,
+   "cap": "*khaana *kaise pahuncha?",
+   "say": "खाना कैसे पहुँचा?",
+   "a": 5.996,
+   "b": 6.896,
+   "ok": 0.93
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.308,
+   "b": 8.46,
+   "ok": 0.86
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.52,
+   "b": 9.42,
+   "ok": 0.96
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.48,
+   "b": 10.36,
+   "ok": 0.93
+  },
+  {
+   "line": 3,
+   "cap": "*July *2022,",
+   "say": "July 2022,",
+   "a": 10.832,
+   "b": 11.792,
+   "ok": 0.34
+  },
+  {
+   "line": 3,
+   "cap": "Andhra Pradesh ka *Eluru,",
+   "say": "Andhra Pradesh का Eluru,",
+   "a": 12.154,
+   "b": 13.334,
+   "ok": 0.81
+  },
+  {
+   "line": 3,
+   "cap": "jahan *Godavari itni badhi",
+   "say": "जहाँ Godavari इतनी बढ़ी",
+   "a": 13.636,
+   "b": 14.976,
+   "ok": 0.93
+  },
+  {
+   "line": 3,
+   "cap": "ki *sadkein",
+   "say": "कि सड़कें",
+   "a": 15.138,
+   "b": 15.598,
+   "ok": 0.86
+  },
+  {
+   "line": 3,
+   "cap": "*gaayab ho gayin.",
+   "say": "ग़ायब हो गईं।",
+   "a": 15.678,
+   "b": 16.278,
+   "ok": 0.9
+  },
+  {
+   "line": 4,
+   "cap": "*Koida aur *Katkur gaon",
+   "say": "Koida और Katkur गाँव",
+   "a": 16.67,
+   "b": 17.85,
+   "ok": 0.76
+  },
+  {
+   "line": 4,
+   "cap": "ke log",
+   "say": "के लोग",
+   "a": 17.91,
+   "b": 18.21,
+   "ok": 0.94
+  },
+  {
+   "line": 4,
+   "cap": "na *bahar ja sakte the,",
+   "say": "न बाहर जा सकते थे,",
+   "a": 18.352,
+   "b": 19.352,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "na koi",
+   "say": "न कोई",
+   "a": 19.572,
+   "b": 19.852,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "*andar aa sakta tha.",
+   "say": "अंदर आ सकता था।",
+   "a": 19.952,
+   "b": 20.692,
+   "ok": 0.96
+  },
+  {
+   "line": 5,
+   "cap": "Prashasan ne",
+   "say": "प्रशासन ने",
+   "a": 21.134,
+   "b": 21.694,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "*Navy se madad maangi,",
+   "say": "Navy से मदद माँगी,",
+   "a": 21.774,
+   "b": 22.714,
+   "ok": 0.98
+  },
+  {
+   "line": 5,
+   "cap": "aur *Visakhapatnam se",
+   "say": "और Visakhapatnam से",
+   "a": 22.976,
+   "b": 23.976,
+   "ok": 0.88
+  },
+  {
+   "line": 5,
+   "cap": "*2 *bade *helicopter",
+   "say": "दो बड़े helicopter",
+   "a": 24.096,
+   "b": 24.976,
+   "ok": 0.9
+  },
+  {
+   "line": 5,
+   "cap": "ud chale.",
+   "say": "उड़ चले।",
+   "a": 25.036,
+   "b": 25.376,
+   "ok": 0.95
+  },
+  {
+   "line": 6,
+   "cap": "Unme *khaana bhara tha,",
+   "say": "उनमें खाना भरा था,",
+   "a": 25.868,
+   "b": 26.768,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "*doodh, *bread,",
+   "say": "दूध, bread,",
+   "a": 27.05,
+   "b": 27.79,
+   "ok": 0.98
+  },
+  {
+   "line": 6,
+   "cap": "*dawaiyan,",
+   "say": "दवाइयाँ,",
+   "a": 28.012,
+   "b": 28.432,
+   "ok": 0.89
+  },
+  {
+   "line": 6,
+   "cap": "aur *zaroorat",
+   "say": "और ज़रूरत",
+   "a": 28.592,
+   "b": 29.092,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "ka samaan.",
+   "say": "का सामान।",
+   "a": 29.152,
+   "b": 29.572,
+   "ok": 1.0
+  },
+  {
+   "line": 7,
+   "cap": "Gaon mein",
+   "say": "गाँव में",
+   "a": 30.074,
+   "b": 30.374,
+   "ok": 0.8
+  },
+  {
+   "line": 7,
+   "cap": "*pahunchna *mushkil tha,",
+   "say": "पहुँचना मुश्किल था,",
+   "a": 30.434,
+   "b": 31.274,
+   "ok": 0.96
+  },
+  {
+   "line": 7,
+   "cap": "to *packet",
+   "say": "तो packet",
+   "a": 31.506,
+   "b": 31.926,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "*upar se hi",
+   "say": "ऊपर से ही",
+   "a": 32.046,
+   "b": 32.486,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "*neeche giraye gaye.",
+   "say": "नीचे गिराए गए।",
+   "a": 32.546,
+   "b": 33.226,
+   "ok": 0.97
+  },
+  {
+   "line": 8,
+   "cap": "*Ek *hi *din mein",
+   "say": "एक ही दिन में",
+   "a": 33.738,
+   "b": 34.278,
+   "ok": 0.98
+  },
+  {
+   "line": 8,
+   "cap": "*2000 *kilo se zyada",
+   "say": "दो हज़ार kilo से ज़्यादा",
+   "a": 34.378,
+   "b": 35.578,
+   "ok": 0.94
+  },
+  {
+   "line": 8,
+   "cap": "*raahat ka samaan",
+   "say": "राहत का सामान",
+   "a": 35.658,
+   "b": 36.358,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "logon tak",
+   "say": "लोगों तक",
+   "a": 36.458,
+   "b": 36.818,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "*pahunch gaya.",
+   "say": "पहुँच गया।",
+   "a": 36.878,
+   "b": 37.318,
+   "ok": 0.93
+  },
+  {
+   "line": 9,
+   "cap": "*Baadh ne",
+   "say": "बाढ़ ने",
+   "a": 37.8,
+   "b": 38.14,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "*raaste band kiye the,",
+   "say": "रास्ते बंद किए थे,",
+   "a": 38.22,
+   "b": 39.06,
+   "ok": 0.94
+  },
+  {
+   "line": 9,
+   "cap": "*aasmaan nahi.",
+   "say": "आसमान नहीं।",
+   "a": 39.3,
+   "b": 39.86,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 40.272,
+   "b": 40.892,
+   "ok": 0.95
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 40.952,
+   "b": 41.572,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 41.952,
+   "b": 42.932,
+   "ok": 0.95
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 43.184,
+   "b": 43.704,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 43.764,
+   "b": 44.444,
+   "ok": 0.89
+  }
+ ]
+}

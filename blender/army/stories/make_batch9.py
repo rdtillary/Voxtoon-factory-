@@ -9,10 +9,10 @@ m.ASK.update({
  'eluru-godavari':('तो इन गाँवों तक|खाना कैसे पहुँचा?','To in *gaon tak|*khaana *kaise pahuncha?',['w_flood_flood@dawn','w_flood_airlift 2']),
  'daman-170':('तो इतने लोगों को|कैसे निकाला गया?','To itne *logon ko|*kaise nikala gaya?',['w_flood_street@night','w_flood_boat@night 2']),
  'xpress-pearl':('तो इस आग से|कौन लड़ा?','To is *aag se|*kaun lada?',['w_sea_fireship@night','w_sea_spray@dawn 2']),
- 'elsa-3':('तो डूबते जहाज़ से|सब लोग कैसे बचे?','To *doobte jahaaz se|*sab log *kaise bache?',['w_sea_listing@dusty:c','w_sea_ship@rain 2']),
+ 'elsa-3':('तो डूबते जहाज़ से|सब लोग कैसे बचे?','To *doobte jahaaz se|*sab log *kaise bache?',['w_sea_lookout@dusty:b','w_sea_ship@rain 2']),
  'talwar-nayan':('तो बीच समुद्र में|जहाज़ ठीक किसने किया?','To beech *samudra mein|jahaaz *theek *kisne kiya?',['w_sea_drift@dusty:c','w_sea_engine:b 2']),
  'omari-19':('तो इन लोगों को|किसने छुड़ाया?','To in logon ko|*kisne *chhudaya?',['w_sea_skiff@dusty:c','w_sea_ship@dawn:b 2']),
- 'biparjoy-rig':('तो पचास लोग|वहाँ से कैसे निकले?','To *50 log|wahan se *kaise nikle?',['w_sea_rig@rain:c','w_sea_ship@storm 2']),
+ 'biparjoy-rig':('तो पचास लोग|वहाँ से कैसे निकले?','To *50 log|wahan se *kaise nikle?',['w_sea_lookout@rain','w_sea_ship@storm 2']),
  'zeal-tanker':('तो उस तूफ़ानी मौसम में|उसे कैसे निकाला?','To us *toofaani mausam mein|use *kaise nikala?',['w_sea_cargo@rain','w_plain_scramble@dusty 2']),
  'aashni-11':('तो डूबती boat को|किसने बचाया?','To *doobti boat ko|*kisne bachaya?',['w_sea_fishboat@night:c','w_sea_ship@night:b 2'])})
 story('zojila-open','31 December ke baad pehli baar khula Zojila','Zojila Pass, 11,649 ft, January 2022',[P+'1787454',B+'www.tribuneindia.com/news/j-k/bro-creates-a-record-keeps-strategically-vital-zoji-la-open-for-traffic-in-early-january-358150'],'Kept open past 31 December for the first time; about 178 vehicles crossed in the first three days of 2022; temperature down to minus 20; Projects Beacon and Vijayak of BRO.',[

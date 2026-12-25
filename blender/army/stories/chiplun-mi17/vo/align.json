@@ -1,0 +1,357 @@
+{
+ "sec": 48.03541666666667,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Poora *shehar",
+   "say": "पूरा शहर",
+   "a": 0.06,
+   "b": 0.7,
+   "ok": 0.96
+  },
+  {
+   "line": 1,
+   "cap": "*paani ke *neeche,",
+   "say": "पानी के नीचे,",
+   "a": 0.8,
+   "b": 1.46,
+   "ok": 0.97
+  },
+  {
+   "line": 1,
+   "cap": "log *chhaton par,",
+   "say": "लोग छतों पर,",
+   "a": 1.752,
+   "b": 2.452,
+   "ok": 0.97
+  },
+  {
+   "line": 1,
+   "cap": "aur mausam itna *kharaab",
+   "say": "और मौसम इतना ख़राब",
+   "a": 2.664,
+   "b": 3.944,
+   "ok": 0.95
+  },
+  {
+   "line": 1,
+   "cap": "ki *helicopter bhi *ruk gaye.",
+   "say": "कि helicopter भी रुक गए।",
+   "a": 4.066,
+   "b": 5.226,
+   "ok": 0.82
+  },
+  {
+   "line": 2,
+   "cap": "To us *kharaab mausam mein",
+   "say": "तो उस ख़राब मौसम में",
+   "a": 5.628,
+   "b": 6.788,
+   "ok": 0.95
+  },
+  {
+   "line": 2,
+   "cap": "madad *kaise pahunchi?",
+   "say": "मदद कैसे पहुँची?",
+   "a": 6.848,
+   "b": 7.688,
+   "ok": 0.91
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 8.11,
+   "b": 9.282,
+   "ok": 0.85
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 9.362,
+   "b": 10.242,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 10.302,
+   "b": 11.162,
+   "ok": 0.88
+  },
+  {
+   "line": 3,
+   "cap": "*22 *July *2021,",
+   "say": "बाईस July 2021,",
+   "a": 11.684,
+   "b": 13.064,
+   "ok": 0.8
+  },
+  {
+   "line": 3,
+   "cap": "Maharashtra ka *Chiplun,",
+   "say": "Maharashtra का Chiplun,",
+   "a": 13.336,
+   "b": 14.416,
+   "ok": 0.92
+  },
+  {
+   "line": 3,
+   "cap": "jahan *tez baarish ne",
+   "say": "जहाँ तेज़ बारिश ने",
+   "a": 14.668,
+   "b": 15.708,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "*sab *kuchh dubo diya.",
+   "say": "सब कुछ डुबो दिया।",
+   "a": 15.848,
+   "b": 16.7,
+   "ok": 0.89
+  },
+  {
+   "line": 4,
+   "cap": "Dopahar *1:30 baje",
+   "say": "दोपहर डेढ़ बजे",
+   "a": 17.162,
+   "b": 18.022,
+   "ok": 0.85
+  },
+  {
+   "line": 4,
+   "cap": "*Air *Force ko message mila,",
+   "say": "Air Force को message मिला,",
+   "a": 18.284,
+   "b": 19.364,
+   "ok": 0.94
+  },
+  {
+   "line": 4,
+   "cap": "aur mausam *thoda *khulte hi",
+   "say": "और मौसम थोड़ा खुलते ही",
+   "a": 19.606,
+   "b": 20.866,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "*Mumbai se *Mi-17 uda.",
+   "say": "Mumbai से Mi-17 उड़ा।",
+   "a": 21.058,
+   "b": 22.578,
+   "ok": 0.7
+  },
+  {
+   "line": 5,
+   "cap": "Wo *Ratnagiri pahuncha,",
+   "say": "वो Ratnagiri पहुँचा,",
+   "a": 23.05,
+   "b": 24.01,
+   "ok": 0.84
+  },
+  {
+   "line": 5,
+   "cap": "par *shaam ko",
+   "say": "पर शाम को",
+   "a": 24.202,
+   "b": 24.742,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "mausam phir *bigad gaya,",
+   "say": "मौसम फिर बिगड़ गया,",
+   "a": 24.822,
+   "b": 25.782,
+   "ok": 0.94
+  },
+  {
+   "line": 5,
+   "cap": "aur *udaan *rokni padi.",
+   "say": "और उड़ान रोकनी पड़ी।",
+   "a": 26.044,
+   "b": 27.044,
+   "ok": 0.97
+  },
+  {
+   "line": 6,
+   "cap": "Agle din",
+   "say": "अगले दिन",
+   "a": 27.486,
+   "b": 27.846,
+   "ok": 0.98
+  },
+  {
+   "line": 6,
+   "cap": "helicopter *phir *uda,",
+   "say": "helicopter फिर उड़ा,",
+   "a": 27.926,
+   "b": 28.806,
+   "ok": 0.77
+  },
+  {
+   "line": 6,
+   "cap": "upar se ilaaqa *dekha,",
+   "say": "ऊपर से इलाक़ा देखा,",
+   "a": 29.028,
+   "b": 30.108,
+   "ok": 0.88
+  },
+  {
+   "line": 6,
+   "cap": "aur phanse hue",
+   "say": "और फँसे हुए",
+   "a": 30.32,
+   "b": 30.94,
+   "ok": 0.8
+  },
+  {
+   "line": 6,
+   "cap": "logon ko *kheench liya.",
+   "say": "लोगों को खींच लिया।",
+   "a": 31.02,
+   "b": 31.84,
+   "ok": 0.91
+  },
+  {
+   "line": 7,
+   "cap": "Saath mein *NDRF ki team",
+   "say": "साथ में NDRF की टीम",
+   "a": 32.32,
+   "b": 33.58,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "aur *1 *ton samaan bhi",
+   "say": "और एक ton सामान भी",
+   "a": 33.732,
+   "b": 34.844,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "*hawa ke raaste",
+   "say": "हवा के रास्ते",
+   "a": 34.964,
+   "b": 35.584,
+   "ok": 0.98
+  },
+  {
+   "line": 7,
+   "cap": "wahan pahunchaya gaya.",
+   "say": "वहाँ पहुँचाया गया।",
+   "a": 35.644,
+   "b": 36.424,
+   "ok": 0.92
+  },
+  {
+   "line": 8,
+   "cap": "Neeche *Army ki teamein,",
+   "say": "नीचे Army की टीमें,",
+   "a": 36.866,
+   "b": 37.886,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "paani mein *Navy",
+   "say": "पानी में Navy",
+   "a": 38.058,
+   "b": 38.718,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "aur *Coast *Guard ki naavein,",
+   "say": "और Coast Guard की नावें,",
+   "a": 38.798,
+   "b": 39.818,
+   "ok": 0.98
+  },
+  {
+   "line": 8,
+   "cap": "*sab *ek *saath",
+   "say": "सब एक साथ",
+   "a": 40.11,
+   "b": 40.75,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "lage rahe.",
+   "say": "लगे रहे।",
+   "a": 40.83,
+   "b": 41.19,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "*Mausam ne *roka,",
+   "say": "मौसम ने रोका,",
+   "a": 41.61,
+   "b": 42.33,
+   "ok": 0.95
+  },
+  {
+   "line": 9,
+   "cap": "par wo",
+   "say": "पर वो",
+   "a": 42.53,
+   "b": 42.77,
+   "ok": 0.74
+  },
+  {
+   "line": 9,
+   "cap": "*phir *laut kar aaye.",
+   "say": "फिर लौटकर आए।",
+   "a": 42.87,
+   "b": 43.55,
+   "ok": 0.9
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 43.942,
+   "b": 44.542,
+   "ok": 0.85
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 44.622,
+   "b": 45.242,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 45.602,
+   "b": 46.522,
+   "ok": 0.87
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 46.734,
+   "b": 47.274,
+   "ok": 0.98
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 47.354,
+   "b": 47.994,
+   "ok": 0.89
+  }
+ ]
+}
