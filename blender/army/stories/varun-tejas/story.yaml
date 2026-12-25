@@ -1,0 +1,22 @@
+# Wg Cdr Varun Singh, LCA Tejas, 12 October 2020, Shaurya Chakra. Every fact below is in the listed reports.
+name: varun-tejas
+title: "Ejection ka haq tha, phir bhi Tejas nahi chhoda"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1745962
+- https://www.deccanherald.com/india/lone-survivor-of-mi17v5-helicopter-crash-is-decorated-iaf-pilot-who-saved-an-lca-tejas-1058925.html
+notes: "System check sortie; cockpit pressurisation failed at high altitude; flight control system failed, total loss of control; again at 10,000 ft; pilot at liberty to abandon; landed. Died 15 Dec 2021 after the Coonoor helicopter crash."
+cover: w_plain_tejshake
+lines:
+- {say: "Plane|उनके हाथ से|निकल चुका था,|ऊपर, नीचे,|बेक़ाबू।", cap: "*Plane|unke *haath se|*nikal chuka tha,|*oopar, *neeche,|*bekaabu.", shots: ["w_plain_tejshake", {block: "w_plain_alarm", at: 2}], mood: danger, big: "BEKAABU"}
+- {say: "तो उन्होंने|plane छोड़ा|क्यों नहीं?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To unhonne|*plane chhoda|*kyun *nahi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_tejfly:b", {block: "w_plain_fcockpit:b", at: 2}, {block: "w_plain_tejshake:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "बारह October 2020,|Wing Commander|वरुण सिंह|Tejas की|जाँच उड़ान पर थे।", cap: "*12 *October *2020,|Wing Commander|*Varun *Singh|*Tejas ki|*jaanch *udaan par the.", shots: ["w_plain_tejfly@dawn", {block: "w_plain_fcockpit@dawn:b", at: 2}], mood: dark, big: "VARUN SINGH"}
+- {say: "ऊँचाई पर|cockpit का दबाव|गिर गया,|वो नीचे आने लगे।", cap: "*Oonchai par|*cockpit ka *dabaav|*gir gaya,|wo *neeche aane lage.", shots: ["w_plain_alarm:b", {block: "w_plain_tejfly:c", at: 2}], mood: still, big: "DABAAV GIRA"}
+- {say: "तभी plane को|सँभालने वाला|computer system|जवाब दे गया,|जो पहले कभी|नहीं हुआ था।", cap: "Tabhi *plane ko|sambhaalne waala|*computer *system|*jawaab de gaya,|jo *pehle *kabhi|nahi hua tha.", shots: ["w_plain_alarm@dusty", {block: "w_plain_tejshake:b", at: 2}], mood: danger, big: "SYSTEM FAIL"}
+- {say: "उन्होंने किसी तरह|उसे सीधा किया,|और दस हज़ार feet पर|वो फिर|बेक़ाबू हो गया।", cap: "Unhonne kisi tarah|use *seedha kiya,|aur *10,000 *feet par|wo *phir|*bekaabu ho gaya.", shots: ["w_plain_tejfly@dusty", {block: "w_plain_tejshake@dusty:c", at: 2}], mood: danger, big: "PHIR SE"}
+- {say: "वो कूदकर|अपनी जान|बचा सकते थे,|पर नीचे|लोग रहते थे।", cap: "Wo *kood kar|apni *jaan|*bacha sakte the,|par *neeche|*log rehte the.", shots: ["w_plain_tejcity", {block: "w_plain_tejcity:b", at: 2}], mood: still, big: "NEECHE LOG"}
+- {say: "उन्होंने Tejas को|runway पर उतार दिया,|और उसी से|ख़राबी की|असली वजह मिली।", cap: "Unhonne *Tejas ko|*runway par *utaar diya,|aur usi se|*kharaabi ki|asli *wajah mili.", shots: ["w_plain_tejland", {block: "w_plain_tejland:b", at: 2}], mood: hope, big: "UTAAR DIYA"}
+- {say: "उन्हें शौर्य चक्र मिला।|दिसंबर 2021 के|helicopter हादसे के बाद|वो नहीं रहे,|पर उनका हौसला ज़िंदा है।", cap: "Unhein *Shaurya *Chakra mila.|*December *2021 ke|*helicopter *haadse ke baad|wo *nahi rahe,|par unka *hausla *zinda hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: sad, big: "HAUSLA ZINDA HAI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka Tejas (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1951428

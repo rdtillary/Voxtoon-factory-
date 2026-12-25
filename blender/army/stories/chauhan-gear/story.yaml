@@ -1,0 +1,22 @@
+# Wg Cdr Shiv Kumar Chauhan, transport aircraft, 2 December 2022, Vayu Sena Medal. Every fact below is in the listed reports.
+name: chauhan-gear
+title: "Teen pahiye, khule sirf do"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1948709
+- https://aviation-defence-universe.com/president-confers-vayu-sena-medal-on-wing-commander-shiv-kumar-chauhan-28472-flying-pilot
+notes: "Night training cross country with trainee; main landing gear unsafe; emergency system failed too; steep turns brought the left wheel down; more than four hours in the air; landed 0256 h with right wheel locked up; veered off; all three saved."
+cover: w_plain_land
+lines:
+- {say: "रात के तीन बजने वाले थे,|plane में तीन लोग थे,|और एक तरफ़ का|पहिया|खुल ही नहीं रहा था।", cap: "*Raat ke *3 bajne waale the,|*plane mein *teen *log the,|aur *ek taraf ka|*pahiya|*khul hi *nahi raha tha.", shots: ["w_plain_land@night", {block: "w_plain_cockpit@night", at: 2}], mood: danger, big: "PAHIYA NAHI KHULA"}
+- {say: "तो एक पहिए के बिना|plane उतरा|कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To ek *pahiye ke *bina|*plane utra|*kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_flight@night", {block: "w_plain_control@night", at: 2}, {block: "w_plain_land@night:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "एक December 2022,|Wing Commander|शिव कुमार चौहान|एक trainee pilot के साथ|उड़े थे।", cap: "*1 *December *2022,|Wing Commander|*Shiv *Kumar *Chauhan|ek *trainee *pilot ke saath|*ude the.", shots: ["w_plain_flight@blue", {block: "w_plain_cockpit@night:b", at: 2}], mood: dark, big: "SHIV KUMAR CHAUHAN"}
+- {say: "उतरते वक़्त|सिर्फ़ आगे का पहिया|सही खुला।|Emergency system लगाया,|वो भी|नाकाम।", cap: "*Utarte waqt|sirf *aage ka *pahiya|*sahi khula.|*Emergency *system lagaaya,|wo bhi|*naakaam.", shots: ["w_plain_control@night:b", {block: "w_plain_flight@night:b", at: 2}], mood: danger, big: "NAAKAAM"}
+- {say: "उन्होंने plane को|तेज़ मोड़ पर मोड़ा,|ताकि झटके से|पहिया निकल आए,|और बायाँ पहिया|खुल गया।", cap: "Unhonne *plane ko|*tez *mod par moda,|taaki *jhatke se|*pahiya *nikal aaye,|aur *baayan *pahiya|*khul gaya.", shots: ["w_hills_flight@night", {block: "w_plain_cockpit@blue", at: 2}], mood: drive, big: "BAAYAN KHULA"}
+- {say: "दायाँ|अब भी बंद था।|चार घंटे से ज़्यादा|वो आसमान में|चक्कर काटते रहे।", cap: "*Daayan|ab bhi *band tha.|*4 *ghante se *zyada|wo *aasmaan mein|*chakkar kaat te rahe.", shots: ["w_plain_flight@blue:b", {block: "w_plain_control@night", at: 2}], mood: still, big: "4 GHANTE"}
+- {say: "दो बजकर छप्पन minute,|उन्होंने फ़ैसला किया|कि दो पहियों पर ही|उतरेंगे।", cap: "*2 bajkar *56 *minute,|unhonne *faisla kiya|ki *do *pahiyon par hi|*utrenge.", shots: ["w_plain_land@night:b", {block: "w_plain_convoy@night", at: 2}], mood: danger, big: "DO PAHIYON PAR"}
+- {say: "Plane दाईं तरफ़ झुका,|runway से उतरा,|घिसटा,|और रुक गया।|तीनों|दौड़कर बाहर निकले।", cap: "*Plane *daayin taraf *jhuka,|*runway se *utra,|*ghista,|aur *ruk gaya.|*Teeno|*daudkar *baahar nikle.", shots: ["w_plain_convoy@night:b", {block: "w_plain_board@night", at: 2}], mood: hope, big: "TEENO BAAHAR"}
+- {say: "उन्हें|वायु सेना medal मिला।|रास्ता जब|कोई न बचे,|तो सब्र ही|सबसे बड़ा|हुनर है।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Raasta jab|*koi na *bache,|to *sabr hi|sabse *bada|*hunar hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "SABR"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "3"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=a

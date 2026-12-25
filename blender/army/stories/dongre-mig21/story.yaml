@@ -1,0 +1,22 @@
+# Sqn Ldr Prathamesh Dongre, MiG-21 Bison, 10 May 2024, Vayu Sena Medal. Every fact below is in the listed reports.
+name: dongre-mig21
+title: "Runway toota hua, brake ka system fail"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2096092
+- https://theprint.in/india/vayu-sena-medal-for-iaf-officer-for-safe-flapless-landing-of-vintage-mig-21-bison-amid-failure/2464005
+notes: "Runway under repair, take-off from parallel taxi track; main hydraulic failure; intake cone stuck at 30 percent; flapless landing at very high speed; only four metres clear on either side of centre line; stopped 300 m before the end."
+cover: w_plain_bisland
+lines:
+- {say: "Runway की मरम्मत चल रही थी,|उतरने की जगह थी|बीच की लाइन से|सिर्फ़ चार meter|इधर उधर।", cap: "*Runway ki *marammat chal rahi thi,|*utarne ki *jagah thi|beech ki *line se|sirf *4 *meter|*idhar *udhar.", shots: ["w_plain_repair", {block: "w_plain_bisland", at: 2}], mood: danger, big: "SIRF 4 METER"}
+- {say: "तो इतनी सी जगह में|plane|उतरा कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *itni *si *jagah mein|*plane|*utra *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_bisland:b", {block: "w_plain_fcockpit:b", at: 2}, {block: "w_plain_repair:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "दस May 2024,|Squadron Leader|प्रथमेश डोंगरे|MiG-21 Bison लेकर|एक operation पर निकले।", cap: "*10 *May *2024,|Squadron Leader|*Prathamesh *Dongre|*MiG-21 *Bison lekar|ek *operation par nikle.", shots: ["w_plain_bisfly", {block: "w_plain_scramble", at: 2}], mood: dark, big: "PRATHAMESH DONGRE"}
+- {say: "उड़ते ही|plane का|main hydraulic system|फ़ेल हो गया।", cap: "*Udte hi|*plane ka|*main *hydraulic *system|*fail ho gaya.", shots: ["w_plain_alarm", {block: "w_plain_bissmoke", at: 2}], mood: danger, big: "HYDRAULIC FAIL"}
+- {say: "Engine की ताक़त घटी,|और पंखों के flap|अब खुल नहीं सकते थे,|यानी उतरना था|बहुत तेज़।", cap: "*Engine ki *taakat *ghati,|aur pankhon ke *flap|ab *khul *nahi sakte the,|yaani *utarna tha|*bahut *tez.", shots: ["w_plain_bisfly:b", {block: "w_plain_alarm:b", at: 2}], mood: still, big: "BAHUT TEZ"}
+- {say: "नीचे लोगों ने|मशीनें हटाईं,|और runway का|एक पतला हिस्सा|ख़ाली किया।", cap: "*Neeche logon ne|*machinein *hataayin,|aur *runway ka|ek *patla *hissa|*khaali kiya.", shots: ["w_plain_control", {block: "w_plain_repair@dusty", at: 2}], mood: drive, big: "PATLA HISSA"}
+- {say: "MiG-21 की|उतरने की रफ़्तार|पहले ही|सबसे तेज़ में गिनी जाती है,|और अब|वो और ज़्यादा थी।", cap: "*MiG-21 ki|*utarne ki *raftaar|pehle hi|*sabse *tez mein gini jaati hai,|aur ab|wo *aur *zyada thi.", shots: ["w_plain_biscity:b", {block: "w_plain_bisfly@dusty:c", at: 2}], mood: danger, big: "AUR ZYADA TEZ"}
+- {say: "पहिए|बिल्कुल बीच में लगे,|और plane|runway ख़त्म होने से|तीन सौ meter पहले|रुक गया।", cap: "*Pahiye|bilkul *beech mein lage,|aur *plane|*runway *khatam hone se|*300 *meter *pehle|*ruk gaya.", shots: ["w_plain_bisland@dusty", {block: "w_plain_bisland@dawn:b", at: 2}], mood: hope, big: "300 METER PEHLE"}
+- {say: "उन्हें|वायु सेना medal मिला।|निशाना सिर्फ़|दुश्मन पर नहीं,|कभी ज़मीन पर भी|लगाना पड़ता है।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Nishaana sirf|*dushman par *nahi,|kabhi *zameen par bhi|*lagaana padta hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "NISHAANA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka MiG-21 (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1973505

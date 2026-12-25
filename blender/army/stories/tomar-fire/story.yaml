@@ -1,0 +1,22 @@
+# Wg Cdr Shrey Tomar, 27 January 2023, Vayu Sena Medal. Every fact below is in the listed reports.
+name: tomar-fire
+title: "Udte hi dono engine mein aag"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1948711
+- https://aviation-defence-universe.com/president-confers-vayu-sena-medal-on-wing-commander-shrey-tomar30170-flying-pilot
+notes: "Long valley flying mission, heavy aircraft; both engine fire warnings right after take-off; shut the more critical engine, used extinguisher; went lower for thrust; jettisoned fuel; single engine landing; burnt structure found."
+cover: w_hills_sukfire
+lines:
+- {say: "Plane अभी|ज़मीन से उठा ही था,|कि दोनों engine में|आग की|चेतावनी जल उठी।", cap: "*Plane abhi|*zameen se *utha hi tha,|ki *dono *engine mein|*aag ki|*chetaavni jal uthi.", shots: ["w_hills_sukfire", {block: "w_hills_alarm", at: 2}], mood: danger, big: "DONO ENGINE MEIN AAG"}
+- {say: "तो जलते हुए plane को|वो नीचे|क्यों ले गए?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *jalte hue *plane ko|wo *neeche|*kyun le gaye?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_sukfire:c", {block: "w_hills_fcockpit:b", at: 2}, {block: "w_hills_sukfire:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "सत्ताईस January 2023,|Wing Commander|श्रेय तोमर|एक लंबे mission पर|निकले थे।", cap: "*27 *January *2023,|Wing Commander|*Shrey *Tomar|ek *lambe *mission par|*nikle the.", shots: ["w_hills_sukfly", {block: "w_hills_fcockpit@dawn", at: 2}], mood: dark, big: "SHREY TOMAR"}
+- {say: "Tank भरे थे,|plane भारी था,|और नीचे|पहाड़ थे।", cap: "*Tank *bhare the,|*plane *bhaari tha,|aur *neeche|*pahaad the.", shots: ["w_hills_sukfly:b", {block: "w_hills_sukfly@dusty:c", at: 2}], mood: still, big: "BHAARI PLANE"}
+- {say: "उन्होंने तय किया|कि कौन सा engine|ज़्यादा ख़तरे में है,|उसे बंद किया,|और आग बुझाने का|button दबाया।", cap: "Unhonne *tay kiya|ki *kaun *sa *engine|zyada *khatre mein hai,|use *band kiya,|aur *aag *bujhaane ka|*button dabaaya.", shots: ["w_hills_alarm:b", {block: "w_hills_suksmoke:b", at: 2}], mood: drive, big: "EK ENGINE BAND"}
+- {say: "अब दूसरा engine|अकेला था,|और उसमें भी|आग की चेतावनी|जल रही थी।", cap: "Ab *doosra *engine|*akela tha,|aur *usmein bhi|*aag ki *chetaavni|jal rahi thi.", shots: ["w_hills_alarm@dusty", {block: "w_hills_sukfire@dusty:b", at: 2}], mood: danger, big: "DOOSRA BHI"}
+- {say: "वो और नीचे गए,|क्योंकि नीचे की|घनी हवा में|engine को|ज़्यादा ताक़त मिलती है।", cap: "Wo *aur *neeche gaye,|kyunki *neeche ki|*ghani *hawa mein|*engine ko|zyada *taakat milti hai.", shots: ["w_hills_suksmoke", {block: "w_plain_suksmoke:c", at: 2}], mood: still, big: "GHANI HAWA"}
+- {say: "तेल गिराया,|वज़न घटाया,|और एक ही engine पर|runway छू लिया।", cap: "*Tel *giraaya,|*wazan *ghataaya,|aur *ek hi *engine par|*runway chhoo liya.", shots: ["w_plain_sukland", {block: "w_plain_suklandfire:b", at: 2}], mood: hope, big: "EK HI ENGINE"}
+- {say: "बाद में दिखा|कि plane का ढाँचा|जलकर मुड़ चुका था।|थोड़ी देर और,|तो कहानी|कुछ और होती।", cap: "*Baad mein dikha|ki *plane ka *dhaancha|*jalkar *mud chuka tha.|*Thodi *der aur,|to *kahaani|*kuch *aur hoti.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "THODI DER AUR"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka Su-30 MKI (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198620

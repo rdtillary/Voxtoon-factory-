@@ -1,0 +1,22 @@
+# Sqn Ldr Deepak Kumar, Kiran trainer, Hakimpet, 25 August 2023, Shaurya Chakra. Every fact below is in the listed reports.
+name: deepak-kiran
+title: "Raat mein parinda takraaya, engine band"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2045200
+- https://theprint.in/india/2-iaf-pilots-get-shaurya-chakra-for-exceptional-courage-shown-in-recovering-stricken-aircraft/2223880
+notes: "Night instructional sortie with trainee; bird hit, engine flame out at low overshoot, undercarriage going up; force landed straight ahead; about 1,000 ft of runway left; arrester barrier."
+cover: w_plain_tejsmoke
+lines:
+- {say: "काली रात,|ज़मीन कुछ ही feet नीचे,|और एक चिड़िया ने|engine बंद कर दिया।", cap: "*Kaali *raat,|*zameen kuch hi *feet neeche,|aur ek *chidiya ne|*engine *band kar diya.", shots: ["w_plain_tejsmoke@night", {block: "w_plain_alarm@night", at: 2}], mood: danger, big: "ENGINE BAND"}
+- {say: "तो उनके पास|कितना वक़्त था?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To unke paas|*kitna *waqt tha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_tejfly@night:b", {block: "w_plain_fcockpit@night:b", at: 2}, {block: "w_plain_tejsmoke@night:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "पच्चीस August 2023,|Hyderabad के पास|हकीमपेट,|Squadron Leader|दीपक कुमार|एक cadet को|सिखा रहे थे।", cap: "*25 *August *2023,|*Hyderabad ke paas|*Hakimpet,|Squadron Leader|*Deepak *Kumar|ek *cadet ko|*sikha rahe the.", shots: ["w_plain_scramble@night", {block: "w_plain_fcockpit@night", at: 2}], mood: dark, big: "HAKIMPET"}
+- {say: "Plane runway को छूकर|दोबारा उठ रहा था,|पहिए|अंदर जा रहे थे।", cap: "*Plane *runway ko *chhookar|*dobaara uth raha tha,|*pahiye|*andar ja rahe the.", shots: ["w_plain_tejland@night", {block: "w_plain_tejfly@night", at: 2}], mood: still, big: "DOBAARA UTHA"}
+- {say: "तभी एक पक्षी|टकराया,|engine की आग|बुझ गई,|और plane|ख़ामोश हो गया।", cap: "*Tabhi ek *pakshi|*takraaya,|*engine ki *aag|*bujh gayi,|aur *plane|*khaamosh ho gaya.", shots: ["w_plain_alarm@night:b", {block: "w_plain_tejshake@night", at: 2}], mood: danger, big: "KHAAMOSH"}
+- {say: "सोचने के लिए|कुछ ही second थे।|उन्होंने cadet से कहा,|पहिए नीचे करो,|और सीधा|runway पकड़ा।", cap: "*Sochne ke liye|*kuch hi *second the.|Unhonne *cadet se kaha,|*pahiye *neeche karo,|aur *seedha|*runway pakda.", shots: ["w_plain_control@night", {block: "w_plain_alarm@night", at: 2}], mood: drive, big: "PAHIYE NEECHE KARO"}
+- {say: "सामने बचा था|सिर्फ़ एक हज़ार feet|runway,|और रात में|वो भी|मुश्किल से दिखता था।", cap: "Saamne *bacha tha|sirf *1000 *feet|*runway,|aur *raat mein|wo bhi|*mushkil se dikhta tha.", shots: ["w_plain_tejland@night:b", {block: "w_plain_tejcity@night", at: 2}], mood: danger, big: "1000 FEET"}
+- {say: "पूरी brake,|और आख़िर में|लगी हुई जाली ने|plane को|थाम लिया।", cap: "*Poori *brake,|aur *aakhir mein|lagi hui *jaali ne|*plane ko|*thaam liya.", shots: ["w_plain_tejland@night", {block: "w_plain_convoy@night", at: 2}], mood: hope, big: "THAAM LIYA"}
+- {say: "दोनों|सही सलामत बाहर आए।|शौर्य चक्र|दीपक कुमार को मिला,|और cadet को|सबसे बड़ा सबक़।", cap: "*Dono|*sahi *salaamat baahar aaye.|*Shaurya *Chakra|*Deepak *Kumar ko mila,|aur *cadet ko|sabse bada *sabak.", shots: ["w_plain_salute@dawn", {block: "w_plain_brief@dawn", at: 2}], mood: hope, big: "SABSE BADA SABAK"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "r"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=k

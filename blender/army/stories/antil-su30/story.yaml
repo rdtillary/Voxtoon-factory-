@@ -1,0 +1,22 @@
+# Gp Capt Perminder Antil, Su-30 MKI, 21 September 2020, Shaurya Chakra. Every fact below is in the listed reports.
+name: antil-su30
+title: "9G ka jhatka, aankhon ke saamne andhera"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1745959
+- https://www.lokmattimes.com/national/su-30-mki-squadron-commanding-officer-perminder-antil-conferred-with-shaurya-chakra
+notes: "Front cockpit; oscillations from +9G to -1.5G; blackout; checked weapon system operator; turned away from populated area; second time; unconventional recovery actions; recovered."
+cover: w_plain_sukshake
+lines:
+- {say: "शरीर का वज़न|नौ गुना हो गया,|आँखों के सामने|अँधेरा छा गया,|और plane|हवा में था।", cap: "Shareer ka *wazan|*9 *guna ho gaya,|*aankhon ke saamne|*andhera chha gaya,|aur *plane|*hawa mein tha.", shots: ["w_plain_alarm:b", {block: "w_plain_sukshake", at: 2}], mood: danger, big: "9 GUNA WAZAN"}
+- {say: "तो आँखें खुलीं|तो उन्होंने|क्या किया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *aankhein khulin|to unhonne|*kya *kiya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_sukfly:b", {block: "w_plain_fcockpit:b", at: 2}, {block: "w_plain_alarm:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "इक्कीस September 2020,|Group Captain|परमिंदर अंतिल|Sukhoi 30 में थे,|पीछे उनका साथी|बैठा था।", cap: "*21 *September *2020,|Group Captain|*Perminder *Antil|*Sukhoi *30 mein the,|*peeche unka *saathi|baitha tha.", shots: ["w_plain_sukfly", {block: "w_plain_fcockpit@dawn", at: 2}], mood: dark, big: "PERMINDER ANTIL"}
+- {say: "अचानक plane|पागलों की तरह|उछलने लगा,|और बाईं तरफ़|झुकता चला गया।", cap: "*Achanak *plane|*paagalon ki tarah|*uchhalne laga,|aur *baayin taraf|*jhukta chala gaya.", shots: ["w_plain_sukshake:b", {block: "w_plain_alarm", at: 2}], mood: danger, big: "UCHHALNE LAGA"}
+- {say: "Blackout में भी|उन्होंने हाथों के ज़ोर से|plane को थामा,|और साथी का|हाल पूछा।", cap: "*Blackout mein bhi|unhonne haathon ke *zor se|*plane ko *thaama,|aur *saathi ka|*haal poocha.", shots: ["w_plain_alarm@dusty:b", {block: "w_plain_sukfly@dusty:c", at: 2}], mood: drive, big: "THAAM LIYA"}
+- {say: "सबसे पहले|उन्होंने plane को|आबादी से|दूर मोड़ दिया।", cap: "*Sabse *pehle|unhonne *plane ko|*aabaadi se|*door mod diya.", shots: ["w_plain_sukcity", {block: "w_plain_sukcity:b", at: 2}], mood: still, big: "AABAADI SE DOOR"}
+- {say: "लौटते वक़्त|वही झटके|दोबारा शुरू हुए,|controls|पत्थर जैसे|भारी थे।", cap: "*Lautte waqt|wahi *jhatke|*dobaara shuru hue,|*controls|*patthar jaise|*bhaari the.", shots: ["w_plain_sukshake@dusty:c", {block: "w_plain_alarm@dusty", at: 2}], mood: danger, big: "DOBAARA"}
+- {say: "उन्होंने किताब से|हटकर तरीक़ा अपनाया,|झटके कम हुए,|और plane|सही सलामत उतरा।", cap: "Unhonne *kitaab se|*hatkar *tareeka apnaaya,|*jhatke *kam hue,|aur *plane|*sahi *salaamat utra.", shots: ["w_plain_sukland", {block: "w_plain_sukland:b", at: 2}], mood: hope, big: "SAHI SALAAMAT"}
+- {say: "Group Captain अंतिल को|शौर्य चक्र मिला।|Training वही है|जो होश खोने पर भी|साथ दे।", cap: "Group Captain *Antil ko|*Shaurya *Chakra mila.|*Training wahi hai|jo *hosh khone par bhi|*saath de.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "SHAURYA CHAKRA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka Su-30 MKI (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198620

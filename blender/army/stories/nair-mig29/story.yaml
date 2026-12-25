@@ -1,0 +1,22 @@
+# Flt Lt Tarun Nair, MiG-29, 12 March 2024, Vayu Sena Medal. Every fact below is in the listed reports.
+name: nair-mig29
+title: "Ek ghante tak plane se kushti"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2096089
+- https://aviation-defence-universe.com/the-president-conferred-the-vayu-sena-medal-gallantry-on-flight-lieutenant-tarun-nair-35964-flying-pilot-in-recognition-of-his-bravery-and-exceptional-service
+notes: "Valley flying leader, heavy weight; at 1.3 km control stick moved to extreme left and back; sharp roll, pitch up, 12.5 g indicated; over an hour of heavy forces to burn fuel; third attempt at slow speed check; landed."
+cover: w_hills_migshake
+lines:
+- {say: "Plane का हैंडल|अपने आप|मुड़ गया,|और fighter jet|हवा में|पलटने लगा।", cap: "*Plane ka *handle|*apne *aap|*mud gaya,|aur *fighter *jet|*hawa mein|*palatne laga.", shots: ["w_hills_migshake", {block: "w_hills_alarm", at: 2}], mood: danger, big: "APNE AAP MUDA"}
+- {say: "तो ये कुश्ती|जीता कौन?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To ye *kushti|*jeeta *kaun?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_migfly:b", {block: "w_hills_fcockpit:b", at: 2}, {block: "w_hills_migshake:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "बारह March 2024,|Flight Lieutenant|तरुण नायर|पहाड़ों के बीच|MiG-29 उड़ा रहे थे।", cap: "*12 *March *2024,|Flight Lieutenant|*Tarun *Nair|*pahaadon ke beech|*MiG-29 uda rahe the.", shots: ["w_hills_migfly", {block: "w_hills_migfly:c", at: 2}], mood: dark, big: "TARUN NAIR"}
+- {say: "ज़मीन से|सिर्फ़ तेरह सौ meter ऊपर,|एक साथ|कई चेतावनियाँ|जल उठीं।", cap: "*Zameen se|sirf *1300 *meter oopar,|ek *saath|*kai *chetaavniyan|*jal uthin.", shots: ["w_hills_alarm@dawn", {block: "w_hills_migshake:b", at: 2}], mood: danger, big: "1300 METER"}
+- {say: "ये किसी एक चीज़ की|ख़राबी नहीं थी,|इसलिए किताब में|इसका जवाब भी|नहीं था।", cap: "Ye kisi *ek cheez ki|*kharaabi nahi thi,|isliye *kitaab mein|iska *jawaab bhi|*nahi tha.", shots: ["w_hills_alarm:b", {block: "w_hills_control", at: 2}], mood: still, big: "JAWAAB NAHI"}
+- {say: "Plane में|तेल बहुत था,|उतरने से पहले|उसे जलाना था,|यानी एक घंटा|और।", cap: "*Plane mein|*tel *bahut tha,|*utarne se pehle|use *jalaana tha,|yaani *ek *ghanta|*aur.", shots: ["w_hills_migfly@dusty", {block: "w_plain_migfly@dusty:b", at: 2}], mood: still, big: "EK GHANTA AUR"}
+- {say: "एक घंटे से ज़्यादा|वो अपने हाथों के ज़ोर से|plane को|सीधा पकड़े रहे।", cap: "*Ek *ghante se *zyada|wo apne *haathon ke *zor se|*plane ko|*seedha *pakde rahe.", shots: ["w_hills_alarm@dusty:b", {block: "w_hills_migshake@dusty:c", at: 2}], mood: drive, big: "HAATHON KA ZOR"}
+- {say: "तीसरी कोशिश में|plane धीमा हुआ,|और उन्होंने उसे|runway पर|रोक लिया।", cap: "*Teesri *koshish mein|*plane *dheema hua,|aur unhonne use|*runway par|*rok liya.", shots: ["w_plain_migland@dusty", {block: "w_plain_migland:b", at: 2}], mood: hope, big: "TEESRI KOSHISH"}
+- {say: "उन्हें|वायु सेना medal मिला।|जीत हमेशा|दुश्मन से नहीं होती,|कभी अपने ही|plane से होती है।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Jeet hamesha|*dushman se *nahi hoti,|kabhi apne hi|*plane se hoti hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "JEET"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "g"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=m

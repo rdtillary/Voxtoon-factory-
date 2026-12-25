@@ -1,0 +1,22 @@
+# Wg Cdr Uttar Kumar, Su-30 MKI, 4 August 2020, Vayu Sena Medal. Every fact below is in the listed reports.
+name: uttar-hose
+title: "Hawa mein pipe toota aur plane par barsa"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1745961
+- https://www.lokmattimes.com/national/independence-day-wing-commander-uttar-kumar-conferred-with-vayu-sena-medal
+notes: "Air to air refuelling; hose broke free from the pod of the other Su-30; drogue still on probe; whiplashed on canopy and airframe; told mother aircraft crew how to stop the leak; view to the right blackened; hose entangled with undercarriage door."
+cover: w_hills_hosecut
+lines:
+- {say: "हवा में|तेल भरते हुए|pipe टूट गया,|और चाबुक बनकर|cockpit पर|बरसने लगा।", cap: "*Hawa mein|*tel bharte hue|*pipe *toot gaya,|aur *chaabuk bankar|*cockpit par|*barasne laga.", shots: ["w_hills_hosecut", {block: "w_hills_hosecut:c", at: 2}], mood: danger, big: "PIPE TOOT GAYA"}
+- {say: "तो दोनों plane|बचे कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *dono *plane|*bache *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_buddy:b", {block: "w_hills_fcockpit:b", at: 2}, {block: "w_hills_hosecut:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "चार August 2020,|Wing Commander|उत्तर कुमार|Sukhoi 30 में थे,|और दूसरे Sukhoi से|तेल ले रहे थे।", cap: "*4 *August *2020,|Wing Commander|*Uttar *Kumar|*Sukhoi *30 mein the,|aur *doosre *Sukhoi se|*tel le rahe the.", shots: ["w_hills_buddy", {block: "w_hills_buddy:c", at: 2}], mood: dark, big: "UTTAR KUMAR"}
+- {say: "टूटा हुआ pipe|शीशे से टकराया,|दाईं तरफ़|सब काला हो गया।", cap: "*Toota hua *pipe|*sheeshe se *takraaya,|*daayin taraf|sab *kaala ho gaya.", shots: ["w_hills_alarm", {block: "w_hills_hosecut:b", at: 2}], mood: danger, big: "SAB KAALA"}
+- {say: "Plane ज़ोर से|ऊपर उठने लगा,|और दूसरा plane|बस कुछ ही दूर था।", cap: "*Plane *zor se|*oopar uthne laga,|aur *doosra *plane|bas *kuch hi *door tha.", shots: ["w_hills_sukshake", {block: "w_hills_alarm:b", at: 2}], mood: danger, big: "DOOSRA PLANE PAAS"}
+- {say: "अपनी मुसीबत के बीच|उन्होंने पहले|दूसरे plane को बताया|कि उसका|तेल बह रहा है,|और उसे कैसे रोके।", cap: "Apni *museebat ke beech|unhonne *pehle|*doosre *plane ko bataaya|ki uska|*tel *beh raha hai,|aur use *kaise *roke.", shots: ["w_hills_control", {block: "w_hills_fcockpit@dawn:b", at: 2}], mood: drive, big: "PEHLE DOOSRE KO"}
+- {say: "फिर उन्होंने|हिसाब लगाया|कि किस रफ़्तार पर|plane|काबू में रहेगा।", cap: "Phir unhonne|*hisaab lagaaya|ki *kis *raftaar par|*plane|*kaabu mein rahega.", shots: ["w_hills_sukfly:c", {block: "w_hills_sukfly", at: 2}], mood: still, big: "HISAAB"}
+- {say: "आधे शीशे से|बाहर देखते हुए|उन्होंने plane उतारा,|pipe अब भी|पहियों में फँसा था।", cap: "*Aadhe *sheeshe se|*baahar dekhte hue|unhonne *plane *utaara,|*pipe ab bhi|*pahiyon mein *phansa tha.", shots: ["w_plain_sukland", {block: "w_plain_sukland:b", at: 2}], mood: hope, big: "UTAAR DIYA"}
+- {say: "दोनों plane बचे,|और सभी लोग।|वायु सेना medal|उस pilot को मिला|जिसने पहले|दूसरे का सोचा।", cap: "*Dono *plane *bache,|aur *sabhi *log.|*Vayu *Sena *Medal|us *pilot ko mila|jisne *pehle|*doosre ka socha.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "PEHLE DOOSRE KA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka Su-30 MKI (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198620

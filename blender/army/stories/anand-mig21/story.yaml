@@ -1,0 +1,22 @@
+# Flt Lt Anand Singh, MiG-21 Bison, Srinagar, 13 May 2020, Vayu Sena Medal. Every fact below is in the listed reports.
+name: anand-mig21
+title: "Sirf 129 ghante ka tajurba, zameen 30 meter neeche"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1692453
+- https://defencedirecteducation.com/2021/01/28/mig-21-bison-pilot-flight-lieutenant-anand-singh-conferred-with-vayu-sena-medal-gallantry/
+notes: "Afterburner failure at 30-40 m after take-off; single engine; Srinagar 1,680 m, 12 percent less thrust; 490 h service flying, 129 h solo on type; flew it out metres above ground; partial flaps landing."
+cover: w_hills_biscity
+lines:
+- {say: "एक ही engine,|और उसकी ताक़त|उड़ते ही घट गई।|ज़मीन थी|सिर्फ़ तीस meter नीचे।", cap: "*Ek hi *engine,|aur uski *taakat|*udte hi *ghat gayi.|*Zameen thi|sirf *30 *meter *neeche.", shots: ["w_hills_biscity", {block: "w_hills_alarm", at: 2}], mood: danger, big: "30 METER"}
+- {say: "तो इतने नीचे|उसने plane|सँभाला कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itne *neeche|usne *plane|*sambhaala *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_valley_bisfly:b", {block: "w_hills_fcockpit:b", at: 2}, {block: "w_hills_biscity:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "तेरह May 2020,|Srinagar airbase,|Flight Lieutenant|आनंद सिंह|MiG-21 लेकर उड़े।", cap: "*13 *May *2020,|*Srinagar *airbase,|Flight Lieutenant|*Anand *Singh|*MiG-21 lekar *ude.", shots: ["w_hills_bisfly", {block: "w_hills_scramble", at: 2}], mood: dark, big: "SRINAGAR"}
+- {say: "इस plane पर|अकेले उड़ने का|उनका तजुर्बा था|सिर्फ़|एक सौ उनतीस घंटे।", cap: "Is *plane par|*akele udne ka|unka *tajurba tha|sirf|*129 *ghante.", shots: ["w_hills_fcockpit@dawn:b", {block: "w_hills_bisfly@dawn:c", at: 2}], mood: still, big: "129 GHANTE"}
+- {say: "Srinagar|इतनी ऊँचाई पर है|कि वहाँ हवा पतली है,|और engine|बारह percent|कम ज़ोर देता है।", cap: "*Srinagar|itni *oonchai par hai|ki wahan *hawa *patli hai,|aur *engine|*12 *percent|*kam *zor deta hai.", shots: ["w_hills_bisfly@dusty", {block: "w_snow_bisfly", at: 2}], mood: still, big: "PATLI HAWA"}
+- {say: "Afterburner|बंद हो गया,|plane|नीचे बैठने लगा।", cap: "*Afterburner|*band ho gaya,|*plane|*neeche *baithne laga.", shots: ["w_hills_bissmoke", {block: "w_hills_alarm@dusty:b", at: 2}], mood: danger, big: "NEECHE BAITHNE LAGA"}
+- {say: "घबराकर नाक उठाते|तो plane गिर जाता।|उन्होंने ज़मीन से|कुछ meter ऊपर|उसे सीधा उड़ाया।", cap: "*Ghabrakar *naak uthaate|to *plane *gir jaata.|Unhonne *zameen se|*kuch *meter oopar|use *seedha *udaaya.", shots: ["w_hills_biscity@dusty:b", {block: "w_hills_bisshake", at: 2}], mood: drive, big: "GHABRAAYE NAHI"}
+- {say: "धीरे धीरे|रफ़्तार बनी,|और plane|घूमकर|runway पर लौट आया।", cap: "*Dheere *dheere|*raftaar bani,|aur *plane|*ghoomkar|*runway par *laut aaya.", shots: ["w_plain_bisland", {block: "w_plain_bisland:b", at: 2}], mood: hope, big: "LAUT AAYA"}
+- {say: "उन्हें|वायु सेना medal मिला।|तजुर्बा घंटों से नहीं,|ठंडे दिमाग़ से|दिखता है।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Tajurba *ghanton se nahi,|*thande *dimaag se|*dikhta hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "THANDA DIMAAG"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka MiG-21 (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1973505

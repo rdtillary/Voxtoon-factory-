@@ -1,0 +1,22 @@
+# Flt Lt Aman Singh Hans, MiG-29, 28 March 2024, Shaurya Chakra. Every fact below is in the listed reports.
+name: hans-canopy
+title: "28 hazaar feet par cockpit ki chhat ud gayi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2096088
+- https://www.livefistdefence.com/3rd-known-iaf-mig-29-canopy-loss-pilot-saves-plane/
+notes: "Ferry mission by dark night for Exercise Gagan Shakti-24; 28,000 ft; canopy flew off; minus 35 to 40 C; HUD blank; descended to 3 km; no radio reception; eyes in pain; landed at nearest base; heavy fuel."
+cover: w_hills_miggale
+lines:
+- {say: "अट्ठाईस हज़ार feet,|काली रात,|और अचानक|cockpit की छत|उड़ गई।", cap: "*28,000 *feet,|kaali *raat,|aur *achanak|*cockpit ki *chhat|*ud gayi.", shots: ["w_hills_miggale@night", {block: "w_hills_miggale@night:c", at: 2}], mood: danger, big: "CHHAT UD GAYI"}
+- {say: "तो बिना छत के|वो plane उतरा कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To bina *chhat ke|wo *plane utra *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_migfly@night:b", {block: "w_hills_miggale@night:b", at: 2}, {block: "w_hills_miggale@night", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "अट्ठाईस March 2024,|Flight Lieutenant|अमन सिंह हंस|MiG-29 लेकर|अकेले उड़े थे।", cap: "*28 *March *2024,|Flight Lieutenant|*Aman *Singh *Hans|*MiG-29 lekar|*akele ude the.", shots: ["w_plain_migfly@night", {block: "w_plain_fcockpit@night:b", at: 2}], mood: dark, big: "AMAN SINGH HANS"}
+- {say: "बीस minute बाद|एक ज़ोर का धमाका हुआ,|और सामने की|सारी screen|बुझ गई।", cap: "*20 *minute baad|ek zor ka *dhamaka hua,|aur saamne ki|saari *screen|*bujh gayi.", shots: ["w_plain_alarm@night", {block: "w_hills_migshake@night", at: 2}], mood: danger, big: "DHAMAKA"}
+- {say: "बाहर का तापमान था|शून्य से पैंतीस degree नीचे,|हवा इतनी तेज़|कि आँखें|खुल नहीं रही थीं।", cap: "Baahar ka taapmaan tha|*minus *35 *degree,|hawa itni *tez|ki *aankhein|*khul nahi rahi thin.", shots: ["w_hills_miggale@night:b", {block: "w_snow_miggale@night", at: 2}], mood: danger, big: "MINUS 35"}
+- {say: "Radio पर|कोई आवाज़ नहीं आ रही थी,|फिर भी वो|अपनी हालत|बताते रहे।", cap: "*Radio par|koi *awaaz *nahi aa rahi thi,|phir bhi wo|apni *haalat|*bataate rahe.", shots: ["w_plain_control@night", {block: "w_plain_control@night:b", at: 2}], mood: still, big: "KOI AWAAZ NAHI"}
+- {say: "वो plane को|तीन kilometer की ऊँचाई तक|नीचे लाए,|ताकि साँस|ली जा सके।", cap: "Wo *plane ko|*3 *kilometer ki oonchai tak|*neeche laaye,|taaki *saans|li ja sake.", shots: ["w_plain_migfly@night:b", {block: "w_plain_alarm@night:b", at: 2}], mood: drive, big: "NEECHE LAAYE"}
+- {say: "सबसे पास के|airbase पर,|भरी हुई टंकी के साथ,|उन्होंने plane|सही सलामत उतार दिया।", cap: "Sabse *paas ke|*airbase par,|*bhari hui *tanki ke saath,|unhonne *plane|*sahi *salaamat utaar diya.", shots: ["w_plain_migland@night", {block: "w_plain_migland@night:b", at: 2}], mood: hope, big: "SAHI SALAAMAT"}
+- {say: "देश ने उन्हें|शौर्य चक्र दिया।|छत नहीं थी,|पर हौसला|पूरा था।", cap: "Desh ne unhein|*Shaurya *Chakra diya.|*Chhat nahi thi,|par *hausla|*poora tha.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "SHAURYA CHAKRA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "g"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=m

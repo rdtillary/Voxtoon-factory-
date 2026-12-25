@@ -1,0 +1,22 @@
+# Sqn Ldr Ramesh Verma, 11 July 2016, near Bareilly, Vayu Sena Medal. Every fact below is in the listed reports.
+name: ramesh-canopy
+title: "Raat, toota cockpit, aur gardan mein kaanch"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1481243
+- https://www.ssbcrack.com/2017/02/sqn-ldr-ramesh-verma-vayu-sena-medal.html
+notes: "Battle inoculation mission by dark night; front canopy burst; Perspex hit neck and right shoulder; almost unconscious; rear seat WSO not a pilot, no communication; close to Bareilly; dark visor down; recovered."
+cover: w_plain_sukgale
+lines:
+- {say: "एक धमाका,|cockpit की छत|चूर चूर,|और उसके टुकड़े|सीधे गर्दन पर।", cap: "Ek *dhamaka,|*cockpit ki *chhat|*choor *choor,|aur uske *tukde|*seedhe *gardan par.", shots: ["w_plain_sukgale@night", {block: "w_plain_sukgale@night:c", at: 2}], mood: danger, big: "CHOOR CHOOR"}
+- {say: "तो अँधेरे में|उन्हें रास्ता|कैसे दिखा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *andhere mein|unhein *raasta|*kaise *dikha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_sukfly@night:b", {block: "w_plain_sukgale@night:b", at: 2}, {block: "w_plain_sukgale@night", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "ग्यारह July 2016,|काली रात,|Squadron Leader|रमेश वर्मा|हमले का अभ्यास|कर रहे थे।", cap: "*11 *July *2016,|*kaali *raat,|Squadron Leader|*Ramesh *Verma|*hamle ka *abhyaas|kar rahe the.", shots: ["w_plain_sukfly@night", {block: "w_plain_fcockpit@night", at: 2}], mood: dark, big: "RAMESH VERMA"}
+- {say: "हवा का झोंका|इतना तेज़ था|कि सिर|cockpit से टकराया,|और वो|बेहोश होते होते बचे।", cap: "*Hawa ka jhonka|itna *tez tha|ki *sir|*cockpit se *takraaya,|aur wo|*behosh hote hote *bache.", shots: ["w_plain_sukshake@night", {block: "w_plain_alarm@night", at: 2}], mood: danger, big: "BEHOSH HOTE BACHE"}
+- {say: "पीछे बैठे साथी|pilot नहीं थे,|और आवाज़|उन तक|पहुँच नहीं रही थी।", cap: "*Peeche baithe *saathi|*pilot *nahi the,|aur *awaaz|un tak|*pahunch *nahi rahi thi.", shots: ["w_plain_sukgale@night:b", {block: "w_plain_control@night", at: 2}], mood: still, big: "AKELE"}
+- {say: "बगल में|बरेली शहर था,|कूदने का मतलब था|plane का|शहर पर गिरना।", cap: "*Bagal mein|*Bareilly *sheher tha,|*koodne ka matlab tha|*plane ka|*sheher par *girna.", shots: ["w_plain_sukcity@night", {block: "w_plain_sukcity@night:b", at: 2}], mood: danger, big: "BAREILLY"}
+- {say: "कंधे से|ख़ून बह रहा था,|उन्होंने seat नीचे की,|काला visor गिराया,|और plane मोड़ लिया।", cap: "*Kandhe se|*khoon beh raha tha,|unhonne *seat *neeche ki,|*kaala *visor giraaya,|aur *plane *mod liya.", shots: ["w_plain_alarm@night:b", {block: "w_plain_sukfly@night:c", at: 2}], mood: drive, big: "PLANE MODA"}
+- {say: "धुंधली नज़र,|घायल कंधा,|और फिर भी|पहिए|runway पर ही लगे।", cap: "*Dhundhli *nazar,|*ghaayal *kandha,|aur phir bhi|*pahiye|*runway par hi lage.", shots: ["w_plain_sukland@night", {block: "w_plain_sukland@night:b", at: 2}], mood: hope, big: "RUNWAY"}
+- {say: "उन्हें|वायु सेना medal मिला।|दर्द उनका था,|पर शहर|चैन से सोता रहा।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Dard *unka tha,|par *sheher|*chain se *sota raha.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "CHAIN SE SOTA RAHA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka Su-30 MKI (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198620

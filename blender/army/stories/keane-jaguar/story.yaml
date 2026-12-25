@@ -1,0 +1,22 @@
+# Wg Cdr Vernon Desmond Keane, Jaguar, 24 July 2023, Shaurya Chakra. Every fact below is in the listed reports.
+name: keane-jaguar
+title: "Dono engine band, neeche poora sheher"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2045208
+- https://theprint.in/defence/daring-flood-rescue-to-leading-a-crashing-jaguar-jet-away-from-town-tales-of-indias-bravehearts/2224782
+notes: "Oil 1 and Oil 2 failure; shut down left engine; right engine failed at 2,500 ft on approach; powerless glide towards densely populated Gorakhpur; turned away; jettisoned empty tanks clear; relit left engine; single engine recovery."
+cover: w_plain_jagcity
+lines:
+- {say: "ढाई हज़ार feet,|दोनों engine बंद,|और ठीक सामने|पूरा गोरखपुर शहर।", cap: "*2500 *feet,|*dono *engine *band,|aur theek saamne|poora *Gorakhpur sheher.", shots: ["w_plain_jagcity", {block: "w_plain_alarm", at: 2}], mood: danger, big: "DONO ENGINE BAND"}
+- {say: "तो शहर को|किसने बचाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *sheher ko|*kisne *bachaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_jagcity:b", {block: "w_plain_fcockpit:b", at: 2}, {block: "w_plain_jagcity", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "चौबीस July 2023,|Wing Commander|Vernon Keane|Jaguar उड़ा रहे थे।", cap: "*24 *July *2023,|Wing Commander|*Vernon *Keane|*Jaguar uda rahe the.", shots: ["w_plain_jagfly", {block: "w_plain_fcockpit@dawn", at: 2}], mood: dark, big: "VERNON KEANE"}
+- {say: "अचानक दोनों engine के|oil system की|चेतावनी जली,|ऐसा पहले|कभी नहीं हुआ था।", cap: "*Achanak dono *engine ke|*oil *system ki|*chetaavni jali,|aisa *pehle|*kabhi *nahi hua tha.", shots: ["w_plain_alarm@dawn", {block: "w_plain_jagfly:c", at: 2}], mood: danger, big: "CHETAAVNI"}
+- {say: "उन्होंने बायाँ engine|ख़ुद बंद किया,|और दाएँ के सहारे|runway की तरफ़ मुड़े।", cap: "Unhonne *baayan *engine|*khud *band kiya,|aur *daayen ke sahaare|*runway ki taraf mude.", shots: ["w_plain_jagfly:b", {block: "w_plain_control", at: 2}], mood: still, big: "EK ENGINE"}
+- {say: "तभी दायाँ engine भी|जवाब दे गया,|अब वो fighter plane|एक गिरता हुआ|पत्थर था।", cap: "Tabhi *daayan *engine bhi|*jawaab de gaya,|ab wo *fighter *plane|ek *girta hua|*patthar tha.", shots: ["w_plain_jagsmoke", {block: "w_plain_alarm:b", at: 2}], mood: danger, big: "GIRTA PATTHAR"}
+- {say: "वो कूद सकते थे,|पर उन्होंने plane को|शहर से मोड़ा,|और ख़ाली tank|ख़ाली ज़मीन पर गिराए।", cap: "Wo *kood sakte the,|par unhonne *plane ko|*sheher se *moda,|aur *khaali *tank|*khaali *zameen par giraaye.", shots: ["w_plain_jagshake@dusty", {block: "w_plain_jagcity@dusty:b", at: 2}], mood: drive, big: "SHEHER SE MODA"}
+- {say: "फिर उन्होंने|बायाँ engine|दोबारा जलाने की कोशिश की,|और इस बार|वो चल पड़ा।", cap: "Phir unhonne|*baayan *engine|*dobaara jalaane ki koshish ki,|aur *is *baar|wo *chal *pada.", shots: ["w_plain_fcockpit:b", {block: "w_plain_jagfly@dawn", at: 2}], mood: hope, big: "CHAL PADA"}
+- {say: "एक engine पर|plane उतर आया।|नीचे किसी को|पता भी नहीं चला|कि मौत|मुड़ गई थी।", cap: "*Ek *engine par|*plane *utar aaya.|*Neeche kisi ko|*pata bhi *nahi chala|ki *maut|*mud gayi thi.", shots: ["w_plain_jagland", {block: "w_plain_jagland:b", at: 2}], mood: hope, big: "MAUT MUD GAYI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "g"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=j

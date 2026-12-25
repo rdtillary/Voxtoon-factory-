@@ -1,0 +1,22 @@
+# Sqn Ldr Vivek Gairola, Su-30 MKI, 8 June 2020, Vayu Sena Medal. Every fact below is in the listed reports.
+name: gairola-night
+title: "Raat mein hawai petrol pump, aur ek galat jhatka"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1694473
+- https://defencedirecteducation.com/2021/01/28/su-30-mki-pilot-squadron-leader-vivek-gairola-conferred-with-vayu-sena-medal-gallantry/
+notes: "Night air to air refuelling; drogue went below the nose; strong pitch up, fly by wire failure warnings; fell back clear of refueller; WSO took radio and throttle as both hands were needed; diverted to nearest base."
+cover: w_plain_refuel
+lines:
+- {say: "रात के अँधेरे में|दो plane,|बीच में|तेल का एक pipe,|और अचानक|एक झटका।", cap: "*Raat ke andhere mein|*do *plane,|beech mein|*tel ka ek *pipe,|aur *achanak|ek *jhatka.", shots: ["w_plain_refuel@night", {block: "w_plain_sukshake@night", at: 2}], mood: danger, big: "EK JHATKA"}
+- {say: "तो दोनों हाथ|भरे थे,|फिर बाक़ी काम|किसने किया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *dono *haath|*bhare the,|phir *baaki kaam|*kisne *kiya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_refuel@night:b", {block: "w_plain_fcockpit@night:b", at: 2}, {block: "w_plain_refuel@night", at: 5}], mood: danger, big: "KAISE?"}
+- {say: "आठ June 2020,|Squadron Leader|विवेक गैरोला|Sukhoi 30 में|हवा में ही|तेल भर रहे थे।", cap: "*8 *June *2020,|Squadron Leader|*Vivek *Gairola|*Sukhoi *30 mein|*hawa mein hi|*tel bhar rahe the.", shots: ["w_plain_refuel@night:c", {block: "w_plain_sukfly@night", at: 2}], mood: dark, big: "VIVEK GAIROLA"}
+- {say: "Pipe का मुँह|plane की नाक के|नीचे चला गया,|और plane|ऊपर उछल पड़ा।", cap: "*Pipe ka *munh|*plane ki *naak ke|*neeche chala gaya,|aur *plane|*oopar *uchhal pada.", shots: ["w_plain_sukshake@night:b", {block: "w_plain_alarm@night", at: 2}], mood: danger, big: "UCHHAL PADA"}
+- {say: "आस पास|और भी plane थे,|उन्होंने धीरे धीरे|अपना plane|पीछे खींच लिया।", cap: "*Aas *paas|aur bhi *plane the,|unhonne *dheere *dheere|apna *plane|*peeche kheench liya.", shots: ["w_plain_jets@night", {block: "w_plain_sukfly@night:b", at: 2}], mood: still, big: "PEECHE KHEENCHA"}
+- {say: "Stick इतनी भारी थी|कि दोनों हाथ|लगाने पड़े।", cap: "*Stick itni *bhaari thi|ki *dono *haath|*lagaane pade.", shots: ["w_plain_alarm@night:b", {block: "w_plain_sukfly@night:c", at: 2}], mood: danger, big: "DONO HAATH"}
+- {say: "तो radio और रफ़्तार|पीछे बैठे साथी ने|सँभाली,|और plane|उन्होंने।", cap: "To *radio aur *raftaar|*peeche baithe *saathi ne|*sambhaali,|aur *plane|*unhonne.", shots: ["w_plain_control@night", {block: "w_plain_control@night:b", at: 2}], mood: drive, big: "DO LOG EK TEAM"}
+- {say: "सबसे पास का|airbase चुना,|और अँधेरे में|plane को|सुरक्षित उतारा।", cap: "Sabse *paas ka|*airbase chuna,|aur *andhere mein|*plane ko|*surakshit *utaara.", shots: ["w_plain_sukland@night", {block: "w_plain_sukland@night:b", at: 2}], mood: hope, big: "SURAKSHIT"}
+- {say: "उन्हें|वायु सेना medal मिला।|हर अच्छा leader|जानता है|कि कौन सा काम|साथी को देना है।", cap: "Unhein|*Vayu *Sena *Medal mila.|Har *achha *leader|jaanta hai|ki *kaun *sa *kaam|*saathi ko dena hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_brief@dawn", at: 2}], mood: hope, big: "ACHHA LEADER"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka Su-30 MKI (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198620
