@@ -1,0 +1,22 @@
+# Tourists stranded in snow, East Sikkim, 13 December 2023. Every fact below is in the listed reports.
+name: sikkim-barracks
+title: "Jawanon ne apne bistar tourists ko de diye"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1986076
+- https://eastmojo.com/sikkim/2023/12/14/indian-army-rescues-1217-tourists-in-east-sikkim-amid-harsh-weather/
+notes: "PIB said more than 800 on the evening of 13 December while the rescue was still going on; the final count was 1,217 by midnight. Taken to 17 Mile."
+cover: w_snow_snowcars
+lines:
+- {say: "बर्फ़ में फँसे|बारह सौ लोग,|और उन्हें बचाने के लिए|जवानों ने|अपने कमरे ख़ाली कर दिए।", cap: "*Baraf mein phanse|*1200 *log,|aur unhe bachane ke liye|jawanon ne|apne *kamre *khaali kar diye.", shots: ["w_snow_snowcars", {block: "w_snow_stranded:b", at: 2}], mood: danger, big: "1200 LOG"}
+- {say: "तो इतने लोगों को|उस रात किसने बचाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itne logon ko|us raat *kisne bachaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_stranded", {block: "w_snow_march@storm", at: 2}, {block: "w_snow_snowcars:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तेरह December 2023,|East Sikkim के|ऊँचे पहाड़,|और अचानक|भारी बर्फ़बारी शुरू हो गई।", cap: "*13 December 2023,|*East *Sikkim ke|oonche pahaad,|aur achanak|bhaari *barafbaari shuru ho gayi.", shots: ["w_snow_street", {block: "w_snow_snowcars@storm", at: 3}], mood: dark, big: "EAST SIKKIM"}
+- {say: "Tourists की गाड़ियाँ|रास्ते में रुक गईं,|और उनमें बुज़ुर्ग भी थे,|औरतें भी,|और बच्चे भी।", cap: "*Tourists ki gaadiyan|raaste mein *ruk gayin,|aur unme *buzurg bhi the,|auratein bhi,|aur *bachche bhi.", shots: ["w_snow_snowcars:c", {block: "w_snow_stranded", at: 2}], mood: danger}
+- {say: "ख़बर मिलते ही|Army की Trishakti Corps के|जवान निकल पड़े,|और बर्फ़ में|उन तक पहुँचे।", cap: "Khabar milte hi|Army ki *Trishakti *Corps ke|jawan nikal pade,|aur *baraf mein|un tak *pahunche.", shots: ["w_snow_brief@day", {block: "w_snow_march@storm:b", at: 3}], mood: drive, big: "TRISHAKTI CORPS"}
+- {say: "वो लोगों को|हाथ पकड़कर|सुरक्षित जगह तक लाए,|और doctor ने|सबकी जाँच की।", cap: "Wo logon ko|*haath pakad kar|*surakshit jagah tak laaye,|aur *doctor ne|sabki jaanch ki.", shots: ["w_snow_digout@day", {block: "w_snow_checkup", at: 3}], mood: drive}
+- {say: "पर इतने लोग|रात को सोएँगे कहाँ?|तो जवानों ने|अपने barracks|उनके लिए ख़ाली कर दिए।", cap: "Par itne log|raat ko *soyenge *kahan?|To jawanon ne|apne *barracks|unke liye *khaali kar diye.", shots: ["w_snow_stranded:c", {block: "w_hills_ward", at: 2}], mood: hope, big: "APNE BARRACKS"}
+- {say: "गरम कपड़े दिए,|गरम खाना दिया,|और आधी रात तक|बारह सौ सत्रह लोग|सुरक्षित थे।", cap: "*Garam *kapde diye,|*garam *khaana diya,|aur *aadhi *raat tak|*1217 log|*surakshit the.", shots: ["w_snow_langar@storm", {block: "w_snow_langar@storm:b", at: 2}], mood: hope, big: "1217 LOG"}
+- {say: "सरहद की पहरेदारी भी,|और मेहमानों की|देखभाल भी।", cap: "*Sarhad ki pehredaari bhi,|aur *mehmaanon ki|*dekhbhaal bhi.", shots: ["w_snow_salute@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: East Sikkim, December 2023, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1986076

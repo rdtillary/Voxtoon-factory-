@@ -1,0 +1,22 @@
+# Operation Brahma, Indian Army field hospital, Mandalay, Myanmar, March-April 2025. Every fact below is in the listed reports.
+name: brahma-hospital
+title: "Doosre desh mein khada kiya hospital"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2116635
+- https://www.thestatesman.com/india/operation-brahma-indian-army-field-hospital-returns-after-treating-over-2500-in-quake-ravaged-mandalay-1503421052.html
+notes: "7.7 magnitude on 28 March 2025; 118 member team of the Shatrujeet Brigade led by Lt Col Jagneet Gill; 60 bed centre; over 2,500 treated and 65 major surgeries."
+cover: w_plain_hospital
+lines:
+- {say: "सात point सात का भूकंप,|टूटा हुआ शहर,|और India से आए|एक सौ अठारह लोग|एक पूरा hospital लेकर।", cap: "*7.7 ka *bhookamp,|*toota hua shehar,|aur *India se aaye|*118 log|ek poora *hospital lekar.", shots: ["w_plain_people", {block: "w_plain_board@dawn", at: 2}], mood: danger, big: "7.7 BHOOKAMP"}
+- {say: "तो इतनी जल्दी|वहाँ मदद कैसे पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itni *jaldi|wahan madad *kaise pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_landj@dawn", {block: "w_plain_hospital", at: 2}, {block: "w_plain_people:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "अट्ठाईस March 2025,|हमारा पड़ोसी देश Myanmar,|और एक ही झटके में|हज़ारों लोग|मुसीबत में थे।", cap: "*28 March 2025,|hamara padosi desh *Myanmar,|aur *ek hi jhatke mein|*hazaaron log|museebat mein the.", shots: ["w_plain_village@dawn", {block: "w_plain_people:b", at: 3}], mood: dark, big: "MYANMAR"}
+- {say: "अगले ही दिन|Army की|Shatrujeet Brigade के doctor|और जवान|उड़ने को तैयार थे।", cap: "*Agle *hi *din|Army ki|*Shatrujeet *Brigade ke doctor|aur jawan|udne ko *taiyaar the.", shots: ["w_plain_brief@dawn:b", {block: "w_plain_landj@dawn:b", at: 3}], mood: drive, big: "AGLE HI DIN"}
+- {say: "इन्हें कहते हैं|Airborne Angels,|और इनके leader थे|Lieutenant Colonel|Jagneet Gill।", cap: "Inhe kehte hain|*Airborne *Angels,|aur inke *leader the|Lieutenant Colonel|*Jagneet *Gill.", shots: ["w_plain_salute", {block: "w_plain_flight@dawn", at: 2}], mood: still, big: "AIRBORNE ANGELS"}
+- {say: "Mandalay शहर में|इन्होंने साठ bed का|hospital खड़ा किया,|operation theatre|के साथ।", cap: "*Mandalay shehar mein|inhone *60 *bed ka|hospital khada kiya,|*operation *theatre|ke saath.", shots: ["w_plain_convoy@dawn", {block: "w_plain_hospital:b", at: 1}], mood: drive, big: "60 BED"}
+- {say: "घायल लोग आते गए,|और वहाँ के hospital भी|अपने मरीज़|इन्हीं के पास|भेजने लगे।", cap: "*Ghayal log aate gaye,|aur wahan ke hospital bhi|apne *mareez|*inhi ke paas|bhejne lage.", shots: ["w_plain_checkup", {block: "w_hills_ward", at: 2}], mood: hope}
+- {say: "ढाई हज़ार से ज़्यादा लोगों का|इलाज हुआ,|और पैंसठ बड़े|operation।", cap: "*2500 *se *zyada logon ka|*ilaaj hua,|aur *65 bade|*operation.", shots: ["w_hills_ward:b", {block: "w_plain_hospital@dawn", at: 2}], mood: hope, big: "2500+ LOG"}
+- {say: "देश अलग था,|भाषा अलग थी,|पर दर्द|सबका एक जैसा था।", cap: "*Desh alag tha,|*bhasha alag thi,|par *dard|sabka *ek *jaisa tha.", shots: ["w_plain_salute@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Myanmar jaane se pehle, March 2025, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2116635

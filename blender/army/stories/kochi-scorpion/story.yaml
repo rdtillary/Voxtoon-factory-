@@ -1,0 +1,22 @@
+# Navy and NCB, 200 kg heroin off Kochi, October 2022. Every fact below is in the listed reports.
+name: kochi-scorpion
+title: "Packet par bichhu ka nishaan"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1865935
+- https://www.onmanorama.com/news/kerala/2022/10/08/afghan-heroin-worth-rs-1-200-crore-seized-from-iranian-vessel-ne.html
+notes: "200 packets, about 200 kg, Rs 1,200 crore as told by NCB, seven layer waterproof packing, scorpion and dragon seals, six crew held, tried to jump and to dump the packets."
+cover: w_sea_raid
+lines:
+- {say: "दो सौ packet,|जिन पर|बिच्छू या dragon का निशान,|और क़ीमत|बारह सौ करोड़।", cap: "*200 *packet,|jin par|*bichhu ya *dragon ka nishaan,|aur keemat|*1200 *crore.", shots: ["w_sea_custody", {block: "w_sea_fishboat@dawn:c", at: 3}], mood: danger, big: "1200 CRORE"}
+- {say: "तो वो boat|पकड़ी कैसे गई?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To wo boat|*pakdi *kaise gayi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_patrol", {block: "w_sea_fishnavy", at: 2}, {block: "w_sea_custody:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "October 2022,|Arabian Sea,|और Kerala के Kochi से दूर|एक boat|चुपचाप जा रही थी।", cap: "*October 2022,|*Arabian *Sea,|aur Kerala ke *Kochi se door|ek boat|*chupchaap jaa rahi thi.", shots: ["w_sea_fishboat@dawn", {block: "w_sea_fishboat@blue", at: 3}], mood: dark, big: "KOCHI"}
+- {say: "इसमें heroin थी,|जो Afghanistan से चली,|और बीच समुद्र में|इस boat पर|चढ़ाई गई थी।", cap: "Isme *heroin thi,|jo *Afghanistan se chali,|aur *beech *samudra mein|is boat par|chadhayi gayi thi.", shots: ["w_sea_fishboat@night", {block: "w_sea_mboats@night", at: 2}], mood: still, big: "HEROIN"}
+- {say: "पर Navy|और Narcotics Control Bureau|पहले से|इस पर|नज़र रख रहे थे।", cap: "Par *Navy|aur *Narcotics *Control *Bureau|pehle se|is par|*nazar rakh rahe the.", shots: ["w_sea_control", {block: "w_sea_lookout@dusty", at: 2}], mood: drive, big: "NAZAR"}
+- {say: "Navy का जहाज़|सामने आया,|तो कुछ लोग|भागने के लिए|समुद्र में कूद गए।", cap: "Navy ka *jahaaz|saamne aaya,|to kuch log|*bhaagne ke liye|samudra mein *kood gaye.", shots: ["w_sea_ship", {block: "w_sea_overboard@blue", at: 2}], mood: danger, big: "KOOD GAYE"}
+- {say: "उन्होंने packet भी|पानी में|फेंकने की कोशिश की,|पर जवान|पहले पहुँच गए।", cap: "Unhone *packet bhi|paani mein|*phenkne ki koshish ki,|par *jawan|*pehle *pahunch gaye.", shots: ["w_sea_fishnavy:b", {block: "w_sea_raid", at: 3}], mood: drive, big: "PEHLE PAHUNCHE"}
+- {say: "सात परतों में लिपटी|दो सौ kilo heroin,|और छह लोग|पकड़े गए।", cap: "*7 *parton mein lipti|*200 *kilo heroin,|aur *6 *log|pakde gaye.", shots: ["w_sea_raid:b", {block: "w_sea_custody:b", at: 2}], mood: hope, big: "200 KILO"}
+- {say: "बिच्छू का ज़हर|किनारे तक|पहुँच ही नहीं पाया।", cap: "*Bichhu ka zeher|*kinaare tak|pahunch hi *nahi paaya.", shots: ["w_sea_ship@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Navy aur NCB, October 2022, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1865935

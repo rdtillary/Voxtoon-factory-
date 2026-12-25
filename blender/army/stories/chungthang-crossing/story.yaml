@@ -1,0 +1,22 @@
+# Chungthang, North Sikkim, 16-17 June 2023. Every fact below is in the listed reports.
+name: chungthang-crossing
+title: "Pul beh gaya, 3500 log us paar"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1933066
+- https://www.lokmattimes.com/national/indian-army-rescues-3500-tourists-stranded-due-to-landslides-in-north-sikkim
+notes: "Bridge near Chungthang washed away, about 3,500 tourists, Trishakti Corps and BRO worked overnight on a temporary crossing; over 2,000 rescued till 3 PM on 17 June."
+cover: w_valley_gorge
+lines:
+- {say: "नदी ने|पुल ही बहा दिया,|और उस पार|साढ़े तीन हज़ार लोग|फँस गए।", cap: "Nadi ne|*pul hi *baha diya,|aur us *paar|*3500 *log|*phans gaye.", shots: ["w_valley_gorge", {block: "w_valley_gorge:b", at: 2}], mood: danger, big: "3500 LOG"}
+- {say: "तो इतने लोग|नदी के पार कैसे पहुँचे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itne log|nadi ke *paar *kaise pahunche?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_valley_gorge:c", {block: "w_valley_cross", at: 2}, {block: "w_valley_gorge:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "सोलह June 2023,|North Sikkim में|Chungthang के पास|इतनी बारिश हुई,|कि पहाड़ टूटने लगे।", cap: "*16 June 2023,|*North *Sikkim mein|*Chungthang ke paas|itni *baarish hui,|ki *pahaad tootne lage.", shots: ["w_flood_flood@rain", {block: "w_hills_convoy@rain", at: 3}], mood: dark, big: "NORTH SIKKIM"}
+- {say: "सड़क बंद,|पुल ग़ायब,|और नीचे|इतना तेज़ पानी,|कि कोई उतर नहीं सकता।", cap: "*Sadak band,|*pul gaayab,|aur neeche|itna *tez *paani,|ki koi utar *nahi sakta.", shots: ["w_hills_people", {block: "w_valley_gorge@dawn:c", at: 3}], mood: danger}
+- {say: "तो Army की Trishakti Corps|और Border Roads के लोग|रात में ही|काम पर|लग गए।", cap: "To Army ki *Trishakti *Corps|aur *Border *Roads ke log|*raat mein hi|kaam par|lag gaye.", shots: ["w_hills_brief@rain", {block: "w_valley_bridge@night", at: 2}], mood: drive, big: "RAAT MEIN HI"}
+- {say: "भारी बारिश में,|पूरी रात जागकर,|उन्होंने पानी के ऊपर|एक कामचलाऊ रास्ता|बना दिया।", cap: "Bhaari *baarish mein,|*poori *raat jaag kar,|unhone paani ke upar|ek *kaamchalau raasta|bana diya.", shots: ["w_valley_bridge@night:b", {block: "w_valley_bridge@dawn", at: 3}], mood: drive, big: "POORI RAAT"}
+- {say: "सुबह हुई,|और जवानों ने|हाथ पकड़कर|एक एक इंसान को|पार कराया।", cap: "*Subah hui,|aur jawanon ne|*haath *pakad kar|*ek *ek insaan ko|*paar karaya.", shots: ["w_valley_cross@dawn", {block: "w_valley_cross", at: 2}], mood: hope, big: "EK EK INSAAN"}
+- {say: "उस पार|गरम खाना तैयार था,|tent लगे थे,|और doctor भी|मौजूद थे।", cap: "Us paar|*garam *khaana taiyaar tha,|*tent lage the,|aur *doctor bhi|maujood the.", shots: ["w_hills_langar", {block: "w_hills_checkup", at: 3}], mood: hope}
+- {say: "दोपहर तीन बजे तक|दो हज़ार से ज़्यादा लोग|बाहर आ चुके थे।", cap: "Dopahar *3 *baje tak|*2000 *se *zyada log|*bahar aa chuke the.", shots: ["w_hills_people@dawn"], mood: hope, big: "2000+ BAHAR"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Chungthang, June 2023, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1933066

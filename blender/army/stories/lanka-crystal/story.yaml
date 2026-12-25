@@ -1,0 +1,22 @@
+# Indian Navy and Sri Lanka Navy, Arabian Sea, 24-25 November 2024. Every fact below is in the listed reports.
+name: lanka-crystal
+title: "Do desh, do boats, 500 kilo zeher"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2078843
+- https://www.ft.lk/news/Indian-Navy-supports-Lankan-counterpart-to-nab-narcotics-worth-nearly-Rs-170-b/56-769897
+notes: "Two Sri Lankan flagged fishing boats boarded on 24 and 25 November 2024, about 500 kg crystal meth, handed to Sri Lanka."
+cover: w_sea_raid
+lines:
+- {say: "देखने में|मछली पकड़ने वाली boats,|पर अंदर|मछली नहीं,|पाँच सौ kilo drugs।", cap: "Dekhne mein|*machhli pakadne wali boats,|par andar|*machhli *nahi,|*500 *kilo *drugs.", shots: ["w_sea_fishboat@dusty", {block: "w_sea_custody", at: 3}], mood: danger, big: "500 KILO"}
+- {say: "तो इतने बड़े समुद्र में|वो दो boats कैसे मिलीं?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itne *bade samudra mein|wo 2 boats *kaise milin?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_patrol@dawn", {block: "w_sea_ship", at: 2}, {block: "w_sea_fishboat@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "November 2024,|Sri Lanka की Navy ने|India को|एक ख़बर दी,|कि दो boats पर शक है।", cap: "*November 2024,|*Sri *Lanka ki Navy ne|*India ko|ek *khabar di,|ki *do boats par *shak hai.", shots: ["w_sea_control", {block: "w_sea_mboats@dawn:b", at: 4}], mood: dark, big: "SHAK"}
+- {say: "पर Arabian Sea|दूर दूर तक फैला है,|और वहाँ|ऐसी कई boats|घूमती हैं।", cap: "Par *Arabian *Sea|*door *door tak phaila hai,|aur wahan|aisi *kai boats|ghoomti hain.", shots: ["w_sea_fishboat@blue", {block: "w_sea_fishboat@dawn:c", at: 3}], mood: still, big: "KAUNSI BOAT?"}
+- {say: "तो Navy ने|अपने plane भेजे,|और साथ में|बिना pilot वाले|drone भी।", cap: "To *Navy ne|apne *plane bheje,|aur saath mein|*bina *pilot wale|*drone bhi.", shots: ["w_sea_patrol", {block: "w_sea_cockpit@dusty:b", at: 3}], mood: drive, big: "PLANE + DRONE"}
+- {say: "ऊपर से|दोनों boats पहचानी गईं,|और नीचे|Navy का जहाज़|उनकी तरफ़ बढ़ा।", cap: "*Upar se|dono boats *pehchaani gayin,|aur neeche|*Navy ka jahaaz|unki taraf badha.", shots: ["w_sea_lookout", {block: "w_sea_ship@dawn", at: 2}], mood: drive}
+- {say: "चौबीस November को|पहली boat पर चढ़े,|और अगले ही दिन|दूसरी पर।", cap: "*24 November ko|*pehli boat par chadhe,|aur *agle hi din|*doosri par.", shots: ["w_sea_raid", {block: "w_sea_fishnavy:b", at: 2}], mood: danger, big: "EK, PHIR DOOSRI"}
+- {say: "अंदर मिला|crystal meth,|और दोनों boats|Sri Lanka को|सौंप दी गईं।", cap: "Andar mila|*crystal *meth,|aur dono boats|*Sri *Lanka ko|*saunp di gayin.", shots: ["w_sea_raid:b", {block: "w_sea_custody@dawn", at: 2}], mood: hope, big: "CRYSTAL METH"}
+- {say: "दो देशों की Navy,|एक साथ,|और ज़हर|समुद्र में ही|रुक गया।", cap: "*Do deshon ki Navy,|*ek *saath,|aur *zeher|samudra mein hi|*ruk gaya.", shots: ["w_sea_shipheli@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Boat par Navy ki team, November 2024, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2078843

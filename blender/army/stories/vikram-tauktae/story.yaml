@@ -1,0 +1,22 @@
+# Fishing boat Badhriya, off Kannur, Cyclone Tauktae, 14 May 2021. Every fact below is in the listed reports.
+name: vikram-tauktae
+title: "Toofaan, raat, aur 3 machhuaare"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1718797
+- https://www.onmanorama.com/news/kerala/2021/05/15/coast-guard-rescues-fishermen-stranded-in-sea-off-kannur.html
+notes: "Left Thalassery harbour 9 May; rescued in the night of 14 May by ICGS Vikram; three crew, first aid on board."
+cover: w_sea_fishboat@storm
+lines:
+- {say: "सामने cyclone,|चारों तरफ़ अँधेरा,|और समुद्र में|तीन मछुआरे|अकेले।", cap: "Saamne *cyclone,|chaaron taraf *andhera,|aur samudra mein|*3 *machhuaare|*akele.", shots: ["w_sea_fishboat@storm", {block: "w_sea_fishboat@night:c", at: 2}], mood: danger, big: "CYCLONE"}
+- {say: "तो उस तूफ़ान में|उन तक कौन पहुँचा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To us *toofaan mein|un tak *kaun pahuncha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fishboat@storm", {block: "w_sea_ship@storm", at: 2}, {block: "w_sea_fishboat@storm:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "नौ May 2021 को|Kerala के|Thalassery harbour से|Badhriya नाम की|एक छोटी boat निकली।", cap: "*9 May 2021 ko|*Kerala ke|*Thalassery harbour se|*Badhriya naam ki|ek *chhoti boat nikli.", shots: ["w_sea_fishboat@dawn", {block: "w_sea_fishboat@dawn:b", at: 3}], mood: dark, big: "KERALA 2021"}
+- {say: "और तभी|Arabian Sea में|cyclone Tauktae बनने लगा,|और लहरें|ऊँची होती गईं।", cap: "Aur tabhi|*Arabian *Sea mein|cyclone *Tauktae banne laga,|aur *lehren|oonchi hoti gayin.", shots: ["w_sea_ship@storm:b", {block: "w_sea_cockpit@rain:b", at: 3}], mood: danger, big: "TAUKTAE"}
+- {say: "बाक़ी boats|किनारे लौट रही थीं,|पर Badhriya|बीच समुद्र में|फँस चुकी थी।", cap: "Baaki boats|*kinaare laut rahi thin,|par *Badhriya|beech samudra mein|*phans chuki thi.", shots: ["w_sea_mboats@dawn:b", {block: "w_sea_fishboat@rain", at: 2}], mood: still}
+- {say: "चौदह May की रात,|Coast Guard का जहाज़|Vikram|उन ऊँची लहरों के बीच|आगे बढ़ा।", cap: "*14 May ki raat,|*Coast *Guard ka jahaaz|*Vikram|un oonchi *lehron ke beech|aage badha.", shots: ["w_sea_control", {block: "w_sea_ship@rain", at: 2}], mood: drive, big: "VIKRAM"}
+- {say: "अँधेरे में|उन्होंने boat ढूँढी,|और तीनों को|अपने जहाज़ पर|ले आए।", cap: "*Andhere mein|unhone boat *dhoondhi,|aur *teenon ko|apne jahaaz par|le aaye.", shots: ["w_sea_lookout@night:b", {block: "w_sea_fishaid@night", at: 2}], mood: drive}
+- {say: "वहीं जहाज़ पर|उन्हें तुरंत|इलाज मिला,|और तीनों|सुरक्षित थे।", cap: "Wahin jahaaz par|unhe *turant|*ilaaj mila,|aur teenon|*surakshit the.", shots: ["w_sea_fishaid@night:b", {block: "w_sea_rescued@dawn", at: 3}], mood: hope, big: "3 ZINDAGI"}
+- {say: "Coast Guard का|एक ही वादा है,|वयम रक्षामः,|हम रक्षा करते हैं।", cap: "*Coast *Guard ka|ek hi *vaada hai,|*Vayam *Rakshamah,|*hum *raksha karte hain.", shots: ["w_sea_salute@dawn"], mood: hope, big: "HUM RAKSHA KARTE HAIN"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Bachaye gaye machhuaare, May 2021, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1718797

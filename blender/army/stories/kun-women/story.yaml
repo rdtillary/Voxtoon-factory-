@@ -1,0 +1,22 @@
+# Indian Army expedition to Mount Kun, Ladakh, 30 July to 29 August 2019. Every fact below is in the listed reports.
+name: kun-women
+title: "7077 meter, aur 10 women officers"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1583652
+- https://business-standard.com/article/news-ani/indian-army-mountaineering-expedition-scales-mount-kun-in-ladakh-119082701405_1.html
+notes: "22 members, 10 women officers, led by Col Mohit Thapa, summit on 13 and 16 August 2019."
+cover: w_snow_march@storm:b
+lines:
+- {say: "सात हज़ार meter ऊँची चोटी,|बर्फ़ीला तूफ़ान,|और उस पर चढ़ने निकलीं|Army की|दस women officers।", cap: "*7000 *meter oonchi choti,|*barfeela toofaan,|aur us par chadhne niklin|Army ki|*10 *women *officers.", shots: ["w_snow_march@storm:b", {block: "w_snow_salute@dawn:b", at: 3}], mood: danger, big: "10 WOMEN OFFICERS"}
+- {say: "तो वो उस चोटी तक|कैसे पहुँचीं?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To wo us *choti tak|*kaise pahunchin?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_march@storm", {block: "w_snow_convoy", at: 2}, {block: "w_snow_march@storm:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "July 2019,|Ladakh का Leh,|और बाईस लोगों की|एक टीम|Mount Kun की तरफ़ निकली।", cap: "*July 2019,|Ladakh ka *Leh,|aur *22 logon ki|ek team|*Mount *Kun ki taraf nikli.", shots: ["w_snow_convoy", {block: "w_snow_brief@day", at: 2}], mood: dark, big: "MOUNT KUN"}
+- {say: "इनके leader थे|Colonel Mohit Thapa,|और टीम में|करीब आधी|women officers थीं।", cap: "Inke *leader the|Colonel *Mohit *Thapa,|aur team mein|kareeb *aadhi|*women officers thin.", shots: ["w_rock_people", {block: "w_snow_post@day", at: 2}], mood: still, big: "22 KI TEAM"}
+- {say: "रास्ते में|बर्फ़ की गहरी दरारें थीं,|जहाँ एक ग़लत क़दम|और सब ख़त्म।", cap: "Raaste mein|baraf ki *gehri *daraarein thin,|jahan *ek *galat kadam|aur sab *khatam.", shots: ["w_snow_march@day", {block: "w_snow_digout@day:b", at: 2}], mood: danger, big: "EK GALAT KADAM"}
+- {say: "फिर बर्फ़ीले तूफ़ान आए,|पर टीम ने|हिम्मत नहीं हारी,|और धीरे धीरे|आगे बढ़ती रही।", cap: "Phir *barfeele *toofaan aaye,|par team ne|*himmat *nahi haari,|aur dheere dheere|*aage badhti rahi.", shots: ["w_snow_post@storm", {block: "w_snow_langar@storm", at: 2}], mood: danger, big: "TOOFAAN"}
+- {say: "आगे थी|चट्टान और बर्फ़ की|लगभग सीधी दीवार,|और उस पर भी|वो चढ़ते गए।", cap: "Aage thi|*chattaan aur *baraf ki|lagbhag *seedhi *deewar,|aur us par bhi|wo *chadhte gaye.", shots: ["w_rock_people:b", {block: "w_snow_march@dawn", at: 3}], mood: drive, big: "SEEDHI DEEWAR"}
+- {say: "तेरह और सोलह August को|वो चोटी पर थे,|सात हज़ार सतहत्तर meter|ऊपर।", cap: "*13 aur *16 August ko|wo *choti par the,|*7077 *meter|upar.", shots: ["w_snow_march@dawn:b", {block: "w_snow_flag", at: 1}], mood: hope, big: "7077 METER"}
+- {say: "पहाड़ ने ये नहीं पूछा|कि तुम कौन हो,|बस ये देखा|कि रुके या नहीं।", cap: "*Pahaad ne ye nahi poochha|ki tum *kaun ho,|bas ye dekha|ki *ruke ya *nahi.", shots: ["w_snow_salute@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Mount Kun ki team, August 2019, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1583652

@@ -1,0 +1,22 @@
+# Fishing boat RSN-Two, off Tillanchong Island, 30 June to 1 July 2021. Every fact below is in the listed reports.
+name: rsn-beacon
+title: "Ek button ne 7 jaanein bacha li"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1732054
+- https://telanganatoday.com/signal-from-isro-coast-guard-transmitter-saved-7-fishermen
+notes: "Distress Alert Transmitter developed by ISRO and the Coast Guard; the unit was not registered. Alert about 11:30 on 30 June; boat found on 1 July, about 350 km south of Port Blair; gearbox defect; towed to Kamorta."
+cover: w_sea_fishboat@dusty
+lines:
+- {say: "बीच समुद्र में|एक ख़राब boat,|सात मछुआरे,|और बचने का रास्ता|सिर्फ़ एक button।", cap: "Beech samudra mein|ek *kharaab boat,|*7 *machhuaare,|aur bachne ka raasta|sirf *ek *button.", shots: ["w_sea_fishboat", {block: "w_sea_fishboat@dusty:c", at: 3}], mood: danger, big: "EK BUTTON"}
+- {say: "तो सिर्फ़ एक signal से|वो boat कैसे मिली?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To sirf ek *signal se|wo boat *kaise mili?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_control", {block: "w_sea_patrol@dawn", at: 2}, {block: "w_sea_fishboat:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "June 2021 में|ये boat|Port Blair से निकली,|मछली पकड़ने के लिए,|और फिर gearbox टूट गया।", cap: "*June 2021 mein|ye boat|*Port *Blair se nikli,|machhli pakadne ke liye,|aur phir *gearbox toot gaya.", shots: ["w_sea_fishboat@dawn", {block: "w_sea_fishboat@dawn:c", at: 4}], mood: dark, big: "PORT BLAIR"}
+- {say: "तब मछुआरों ने|एक छोटी सी device का|button दबाया,|जो ISRO और Coast Guard ने|मिलकर बनाई है।", cap: "Tab machhuaaron ne|ek *chhoti si *device ka|*button dabaya,|jo *ISRO aur *Coast *Guard ne|mil kar banayi hai.", shots: ["w_sea_fishboat@dusty:b"], mood: still, big: "ISRO KI DEVICE"}
+- {say: "Signal satellite से होकर|Port Blair पहुँचा,|पर एक दिक़्क़त थी,|device registered नहीं थी,|तो किसकी boat है, पता नहीं।", cap: "*Signal *satellite se hokar|Port Blair pahuncha,|par ek *dikkat thi,|device *registered *nahi thi,|to *kiski boat hai, pata nahi.", shots: ["w_sea_control", {block: "w_sea_control:b", at: 3}], mood: danger, big: "KISKI BOAT?"}
+- {say: "फिर भी Coast Guard ने|इंतज़ार नहीं किया,|दो जहाज़ भेजे,|और ऊपर से|Dornier plane।", cap: "Phir bhi *Coast *Guard ne|*intezaar *nahi kiya,|*2 *jahaaz bheje,|aur upar se|*Dornier plane.", shots: ["w_sea_ship@rain", {block: "w_sea_patrol", at: 3}], mood: drive, big: "2 JAHAAZ"}
+- {say: "अगले ही दिन,|Port Blair से|साढ़े तीन सौ kilometer दूर,|एक द्वीप के पास|वो boat मिल गई।", cap: "Agle hi *din,|Port Blair se|*350 *kilometer door,|ek *dweep ke paas|wo boat *mil gayi.", shots: ["w_sea_lookout@dawn:b", {block: "w_sea_cockpit@dusty:b", at: 3}], mood: drive, big: "350 KM"}
+- {say: "जवानों ने|खाना पानी दिया,|और जहाज़ Vishwast|boat को खींचकर|किनारे ले आया।", cap: "Jawanon ne|*khaana *paani diya,|aur jahaaz *Vishwast|boat ko *kheench kar|kinaare le aaya.", shots: ["w_sea_fishaid", {block: "w_sea_fishaid@dawn:b", at: 3}], mood: hope, big: "VISHWAST"}
+- {say: "सातों लोग ठीक थे,|एक signal की वजह से।", cap: "*Saaton log *theek the,|ek *signal ki wajah se.", shots: ["w_sea_rescued@dawn"], mood: hope, big: "7 ZINDAGI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: RSN-Two, Andaman Sea, July 2021, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1732054

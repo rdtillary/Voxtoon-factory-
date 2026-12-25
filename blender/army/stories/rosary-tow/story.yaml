@@ -1,0 +1,22 @@
+# Fishing boat Rosary, off Karwar, 13 to 16 April 2024. Every fact below is in the listed reports.
+name: rosary-tow
+title: "Kinaare se 400 km door, engine band"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2018032
+- https://udayavani.com/english-news/indian-coast-guard-rescues-stranded-fishing-boat-off-karwar
+notes: "215 nautical miles is about 398 km. Distress call 13 April, ICGS Savitribai Phule, engine could not be repaired, towed, handed to IFB Shree Laxmi Narayan. The number of crew is not in the reports, so none is given."
+cover: w_sea_fishboat
+lines:
+- {say: "किनारे से|चार सौ kilometer दूर,|engine बंद,|और चारों तरफ़|सिर्फ़ समुद्र।", cap: "Kinaare se|*400 *kilometer door,|*engine *band,|aur chaaron taraf|sirf *samudra.", shots: ["w_sea_fishboat", {block: "w_sea_fishboat@dusty:c", at: 3}], mood: danger, big: "400 KM DOOR"}
+- {say: "तो इतनी दूर से|वो boat वापस कैसे आई?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itni *door se|wo boat wapas *kaise aayi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fishboat@dawn:b", {block: "w_sea_lookout", at: 2}, {block: "w_sea_fishboat:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "April 2024,|Karnataka के Karwar से दूर,|Rosary नाम की|मछली पकड़ने वाली boat|अचानक रुक गई।", cap: "*April 2024,|Karnataka ke *Karwar se door,|*Rosary naam ki|machhli pakadne wali boat|achanak *ruk gayi.", shots: ["w_sea_fishboat@blue", {block: "w_sea_fishboat@blue:c", at: 3}], mood: dark, big: "KARWAR"}
+- {say: "उसका engine|पूरी तरह जाम था,|मौसम ख़राब था,|और radio पर|मदद की पुकार गई।", cap: "Uska engine|poori tarah *jaam tha,|mausam *kharaab tha,|aur *radio par|*madad ki pukaar gayi.", shots: ["w_sea_wreck@rain", {block: "w_sea_control", at: 3}], mood: danger, big: "ENGINE JAAM"}
+- {say: "ये पुकार सुनी|Coast Guard के जहाज़|Savitribai Phule ने,|और वो|उसी तरफ़ मुड़ गया।", cap: "Ye pukaar suni|*Coast *Guard ke jahaaz|*Savitribai *Phule ne,|aur wo|*usi taraf mud gaya.", shots: ["w_sea_lookout@dusty", {block: "w_sea_ship@dusty", at: 2}], mood: drive, big: "SAVITRIBAI PHULE"}
+- {say: "वहाँ पहुँचकर|जवान boat पर उतरे,|और engine|ठीक करने की|कोशिश की।", cap: "Wahan pahunch kar|jawan boat par *utre,|aur *engine|*theek karne ki|*koshish ki.", shots: ["w_sea_fishaid@dusty", {block: "w_sea_fishaid@dusty:b", at: 2}], mood: drive}
+- {say: "पर engine नहीं चला,|तो उन्होंने|boat को|रस्सी से बाँधा,|और खींचना शुरू किया।", cap: "Par engine *nahi chala,|to unhone|boat ko|*rassi se baandha,|aur *kheenchna shuru kiya.", shots: ["w_sea_fishboat@dawn", {block: "w_sea_ship@dawn:b", at: 2}], mood: drive, big: "RASSI SE"}
+- {say: "फिर रास्ते में|एक दूसरी boat को सौंपा,|जो उसे|Karwar के harbour तक|ले आई।", cap: "Phir raaste mein|ek *doosri boat ko saunpa,|jo use|*Karwar ke harbour tak|le aayi.", shots: ["w_sea_mboats@dawn:b", {block: "w_sea_rescued@dawn", at: 2}], mood: hope}
+- {say: "समुद्र में|कोई अकेला|नहीं छोड़ा जाता।", cap: "Samudra mein|koi *akela|*nahi chhoda jaata.", shots: ["w_sea_salute@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Rosary aur Coast Guard ka jahaaz, April 2024, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2018032

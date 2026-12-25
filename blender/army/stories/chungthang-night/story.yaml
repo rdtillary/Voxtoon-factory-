@@ -1,0 +1,22 @@
+# Chungthang, North Sikkim, 19-20 May 2023. Every fact below is in the listed reports.
+name: chungthang-night
+title: "Raat 12:25, aur ek aurat ki tabiyat bigdi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1925727
+- https://www.thenewsminute.com/news/indian-army-rescues-nearly-500-stranded-tourists-landslide-hit-sikkim-177450
+notes: "About 500 tourists (PIB: 216 men, 113 women, 54 children counted), three army camps, three medical teams; at 00:25 on 20 May one woman had signs of Acute Mountain Sickness after Gurudongmar Lake; ICU; stable by morning."
+cover: w_hills_ward
+lines:
+- {say: "रात के बारह बजकर|पच्चीस minute,|रास्ते बंद,|और एक औरत को|हो गई पहाड़ की बीमारी।", cap: "Raat ke *12 bajkar|*25 *minute,|raaste *band,|aur ek *aurat ko|ho gayi *pahaad ki bimaari.", shots: ["w_hills_brief@night", {block: "w_hills_ward", at: 3}], mood: danger, big: "RAAT 12:25"}
+- {say: "तो रात के अँधेरे में|उसकी मदद किसने की?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To raat ke *andhere mein|uski madad *kisne ki?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_people@night", {block: "w_hills_checkup", at: 2}, {block: "w_hills_brief@night:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "उन्नीस May 2023,|North Sikkim में|तेज़ बारिश हुई,|पहाड़ गिरे,|और रास्ते बंद हो गए।", cap: "*19 May 2023,|*North *Sikkim mein|tez *baarish hui,|*pahaad gire,|aur raaste *band ho gaye.", shots: ["w_hills_convoy@rain", {block: "w_flood_flood@rain", at: 3}], mood: dark, big: "NORTH SIKKIM"}
+- {say: "Chungthang में|करीब पाँच सौ tourists|फँस गए,|जिनमें चौवन|बच्चे थे।", cap: "*Chungthang mein|kareeb *500 tourists|*phans gaye,|jinme *54|*bachche the.", shots: ["w_hills_people", {block: "w_hills_stranded:c", at: 2}], mood: danger, big: "54 BACHCHE"}
+- {say: "Army उन्हें|अपने तीन camp में लाई,|गरम खाना दिया,|और जवानों ने|अपने कमरे भी दे दिए।", cap: "Army unhe|apne *3 *camp mein laayi,|*garam *khaana diya,|aur jawanon ne|apne *kamre bhi de diye.", shots: ["w_hills_convoy@dawn", {block: "w_hills_langar@night", at: 2}], mood: drive, big: "APNE KAMRE"}
+- {say: "पर आधी रात को|एक औरत के सिर में|तेज़ दर्द उठा,|और चक्कर|आने लगे।", cap: "Par *aadhi *raat ko|ek aurat ke *sir mein|tez *dard utha,|aur *chakkar|aane lage.", shots: ["w_hills_langar@night:b", {block: "w_hills_ward:b", at: 2}], mood: danger}
+- {say: "वो उसी दिन|Gurudongmar झील गई थी,|और इतनी ऊँचाई|उसके शरीर ने|सही नहीं।", cap: "Wo usi din|*Gurudongmar jheel gayi thi,|aur itni *oonchai|uske shareer ne|*sahi *nahi.", shots: ["w_snow_people@day", {block: "w_snow_stranded:c", at: 2}], mood: still, big: "GURUDONGMAR"}
+- {say: "Army की|lady doctor की टीम|तुरंत पहुँची,|बीमारी पहचानी,|और उसे ICU ले गई।", cap: "Army ki|*lady *doctor ki team|*turant pahunchi,|bimaari *pehchaani,|aur use *ICU le gayi.", shots: ["w_hills_checkup", {block: "w_hills_hospital@night", at: 3}], mood: drive, big: "LADY DOCTOR"}
+- {say: "सुबह तक|उसकी हालत ठीक थी,|क्योंकि कोई|रात भर|जाग रहा था।", cap: "*Subah tak|uski haalat *theek thi,|kyunki koi|*raat *bhar|*jaag raha tha.", shots: ["w_hills_hospital@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Chungthang, May 2023, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1925727

@@ -1,0 +1,23 @@
+# INS Vikrant and Cyclone Ditwah, Sri Lanka, November-December 2025. Every fact below is in the listed reports.
+name: vikrant-ditwah
+title: "Mehmaan bankar gaye the, madad karke laute"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2197802
+- https://www.newsonair.gov.in/indian-navy-rescues-eight-flood-victims-in-sri-lanka-after-cyclone-ditwah/
+- https://www.tribuneindia.com/news/world/indian-helicopters-carry-out-rescue-operations-in-sri-lanka
+notes: "INS Vikrant and INS Udaygiri were in Colombo for the fleet review; two Navy helicopters rescued eight people at Pannala; INS Sukanya reached Trincomalee on 1 December with relief."
+cover: w_flood_stranded
+lines:
+- {say: "INS Vikrant|Sri Lanka में|मेहमान बनकर गया था,|और अचानक|तूफ़ान आ गया।", cap: "*INS *Vikrant|*Sri *Lanka mein|*mehmaan ban kar gaya tha,|aur achanak|*toofaan aa gaya.", shots: ["w_sea_ship@storm", {block: "w_flood_flood@rain", at: 3}], mood: danger, big: "INS VIKRANT"}
+- {say: "तो इन लोगों को|बाहर किसने निकाला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To in logon ko|*bahar *kisne nikala?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_street", {block: "w_flood_choppers", at: 2}, {block: "w_sea_ship@storm:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "November 2025,|Colombo में|कई देशों के warship|एक समारोह के लिए|जमा थे।", cap: "*November 2025,|*Colombo mein|kai deshon ke *warship|ek *samaaroh ke liye|jama the.", shots: ["w_sea_ship@dawn", {block: "w_sea_salute@dawn", at: 3}], mood: dark, big: "COLOMBO"}
+- {say: "तभी cyclone Ditwah आया,|नदियाँ उफ़न गईं,|और कई घर|पानी से|घिर गए।", cap: "Tabhi cyclone *Ditwah aaya,|*nadiyan ufan gayin,|aur kai *ghar|paani se|*ghir gaye.", shots: ["w_flood_flood", {block: "w_flood_street", at: 2}], mood: danger, big: "DITWAH"}
+- {say: "Pannala नाम की जगह पर|लोग पानी के बीच|फँसे थे,|और रास्ता|कोई नहीं था।", cap: "*Pannala naam ki jagah par|log *paani ke beech|*phanse the,|aur raasta|*koi *nahi tha.", shots: ["w_flood_stranded", {block: "w_flood_stranded:b", at: 3}], mood: still}
+- {say: "तब Vikrant से|Navy के दो helicopter उड़े,|और साथ में बैठे थे|Sri Lanka Air Force के|जवान।", cap: "Tab *Vikrant se|Navy ke *2 *helicopter ude,|aur saath mein baithe the|*Sri *Lanka Air Force ke|jawan.", shots: ["w_sea_shipheli", {block: "w_flood_cockpit", at: 2}], mood: drive, big: "2 HELICOPTER"}
+- {say: "वो बार बार|उड़ान भरते रहे,|और आठ लोगों को|पानी के बीच से|उठा लाए।", cap: "Wo *baar *baar|udaan bharte rahe,|aur *8 *logon ko|paani ke beech se|*utha laaye.", shots: ["w_flood_winch", {block: "w_flood_choppers", at: 2}], mood: drive, big: "8 LOG"}
+- {say: "फिर एक और जहाज़|INS Sukanya|राहत का सामान लेकर|Trincomalee पहुँचा।", cap: "Phir ek aur jahaaz|*INS *Sukanya|*raahat ka saamaan lekar|*Trincomalee pahuncha.", shots: ["w_sea_ship", {block: "w_flood_checkup", at: 3}], mood: hope, big: "INS SUKANYA"}
+- {say: "पड़ोसी मुसीबत में हो,|तो मेहमान भी|मददगार बन जाता है।", cap: "*Padosi museebat mein ho,|to *mehmaan bhi|*madadgaar ban jaata hai.", shots: ["w_flood_thanks@day"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INS Vikrant, Colombo, 2025, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2197802
