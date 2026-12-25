@@ -1,11 +1,12 @@
 """Finish a story: voice, captions, big text, photo, music, sounds -> MP4.  python post.py stories/NAME OUT_DIR
+python post.py stories/NAME OUT_DIR FINISHED.mp4  makes only the sound again and leaves the pictures of the finished reel untouched.
 Needs stories/NAME/{story.yaml,timing.json,vo/LNN.wav,shots/NN.mp4} (a missing shot shows as black)."""
 import sys,os,json,re,subprocess,math,glob
 import numpy as np,yaml
 H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H+'/../../audio')
 from dsp import SR,ns,rng,pan,place,fades,make_ir,convolve_st,write_wav,read_wav,lp,hp
 from instruments import m2f,pad,timpani,glock,vibes
-d=os.path.abspath(sys.argv[1]);O=os.path.abspath(sys.argv[2]);W=O+'/work';os.makedirs(W,exist_ok=True)
+READY=os.path.abspath(sys.argv[3]) if len(sys.argv)>3 else None;d=os.path.abspath(sys.argv[1]);O=os.path.abspath(sys.argv[2]);W=O+'/work';os.makedirs(W,exist_ok=True)
 S=yaml.safe_load(open(d+'/story.yaml'));T=json.load(open(d+'/timing.json'));FPS=T['fps'];N=T['frames'];LN=T['lines'];SH=T['shots'];n=ns(N/FPS)
 run=lambda *a:subprocess.run([str(x) for x in a],check=True)
 # ---------------------------------------------------------------- voice
@@ -62,10 +63,10 @@ open(W+'/ov.cjs','w').write("""const{chromium}=require('playwright'),fs=require(
 const b=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{});let n=0;await Promise.all([0,1,2].map(async()=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+html);await p.evaluate(()=>{show({cap:'अ A',big:'A'})});await p.evaluate(()=>document.fonts.ready);
 for(;;){const i=n++;if(i>=U.length)break;await p.evaluate(s=>show(s),JSON.parse(U[i]));await p.screenshot({path:`${w}/ov/${i}.png`,omitBackground:true})}}));await b.close();
 let o='';for(let i=0;i<S.length;){let j=i;const k=JSON.stringify(S[i]);while(j<S.length&&JSON.stringify(S[j])===k)j++;for(let q=i;q<j;q++)o+=`file 'ov/${U.indexOf(k)}.png'\\nduration ${1/30}\\n`;i=j}fs.writeFileSync(w+'/ov.txt',o);console.log(U.length,'overlays')})()""")
-run('node',W+'/ov.cjs',H+'/overlay.html',W)
+if not READY:run('node',W+'/ov.cjs',H+'/overlay.html',W)
 # ---------------------------------------------------------------- picture
 X='1080:1920:flags=lanczos,setsar=1';parts=[]
-for s in SH:
+for s in [] if READY else SH:
     o=f"{W}/{s['id']}.mp4";src=f"{d}/shots/{s.get('src',s['id'])}.mp4";n_=s['n'];enc=['-frames:v',n_,'-r',FPS,'-c:v','libx264','-crf',12,'-preset','veryfast','-pix_fmt','yuv420p',o]
     if s['block']=='photo':
         P_=d+'/'+S['photo']['file'];w_,h_=map(int,subprocess.run(['ffprobe','-v','error','-show_entries','stream=width,height','-of','csv=p=0:s=x',P_],capture_output=True,text=True).stdout.strip().split('x')[:2])
@@ -141,9 +142,14 @@ for m,a,b in sec:
         t+=bar;i+=1
 x=M('drone_low');x=np.tile(x,(1,int(mu.shape[1]/x.shape[1])+1))[:,:mu.shape[1]];g=np.interp(np.arange(mu.shape[1])/SR,[p for m,a,b in sec for p in(a+.2,b-.2)],[v for m,a,b in sec for v in[dict(dark=1,still=1.2,danger=1.1,drive=.8,sad=.4,hope=.2,call=.1)[m]]*2]);mu+=x*g*.35
 mu=mu+.18*convolve_st(mu,make_ir(2.4,9,hf=.7))[:,:mu.shape[1]];mu=fades(mu[:,:n].copy(),.05,.9);write_wav(W+'/music.wav',mu/np.abs(mu).max()*.5)
-env=dict(os.environ,MUSDB=str(S.get('music_db',13)),SFXDB=str(S.get('sfx_db',8)),SFXPK='0.62',DUCK='5');A=H+'/../../audio/'
+import music
+real=music.score(S,LN,FPS,n,SR,os.path.basename(d))
+if real is not None:write_wav(W+'/music.wav',real/np.abs(real).max()*.5)      # without music files the soft pads above stay
+env=dict(os.environ,MUSDB=str(S.get('music_db',13 if real is None else 12)),SFXDB=str(S.get('sfx_db',8 if real is None else 10.5)),SFXPK='0.62',DUCK='5');A=H+'/../../audio/'
 subprocess.run([sys.executable,A+'mix.py',W+'/vo.wav',W+'/music.wav',W+'/sfx.wav',W+'/mix.wav'],check=True,env=env,cwd=A);subprocess.run([sys.executable,A+'finish_audio.py',W+'/mix.wav',W+'/final.wav'],check=True,cwd=A)
 # ---------------------------------------------------------------- join
+if READY:
+    run('ffmpeg','-v','error','-y','-i',READY,'-i',W+'/final.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',f"{O}/{S['name']}.mp4");print('NEW SOUND',N/FPS,'s');sys.exit()
 G="eq=contrast=1.08:saturation=1.10:gamma=1.16,vignette=PI/9,unsharp=5:5:.45"
 run('ffmpeg','-v','error','-y','-f','concat','-safe',0,'-i',W+'/parts.txt','-f','concat','-safe',0,'-i',W+'/ov.txt','-i',W+'/final.wav','-filter_complex',f"[0]{G}[v];[1]fps={FPS},format=rgba[o];[v][o]overlay=0:0:format=auto,format=yuv420p[x]",'-map','[x]','-map','2:a','-frames:v',N,'-r',FPS,'-c:v','libx264','-crf',19,'-maxrate','11M','-bufsize','22M','-preset','medium','-c:a','aac','-b:a','192k','-movflags','+faststart',f"{O}/{S['name']}.mp4")
 print('DONE',N/FPS,'s')
