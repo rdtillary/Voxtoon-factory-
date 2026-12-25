@@ -1,0 +1,485 @@
+{
+ "sec": 48.421708333333335,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Socho,",
+   "say": "सोचो,",
+   "a": 0.12,
+   "b": 0.38,
+   "ok": 0.95
+  },
+  {
+   "line": 1,
+   "cap": "*antariksh se *lautta *yaan",
+   "say": "अंतरिक्ष से लौटता यान",
+   "a": 0.642,
+   "b": 1.782,
+   "ok": 0.91
+  },
+  {
+   "line": 1,
+   "cap": "*samudra mein *gira.",
+   "say": "समुद्र में गिरा।",
+   "a": 1.902,
+   "b": 2.502,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*Andar *insaan hain,",
+   "say": "अंदर इंसान हैं,",
+   "a": 2.822,
+   "b": 3.522,
+   "ok": 0.87
+  },
+  {
+   "line": 1,
+   "cap": "aur *lehrein",
+   "say": "और लहरें",
+   "a": 3.754,
+   "b": 4.194,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "use *duba sakti hain.",
+   "say": "उसे डुबा सकती हैं।",
+   "a": 4.234,
+   "b": 5.054,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "To *itne *bade *samudra mein",
+   "say": "तो इतने बड़े समुद्र में",
+   "a": 5.414,
+   "b": 6.514,
+   "ok": 1.0
+  },
+  {
+   "line": 2,
+   "cap": "use *pakdega *kaun?",
+   "say": "उसे पकड़ेगा कौन?",
+   "a": 6.574,
+   "b": 7.354,
+   "ok": 0.96
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.756,
+   "b": 8.788,
+   "ok": 0.87
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.848,
+   "b": 9.688,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.728,
+   "b": 10.508,
+   "ok": 0.96
+  },
+  {
+   "line": 3,
+   "cap": "*Bharat ka",
+   "say": "भारत का",
+   "a": 11.0,
+   "b": 11.38,
+   "ok": 0.99
+  },
+  {
+   "line": 3,
+   "cap": "*Gaganyaan *mission",
+   "say": "गगनयान mission",
+   "a": 11.46,
+   "b": 12.14,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "*hamare *astronauts ko",
+   "say": "हमारे astronauts को",
+   "a": 12.282,
+   "b": 13.122,
+   "ok": 0.9
+  },
+  {
+   "line": 3,
+   "cap": "*antariksh *bhejega,",
+   "say": "अंतरिक्ष भेजेगा,",
+   "a": 13.262,
+   "b": 13.922,
+   "ok": 0.95
+  },
+  {
+   "line": 3,
+   "cap": "aur *lautna hoga",
+   "say": "और लौटना होगा",
+   "a": 14.164,
+   "b": 14.844,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "*samudra mein.",
+   "say": "समुद्र में।",
+   "a": 14.944,
+   "b": 15.344,
+   "ok": 1.0
+  },
+  {
+   "line": 4,
+   "cap": "Isliye *2023 mein",
+   "say": "इसलिए 2023 में",
+   "a": 15.764,
+   "b": 16.824,
+   "ok": 0.92
+  },
+  {
+   "line": 4,
+   "cap": "*Kochi mein",
+   "say": "Kochi में",
+   "a": 16.956,
+   "b": 17.336,
+   "ok": 0.72
+  },
+  {
+   "line": 4,
+   "cap": "*Navy ke *gotakhor",
+   "say": "नौसेना के गोताखोर",
+   "a": 17.528,
+   "b": 18.488,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "aur *Marine *Commandos",
+   "say": "और marine commandos",
+   "a": 18.568,
+   "b": 19.408,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "ek *khaas *training mein",
+   "say": "एक ख़ास training में",
+   "a": 19.54,
+   "b": 20.32,
+   "ok": 0.89
+  },
+  {
+   "line": 4,
+   "cap": "*utre.",
+   "say": "उतरे।",
+   "a": 20.36,
+   "b": 20.54,
+   "ok": 0.84
+  },
+  {
+   "line": 5,
+   "cap": "*Naqli *yaan,",
+   "say": "नक़ली यान,",
+   "a": 20.9,
+   "b": 21.38,
+   "ok": 0.87
+  },
+  {
+   "line": 5,
+   "cap": "*naqli *lehrein,",
+   "say": "नक़ली लहरें,",
+   "a": 21.642,
+   "b": 22.182,
+   "ok": 0.89
+  },
+  {
+   "line": 5,
+   "cap": "aur *ek *sawaal.",
+   "say": "और एक सवाल।",
+   "a": 22.364,
+   "b": 22.884,
+   "ok": 0.9
+  },
+  {
+   "line": 5,
+   "cap": "*Yaan ko",
+   "say": "यान को",
+   "a": 23.276,
+   "b": 23.576,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "*palatne se *pehle",
+   "say": "पलटने से पहले",
+   "a": 23.636,
+   "b": 24.356,
+   "ok": 1.0
+  },
+  {
+   "line": 5,
+   "cap": "*kaise *thaamein?",
+   "say": "कैसे थामें?",
+   "a": 24.436,
+   "b": 24.976,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "*Jawaab tha",
+   "say": "जवाब था",
+   "a": 25.376,
+   "b": 25.776,
+   "ok": 1.0
+  },
+  {
+   "line": 6,
+   "cap": "*hawa se *bhara ek *ghera.",
+   "say": "हवा से भरा एक घेरा।",
+   "a": 25.916,
+   "b": 26.816,
+   "ok": 0.94
+  },
+  {
+   "line": 6,
+   "cap": "*Gotakhor use",
+   "say": "गोताखोर उसे",
+   "a": 27.198,
+   "b": 27.778,
+   "ok": 0.98
+  },
+  {
+   "line": 6,
+   "cap": "*yaan ke *chaaron taraf",
+   "say": "यान के चारों तरफ़",
+   "a": 27.858,
+   "b": 28.618,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "*baandh dete hain,",
+   "say": "बाँध देते हैं,",
+   "a": 28.658,
+   "b": 29.178,
+   "ok": 0.89
+  },
+  {
+   "line": 6,
+   "cap": "aur wo",
+   "say": "और वो",
+   "a": 29.4,
+   "b": 29.6,
+   "ok": 0.75
+  },
+  {
+   "line": 6,
+   "cap": "*tairta rehta hai.",
+   "say": "तैरता रहता है।",
+   "a": 29.68,
+   "b": 30.3,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "Phir *21 *October *2023,",
+   "say": "फिर 21 October 2023,",
+   "a": 30.74,
+   "b": 32.2,
+   "ok": 0.88
+  },
+  {
+   "line": 7,
+   "cap": "*asli *imtihaan.",
+   "say": "असली इम्तिहान।",
+   "a": 32.462,
+   "b": 33.042,
+   "ok": 0.81
+  },
+  {
+   "line": 7,
+   "cap": "*Rocket uda,",
+   "say": "Rocket उड़ा,",
+   "a": 33.422,
+   "b": 33.842,
+   "ok": 0.79
+  },
+  {
+   "line": 7,
+   "cap": "aur *yaan",
+   "say": "और यान",
+   "a": 34.104,
+   "b": 34.384,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "*parachute se",
+   "say": "parachute से",
+   "a": 34.444,
+   "b": 34.904,
+   "ok": 0.91
+  },
+  {
+   "line": 7,
+   "cap": "*Bengal ki *khaadi mein",
+   "say": "बंगाल की खाड़ी में",
+   "a": 34.964,
+   "b": 35.744,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "*utra.",
+   "say": "उतरा।",
+   "a": 35.784,
+   "b": 35.964,
+   "ok": 0.85
+  },
+  {
+   "line": 8,
+   "cap": "*Samudra *uchhal raha tha,",
+   "say": "समुद्र उछल रहा था,",
+   "a": 36.344,
+   "b": 37.264,
+   "ok": 0.98
+  },
+  {
+   "line": 8,
+   "cap": "*phir bhi",
+   "say": "फिर भी",
+   "a": 37.476,
+   "b": 37.736,
+   "ok": 0.98
+  },
+  {
+   "line": 8,
+   "cap": "*INS *Shakti ki *team ne",
+   "say": "INS शक्ति की team ने",
+   "a": 37.928,
+   "b": 38.948,
+   "ok": 0.88
+  },
+  {
+   "line": 8,
+   "cap": "use",
+   "say": "उसे",
+   "a": 39.008,
+   "b": 39.128,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "*dhoondhkar",
+   "say": "ढूँढकर",
+   "a": 39.188,
+   "b": 39.508,
+   "ok": 0.78
+  },
+  {
+   "line": 8,
+   "cap": "*nikaal liya.",
+   "say": "निकाल लिया।",
+   "a": 39.568,
+   "b": 39.948,
+   "ok": 0.88
+  },
+  {
+   "line": 9,
+   "cap": "Jab *koi *Bhartiya",
+   "say": "जब कोई भारतीय",
+   "a": 40.328,
+   "b": 40.968,
+   "ok": 0.92
+  },
+  {
+   "line": 9,
+   "cap": "*apne *yaan se *lautega,",
+   "say": "अपने यान से लौटेगा,",
+   "a": 40.988,
+   "b": 41.848,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "to *sabse *pehle",
+   "say": "तो सबसे पहले",
+   "a": 42.128,
+   "b": 42.768,
+   "ok": 1.0
+  },
+  {
+   "line": 9,
+   "cap": "jo *haath *badhega,",
+   "say": "जो हाथ बढ़ेगा,",
+   "a": 42.828,
+   "b": 43.408,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "wo *ek *fauji ka",
+   "say": "वो एक फ़ौजी का",
+   "a": 43.65,
+   "b": 44.23,
+   "ok": 0.87
+  },
+  {
+   "line": 9,
+   "cap": "hoga.",
+   "say": "होगा।",
+   "a": 44.29,
+   "b": 44.45,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 44.79,
+   "b": 45.35,
+   "ok": 0.89
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 45.41,
+   "b": 45.97,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 46.21,
+   "b": 47.03,
+   "ok": 0.91
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 47.252,
+   "b": 47.692,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 47.732,
+   "b": 48.332,
+   "ok": 0.87
+  }
+ ]
+}

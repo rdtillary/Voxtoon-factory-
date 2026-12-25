@@ -1,0 +1,445 @@
+{
+ "sec": 52.440375,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Ek *Army ka,",
+   "say": "एक थल सेना का,",
+   "a": 0.1,
+   "b": 1.002,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "*ek *Navy ka,",
+   "say": "एक नौसेना का,",
+   "a": 1.324,
+   "b": 2.224,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "*ek *Air *Force ka.",
+   "say": "एक वायु सेना का।",
+   "a": 2.516,
+   "b": 3.476,
+   "ok": 0.88
+  },
+  {
+   "line": 1,
+   "cap": "*Teeno *apni *sena ke",
+   "say": "तीनों अपनी सेना के",
+   "a": 3.808,
+   "b": 4.848,
+   "ok": 0.96
+  },
+  {
+   "line": 1,
+   "cap": "*doosre *sabse *bade *afsar,",
+   "say": "दूसरे सबसे बड़े अफ़सर,",
+   "a": 5.028,
+   "b": 6.188,
+   "ok": 0.97
+  },
+  {
+   "line": 1,
+   "cap": "aur *teeno *hawa mein.",
+   "say": "और तीनों हवा में।",
+   "a": 6.39,
+   "b": 7.39,
+   "ok": 0.94
+  },
+  {
+   "line": 2,
+   "cap": "To *itne *bade *afsar",
+   "say": "तो इतने बड़े अफ़सर",
+   "a": 7.802,
+   "b": 8.822,
+   "ok": 0.94
+  },
+  {
+   "line": 2,
+   "cap": "*fighter *plane mein",
+   "say": "fighter plane में",
+   "a": 8.922,
+   "b": 9.522,
+   "ok": 0.95
+  },
+  {
+   "line": 2,
+   "cap": "*baithe *kyun?",
+   "say": "बैठे क्यों?",
+   "a": 9.582,
+   "b": 10.042,
+   "ok": 0.8
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 10.434,
+   "b": 11.566,
+   "ok": 0.86
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 11.646,
+   "b": 12.546,
+   "ok": 0.96
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 12.606,
+   "b": 13.506,
+   "ok": 0.96
+  },
+  {
+   "line": 3,
+   "cap": "*9 *September *2024,",
+   "say": "नौ September 2024,",
+   "a": 14.028,
+   "b": 15.668,
+   "ok": 0.75
+  },
+  {
+   "line": 3,
+   "cap": "*Jodhpur.",
+   "say": "Jodhpur।",
+   "a": 15.99,
+   "b": 16.37,
+   "ok": 0.76
+  },
+  {
+   "line": 3,
+   "cap": "*Kai *deshon ki",
+   "say": "कई देशों की",
+   "a": 16.682,
+   "b": 17.322,
+   "ok": 0.96
+  },
+  {
+   "line": 3,
+   "cap": "*vayu *senaein",
+   "say": "वायु सेनाएँ",
+   "a": 17.402,
+   "b": 18.022,
+   "ok": 0.76
+  },
+  {
+   "line": 3,
+   "cap": "*yahan *abhyaas kar rahi thi.",
+   "say": "यहाँ अभ्यास कर रही थीं।",
+   "a": 18.062,
+   "b": 19.222,
+   "ok": 0.67
+  },
+  {
+   "line": 4,
+   "cap": "*Aage waala *Tejas",
+   "say": "आगे वाला तेजस",
+   "a": 19.724,
+   "b": 20.624,
+   "ok": 0.64
+  },
+  {
+   "line": 4,
+   "cap": "Air Marshal",
+   "say": "Air Marshal",
+   "a": 20.826,
+   "b": 21.346,
+   "ok": 0.58
+  },
+  {
+   "line": 4,
+   "cap": "*A *P *Singh",
+   "say": "ए पी सिंह",
+   "a": 21.486,
+   "b": 21.946,
+   "ok": 0.54
+  },
+  {
+   "line": 4,
+   "cap": "*khud *uda rahe the.",
+   "say": "ख़ुद उड़ा रहे थे।",
+   "a": 22.026,
+   "b": 22.706,
+   "ok": 0.66
+  },
+  {
+   "line": 5,
+   "cap": "*Doosre *Tejas mein",
+   "say": "दूसरे तेजस में",
+   "a": 23.218,
+   "b": 24.038,
+   "ok": 0.66
+  },
+  {
+   "line": 5,
+   "cap": "Lieutenant General",
+   "say": "Lieutenant General",
+   "a": 24.118,
+   "b": 24.858,
+   "ok": 0.54
+  },
+  {
+   "line": 5,
+   "cap": "*Raja *Subramani the,",
+   "say": "राजा सुब्रमणि थे,",
+   "a": 24.938,
+   "b": 25.838,
+   "ok": 0.58
+  },
+  {
+   "line": 5,
+   "cap": "aur *ek mein",
+   "say": "और एक में",
+   "a": 26.08,
+   "b": 26.72,
+   "ok": 0.67
+  },
+  {
+   "line": 5,
+   "cap": "Vice Admiral",
+   "say": "Vice Admiral",
+   "a": 26.8,
+   "b": 27.44,
+   "ok": 0.54
+  },
+  {
+   "line": 5,
+   "cap": "*Krishna *Swaminathan.",
+   "say": "कृष्णा स्वामीनाथन।",
+   "a": 27.52,
+   "b": 28.46,
+   "ok": 0.5
+  },
+  {
+   "line": 6,
+   "cap": "Zara *socho,",
+   "say": "ज़रा सोचो,",
+   "a": 28.922,
+   "b": 29.442,
+   "ok": 0.43
+  },
+  {
+   "line": 6,
+   "cap": "jisne *poori *zindagi",
+   "say": "जिसने पूरी ज़िंदगी",
+   "a": 29.734,
+   "b": 30.774,
+   "ok": 0.66
+  },
+  {
+   "line": 6,
+   "cap": "*zameen ya *samudra par",
+   "say": "ज़मीन या समुद्र पर",
+   "a": 30.874,
+   "b": 31.914,
+   "ok": 0.73
+  },
+  {
+   "line": 6,
+   "cap": "*kaati ho,",
+   "say": "काटी हो,",
+   "a": 31.994,
+   "b": 32.374,
+   "ok": 0.76
+  },
+  {
+   "line": 6,
+   "cap": "use *fighter *plane",
+   "say": "उसे fighter plane",
+   "a": 32.646,
+   "b": 33.386,
+   "ok": 0.78
+  },
+  {
+   "line": 6,
+   "cap": "*kaisa lagta hoga?",
+   "say": "कैसा लगता होगा?",
+   "a": 33.446,
+   "b": 34.186,
+   "ok": 0.79
+  },
+  {
+   "line": 7,
+   "cap": "Par *sandesh *saaf tha.",
+   "say": "पर संदेश साफ़ था।",
+   "a": 34.608,
+   "b": 35.708,
+   "ok": 0.65
+  },
+  {
+   "line": 7,
+   "cap": "*Aaj ki *jang",
+   "say": "आज की जंग",
+   "a": 36.16,
+   "b": 36.74,
+   "ok": 0.83
+  },
+  {
+   "line": 7,
+   "cap": "*koi *ek *sena",
+   "say": "कोई एक सेना",
+   "a": 36.82,
+   "b": 37.62,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "*akele",
+   "say": "अकेले",
+   "a": 37.7,
+   "b": 37.98,
+   "ok": 0.78
+  },
+  {
+   "line": 7,
+   "cap": "*nahi jeetti.",
+   "say": "नहीं जीतती।",
+   "a": 38.02,
+   "b": 38.52,
+   "ok": 0.98
+  },
+  {
+   "line": 8,
+   "cap": "Aur *plane",
+   "say": "और plane",
+   "a": 38.972,
+   "b": 39.452,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "*Bharat ka *apna.",
+   "say": "भारत का अपना।",
+   "a": 39.532,
+   "b": 40.292,
+   "ok": 1.0
+  },
+  {
+   "line": 8,
+   "cap": "Agar *bade *afsar",
+   "say": "अगर बड़े अफ़सर",
+   "a": 40.674,
+   "b": 41.494,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "us par",
+   "say": "उस पर",
+   "a": 41.554,
+   "b": 41.774,
+   "ok": 1.0
+  },
+  {
+   "line": 8,
+   "cap": "*apni *jaan ka *bharosa karein,",
+   "say": "अपनी जान का भरोसा करें,",
+   "a": 41.834,
+   "b": 43.054,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "to *aur *kya",
+   "say": "तो और क्या",
+   "a": 43.266,
+   "b": 43.766,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "*saboot chahiye?",
+   "say": "सबूत चाहिए?",
+   "a": 43.826,
+   "b": 44.386,
+   "ok": 0.98
+  },
+  {
+   "line": 9,
+   "cap": "*Teen *vardiyan,",
+   "say": "तीन वर्दियाँ,",
+   "a": 44.788,
+   "b": 45.448,
+   "ok": 0.97
+  },
+  {
+   "line": 9,
+   "cap": "*ek *aasmaan.",
+   "say": "एक आसमान।",
+   "a": 45.728,
+   "b": 46.248,
+   "ok": 0.98
+  },
+  {
+   "line": 9,
+   "cap": "*Aisa",
+   "say": "ऐसा",
+   "a": 46.61,
+   "b": 46.83,
+   "ok": 0.97
+  },
+  {
+   "line": 9,
+   "cap": "*pehli *baar",
+   "say": "पहली बार",
+   "a": 46.95,
+   "b": 47.41,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "*hua tha.",
+   "say": "हुआ था।",
+   "a": 47.47,
+   "b": 47.75,
+   "ok": 0.98
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 48.202,
+   "b": 48.802,
+   "ok": 0.97
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 48.842,
+   "b": 49.462,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 49.824,
+   "b": 50.784,
+   "ok": 0.97
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 50.976,
+   "b": 51.556,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 51.656,
+   "b": 52.336,
+   "ok": 0.96
+  }
+ ]
+}

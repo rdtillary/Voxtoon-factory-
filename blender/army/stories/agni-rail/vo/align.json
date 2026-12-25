@@ -1,0 +1,453 @@
+{
+ "sec": 46.605375,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Patri par khadi",
+   "say": "पटरी पर खड़ी",
+   "a": 0.04,
+   "b": 0.74,
+   "ok": 0.95
+  },
+  {
+   "line": 1,
+   "cap": "ek *train,",
+   "say": "एक train,",
+   "a": 0.8,
+   "b": 1.182,
+   "ok": 0.97
+  },
+  {
+   "line": 1,
+   "cap": "aur uske *dibbe se",
+   "say": "और उसके डिब्बे से",
+   "a": 1.434,
+   "b": 2.194,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "*nikli",
+   "say": "निकली",
+   "a": 2.274,
+   "b": 2.494,
+   "ok": 0.96
+  },
+  {
+   "line": 1,
+   "cap": "*2000 *kilometer tak",
+   "say": "दो हज़ार kilometer तक",
+   "a": 2.654,
+   "b": 3.854,
+   "ok": 0.91
+  },
+  {
+   "line": 1,
+   "cap": "jaane waali *missile.",
+   "say": "जाने वाली missile।",
+   "a": 3.914,
+   "b": 4.734,
+   "ok": 0.91
+  },
+  {
+   "line": 2,
+   "cap": "To *missile ko",
+   "say": "तो missile को",
+   "a": 5.154,
+   "b": 5.654,
+   "ok": 0.88
+  },
+  {
+   "line": 2,
+   "cap": "*train mein",
+   "say": "train में",
+   "a": 5.734,
+   "b": 5.994,
+   "ok": 0.95
+  },
+  {
+   "line": 2,
+   "cap": "*rakha hi *kyun?",
+   "say": "रखा ही क्यों?",
+   "a": 6.054,
+   "b": 6.594,
+   "ok": 0.88
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.986,
+   "b": 8.046,
+   "ok": 0.85
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.106,
+   "b": 8.986,
+   "ok": 0.96
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.046,
+   "b": 9.826,
+   "ok": 0.81
+  },
+  {
+   "line": 3,
+   "cap": "*24 *September *2025.",
+   "say": "चौबीस September 2025।",
+   "a": 10.278,
+   "b": 11.878,
+   "ok": 0.67
+  },
+  {
+   "line": 3,
+   "cap": "*Naam *Agni *Prime.",
+   "say": "नाम अग्नि Prime।",
+   "a": 12.3,
+   "b": 13.2,
+   "ok": 0.83
+  },
+  {
+   "line": 3,
+   "cap": "Saath thi *DRDO",
+   "say": "साथ थी DRDO",
+   "a": 13.612,
+   "b": 14.512,
+   "ok": 0.75
+  },
+  {
+   "line": 3,
+   "cap": "aur *desh ki",
+   "say": "और देश की",
+   "a": 14.734,
+   "b": 15.214,
+   "ok": 0.95
+  },
+  {
+   "line": 3,
+   "cap": "*Strategic *Forces *Command.",
+   "say": "Strategic Forces Command।",
+   "a": 15.314,
+   "b": 16.414,
+   "ok": 0.84
+  },
+  {
+   "line": 4,
+   "cap": "*Ek *jagah rakhi *missile ko",
+   "say": "एक जगह रखी missile को",
+   "a": 16.846,
+   "b": 17.966,
+   "ok": 0.88
+  },
+  {
+   "line": 4,
+   "cap": "*dushman ka *satellite",
+   "say": "दुश्मन का satellite",
+   "a": 18.086,
+   "b": 18.926,
+   "ok": 0.84
+  },
+  {
+   "line": 4,
+   "cap": "*dhoondh sakta hai,",
+   "say": "ढूँढ सकता है,",
+   "a": 18.946,
+   "b": 19.546,
+   "ok": 0.74
+  },
+  {
+   "line": 4,
+   "cap": "aur *hamla karke",
+   "say": "और हमला करके",
+   "a": 19.788,
+   "b": 20.428,
+   "ok": 0.78
+  },
+  {
+   "line": 4,
+   "cap": "*khatm kar sakta hai.",
+   "say": "ख़त्म कर सकता है।",
+   "a": 20.528,
+   "b": 21.288,
+   "ok": 0.76
+  },
+  {
+   "line": 5,
+   "cap": "Par *Bharat mein",
+   "say": "पर भारत में",
+   "a": 21.71,
+   "b": 22.29,
+   "ok": 0.83
+  },
+  {
+   "line": 5,
+   "cap": "*rail ki *patriyan",
+   "say": "रेल की पटरियाँ",
+   "a": 22.33,
+   "b": 23.01,
+   "ok": 0.71
+  },
+  {
+   "line": 5,
+   "cap": "*hazaaron *kilometer",
+   "say": "हज़ारों kilometer",
+   "a": 23.11,
+   "b": 23.87,
+   "ok": 0.78
+  },
+  {
+   "line": 5,
+   "cap": "*phaili hain.",
+   "say": "फैली हैं।",
+   "a": 23.93,
+   "b": 24.31,
+   "ok": 0.72
+  },
+  {
+   "line": 5,
+   "cap": "*Socho,",
+   "say": "सोचो,",
+   "a": 24.692,
+   "b": 24.932,
+   "ok": 0.75
+  },
+  {
+   "line": 5,
+   "cap": "usmein *ek *train",
+   "say": "उसमें एक train",
+   "a": 25.012,
+   "b": 25.552,
+   "ok": 0.8
+  },
+  {
+   "line": 5,
+   "cap": "*kaise *dhoondhoge?",
+   "say": "कैसे ढूँढोगे?",
+   "a": 25.612,
+   "b": 26.212,
+   "ok": 0.68
+  },
+  {
+   "line": 6,
+   "cap": "*Yahi *soch thi.",
+   "say": "यही सोच थी।",
+   "a": 26.712,
+   "b": 27.332,
+   "ok": 0.76
+  },
+  {
+   "line": 6,
+   "cap": "Ye *launcher",
+   "say": "ये launcher",
+   "a": 27.764,
+   "b": 28.204,
+   "ok": 0.47
+  },
+  {
+   "line": 6,
+   "cap": "*aam *patriyon par",
+   "say": "आम पटरियों पर",
+   "a": 28.344,
+   "b": 28.964,
+   "ok": 0.73
+  },
+  {
+   "line": 6,
+   "cap": "*kahin bhi",
+   "say": "कहीं भी",
+   "a": 29.044,
+   "b": 29.324,
+   "ok": 0.75
+  },
+  {
+   "line": 6,
+   "cap": "*ja sakta hai.",
+   "say": "जा सकता है।",
+   "a": 29.384,
+   "b": 29.884,
+   "ok": 0.85
+  },
+  {
+   "line": 7,
+   "cap": "*Hukm milte hi",
+   "say": "हुक्म मिलते ही",
+   "a": 30.346,
+   "b": 30.966,
+   "ok": 0.69
+  },
+  {
+   "line": 7,
+   "cap": "*chhat khulti hai,",
+   "say": "छत खुलती है,",
+   "a": 31.046,
+   "b": 31.626,
+   "ok": 0.72
+  },
+  {
+   "line": 7,
+   "cap": "*missile *khadi hoti hai,",
+   "say": "missile खड़ी होती है,",
+   "a": 31.898,
+   "b": 32.818,
+   "ok": 0.75
+  },
+  {
+   "line": 7,
+   "cap": "aur *bahut *kam *samay mein",
+   "say": "और बहुत कम समय में",
+   "a": 33.07,
+   "b": 34.03,
+   "ok": 0.78
+  },
+  {
+   "line": 7,
+   "cap": "*nikal jaati hai.",
+   "say": "निकल जाती है।",
+   "a": 34.09,
+   "b": 34.65,
+   "ok": 0.8
+  },
+  {
+   "line": 8,
+   "cap": "*Us *din",
+   "say": "उस दिन",
+   "a": 35.132,
+   "b": 35.392,
+   "ok": 0.69
+  },
+  {
+   "line": 8,
+   "cap": "*zameen ke *stations ne",
+   "say": "ज़मीन के stations ने",
+   "a": 35.452,
+   "b": 36.392,
+   "ok": 0.71
+  },
+  {
+   "line": 8,
+   "cap": "use *aakhir tak",
+   "say": "उसे आख़िर तक",
+   "a": 36.472,
+   "b": 37.092,
+   "ok": 0.67
+  },
+  {
+   "line": 8,
+   "cap": "*dekha.",
+   "say": "देखा।",
+   "a": 37.152,
+   "b": 37.352,
+   "ok": 0.77
+  },
+  {
+   "line": 8,
+   "cap": "*Nishaana",
+   "say": "निशाना",
+   "a": 37.744,
+   "b": 38.064,
+   "ok": 0.67
+  },
+  {
+   "line": 8,
+   "cap": "*ekdam *sahi tha.",
+   "say": "एकदम सही था।",
+   "a": 38.184,
+   "b": 38.824,
+   "ok": 0.76
+  },
+  {
+   "line": 9,
+   "cap": "Ye *kaam",
+   "say": "ये काम",
+   "a": 39.326,
+   "b": 39.646,
+   "ok": 0.6
+  },
+  {
+   "line": 9,
+   "cap": "*duniya ke",
+   "say": "दुनिया के",
+   "a": 39.726,
+   "b": 40.046,
+   "ok": 0.63
+  },
+  {
+   "line": 9,
+   "cap": "*gine *chune *desh",
+   "say": "गिने चुने देश",
+   "a": 40.106,
+   "b": 40.706,
+   "ok": 0.63
+  },
+  {
+   "line": 9,
+   "cap": "*kar paaye hain.",
+   "say": "कर पाए हैं।",
+   "a": 40.766,
+   "b": 41.186,
+   "ok": 0.84
+  },
+  {
+   "line": 9,
+   "cap": "*Ab unmein",
+   "say": "अब उनमें",
+   "a": 41.486,
+   "b": 41.786,
+   "ok": 0.79
+  },
+  {
+   "line": 9,
+   "cap": "*Bharat bhi hai.",
+   "say": "भारत भी है।",
+   "a": 41.846,
+   "b": 42.346,
+   "ok": 0.79
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 42.778,
+   "b": 43.338,
+   "ok": 0.57
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 43.398,
+   "b": 43.978,
+   "ok": 0.84
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 44.318,
+   "b": 45.218,
+   "ok": 0.68
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 45.358,
+   "b": 45.838,
+   "ok": 0.77
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 45.878,
+   "b": 46.498,
+   "ok": 0.67
+  }
+ ]
+}
