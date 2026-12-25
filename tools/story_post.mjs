@@ -1,6 +1,7 @@
 // Posts today's finished 3D story to the main Instagram profile through TrialReel Pilot, at the time in POST_AT (India).
 // The reel waits in its GitHub release, goes into TR pilot's "main" story queue shortly before, and is published from there on the minute,
 // so TR pilot's own timer is not needed. If publishing fails, the reel stays in that queue and TR pilot's 07:00 story slot is the second chance.
+// After that it goes to YouTube Shorts too (rd, 25 Dec 2026).
 // Safe to run again at any time: a reel that is already in TR pilot is found by its title and never sent twice.
 // usage: node tools/story_post.mjs <story name> <folder with NAME.mp4, caption.txt> <title> <cover address>   -> last line: POSTED <instagram address>
 // env: TRPILOT_URL, TRPILOT_PASSWORD (only if the password lock is on), POST_AT (default 06:00), DRY=1 (nothing is sent)
@@ -49,4 +50,15 @@ for (let k = 1; k <= 4; k++) {
   if (busy(reel)) { console.log("Instagram is still working on it; not sending it a second time"); break; }
 }
 if (!live(reel) && !busy(reel)) throw new Error("not published: " + (reel?.errorMessage || reel?.status));
+// YouTube Shorts: TR pilot has the channel; ask it once the reel is on Instagram. A YouTube problem never fails the Instagram post.
+if (process.env.YOUTUBE !== "off") try {
+  const on = (r) => ["live", "uploading", "processing"].includes(r?.youtubeStatus);
+  await sleep(60); reel = (await find()) || reel;      // TR pilot may already be sending it by itself
+  for (let k = 1; k <= 4 && !on(reel); k++) {
+    try { await call("/api/youtube/upload", { reelId: reel.id }); } catch (e) { console.log(`YouTube, try ${k}: ${e.message}`); }      // a time-out can still have worked: the status decides
+    await sleep(45); reel = (await find()) || reel; if (!on(reel) && k < 4) await sleep(240);
+  }
+  console.log("YOUTUBE", reel.youtubeUrl || reel.youtubeStatus || "FAILED", reel.youtubeError || "");
+  if (!on(reel)) console.log(`::warning::${name} is on Instagram but not on YouTube: ${reel.youtubeError || "no answer"}`);
+} catch (e) { console.log("::warning::YouTube step: " + e.message); }
 console.log("POSTED", reel.publishedPermalink || BASE);
