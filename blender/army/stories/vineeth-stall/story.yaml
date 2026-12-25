@@ -1,0 +1,21 @@
+# Sqn Ldr G L Vineeth, transport aircraft, 19 October 2022, Vayu Sena Medal. Every fact below is in the listed reports.
+name: vineeth-stall
+title: "Plane ruka hua tha, tabhi engine toot gaya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1948708
+- https://newsable.asianetnews.com/india-defence/independence-day-2023-meet-squadron-leader-gl-vineet-who-has-been-awarded-vayu-sena-medal-for-his-bravery-rze6xv
+notes: "Instructional sortie; 11,000 feet; demonstrating a stall; loud noise, violent yaw and roll to the left; port engine severe mechanical damage; recovered from the stall, shut the engine, single engine landing."
+cover: w_plain_flightfire
+lines:
+- {say: "Training में|वो plane को|जानबूझकर गिरने के|कगार पर ले गए,|और उसी second|engine टूट गया।", cap: "*Training mein|wo *plane ko|*jaanboojhkar girne ke|*kagaar par le gaye,|aur *usi *second|*engine *toot gaya.", shots: ["w_plain_flightfire", {block: "w_plain_cockpit", at: 2}], mood: danger, big: "USI SECOND"}
+- {say: "तो गिरते हुए plane को|पकड़ा कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *girte hue *plane ko|*pakda *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_flight:b", {block: "w_plain_cockpit:b", at: 2}, {block: "w_plain_flightfire:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "उन्नीस October 2022,|Squadron Leader|जी एल विनीत|नए pilots को|सिखा रहे थे।", cap: "*19 *October *2022,|Squadron Leader|*G *L *Vineeth|*naye *pilots ko|*sikha rahe the.", shots: ["w_plain_brief", {block: "w_plain_board", at: 2}], mood: dark, big: "G L VINEETH"}
+- {say: "ग्यारह हज़ार feet पर|वो stall दिखा रहे थे,|यानी वो पल|जब plane के पंख|उसे उठाना|छोड़ देते हैं।", cap: "*11,000 *feet par|wo *stall dikha rahe the,|yaani *wo *pal|jab *plane ke *pankh|use *uthaana|*chhod dete hain.", shots: ["w_plain_flight", {block: "w_plain_cockpit@dawn:b", at: 2}], mood: still, big: "STALL"}
+- {say: "तभी ज़ोर की आवाज़ आई,|और plane|बाईं तरफ़|लुढ़क गया।", cap: "*Tabhi zor ki *awaaz aayi,|aur *plane|*baayin taraf|*ludhak gaya.", shots: ["w_plain_flightfire:b", {block: "w_plain_cockpit@dusty", at: 2}], mood: danger, big: "LUDHAK GAYA"}
+- {say: "एक engine|अंदर से टूट चुका था।|ज़रा सी देर,|और plane|लट्टू की तरह|घूमते हुए गिरता।", cap: "*Ek *engine|*andar se *toot chuka tha.|*Zara si *der,|aur *plane|*lattoo ki tarah|*ghoomte hue *girta.", shots: ["w_plain_flightfire@dusty", {block: "w_plain_control", at: 2}], mood: danger, big: "LATTOO KI TARAH"}
+- {say: "ये हालत|किसी किताब में|लिखी नहीं थी।|उन्होंने पहले|plane को सीधा किया,|फिर टूटा engine|बंद किया।", cap: "Ye *haalat|kisi *kitaab mein|*likhi *nahi thi.|Unhonne *pehle|*plane ko *seedha kiya,|phir *toota *engine|*band kiya.", shots: ["w_plain_cockpit@dusty", {block: "w_plain_flight@dusty", at: 2}], mood: drive, big: "PEHLE SEEDHA"}
+- {say: "एक ही engine पर|वो सबको लेकर|runway पर|लौट आए।", cap: "*Ek hi *engine par|wo *sabko lekar|*runway par|*laut aaye.", shots: ["w_plain_land", {block: "w_plain_land@dusty:b", at: 2}], mood: hope, big: "LAUT AAYE"}
+- {say: "उन्हें|वायु सेना medal मिला।|उस दिन|नए pilots ने सीखा|कि ठंडा दिमाग़|क्या होता है।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Us *din|*naye *pilots ne *seekha|ki *thanda *dimaag|*kya hota hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_brief@dawn", at: 2}], mood: hope, big: "THANDA DIMAAG"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}

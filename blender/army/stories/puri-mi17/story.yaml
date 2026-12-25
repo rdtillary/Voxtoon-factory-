@@ -1,0 +1,22 @@
+# Sqn Ldr Vikas Puri, Mi-17, 12 March 2016, Vayu Sena Medal. Every fact below is in the listed reports.
+name: puri-mi17
+title: "Hawa mein dono engine band, andar 16 log"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1481244
+- https://www.ssbcrack.com/2017/02/sqn-ldr-vikas-puri-vayusena-medal.html
+notes: "Shillong to Tezpur with the Air Officer Commanding-in-Chief and others; after 30 minutes booster pump failure, both engines failed; 4,000 feet; difficult terrain; manoeuvred at barely 250 m above ground; force landed; sixteen lives."
+cover: w_hills_choppers
+lines:
+- {say: "हवा में|helicopter के|दोनों engine|एक साथ बंद,|और अंदर|सोलह ज़िंदगियाँ।", cap: "*Hawa mein|*helicopter ke|*dono *engine|*ek *saath band,|aur andar|*16 *zindagiyan.", shots: ["w_hills_choppers:b", {block: "w_hills_cockpit", at: 2}], mood: danger, big: "DONO ENGINE BAND"}
+- {say: "तो बिना engine के|helicopter|नीचे कैसे आया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *bina *engine ke|*helicopter|*neeche *kaise aaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_choppers", {block: "w_hills_cockpit:b", at: 2}, {block: "w_hills_choppers:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "बारह March 2016,|Shillong से Tezpur,|Squadron Leader|विकास पुरी|Mi-17 उड़ा रहे थे।", cap: "*12 *March *2016,|*Shillong se *Tezpur,|Squadron Leader|*Vikas *Puri|*Mi-17 uda rahe the.", shots: ["w_hills_scramble", {block: "w_hills_choppers@dawn", at: 2}], mood: dark, big: "VIKAS PURI"}
+- {say: "साथ में|Eastern Air Command के|सबसे बड़े अफ़सर|और उनकी team थी।", cap: "*Saath mein|*Eastern *Air *Command ke|sabse *bade *afsar|aur unki *team thi.", shots: ["w_hills_brief", {block: "w_hills_heliland@dawn", at: 2}], mood: still, big: "BADE AFSAR"}
+- {say: "तीस minute बाद|तेल पहुँचाने वाला|pump रुक गया,|और दोनों engine|ख़ामोश हो गए।", cap: "*30 *minute baad|*tel pahunchaane waala|*pump *ruk gaya,|aur *dono *engine|*khaamosh ho gaye.", shots: ["w_hills_cockpit:b", {block: "w_rock_choppers", at: 2}], mood: danger, big: "DONO KHAAMOSH"}
+- {say: "ज़मीन थी|चार हज़ार feet नीचे,|और वो भी|पहाड़ी।", cap: "*Zameen thi|*4000 *feet *neeche,|aur wo bhi|*pahaadi.", shots: ["w_rock_choppers:b", {block: "w_rock_cockpit", at: 2}], mood: danger, big: "4000 FEET"}
+- {say: "गिरते helicopter में|पंखे हवा से|घूमते रहते हैं।|Pilot को बस|सही वक़्त पर|उसे थामना होता है।", cap: "*Girte *helicopter mein|*pankhe *hawa se|*ghoomte rehte hain.|*Pilot ko bas|*sahi *waqt par|use *thaamna hota hai.", shots: ["w_rock_cockpit:b", {block: "w_hills_choppers@dawn:b", at: 2}], mood: still, big: "SAHI WAQT"}
+- {say: "ज़मीन से सिर्फ़|ढाई सौ meter ऊपर|उन्होंने|सुरक्षित जगह की तरफ़|मोड़ लिया।", cap: "*Zameen se sirf|*250 *meter oopar|unhonne|*surakshit *jagah ki taraf|*mod liya.", shots: ["w_hills_heliland", {block: "w_hills_cockpit@dusty", at: 2}], mood: drive, big: "250 METER"}
+- {say: "Helicopter|ज़मीन पर उतरा,|सोलह के सोलह|ज़िंदा।|उन्हें|वायु सेना medal मिला।", cap: "*Helicopter|*zameen par *utra,|*16 ke *16|*zinda.|Unhein|*Vayu *Sena *Medal mila.", shots: ["w_hills_heliland:b", {block: "w_hills_salute@dawn", at: 2}], mood: hope, big: "16 ZINDAGIYAN"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Mi-17 (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2176421

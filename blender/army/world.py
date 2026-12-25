@@ -1231,10 +1231,20 @@ def ambush():
 def flightfire():
     """propeller plane with one engine on fire"""
     trail_(lambda t:(0,-60*t,400+2*math.sin(t)),(-5.4,-.6,2.2),fire=True,size=1.5);os.environ['KIND']='prop';flight()
+def ditch():
+    """a helicopter sits on the water on its inflated floats, a rubber boat comes for the crew"""
+    sky(SKY);h=chopper();fn=lambda t:Matrix.Translation((0,0,1.12+.13*math.sin(t*1.25)))@Matrix.Rotation(rad(24),4,'Z')@Matrix.Rotation(.035*math.sin(t*1.25+1),4,'X')@Matrix.Rotation(.05*math.sin(t*1.05),4,'Y');held(h,fn)
+    F=Kit('floats');m=shade('floatm',(.80,.20,.015),.5)
+    for q in(-1,1):
+        for y in(-1.55,.95):F.loft([(y-.95,.12,.12,-1.02,q*1.12),(y-.7,.40,.40,-1.02,q*1.12),(y+.7,.40,.40,-1.02,q*1.12),(y+.95,.12,.12,-1.02,q*1.12)],m,18)
+    held(F.e,fn);B=rboat((.05,.055,.05));bn=lambda t:Matrix.Translation((-5.2-7*max(0,1-t/D/.75),-1.2-9*max(0,1-t/D/.75),.10*math.sin(t*1.7)))@Matrix.Rotation(rad(150),4,'Z')@Matrix.Rotation(.05*math.sin(t*1.9),4,'X');held(B.e,bn);wake(B)
+    for i,(a,b) in enumerate(((-.45,-.9),(.45,-.6),(0,1.4))):lifejacket(sit(a,b,.46,0,i,jawan,bn,uni='navy',hat='helmet'))
+    W=warship(110,'');put(W,-48,95,64,0)
+    air();cams(a=[(0,(11,-15,6.5),(-.5,0,1.0)),(4,(8,-13,4.6),(-.8,0,1.0))],b=[(0,(-10,11,5),(0,0,1.0)),(4,(-8,10,3.6),(-.6,0,1.0))],lens=18,floor=1.4,shake=.03);end()
 FT={}
 for _k,_v in FK.items():
     FT.update({_k+'fly':(lambda v=_v:fly_(v)),_k+'shake':(lambda v=_v:fly_(v,1.)),_k+'fire':(lambda v=_v:fly_(v,.12,True,True)),_k+'smoke':(lambda v=_v:fly_(v,.10,False,True)),_k+'city':(lambda v=_v:city_(v)),_k+'gale':(lambda v=_v:gale_(v)),_k+'land':(lambda v=_v:touch_(v)),_k+'landfire':(lambda v=_v:touch_(v,False,'fire'))})
-FT.update(flightfire=flightfire,alarm=lambda:alarm_(.6),fcockpit=lambda:alarm_(.08,False),refuel=lambda:hose_('twin','jet'),buddy=lambda:hose_('twin','twin'),hosecut=lambda:hose_('twin','twin',True),flipjet=flipjet,ambush=ambush)
+FT.update(ditch=ditch,flightfire=flightfire,alarm=lambda:alarm_(.6),fcockpit=lambda:alarm_(.08,False),refuel=lambda:hose_('twin','jet'),buddy=lambda:hose_('twin','twin'),hosecut=lambda:hose_('twin','twin',True),flipjet=flipjet,ambush=ambush)
 ACT=dict(FT,patient=patient,childward=childward,dive=dive,airship=airship,cycles=cycles,newcarrier=newcarrier,tunnel=tunnel,carrier=carrier,skijump=skijump,swim=swim,bike=bikes,riders=riders,loadplane=loadplane,locust=locust,climbers=climbers,summit=summit,stitched=stitched,tilt=tilt,zodiac=zodiac,boarders=boarders,tankriver=tankriver,listing=listing,spray=spray,rig=rig,engine=engine,supply=supply,skiff=skiff,drift=drift,cargo=cargo,lostcar=lostcar,carhelp=carhelp,wildfire=wildfire,bambi=bambi,plough=plough,control=control,citadel=citadel,incabin=incabin,childlift=childlift,rescued=rescued,lookout=lookout,barge=barge,digout=digout,langar=langar,stranded=stranded,checkup=checkup,street=street,cockpit=cockpit,lower=lower,ward=ward,scramble=scramble,tarini=tarini,fishboat=fishboat,fishaid=fishaid,fishnavy=fishaid,fireship=fireship,firehose=firehose,shipwinch=shipwinch,overboard=overboard,ropeway=ropeway,snowcars=snowcars,paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
 if __name__=='__main__':
     t=time.time();ACT[ACTION]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)

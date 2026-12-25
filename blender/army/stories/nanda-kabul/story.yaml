@@ -1,0 +1,22 @@
+# Gp Capt Ravi Nanda, C-130J, 20 August 2021, Vayu Sena Medal. Every fact below is in the listed reports.
+name: nanda-kabul
+title: "Aadhi raat ka secret mission, 87 Bharatiya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1851884
+- https://www.thequint.com/news/india/gunfire-night-goggles-taliban-how-did-iaf-pilots-evacuate-indians-in-kabul
+notes: "C-130J special operation; embassy staff already out on 16 August; insert a government team; uncontrolled airspace; night vision goggles; more than an hour on ground guarded by special forces; 87 Indians to Dushanbe."
+cover: w_desert_flight
+lines:
+- {say: "हमारा दूतावास|ख़ाली हो चुका था,|ज़मीन की|कोई ख़बर नहीं थी,|फिर भी|एक plane|Kabul जा रहा था।", cap: "*Hamara *dootaavaas|*khaali ho chuka tha,|*zameen ki|*koi *khabar *nahi thi,|phir bhi|*ek *plane|*Kabul ja raha tha.", shots: ["w_desert_flight@night", {block: "w_plain_cockpit@night", at: 2}], mood: danger, big: "KOI KHABAR NAHI"}
+- {say: "तो वहाँ|उनकी मदद|किसने की?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *wahan|unki *madad|*kisne *ki?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_rock_land@night", {block: "w_plain_cockpit@night:b", at: 2}, {block: "w_desert_flight@night:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "बीस August 2021,|Group Captain|रवि नंदा|C-130 लेकर|आधी रात को निकले।", cap: "*20 *August *2021,|Group Captain|*Ravi *Nanda|*C-130 lekar|*aadhi *raat ko nikle.", shots: ["w_plain_board@night", {block: "w_plain_flight@night", at: 2}], mood: dark, big: "RAVI NANDA"}
+- {say: "उनके साथ थी|एक ख़ास team,|जिसे वहाँ|फँसे भारतीयों को|निकालने का|रास्ता बनाना था।", cap: "Unke *saath thi|*ek *khaas *team,|jise *wahan|*phanse *Bharatiyon ko|*nikaalne ka|*raasta banaana tha.", shots: ["w_desert_brief@night", {block: "w_desert_board@night:b", at: 2}], mood: still, big: "KHAAS TEAM"}
+- {say: "आसमान में|कोई control नहीं,|चारों तरफ़ पहाड़,|और नीचे|rocket launcher वाले|हथियारबंद लोग।", cap: "*Aasmaan mein|*koi *control *nahi,|*chaaron taraf *pahaad,|aur *neeche|*rocket *launcher waale|*hathiyarband log.", shots: ["w_rock_flight@night", {block: "w_desert_post@night:b", at: 2}], mood: danger, big: "KOI CONTROL NAHI"}
+- {say: "अँधेरे में देखने वाले|चश्मे के सहारे|उन्होंने plane को|runway पर|उतार दिया।", cap: "*Andhere mein dekhne waale|*chashme ke sahaare|unhonne *plane ko|*runway par|*utaar diya.", shots: ["w_plain_cockpit@night:b", {block: "w_desert_land@night", at: 2}], mood: drive, big: "UTAAR DIYA"}
+- {say: "एक घंटे से ज़्यादा|plane वहीं खड़ा रहा,|और commandos|पहरा देते रहे।", cap: "*Ek *ghante se *zyada|*plane *wahin khada raha,|aur *commandos|*pehra dete rahe.", shots: ["w_desert_march@night", {block: "w_desert_post@night:c", at: 2}], mood: danger, big: "PEHRA"}
+- {say: "फिर सत्तासी भारतीय|अंदर बैठे,|और plane|अँधेरे में|ग़ायब हो गया।", cap: "Phir *87 *Bharatiya|*andar baithe,|aur *plane|*andhere mein|*gaayab ho gaya.", shots: ["w_desert_board@night", {block: "w_desert_flight@night:b", at: 2}], mood: hope, big: "87 BHARATIYA"}
+- {say: "सुबह वो|सुरक्षित थे।|कुछ उड़ानें|ख़बर नहीं बनतीं,|बस लोगों को|घर पहुँचा देती हैं।", cap: "*Subah wo|*surakshit the.|*Kuch *udaanein|*khabar *nahi bantin,|bas *logon ko|*ghar pahuncha deti hain.", shots: ["w_plain_land@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "GHAR PAHUNCHA DIYA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_desert_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka C-130J, Daulat Beg Oldie (file photo), PIB / GODL-India"}   # https://commons.wikimedia.org/wiki/File:IAF_C-130J_Super_Hercules_at_Daulat_Beg_Oldie.jpg

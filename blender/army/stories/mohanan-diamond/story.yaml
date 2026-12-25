@@ -1,0 +1,22 @@
+# Sqn Ldr Deepak Mohanan, Chetak helicopter, MT New Diamond, 4 September 2020, Vayu Sena Medal. Every fact below is in the listed reports.
+name: mohanan-diamond
+title: "Jalte tanker ke oopar 12 udaanein"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1745960
+- https://aviation-defence-universe.com/squadron-leader-deepak-mohanan-conferred-vayu-sena-medal-gallantry
+notes: "On deputation with a Coast Guard squadron; very large crude carrier off the east coast of Sri Lanka; 3.40 lakh metric tonnes as per citation; seven days, 12 sorties, 14:25 hours; frequent deck landings; winds over 30 knots; guided the ships."
+cover: w_sea_fireship
+lines:
+- {say: "समुद्र में जलता tanker,|अंदर लाखों टन तेल,|और उसके ठीक ऊपर|एक छोटा सा helicopter।", cap: "*Samudra mein *jalta *tanker,|andar *laakhon *ton *tel,|aur uske *theek *oopar|ek *chhota sa *helicopter.", shots: ["w_sea_fireship", {block: "w_sea_shipheli:b", at: 2}], mood: danger, big: "JALTA TANKER"}
+- {say: "तो इतने बड़े तेल को|फटने से|किसने रोका?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *itne bade *tel ko|*phatne se|*kisne *roka?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fireship:b", {block: "w_sea_shipheli", at: 2}, {block: "w_sea_fireship", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "चार September 2020,|Sri Lanka के पास|New Diamond नाम का|जहाज़ जल रहा था।", cap: "*4 *September *2020,|*Sri *Lanka ke paas|*New *Diamond naam ka|*jahaaz *jal raha tha.", shots: ["w_sea_fireship@dusty", {block: "w_sea_cargo@dusty", at: 2}], mood: dark, big: "NEW DIAMOND"}
+- {say: "Squadron Leader|दीपक मोहनन|Coast Guard के जहाज़ से|Chetak लेकर उड़े।", cap: "Squadron Leader|*Deepak *Mohanan|*Coast *Guard ke jahaaz se|*Chetak lekar *ude.", shots: ["w_sea_shipheli@dawn", {block: "w_sea_cockpit", at: 2}], mood: drive, big: "DEEPAK MOHANAN"}
+- {say: "उनका काम था|धुएँ के बीच जाकर|देखना|कि आग|कहाँ तक पहुँची।", cap: "Unka *kaam tha|*dhuein ke beech jaakar|*dekhna|ki *aag|*kahan tak *pahunchi.", shots: ["w_sea_cockpit@dusty", {block: "w_sea_fireship@dusty:c", at: 2}], mood: danger, big: "DHUEIN KE BEECH"}
+- {say: "वो ऊपर से बताते,|और नीचे के जहाज़|ठीक उसी जगह|पानी मारते।", cap: "Wo *oopar se *bataate,|aur *neeche ke *jahaaz|theek *usi *jagah|*paani maarte.", shots: ["w_sea_firehose", {block: "w_sea_spray", at: 2}], mood: drive, big: "THEEK USI JAGAH"}
+- {say: "तेज़ हवा,|उछलता समुद्र,|और हर बार|एक हिलते हुए जहाज़ पर|उतरना।", cap: "*Tez *hawa,|*uchhalta *samudra,|aur *har *baar|ek *hilte hue *jahaaz par|*utarna.", shots: ["w_sea_shipheli@rain", {block: "w_sea_ship@storm", at: 2}], mood: danger, big: "HAR BAAR"}
+- {say: "सात दिन,|बारह उड़ानें,|चौदह घंटे से ज़्यादा,|और आख़िर में|आग बुझ गई।", cap: "*7 *din,|*12 *udaanein,|*14 *ghante se *zyada,|aur *aakhir mein|*aag *bujh gayi.", shots: ["w_sea_firehose:b", {block: "w_sea_shipheli@dusty", at: 2}], mood: hope, big: "7 DIN, 12 UDAANEIN"}
+- {say: "समुद्र तेल से|बच गया।|उन्हें|वायु सेना medal मिला।", cap: "*Samudra *tel se|*bach gaya.|Unhein|*Vayu *Sena *Medal mila.", shots: ["w_sea_salute@dawn", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "SAMUDRA BACH GAYA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: MT New Diamond ki aag, September 2020, Indian Coast Guard / GODL-India"}   # https://commons.wikimedia.org/wiki/File:ICGS_Samudra_Paheredar_dousing_fire_onboard_MT_New_Diamond.jpg

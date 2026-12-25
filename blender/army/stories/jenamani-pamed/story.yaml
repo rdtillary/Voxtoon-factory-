@@ -1,0 +1,22 @@
+# Wg Cdr Bibhu Dutta S K Jenamani, Mi-17 V5, Pamed, 10 February 2020, Vayu Sena Medal. Every fact below is in the listed reports.
+name: jenamani-pamed
+title: "Pahiye dhans rahe the, dushman 1 kilometer door"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1692458
+- https://www.thehitavada.com/Encyc/2021/1/28/President-confers-Vayu-Sena-Medal-to-Wing-Commander-Jenamani.html
+notes: "Live encounter near Pamed; studied the UAV feed; alternate site; spiral descent; held the helicopter light on its wheels because they were sinking; 8 casualties and 2 mortal remains; 20 to 30 unidentified people moving towards them from 1 km; took off in the safe direction."
+cover: w_plain_heliland
+lines:
+- {say: "Helicopter के पहिए|मिट्टी में धँस रहे थे,|और एक kilometer दूर से|बीस तीस लोग|उसकी तरफ़|बढ़ रहे थे।", cap: "*Helicopter ke *pahiye|*mitti mein *dhans rahe the,|aur *ek *kilometer *door se|*20 *30 *log|*uski *taraf|*badh rahe the.", shots: ["w_plain_heliland", {block: "w_jungle_post:c", at: 2}], mood: danger, big: "PAHIYE DHANS RAHE THE"}
+- {say: "तो वक़्त|कितना बचा था?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *waqt|*kitna *bacha tha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_choppers@rain", {block: "w_hills_cockpit@dusty", at: 2}, {block: "w_plain_heliland:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "दस February 2020,|छत्तीसगढ़ के|पामेड़ के पास|मुठभेड़ चल रही थी,|और हमारे जवान|घायल थे।", cap: "*10 *February *2020,|*Chhattisgarh ke|*Pamed ke paas|*muthbhed chal rahi thi,|aur *hamare *jawan|*ghaayal the.", shots: ["w_jungle_post", {block: "w_jungle_march", at: 2}], mood: dark, big: "PAMED"}
+- {say: "Wing Commander जेनामणि ने|पहले drone की|live तस्वीर देखी।|तय जगह|ख़तरनाक थी,|उन्होंने दूसरी चुनी।", cap: "Wing Commander *Jenamani ne|*pehle *drone ki|*live *tasveer dekhi.|*Tay *jagah|*khatarnaak thi,|unhonne *doosri chuni.", shots: ["w_plain_control", {block: "w_plain_brief", at: 2}], mood: still, big: "DOOSRI JAGAH"}
+- {say: "ऊपर से गोल गोल घूमते हुए|वो तेज़ी से|नीचे आए,|ताकि कोई|निशाना न लगा सके।", cap: "*Oopar se *gol *gol ghoomte hue|wo *tezi se|*neeche aaye,|taaki *koi|*nishaana *na laga sake.", shots: ["w_plain_choppers", {block: "w_hills_cockpit:b", at: 2}], mood: drive, big: "GOL GOL"}
+- {say: "ज़मीन नरम थी।|उन्होंने helicopter को|आधा हवा में ही|थामे रखा,|और घायल|चढ़ाए जाते रहे।", cap: "*Zameen *naram thi.|Unhonne *helicopter ko|*aadha *hawa mein hi|*thaame rakha,|aur *ghaayal|*chadhaaye jaate rahe.", shots: ["w_plain_heliland:b", {block: "w_plain_checkup", at: 2}], mood: danger, big: "AADHA HAWA MEIN"}
+- {say: "तभी ऊपर से|radio आया,|लोग तुम्हारी तरफ़|आ रहे हैं,|और पास की पहाड़ी पर भी|वो मौजूद हैं।", cap: "*Tabhi *oopar se|*radio aaya,|*log *tumhari taraf|*aa rahe hain,|aur paas ki *pahaadi par bhi|wo *maujood hain.", shots: ["w_jungle_march:b", {block: "w_hills_cockpit", at: 2}], mood: danger, big: "LOG AA RAHE HAIN"}
+- {say: "आख़िरी घायल चढ़ा,|और वो|उलटी दिशा में|मुड़कर उड़ गए।", cap: "*Aakhri *ghaayal *chadha,|aur wo|*ulti *disha mein|*mudkar *ud gaye.", shots: ["w_plain_choppers@dusty", {block: "w_plain_airlift", at: 2}], mood: drive, big: "UD GAYE"}
+- {say: "आठ घायल जवान|अस्पताल पहुँचे।|उन्हें|वायु सेना medal मिला।", cap: "*8 *ghaayal *jawan|*aspataal *pahunche.|Unhein|*Vayu *Sena *Medal mila.", shots: ["w_plain_hospital@dawn", {block: "w_plain_salute@dawn", at: 2}], mood: hope, big: "8 GHAAYAL JAWAN"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Mi-17 (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2176421

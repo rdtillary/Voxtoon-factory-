@@ -1,0 +1,22 @@
+# JWO Vikas Raghav, Garud, Kangra floods, 15 August 2023, Vayu Sena Medal. Every fact below is in the listed reports.
+name: raghav-infant
+title: "8 din ka baccha, bina harness ke"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2045197
+- https://www.freepressjournal.in/india/president-droupadi-murmu-awards-vayu-sena-medal-to-iaf-junior-warrant-officer-vikas-raghav-for-heroic-flood-rescue-in-kangra
+notes: "Winched to a roof top: paralysed 68 year old patient, mother with an eight day old infant, two expectant mothers; improvised harness; infant carried in arms without harness; in another sortie four infants; 494 lives in total, 152 by himself."
+cover: w_flood_stranded
+lines:
+- {say: "आठ दिन का बच्चा,|नीचे बाढ़ का पानी,|ऊपर helicopter की|तेज़ हवा,|और बाँधने को|कोई harness नहीं।", cap: "*8 *din ka *baccha,|neeche *baadh ka paani,|oopar *helicopter ki|*tez *hawa,|aur *baandhne ko|koi *harness *nahi.", shots: ["w_flood_stranded", {block: "w_flood_winch", at: 2}], mood: danger, big: "8 DIN KA BACCHA"}
+- {say: "तो इतने छोटे बच्चे को|वो ऊपर|ले कैसे गए?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *itne *chhote *bacche ko|wo *oopar|*le *kaise gaye?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_choppers", {block: "w_flood_cockpit:b", at: 2}, {block: "w_flood_stranded:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "पंद्रह August 2023,|हिमाचल का कांगड़ा।|जब देश|आज़ादी मना रहा था,|यहाँ गाँव|डूब रहे थे।", cap: "*15 *August *2023,|*Himachal ka *Kangra.|Jab *desh|*azaadi mana raha tha,|yahan *gaon|*doob rahe the.", shots: ["w_flood_flood", {block: "w_flood_street", at: 2}], mood: dark, big: "KANGRA"}
+- {say: "Garud commando|विकास राघव|रस्सी से|एक छत पर उतरे।", cap: "*Garud *commando|*Vikas *Raghav|*rassi se|*ek *chhat par utre.", shots: ["w_flood_choppers:b", {block: "w_flood_lower", at: 2}], mood: drive, big: "VIKAS RAGHAV"}
+- {say: "वहाँ थीं|अड़सठ साल की|एक मरीज़|जो हिल नहीं सकती थीं,|दो गर्भवती औरतें,|और एक माँ,|गोद में नवजात।", cap: "Wahan thin|*68 *saal ki|*ek *mareez|jo *hil *nahi sakti thin,|*do *garbhvati auratein,|aur *ek *maa,|*god mein *navjaat.", shots: ["w_flood_stranded:c", {block: "w_flood_checkup", at: 2}], mood: still, big: "CHHAT PAR"}
+- {say: "मरीज़ के लिए|उन्होंने वहीं|एक जुगाड़ का|harness बनाया,|और बाँहों में थामकर|ऊपर ले गए।", cap: "*Mareez ke liye|unhonne *wahin|ek *jugaad ka|*harness banaaya,|aur *baanhon mein thaamkar|*oopar le gaye.", shots: ["w_flood_cockpit", {block: "w_flood_choppers@dawn", at: 2}], mood: drive, big: "JUGAAD KA HARNESS"}
+- {say: "फिर नवजात।|पट्टे से|उसका दम घुट सकता था,|इसलिए उन्होंने|उसे सीने से लगाया,|और ऊपर चले।", cap: "Phir *navjaat.|*Patte se|uska *dam *ghut sakta tha,|isliye unhonne|use *seene se *lagaaya,|aur *oopar chale.", shots: ["w_flood_stranded@dawn", {block: "w_hills_ward", at: 2}], mood: danger, big: "SEENE SE LAGAAYA"}
+- {say: "अगली उड़ान में|चार और बच्चे|ऐसे ही आए।|उन दिनों की मेहनत में|चार सौ चौरानवे लोग|बचे।", cap: "*Agli *udaan mein|*4 *aur *bacche|*aise hi aaye.|Un dinon ki *mehnat mein|*494 *log|*bache.", shots: ["w_flood_airlift", {block: "w_flood_rescued", at: 2}], mood: hope, big: "494 LOG"}
+- {say: "उन्हें|वायु सेना medal मिला।|Commando के हाथ|सिर्फ़ हथियार के लिए नहीं,|कभी एक नवजात को|थामने के लिए भी होते हैं।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Commando ke *haath|sirf *hathiyar ke liye *nahi,|kabhi *ek *navjaat ko|*thaamne ke liye bhi hote hain.", shots: ["w_hills_salute@dawn", {block: "w_hills_flag@dawn", at: 2}], mood: hope, big: "COMMANDO KE HAATH"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Garud commando (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2264454

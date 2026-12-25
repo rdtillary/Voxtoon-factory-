@@ -1,0 +1,22 @@
+# Sgt Amit Kumar Jha, Cyclone Ockhi, 1 December 2017, Vayu Sena Medal. Every fact below is in the listed reports.
+name: jha-ockhi
+title: "Tairna kam aata tha, phir bhi samudra mein utar gaye"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1561449
+- https://aviation-defence-universe.com/president-confers-vayu-sena-medal-gallantry-to-sergeant-amit-kumar-jha
+notes: "West of Thiruvananthapuram; no naval diver available; inexperienced swimmer; winched into high seas; carried five survivors with him in the first mission; helped the diver save five more in the second."
+cover: w_sea_pickup
+lines:
+- {say: "नीचे तूफ़ानी समुद्र,|डूबते मछुआरे,|और रस्सी से|वो आदमी उतर रहा था|जिसे ठीक से|तैरना नहीं आता था।", cap: "Neeche *toofani *samudra,|*doobte *machhuaare,|aur *rassi se|*wo *aadmi utar raha tha|jise *theek se|*tairna *nahi aata tha.", shots: ["w_sea_pickup", {block: "w_sea_overboard@rain", at: 2}], mood: danger, big: "TAIRNA NAHI AATA THA"}
+- {say: "तो उन्होंने|ऐसा जोखिम|क्यों लिया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To unhonne|*aisa *jokhim|*kyun *liya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_shipheli@rain", {block: "w_sea_overboard@rain:b", at: 2}, {block: "w_sea_pickup:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "एक December 2017,|Kerala के पास|चक्रवात ओखी ने|कई नावें|पलट दी थीं।", cap: "*1 *December *2017,|*Kerala ke paas|*chakravaat *Ockhi ne|*kai *naavein|*palat di thin.", shots: ["w_sea_fishboat@rain", {block: "w_sea_wreck@rain", at: 2}], mood: dark, big: "CYCLONE OCKHI"}
+- {say: "Helicopter तैयार था,|पर उस दिन|कोई गोताख़ोर|मौजूद नहीं था।", cap: "*Helicopter *taiyaar tha,|par *us *din|*koi *gotakhor|*maujood *nahi tha.", shots: ["w_plain_scramble@rain", {block: "w_plain_brief@rain", at: 2}], mood: still, big: "GOTAKHOR NAHI"}
+- {say: "Sergeant अमित कुमार झा ने|रस्सी चलाने का काम|किसी और को दिया,|और कहा,|नीचे मैं जाऊँगा।", cap: "Sergeant *Amit *Kumar *Jha ne|*rassi chalaane ka *kaam|*kisi *aur ko diya,|aur kaha,|*neeche *main *jaunga.", shots: ["w_sea_cockpit@rain", {block: "w_sea_shipheli@rain:b", at: 2}], mood: drive, big: "NEECHE MAIN JAUNGA"}
+- {say: "ऊँची लहरें|उन्हें पटकती रहीं,|पर वो हर मछुआरे को|ख़ुद से चिपकाकर|ऊपर लाए।", cap: "*Oonchi *laharein|*unhein *patakti rahin,|par wo *har *machhuaare ko|*khud se *chipkaakar|*oopar laaye.", shots: ["w_sea_overboard", {block: "w_sea_drop", at: 2}], mood: danger, big: "OONCHI LAHAREIN"}
+- {say: "पहली उड़ान में|पाँच लोग।|लौटे,|और फिर|दोबारा निकल गए।", cap: "*Pehli *udaan mein|*5 *log.|*Laute,|aur *phir|*dobaara *nikal gaye.", shots: ["w_sea_cockpit@storm", {block: "w_sea_rescued", at: 2}], mood: drive, big: "PHIR NIKAL GAYE"}
+- {say: "दूसरी बार|गोताख़ोर साथ था,|और उलटी नावों से|पाँच और मछुआरे|निकाल लिए गए।", cap: "*Doosri *baar|*gotakhor saath tha,|aur *ulti *naavon se|*5 *aur *machhuaare|*nikaal liye gaye.", shots: ["w_sea_wreck@rain:b", {block: "w_sea_rescued@dusty", at: 2}], mood: hope, big: "5 AUR"}
+- {say: "दस ज़िंदगियाँ,|और एक medal।|उन्हें तैरना कम आता था,|पर किसी को|डूबने देना|बिल्कुल नहीं।", cap: "*10 *zindagiyan,|aur *ek *medal.|Unhein *tairna *kam aata tha,|par *kisi ko|*doobne dena|*bilkul *nahi.", shots: ["w_sea_salute@dawn", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "10 ZINDAGIYAN"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Mi-17 (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2176421

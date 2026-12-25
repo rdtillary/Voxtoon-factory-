@@ -101,7 +101,7 @@ DO=dict(patient=[('heart*1.2',-10)],childward=[('heart*1.2',-10)],dive=[('splash
 # fighter scenes: every plane kind has the same set
 for k in 'mig','suk','tej','bis','jag':
     DO.update({k+a:v for a,v in dict(fly=[('jet',-8),('wind',-13)],shake=[('jet',-6),('clank*.7',-13),('wind',-9)],fire=[('jet',-8),('blaze',-7)],smoke=[('jet',-11),('wind',-9)],city=[('jet',-7)],gale=[('storm',-3),('jet',-13)],land=[('jet',-8)],landfire=[('jet',-10),('blaze',-8)]).items()})
-DO.update(flightfire=[('prop',-7),('blaze',-7)],alarm=[('ping*.55',-9),('jet',-15),('heart*1.0',-10)],fcockpit=[('jet',-14),('radio*2.6',-14)],refuel=[('jet',-9),('wind',-12)],buddy=[('jet',-9),('wind',-12)],hosecut=[('jet',-9),('clank*.5',-10),('wind',-9)],flipjet=[('jet',-13),('blaze',-10)],ambush=[('burst*1.1',-8),('gun*2.0',-12)])
+DO.update(ditch=[('splash*1.1',-9),('rotor',-17)],flightfire=[('prop',-7),('blaze',-7)],alarm=[('ping*.55',-9),('jet',-15),('heart*1.0',-10)],fcockpit=[('jet',-14),('radio*2.6',-14)],refuel=[('jet',-9),('wind',-12)],buddy=[('jet',-9),('wind',-12)],hosecut=[('jet',-9),('clank*.5',-10),('wind',-9)],flipjet=[('jet',-13),('blaze',-10)],ambush=[('burst*1.1',-8),('gun*2.0',-12)])
 AIR={k+a for k in('mig','suk','tej','bis','jag') for a in('fly','shake','fire','smoke','city','gale')}|{'alarm','fcockpit','refuel','buddy','hosecut'}
 def cues(b):
     if b[:2]!='w_':return CUE.get(b.split(':')[0],[])

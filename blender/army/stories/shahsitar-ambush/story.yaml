@@ -1,0 +1,23 @@
+# Cpl Vikky Pahade and Cpl Dabhi Sanjay Hiffabai, Shahsitar, 4 May 2024. Every fact below is in the listed reports.
+name: shahsitar-ambush
+title: "Ration ki gaadi par hamla, aur do Air Warriors"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2096086
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2096087
+- https://www.lokmattimes.com/national/air-force-pays-tribute-to-warrior-slain-in-poonch-terror-attack/amp
+notes: "Ration vehicle ambushed at about 1759h near Doba ridge, 1.5 km short of the unit; Pahade in front seat, badly hit, fired back; died later at Udhampur, Vayu Sena Medal posthumous; Dabhi hit in right hand, fired single shots, terrorist halted 20 m away; phoned the unit; Shaurya Chakra."
+cover: w_hills_ambush
+lines:
+- {say: "राशन लेकर लौटती|एक गाड़ी,|घर बस डेढ़ kilometer दूर,|और अचानक|दो तरफ़ से गोलियाँ।", cap: "*Ration lekar lautti|*ek *gaadi,|*ghar bas *dedh *kilometer door,|aur *achanak|*do *taraf se *goliyan.", shots: ["w_hills_ambush", {block: "w_hills_convoy@dusty:b", at: 2}], mood: danger, big: "DO TARAF SE"}
+- {say: "तो बाक़ी साथी|बचे कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *baaki *saathi|*bache *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_ambush:b", {block: "w_hills_convoy@dusty", at: 2}, {block: "w_hills_ambush", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "चार May 2024,|शाम के छह बजने वाले थे।|जम्मू कश्मीर का|शाहसितार,|और वायु सेना के|कुछ जवान।", cap: "*4 *May *2024,|*shaam ke *6 bajne waale the.|*Jammu *Kashmir ka|*Shahsitar,|aur *Vayu *Sena ke|*kuch *jawan.", shots: ["w_hills_convoy@dawn", {block: "w_hills_village@dusty", at: 2}], mood: dark, big: "SHAHSITAR"}
+- {say: "आगे की seat पर|Corporal विक्की पहाड़े थे।|सबसे ज़्यादा गोलियाँ|उन्हीं को लगीं।", cap: "*Aage ki *seat par|Corporal *Vikky *Pahade the.|*Sabse *zyada *goliyan|*unhi ko lagin.", shots: ["w_hills_ambush@dusty", {block: "w_hills_ambush@dusty:b", at: 2}], mood: sad, big: "VIKKY PAHADE"}
+- {say: "फिर भी उन्होंने|अपनी rifle उठाई,|और ऊपर बैठे आतंकी को|छिपने पर|मजबूर कर दिया।", cap: "*Phir *bhi unhonne|*apni *rifle uthaayi,|aur *oopar baithe *aatanki ko|*chhipne par|*majboor kar diya.", shots: ["w_hills_post", {block: "w_hills_ambush", at: 2}], mood: drive, big: "PHIR BHI"}
+- {say: "पीछे Corporal|डाभी संजय के|दाएँ हाथ में गोली थी,|चेहरे पर छर्रे,|और सामने|बीस meter दूर|एक आतंकी।", cap: "*Peeche Corporal|*Dabhi *Sanjay ke|*daayen *haath mein *goli thi,|*chehre par *chharre,|aur *saamne|*20 *meter door|*ek *aatanki.", shots: ["w_rock_ambush", {block: "w_rock_ambush:b", at: 2}], mood: danger, big: "20 METER DOOR"}
+- {say: "वो एक एक गोली|गिनकर चलाते रहे,|जब तक|हमलावर|जंगल में|भाग नहीं गए।", cap: "Wo *ek *ek *goli|*ginkar chalaate rahe,|*jab tak|*hamlaavar|*jungle mein|*bhaag nahi gaye.", shots: ["w_hills_post", {block: "w_jungle_march:b", at: 2}], mood: drive, big: "EK EK GOLI"}
+- {say: "फिर उसी हालत में|phone मिलाया,|और मदद बुलाई।|साथी बच गए,|पर विक्की पहाड़े|शहीद हो गए।", cap: "Phir *usi *haalat mein|*phone milaaya,|aur *madad bulaayi.|*Saathi *bach gaye,|par *Vikky *Pahade|*shaheed ho gaye.", shots: ["w_hills_heliland", {block: "w_hills_checkup@dusty", at: 2}], mood: sad, big: "SHAHEED"}
+- {say: "डाभी को शौर्य चक्र,|और पहाड़े को|मरणोपरांत|वायु सेना medal मिला।|वो pilot नहीं थे,|पर वीर|पूरे थे।", cap: "*Dabhi ko *Shaurya *Chakra,|aur *Pahade ko|*maranoparaant|*Vayu *Sena *Medal mila.|Wo *pilot *nahi the,|par *veer|*poore the.", shots: ["w_hills_salute@dawn", {block: "w_hills_flag@dawn", at: 2}], mood: sad, big: "VEER"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Garud commando (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2264454

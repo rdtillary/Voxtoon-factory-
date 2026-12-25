@@ -1,0 +1,206 @@
+{
+ "fps": 30,
+ "frames": 1280,
+ "lines": [
+  {
+   "id": "L01",
+   "f0": 0,
+   "n": 107,
+   "vo": 0.07407407407407407,
+   "sec": 3.233
+  },
+  {
+   "id": "L02",
+   "f0": 107,
+   "n": 154,
+   "vo": 3.6407407407407404,
+   "sec": 4.689
+  },
+  {
+   "id": "L03",
+   "f0": 261,
+   "n": 158,
+   "vo": 8.766666666666666,
+   "sec": 4.772
+  },
+  {
+   "id": "L04",
+   "f0": 419,
+   "n": 113,
+   "vo": 14.03148148148148,
+   "sec": 3.315
+  },
+  {
+   "id": "L05",
+   "f0": 532,
+   "n": 144,
+   "vo": 17.82777777777778,
+   "sec": 4.317
+  },
+  {
+   "id": "L06",
+   "f0": 676,
+   "n": 108,
+   "vo": 22.607407407407408,
+   "sec": 3.131
+  },
+  {
+   "id": "L07",
+   "f0": 784,
+   "n": 112,
+   "vo": 26.22037037037037,
+   "sec": 3.241
+  },
+  {
+   "id": "L08",
+   "f0": 896,
+   "n": 134,
+   "vo": 29.961111111111105,
+   "sec": 3.926
+  },
+  {
+   "id": "L09",
+   "f0": 1030,
+   "n": 107,
+   "vo": 34.40555555555555,
+   "sec": 3.074
+  },
+  {
+   "id": "L10",
+   "f0": 1137,
+   "n": 143,
+   "vo": 37.97962962962963,
+   "sec": 3.685
+  }
+ ],
+ "shots": [
+  {
+   "block": "w_hills_miggale@night:c",
+   "at": 2,
+   "line": 1,
+   "f0": 0,
+   "n": 107,
+   "id": "00c"
+  },
+  {
+   "block": "w_hills_miggale@night:b",
+   "at": 2,
+   "line": 2,
+   "f0": 107,
+   "n": 75,
+   "id": "00b"
+  },
+  {
+   "block": "w_hills_miggale@night",
+   "at": 3,
+   "line": 2,
+   "f0": 182,
+   "n": 79,
+   "id": "01"
+  },
+  {
+   "block": "w_plain_migfly@night",
+   "line": 3,
+   "f0": 261,
+   "n": 54,
+   "id": "02"
+  },
+  {
+   "block": "w_plain_fcockpit@night:b",
+   "at": 2,
+   "line": 3,
+   "f0": 315,
+   "n": 104,
+   "id": "02b"
+  },
+  {
+   "block": "w_plain_alarm@night",
+   "line": 4,
+   "f0": 419,
+   "n": 54,
+   "id": "03"
+  },
+  {
+   "block": "w_hills_migshake@night",
+   "at": 2,
+   "line": 4,
+   "f0": 473,
+   "n": 59,
+   "id": "04"
+  },
+  {
+   "block": "w_hills_miggale@night:b",
+   "line": 5,
+   "f0": 532,
+   "n": 54,
+   "id": "04b"
+  },
+  {
+   "block": "w_snow_miggale@night",
+   "at": 2,
+   "line": 5,
+   "f0": 586,
+   "n": 90,
+   "id": "05"
+  },
+  {
+   "block": "w_plain_control@night",
+   "line": 6,
+   "f0": 676,
+   "n": 54,
+   "id": "06"
+  },
+  {
+   "block": "w_plain_control@night:b",
+   "at": 2,
+   "line": 6,
+   "f0": 730,
+   "n": 54,
+   "id": "06b"
+  },
+  {
+   "block": "w_plain_migfly@night:b",
+   "line": 7,
+   "f0": 784,
+   "n": 54,
+   "id": "06bb"
+  },
+  {
+   "block": "w_plain_alarm@night:b",
+   "at": 2,
+   "line": 7,
+   "f0": 838,
+   "n": 58,
+   "id": "06bbb"
+  },
+  {
+   "block": "w_plain_migland@night",
+   "line": 8,
+   "f0": 896,
+   "n": 54,
+   "id": "07"
+  },
+  {
+   "block": "w_plain_migland@night:b",
+   "at": 2,
+   "line": 8,
+   "f0": 950,
+   "n": 80,
+   "id": "07b"
+  },
+  {
+   "block": "photo",
+   "line": 9,
+   "f0": 1030,
+   "n": 107,
+   "id": "08"
+  },
+  {
+   "block": "w_plain_flag",
+   "line": 10,
+   "f0": 1137,
+   "n": 143,
+   "id": "09"
+  }
+ ]
+}

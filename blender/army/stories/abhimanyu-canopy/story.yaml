@@ -1,0 +1,22 @@
+# Wg Cdr Abhimanyu Singh, Su-30 MKI, 21 November 2024, Shaurya Chakra. Every fact below is in the listed reports.
+name: abhimanyu-canopy
+title: "Helmet mud gaya, khoon behta raha, haath controls par"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc202668887101.pdf
+- https://www.ssbcrack.com/2026/06/meet-group-captain-abhimanyu-singh-iaf-hero-who-saved-a-trainee-pilot-after-su-30mki-canopy-failure.html
+notes: "Citation: static.pib.gov.in doc202668887101.pdf. Dual check of a trainee, moonless night, marginal visibility; rear canopy shattered at 5.5 km nose up; helmet bent, visor shattered; injuries to face, elbow, shoulder; asked front pilot to steer; took over again and landed."
+cover: w_hills_sukgale
+lines:
+- {say: "काँच का एक टुकड़ा|helmet से टकराया,|helmet मुड़ गया,|visor टूट गया,|और plane|सीधा ऊपर जा रहा था।", cap: "*Kaanch ka ek *tukda|*helmet se takraaya,|*helmet *mud gaya,|*visor *toot gaya,|aur *plane|*seedha *oopar ja raha tha.", shots: ["w_hills_sukgale@night", {block: "w_hills_sukshake@night", at: 2}], mood: danger, big: "HELMET MUD GAYA"}
+- {say: "तो आख़िर में|plane किसने उतारा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *aakhir mein|*plane *kisne *utaara?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_sukfly@night", {block: "w_hills_fcockpit@night:b", at: 2}, {block: "w_hills_sukgale@night:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "इक्कीस November 2024,|अमावस जैसी|काली रात।|Wing Commander|अभिमन्यु सिंह|एक trainee की|परीक्षा ले रहे थे।", cap: "*21 *November *2024,|*amaavas jaisi|*kaali *raat.|Wing Commander|*Abhimanyu *Singh|ek *trainee ki|*pareeksha le rahe the.", shots: ["w_hills_sukfly@night:c", {block: "w_hills_fcockpit@night", at: 2}], mood: dark, big: "ABHIMANYU SINGH"}
+- {say: "साढ़े पाँच kilometer ऊपर|उनके सिर के ऊपर की छत|फट गई,|और हवा|अंदर घुस आई।", cap: "*Saadhe *paanch *kilometer oopar|unke *sir ke oopar ki *chhat|*phat gayi,|aur *hawa|*andar *ghus aayi.", shots: ["w_hills_sukgale@night:b", {block: "w_hills_alarm@night", at: 2}], mood: danger, big: "CHHAT PHAT GAYI"}
+- {say: "चेहरे से|ख़ून बह रहा था,|और हवा उसे|आँखों पर|फैला रही थी।", cap: "*Chehre se|*khoon *beh raha tha,|aur *hawa use|*aankhon par|*phaila rahi thi.", shots: ["w_hills_sukgale@night:c", {block: "w_hills_alarm@night:b", at: 2}], mood: danger, big: "KHOON"}
+- {say: "हाथ सुन्न हो रहा था।|उन्होंने आगे बैठे|trainee से कहा,|घर की तरफ़|मोड़ो।", cap: "*Haath *sunn ho raha tha.|Unhonne *aage baithe|*trainee se kaha,|*ghar ki taraf|*modo.", shots: ["w_hills_control", {block: "w_hills_sukfly@night:b", at: 2}], mood: still, big: "GHAR KI TARAF"}
+- {say: "पर उतरना|सबसे मुश्किल था।|धुंध थी,|नीचे बस्ती थी,|और trainee|नया था।", cap: "Par *utarna|*sabse *mushkil tha.|*Dhundh thi,|*neeche *basti thi,|aur *trainee|*naya tha.", shots: ["w_hills_sukcity@night", {block: "w_plain_sukcity@night:b", at: 2}], mood: danger, big: "NAYA TRAINEE"}
+- {say: "दर्द से काँपते हाथ से|उन्होंने controls|वापस लिए,|और plane को|एकदम सही उतारा।", cap: "*Dard se *kaanpte *haath se|unhonne *controls|*waapas liye,|aur *plane ko|*ekdam *sahi utaara.", shots: ["w_plain_sukland@night", {block: "w_plain_sukland@night:b", at: 2}], mood: hope, big: "EKDAM SAHI"}
+- {say: "उन्हें|शौर्य चक्र मिला।|उस रात trainee ने|उड़ना नहीं,|हिम्मत सीखी।", cap: "Unhein|*Shaurya *Chakra mila.|*Us *raat *trainee ne|*udna *nahi,|*himmat seekhi.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "HIMMAT SEEKHI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka Su-30 MKI (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198620

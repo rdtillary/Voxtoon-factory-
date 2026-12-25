@@ -1,0 +1,22 @@
+# Gp Capt Ankit Raj Singh, C-130J, 9 April 2024, Vayu Sena Medal. Every fact below is in the listed reports.
+name: ladakh-haath
+title: "Jawan ka kata hua haath, aur 8 ghante"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2096090
+- https://theprint.in/defence/ladakh-soldiers-severed-hand-reattached-after-timely-rescue-operation-by-army-iaf/2037884
+notes: "Soldier lost his hand in a forward area; new moon night; first transport aircraft mission of its kind to a forward base in the hills; night vision goggles; Leh; hand saved by surgery in Delhi."
+cover: w_snow_flight
+lines:
+- {say: "एक जवान का हाथ|कटकर अलग हो गया था,|और उसे जोड़ने के लिए|बस कुछ ही घंटे थे।", cap: "Ek *jawan ka *haath|*katkar *alag ho gaya tha,|aur use *jodne ke liye|bas *kuch hi *ghante the.", shots: ["w_snow_checkup", {block: "w_snow_post@night", at: 2}], mood: danger, big: "KUCH HI GHANTE"}
+- {say: "तो क्या|वो हाथ|वापस जुड़ पाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *kya|wo *haath|*waapas *jud *paaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_hospital@night", {block: "w_snow_flight@night", at: 2}, {block: "w_snow_checkup:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "नौ April 2024,|Ladakh की|एक अगली चौकी।|Unit में हुए|एक हादसे ने|सब बदल दिया।", cap: "*9 *April *2024,|*Ladakh ki|ek *agli *chowki.|*Unit mein hue|ek *haadse ne|*sab *badal diya.", shots: ["w_snow_post", {block: "w_snow_convoy", at: 2}], mood: dark, big: "LADAKH"}
+- {say: "डॉक्टर कहते हैं,|कटे हुए अंग को|जल्दी जोड़ो,|वरना वो|हमेशा के लिए|चला जाता है।", cap: "*Doctor kehte hain,|*kate hue *ang ko|*jaldi *jodo,|warna wo|*hamesha ke liye|*chala jaata hai.", shots: ["w_hills_ward@night", {block: "w_snow_convoy@night", at: 2}], mood: still, big: "JALDI"}
+- {say: "अमावस की रात थी,|चारों तरफ़ पहाड़,|और उस airstrip पर|इतना बड़ा plane|अँधेरे में|कभी नहीं उतरा था।", cap: "*Amaavas ki *raat thi,|*chaaron taraf *pahaad,|aur us *airstrip par|*itna *bada *plane|*andhere mein|*kabhi *nahi utra tha.", shots: ["w_snow_flight@night", {block: "w_plain_cockpit@night", at: 2}], mood: danger, big: "AMAAVAS KI RAAT"}
+- {say: "Group Captain|अंकित राज सिंह|C-130 लेकर निकले,|अँधेरे में देखने वाला|चश्मा लगाकर।", cap: "Group Captain|*Ankit *Raj *Singh|*C-130 lekar nikle,|*andhere mein dekhne waala|*chashma lagaakar.", shots: ["w_plain_board@night", {block: "w_rock_flight@night", at: 2}], mood: drive, big: "ANKIT RAJ SINGH"}
+- {say: "पहाड़ों के बीच|उन्होंने plane उतारा,|घायल जवान को उठाया,|और तुरंत|लौट पड़े।", cap: "*Pahaadon ke beech|unhonne *plane *utaara,|*ghaayal *jawan ko uthaaya,|aur *turant|*laut pade.", shots: ["w_rock_land@night", {block: "w_plain_cockpit@night:b", at: 2}], mood: drive, big: "TURANT LAUTE"}
+- {say: "Delhi में|surgeon तैयार थे।|घंटों चले operation के बाद|हाथ|वापस जुड़ गया।", cap: "*Delhi mein|*surgeon *taiyaar the.|*Ghanton chale *operation ke baad|*haath|*waapas *jud gaya.", shots: ["w_plain_hospital@night", {block: "w_plain_hospital@dawn", at: 2}], mood: hope, big: "HAATH JUD GAYA"}
+- {say: "उन्हें|वायु सेना medal मिला।|जवान सरहद संभालता है,|और उसका देश|उसका हाथ।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Jawan *sarhad sambhaalta hai,|aur uska *desh|*uska *haath.", shots: ["w_snow_salute@dawn", {block: "w_snow_flag@dawn", at: 2}], mood: hope, big: "USKA DESH"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka C-130J, Daulat Beg Oldie (file photo), PIB / GODL-India"}   # https://commons.wikimedia.org/wiki/File:IAF_C-130J_Super_Hercules_at_Daulat_Beg_Oldie.jpg

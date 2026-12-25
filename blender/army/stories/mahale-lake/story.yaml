@@ -1,0 +1,22 @@
+# Wg Cdr Akshay Arun Mahale, 26 September 2023, Vayu Sena Medal. Every fact below is in the listed reports.
+name: mahale-lake
+title: "Air show ke beech engine ne jawaab diya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2045196
+- https://www.dtnext.in/amp/story/news/national/president-murmu-confers-vayu-sena-medal-on-wing-commander-akshay-arun-mahale-799514
+notes: "Low level aerobatics display over a lake, populated area and high terrain near; 270 m above ground; loss of thrust, turbine temperature rise; speed below 250 km/h; turned away from people; descended to gain speed; reheat on the good engine; recovered."
+cover: w_hills_suksmoke
+lines:
+- {say: "नीचे झील,|आस पास लोग,|और करतब दिखाते|fighter plane का|एक engine|कमज़ोर पड़ गया।", cap: "*Neeche *jheel,|*aas *paas *log,|aur *kartab dikhaate|*fighter *plane ka|*ek *engine|*kamzor pad gaya.", shots: ["w_hills_suksmoke", {block: "w_hills_people", at: 2}], mood: danger, big: "ENGINE KAMZOR"}
+- {say: "तो वो|ऊपर जाने के बजाय|नीचे क्यों गए?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To wo|*oopar jaane ke bajaay|*neeche *kyun gaye?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_sukfly", {block: "w_hills_fcockpit:b", at: 2}, {block: "w_hills_suksmoke:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "छब्बीस September 2023,|Wing Commander|अक्षय महाले|एक झील के ऊपर|हवाई करतब|दिखा रहे थे।", cap: "*26 *September *2023,|Wing Commander|*Akshay *Mahale|ek *jheel ke oopar|*hawai *kartab|*dikha rahe the.", shots: ["w_hills_sukfly:c", {block: "w_hills_fcockpit@dawn", at: 2}], mood: dark, big: "AKSHAY MAHALE"}
+- {say: "ऊँचाई थी|सिर्फ़ दो सौ सत्तर meter,|और वो|धीमी उड़ान दिखाने की|तैयारी में थे।", cap: "*Oonchai thi|sirf *270 *meter,|aur wo|*dheemi *udaan dikhaane ki|*taiyaari mein the.", shots: ["w_hills_sukcity", {block: "w_hills_sukfly@dawn", at: 2}], mood: still, big: "270 METER"}
+- {say: "तभी एक engine|ज़रूरत से ज़्यादा|गरम हो गया,|उसकी ताक़त गिरी,|और रफ़्तार भी।", cap: "*Tabhi *ek *engine|*zaroorat se *zyada|*garam ho gaya,|uski *taakat *giri,|aur *raftaar bhi.", shots: ["w_hills_alarm", {block: "w_hills_suksmoke:b", at: 2}], mood: danger, big: "RAFTAAR GIRI"}
+- {say: "Plane|ऊँचाई खोने लगा।|मन कहता है|नाक ऊपर उठाओ,|पर यही|सबसे बड़ी ग़लती होती।", cap: "*Plane|*oonchai *khone laga.|*Mann kehta hai|*naak *oopar uthao,|par *yahi|sabse badi *galti hoti.", shots: ["w_hills_alarm:b", {block: "w_hills_sukshake", at: 2}], mood: danger, big: "SABSE BADI GALTI"}
+- {say: "उन्होंने पहले|plane को|लोगों से दूर मोड़ा,|फिर नाक|नीचे झुकाई,|ताकि रफ़्तार मिले।", cap: "Unhonne *pehle|*plane ko|*logon se *door moda,|phir *naak|*neeche jhukaayi,|taaki *raftaar mile.", shots: ["w_hills_sukcity:b", {block: "w_valley_sukfly:b", at: 2}], mood: drive, big: "LOGON SE DOOR"}
+- {say: "रफ़्तार आते ही|दूसरे engine का|पूरा ज़ोर लगाया,|और plane|ऊपर उठने लगा।", cap: "*Raftaar aate hi|*doosre *engine ka|*poora *zor lagaaya,|aur *plane|*oopar *uthne laga.", shots: ["w_hills_sukfly:b", {block: "w_plain_sukland", at: 2}], mood: hope, big: "OOPAR UTHA"}
+- {say: "उन्हें|वायु सेना medal मिला।|कभी कभी|ऊपर जाने का रास्ता|नीचे से होकर|जाता है।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Kabhi *kabhi|*oopar jaane ka *raasta|*neeche se hokar|*jaata hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "NEECHE SE HOKAR"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka Su-30 MKI (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198620

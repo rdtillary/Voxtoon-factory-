@@ -1,0 +1,22 @@
+# Sgt Parmender Singh Parmar, Banga village near Kalavad, Jamnagar, 13 September 2021, Vayu Sena Medal. Every fact below is in the listed reports.
+name: parmar-banga
+title: "Seedhiyan beh gayi thin, andar 6 log the"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1851886
+- https://aviation-defence-universe.com/president-confers-vayu-sena-medal-gallantry-on-912788-sergeant-parmender-singh-parmar-flight-gunner
+notes: "Mi-17 V5 flight gunner; marooned house in an overflowing river; nobody came to the roof; two unsuccessful attempts at the door; staircase and one wall washed away; went down himself; two at a time; he was winched up last."
+cover: w_flood_winch
+lines:
+- {say: "Helicopter|छत के ऊपर खड़ा था,|रस्सी नीचे थी,|पर ऊपर|कोई आ ही नहीं रहा था।", cap: "*Helicopter|*chhat ke *oopar khada tha,|*rassi *neeche thi,|par *oopar|*koi aa hi *nahi raha tha.", shots: ["w_flood_winch", {block: "w_flood_flood@rain", at: 2}], mood: danger, big: "KOI NAHI AAYA"}
+- {say: "तो छत पर|कोई आया|क्यों नहीं?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *chhat par|koi *aaya|*kyun *nahi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_choppers@rain", {block: "w_flood_cockpit@rain", at: 2}, {block: "w_flood_winch:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "तेरह September 2021,|Gujarat का|बांगा गाँव।|नदी के बीच|एक घर में|छह लोग फँसे थे।", cap: "*13 *September *2021,|*Gujarat ka|*Banga *gaon.|*Nadi ke beech|*ek *ghar mein|*6 *log *phanse the.", shots: ["w_flood_flood@rain:b", {block: "w_flood_street@rain", at: 2}], mood: dark, big: "BANGA GAON"}
+- {say: "पड़ोस की छतों से|लोग इशारा कर रहे थे,|वो अंदर हैं,|वो अंदर हैं।", cap: "*Pados ki *chhaton se|*log *ishaara kar rahe the,|wo *andar hain,|wo *andar hain.", shots: ["w_flood_stranded@rain", {block: "w_flood_stranded@rain:b", at: 2}], mood: still, big: "WO ANDAR HAIN"}
+- {say: "छत तक जाने वाली|सीढ़ियाँ|पानी में|बह चुकी थीं,|और एक दीवार भी।", cap: "*Chhat tak jaane waali|*seedhiyan|*paani mein|*beh chuki thin,|aur ek *deewar bhi.", shots: ["w_flood_gorge@rain", {block: "w_flood_flood@dusty", at: 2}], mood: danger, big: "SEEDHIYAN BEH GAYIN"}
+- {say: "दो बार दरवाज़े पर|रस्सी उतारी गई,|पर डर के मारे|किसी ने|नहीं पकड़ी।", cap: "*Do *baar *darwaaze par|*rassi utaari gayi,|par *dar ke maare|*kisi ne|*nahi pakdi.", shots: ["w_flood_cockpit", {block: "w_flood_choppers@rain:b", at: 2}], mood: danger, big: "DAR"}
+- {say: "तब Sergeant|परमेंदर सिंह परमार ने कहा,|मैं नीचे जाऊँगा।|ये जानते हुए|कि घर कभी भी|बह सकता है।", cap: "Tab Sergeant|*Parmender *Singh *Parmar ne kaha,|*main *neeche *jaunga.|Ye *jaante hue|ki *ghar *kabhi bhi|*beh sakta hai.", shots: ["w_flood_lower", {block: "w_flood_gorge@rain:b", at: 2}], mood: drive, big: "MAIN NEECHE JAUNGA"}
+- {say: "उन्होंने दो दो करके|सबको ऊपर भेजा,|और सबसे आख़िर में|ख़ुद आए।", cap: "Unhonne *do *do karke|*sabko *oopar bheja,|aur *sabse *aakhir mein|*khud aaye.", shots: ["w_flood_checkup@rain", {block: "w_flood_rescued", at: 2}], mood: hope, big: "DO DO KARKE"}
+- {say: "छह के छह|बच गए।|कभी कभी रस्सी काफ़ी नहीं होती,|उसके साथ|एक इंसान भी|भेजना पड़ता है।", cap: "*6 ke *6|*bach gaye.|*Kabhi *kabhi *rassi kaafi nahi hoti,|uske *saath|*ek *insaan bhi|*bhejna padta hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "EK INSAAN"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka flood rescue (file photo, 2017), Indian Air Force / GODL-India"}   # https://commons.wikimedia.org/wiki/File:2017_Gujarat_Flood_Rescue_by_Indian_Air_Force_05.jpg

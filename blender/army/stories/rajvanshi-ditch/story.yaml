@@ -1,0 +1,22 @@
+# Lt Cdr Bhaskar Rajvanshi, ALH Dhruv IN 709, 8 March 2023, Nao Sena Medal. Every fact below is in the listed reports.
+name: rajvanshi-ditch
+title: "Vikrant se uda helicopter, samudra par utra"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/jan/doc2024125303001.pdf
+- https://www.dailypioneer.com/2024/india/pilot-awarded-gallantry-medal-for-recovering-advanced-light-helicopter-from-control-failure.html
+notes: "First documented safe recovery from collective control failure in the whole ALH fleet; from INS Vikrant to Mumbai with three on board; 500 ft; manoeuvred clear of merchant and fishing traffic; ditched; emergency floats; helicopter recovered, cause found."
+cover: w_sea_shipheli
+lines:
+- {say: "Helicopter अचानक|पत्थर की तरह|नीचे गिरने लगा,|और ज़मीन की जगह|नीचे था समुद्र।", cap: "*Helicopter *achanak|*patthar ki tarah|*neeche girne laga,|aur *zameen ki jagah|*neeche tha *samudra.", shots: ["w_sea_shipheli@dusty", {block: "w_sea_cockpit", at: 2}], mood: danger, big: "PATTHAR KI TARAH"}
+- {say: "तो helicopter|डूबा क्यों नहीं?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *helicopter|*dooba *kyun *nahi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_cockpit:b", {block: "w_sea_shipheli@dawn:b", at: 2}, {block: "w_sea_shipheli@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "आठ March 2023,|नौसेना का helicopter|INS Vikrant से|Mumbai जा रहा था,|अंदर|तीन लोग थे।", cap: "*8 *March *2023,|*Nausena ka *helicopter|*INS *Vikrant se|*Mumbai ja raha tha,|*andar|*teen *log the.", shots: ["w_sea_carrier", {block: "w_sea_newcarrier@dawn", at: 2}], mood: dark, big: "INS VIKRANT"}
+- {say: "ऊँचाई थी|सिर्फ़ पाँच सौ feet।|और जो lever|helicopter को|ऊपर नीचे करता है,|उसने काम करना|बंद कर दिया।", cap: "*Oonchai thi|sirf *500 *feet.|Aur *jo *lever|*helicopter ko|*oopar *neeche karta hai,|usne *kaam karna|*band kar diya.", shots: ["w_sea_cockpit@dusty", {block: "w_sea_shipheli", at: 2}], mood: danger, big: "500 FEET"}
+- {say: "ऐसी ख़राबी से|पहले कोई|सही सलामत|नहीं बचा था।", cap: "*Aisi *kharaabi se|*pehle *koi|*sahi *salaamat|*nahi *bacha tha.", shots: ["w_sea_cockpit@dawn", {block: "w_sea_ship", at: 2}], mood: still, big: "PEHLE KOI NAHI"}
+- {say: "Lieutenant Commander|भास्कर राजवंशी ने|बचे हुए controls से|उसे जहाज़ों और नावों से|दूर मोड़ा।", cap: "Lieutenant Commander|*Bhaskar *Rajvanshi ne|*bache hue *controls se|use *jahaazon aur *naavon se|*door moda.", shots: ["w_sea_fishboat", {block: "w_sea_cockpit@dusty:b", at: 2}], mood: drive, big: "DOOR MODA"}
+- {say: "और फिर|उसे समुद्र पर|बैठा दिया।|हवा भरे floats खुले,|और वो|पलटने से बच गया।", cap: "Aur *phir|use *samudra par|*baitha diya.|*Hawa bhare *floats *khule,|aur wo|*palatne se *bach gaya.", shots: ["w_sea_ditch", {block: "w_sea_ditch@dawn:b", at: 2}], mood: drive, big: "SAMUDRA PAR"}
+- {say: "तीनों लोग|सुरक्षित निकले,|और helicopter भी|निकाल लिया गया।", cap: "*Teeno *log|*surakshit nikle,|aur *helicopter bhi|*nikaal liya gaya.", shots: ["w_sea_ditch:b", {block: "w_sea_rescued", at: 2}], mood: hope, big: "TEENO SURAKSHIT"}
+- {say: "उसी helicopter से|ख़राबी की|वजह मिली,|और बाक़ी|सारा बेड़ा|सुरक्षित हुआ।|उन्हें नौ सेना medal मिला।", cap: "*Usi *helicopter se|*kharaabi ki|*wajah mili,|aur *baaki|*saara *beda|*surakshit hua.|Unhein *Nao *Sena *Medal mila.", shots: ["w_sea_salute@dawn", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "POORA BEDA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Nau Sena ke Dhruv helicopter (file photo), Indian Navy / GODL-India"}   # https://commons.wikimedia.org/wiki/File:IN_Dhruv_helicopters.jpg

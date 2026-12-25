@@ -1,0 +1,22 @@
+# Wg Cdr Chinmaya Patro, Mi-17 V5, Operation Triveni, 3 April 2021, Vayu Sena Medal. Every fact below is in the listed reports.
+name: patro-triveni
+title: "Ambush ki jagah par hi helicopter utaar diya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1792642
+- https://www.lokmattimes.com/national/vayu-sena-medal-conferred-upon-wing-commander-chinmaya-patro/amp
+notes: "Three helicopters for casualty evacuation after a naxal ambush; site was away from the communicated location; landed on a small unprepared area next to the encounter site; 18 casualties and 22 mortal remains; about 120 troops brought in."
+cover: w_jungle_post
+lines:
+- {say: "घना जंगल,|घात लगाकर हमला,|और अंदर|घायल जवान|मदद का इंतज़ार कर रहे थे।", cap: "*Ghana *jungle,|*ghaat lagaakar *hamla,|aur *andar|*ghaayal *jawan|*madad ka *intezaar kar rahe the.", shots: ["w_jungle_post", {block: "w_jungle_march", at: 2}], mood: danger, big: "GHAAT LAGAAKAR HAMLA"}
+- {say: "तो घायल जवानों तक|कौन पहुँचा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *ghaayal *jawanon tak|*kaun *pahuncha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_jungle_choppers@rain", {block: "w_jungle_post", at: 2}, {block: "w_jungle_post:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तीन April 2021,|छत्तीसगढ़।|Wing Commander|चिन्मय पात्रो को|तीन helicopters की|कमान मिली।", cap: "*3 *April *2021,|*Chhattisgarh.|Wing Commander|*Chinmaya *Patro ko|*teen *helicopters ki|*kamaan mili.", shots: ["w_plain_scramble", {block: "w_plain_brief", at: 2}], mood: dark, big: "CHHATTISGARH"}
+- {say: "वो वहाँ पहुँचे,|तो बताई गई जगह पर|कोई नहीं था।|घायल|कहीं और थे।", cap: "Wo *wahan *pahunche,|to *bataayi gayi *jagah par|*koi *nahi tha.|*Ghaayal|*kahin *aur the.", shots: ["w_plain_choppers", {block: "w_hills_cockpit", at: 2}], mood: still, big: "KOI NAHI THA"}
+- {say: "तभी जंगल में|एक इशारा दिखा।|वो सच्चा भी|हो सकता था,|और जाल भी।", cap: "Tabhi *jungle mein|ek *ishaara dikha.|Wo *saccha bhi|ho sakta tha,|aur *jaal bhi.", shots: ["w_jungle_post:b", {block: "w_hills_cockpit:b", at: 2}], mood: danger, big: "JAAL BHI"}
+- {say: "उन्होंने आस पास|ध्यान से देखा,|अपने जवान पहचाने,|और मुठभेड़ की जगह के|ठीक बगल में|helicopter उतार दिया।", cap: "Unhonne *aas *paas|*dhyaan se dekha,|*apne *jawan *pehchaane,|aur *muthbhed ki jagah ke|*theek *bagal mein|*helicopter *utaar diya.", shots: ["w_plain_heliland", {block: "w_jungle_march:b", at: 2}], mood: drive, big: "THEEK BAGAL MEIN"}
+- {say: "सात घायलों को लेकर|वो उड़े,|और फिर दूसरे helicopter को|रास्ता दिखाया।", cap: "*7 *ghaayalon ko lekar|wo *ude,|aur phir *doosre *helicopter ko|*raasta *dikhaaya.", shots: ["w_plain_choppers@dusty", {block: "w_plain_checkup", at: 2}], mood: drive, big: "RAASTA DIKHAAYA"}
+- {say: "उस दिन|अठारह घायल जवान|अस्पताल पहुँचे,|और बाईस शहीद|अपने घर लौटे।", cap: "*Us *din|*18 *ghaayal *jawan|*aspataal pahunche,|aur *22 *shaheed|*apne *ghar laute.", shots: ["w_plain_hospital@dusty", {block: "w_plain_flag@dawn", at: 2}], mood: sad, big: "22 SHAHEED"}
+- {say: "उन्हें|वायु सेना medal मिला।|हर जवान जानता है,|वो घायल हो या शहीद,|कोई उसे|लेने ज़रूर आएगा।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Har *jawan jaanta hai,|wo *ghaayal ho ya *shaheed,|*koi use|*lene *zaroor aayega.", shots: ["w_plain_salute@dawn", {block: "w_jungle_flag", at: 2}], mood: sad, big: "KOI ZAROOR AAYEGA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_jungle_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Mi-17 (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2176421

@@ -1,0 +1,22 @@
+# Sqn Ldr Sudhir Kumar, Su-30 MKI, 9 September 2025, Shaurya Chakra. Every fact below is in the listed reports.
+name: sudhir-su30
+title: "Raat, 12G ka jhatka, aur aage baitha trainee"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://theprint.in/defence/squadron-leader-sudhir-kumar-who-recovered-su-30mki-jet-from-definite-crash-awarded-shaurya-chakra/3015842/
+- https://www.tribuneindia.com/news/defence/with-trainee-onboard-su-30-pilot-battled-catastrophic-failure-extreme-g-forces-to-land-safely/
+notes: "Night low level sortie; trainee in front, captain in the rear cockpit; 2.2 km, 740 km/h; fly by wire failures; pitch +45 to -15 degrees; -1.5 to +12 g; blurred vision; guided the trainee to the reset switches; restored power; landed."
+cover: w_plain_sukshake
+lines:
+- {say: "काली रात,|plane कभी आसमान की तरफ़,|कभी ज़मीन की तरफ़,|और आगे बैठा था|एक नया pilot।", cap: "*Kaali *raat,|*plane kabhi *aasmaan ki taraf,|kabhi *zameen ki taraf,|aur *aage baitha tha|ek *naya *pilot.", shots: ["w_plain_sukshake@night", {block: "w_plain_alarm@night:b", at: 2}], mood: danger, big: "NAYA PILOT"}
+- {say: "तो बटन कौन दबाता,|जब पीछे वाले के हाथ|वहाँ पहुँचते ही नहीं?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *button *kaun dabaata,|jab *peeche waale ke *haath|*wahan *pahunchte hi *nahi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_fcockpit@night:b", {block: "w_plain_sukfly@night", at: 2}, {block: "w_plain_sukshake@night:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "नौ September 2025,|Squadron Leader|सुधीर कुमार|पीछे की seat से|एक trainee को|उड़ना सिखा रहे थे।", cap: "*9 *September *2025,|Squadron Leader|*Sudhir *Kumar|*peeche ki *seat se|ek *trainee ko|*udna sikha rahe the.", shots: ["w_plain_sukfly@night:c", {block: "w_plain_fcockpit@night", at: 2}], mood: dark, big: "SUDHIR KUMAR"}
+- {say: "ऊँचाई बस सवा दो kilometer,|रफ़्तार सात सौ चालीस,|और उड़ान सँभालने वाला|computer|बंद होने लगा।", cap: "*Oonchai bas *sawa *do *kilometer,|*raftaar *740,|aur *udaan sambhaalne waala|*computer|*band hone laga.", shots: ["w_plain_alarm@night", {block: "w_plain_sukshake@night:b", at: 2}], mood: danger, big: "COMPUTER BAND"}
+- {say: "Plane ने इतने झटके दिए|कि शरीर का वज़न|बारह गुना तक पहुँचा।|नज़र धुंधली हुई,|होश जाने लगा।", cap: "*Plane ne *itne *jhatke diye|ki *shareer ka *wazan|*12 *guna tak pahuncha.|*Nazar *dhundhli hui,|*hosh jaane laga.", shots: ["w_plain_alarm@night:b", {block: "w_plain_sukshake@night", at: 2}], mood: danger, big: "12 GUNA"}
+- {say: "System चालू करने वाले|switch आगे थे।|उन्होंने अँधेरे में|trainee को|बोलकर बताया,|कौन सा दबाना है।", cap: "*System chaalu karne waale|*switch *aage the.|Unhonne *andhere mein|*trainee ko|*bolkar *bataaya,|*kaun *sa *dabaana hai.", shots: ["w_plain_control@night", {block: "w_plain_fcockpit@night:b", at: 2}], mood: drive, big: "BOLKAR BATAAYA"}
+- {say: "और ख़ुद|engine की ताक़त|वापस बढ़ाई,|इससे पहले कि|plane गिरता।", cap: "Aur *khud|*engine ki *taakat|*waapas badhaayi,|*isse *pehle ki|*plane *girta.", shots: ["w_plain_sukfly@night:b", {block: "w_plain_sukcity@night", at: 2}], mood: drive, big: "ISSE PEHLE KI"}
+- {say: "झटके रुके।|दोनों pilot|plane को|सही सलामत|runway पर|ले आए।", cap: "*Jhatke *ruke.|*Dono *pilot|*plane ko|*sahi *salaamat|*runway par|*le aaye.", shots: ["w_plain_sukland@night", {block: "w_plain_sukland@night:b", at: 2}], mood: hope, big: "SAHI SALAAMAT"}
+- {say: "Squadron Leader सुधीर कुमार को|शौर्य चक्र मिला।|अच्छा teacher वो है|जिसकी आवाज़|मुसीबत में भी|न काँपे।", cap: "Squadron Leader *Sudhir *Kumar ko|*Shaurya *Chakra mila.|*Achha *teacher wo hai|jiski *awaaz|*museebat mein bhi|*na *kaanpe.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "ACHHA TEACHER"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka Su-30 MKI (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2198620

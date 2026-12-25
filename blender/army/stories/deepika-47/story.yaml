@@ -1,0 +1,22 @@
+# Wg Cdr Deepika Misra, flash floods in northern Madhya Pradesh, 2 August 2021, Vayu Sena Medal. Every fact below is in the listed reports.
+name: deepika-47
+title: "Us shaam sirf ek helicopter pahuncha"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1851891
+- https://theprint.in/india/wing-commander-deepika-misra-becomes-first-iaf-woman-officer-to-get-gallantry-award/1530875
+notes: "Deteriorating weather, strong winds, sunset near; first and only responder that evening; four villagers from a roof top; eight days; 47 lives; first IAF woman to get a gallantry award."
+cover: w_flood_choppers
+lines:
+- {say: "चारों तरफ़ पानी,|ढलती शाम,|ख़राब मौसम,|और आसमान में|सिर्फ़ एक helicopter।", cap: "*Chaaron taraf *paani,|*dhalti *shaam,|*kharaab *mausam,|aur *aasmaan mein|sirf *ek *helicopter.", shots: ["w_flood_choppers@rain:b", {block: "w_flood_stranded@rain", at: 2}], mood: danger, big: "SIRF EK HELICOPTER"}
+- {say: "तो वो pilot|कौन थीं?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To wo *pilot|*kaun *thin?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_cockpit", {block: "w_flood_choppers@rain", at: 2}, {block: "w_flood_choppers@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "दो August 2021,|मध्य प्रदेश में|अचानक बाढ़ आई,|और गाँव के गाँव|डूब गए।", cap: "*2 *August *2021,|*Madhya *Pradesh mein|*achanak *baadh aayi,|aur *gaon ke *gaon|*doob gaye.", shots: ["w_flood_flood@rain", {block: "w_flood_street@rain", at: 2}], mood: dark, big: "MADHYA PRADESH"}
+- {say: "तेज़ हवा थी,|सूरज डूबने वाला था,|पर Wing Commander|दीपिका मिश्रा|उड़ गईं।", cap: "*Tez *hawa thi,|*sooraj *doobne waala tha,|par Wing Commander|*Deepika *Misra|*ud gayin.", shots: ["w_plain_scramble@rain", {block: "w_flood_cockpit@rain", at: 2}], mood: drive, big: "DEEPIKA MISRA"}
+- {say: "उस शाम|वहाँ पहुँचने वाली|वो पहली|और अकेली थीं।", cap: "*Us *shaam|*wahan pahunchne waali|wo *pehli|aur *akeli thin.", shots: ["w_flood_choppers@dusty", {block: "w_flood_flood@dusty", at: 2}], mood: still, big: "PEHLI AUR AKELI"}
+- {say: "एक छत पर|चार गाँव वाले|फँसे थे,|नीचे बहता पानी|आँखों को|धोखा दे रहा था।", cap: "*Ek *chhat par|*4 *gaon waale|*phanse the,|neeche *behta *paani|*aankhon ko|*dhokha de raha tha.", shots: ["w_flood_stranded", {block: "w_flood_winch", at: 2}], mood: danger, big: "4 GAON WAALE"}
+- {say: "फिर भी helicopter|हवा में थमा रहा,|और चारों|ऊपर खींच लिए गए।", cap: "Phir bhi *helicopter|*hawa mein *thama raha,|aur *chaaron|*oopar kheench liye gaye.", shots: ["w_flood_lower", {block: "w_flood_checkup", at: 2}], mood: hope, big: "HAWA MEIN THAMA"}
+- {say: "आठ दिन तक|वो रोज़ उड़ीं,|सड़क से, खेत से,|छतों से|लोगों को निकाला।", cap: "*8 *din tak|wo *roz udin,|*sadak se, *khet se,|*chhaton se|*logon ko *nikaala.", shots: ["w_flood_airlift", {block: "w_flood_rescued", at: 2}], mood: drive, big: "8 DIN"}
+- {say: "सैंतालीस ज़िंदगियाँ बचीं,|और वो बनीं|वायु सेना की|पहली महिला अफ़सर|जिन्हें बहादुरी का|medal मिला।", cap: "*47 *zindagiyan bachin,|aur wo banin|*Vayu *Sena ki|*pehli *mahila *afsar|jinhein *bahaduri ka|*medal mila.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "PEHLI MAHILA AFSAR"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Mi-17 (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2176421

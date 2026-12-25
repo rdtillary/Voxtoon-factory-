@@ -1,0 +1,23 @@
+# Wg Cdr Anand Agashe and Sgt Ashwani Kumar, Kangra floods, 15 August 2023, Vayu Sena Medals. Every fact below is in the listed reports.
+name: agashe-1002
+title: "Bijli ke taaron ke beech, 1002 log"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2045204
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2045199
+- https://www.freepressjournal.in/amp/pune/nashiks-wing-commander-anand-agashe-awarded-vayu-sena-medal-for-rescuing-over-1k-lives-in-himachal-floods
+notes: "Flood gates of Maharana Pratap Sagar opened; hover close to power cables, towers and trees; 15 to 20 minutes of precise hover per sortie; 42 winched; team rescued 1,002; Sgt Ashwani tied himself to the helicopter and stood on the last step of the ladder pulling people in."
+cover: w_flood_airlift
+lines:
+- {say: "बिजली के तार,|हिलते हुए पेड़,|नीचे बाढ़,|और बीच में|एक helicopter|हवा में रुका हुआ।", cap: "*Bijli ke *taar,|*hilte hue *ped,|neeche *baadh,|aur *beech mein|ek *helicopter|*hawa mein *ruka hua.", shots: ["w_flood_winch", {block: "w_flood_cockpit", at: 2}], mood: danger, big: "TAARON KE BEECH"}
+- {say: "तो एक हज़ार लोग|निकले कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *ek *hazaar *log|*nikle *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_airlift", {block: "w_flood_cockpit:b", at: 2}, {block: "w_flood_winch:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "पंद्रह August 2023,|हिमाचल में|भारी बारिश के बाद|बाँध के दरवाज़े|खोलने पड़े,|और गाँव डूब गए।", cap: "*15 *August *2023,|*Himachal mein|*bhaari *baarish ke baad|*baandh ke *darwaaze|*kholne pade,|aur *gaon *doob gaye.", shots: ["w_flood_gorge", {block: "w_flood_flood", at: 2}], mood: dark, big: "BAANDH KHULA"}
+- {say: "Wing Commander|आनंद आगाशे ने देखा,|सैकड़ों लोग|छतों पर|खड़े थे।", cap: "Wing Commander|*Anand *Agashe ne dekha,|*saikdon *log|*chhaton par|*khade the.", shots: ["w_flood_choppers", {block: "w_flood_stranded", at: 2}], mood: still, big: "SAIKDON LOG"}
+- {say: "हर उड़ान में|पंद्रह से बीस minute|helicopter को|एक ही जगह|थामे रखना था।|ज़रा सा हिलना,|और पंखा तार से टकराता।", cap: "*Har *udaan mein|*15 se *20 *minute|*helicopter ko|*ek hi *jagah|*thaame rakhna tha.|*Zara sa *hilna,|aur *pankha *taar se takraata.", shots: ["w_flood_cockpit", {block: "w_flood_lower", at: 2}], mood: danger, big: "EK HI JAGAH"}
+- {say: "जहाँ उतरना नामुमकिन था,|वहाँ Sergeant|अश्विनी कुमार ने|ख़ुद को|helicopter से बाँध लिया।", cap: "*Jahan *utarna *naamumkin tha,|*wahan Sergeant|*Ashwani *Kumar ne|*khud ko|*helicopter se *baandh liya.", shots: ["w_flood_choppers@dawn", {block: "w_flood_flood@dawn", at: 2}], mood: drive, big: "KHUD KO BAANDHA"}
+- {say: "वो सीढ़ी के|आख़िरी डंडे पर खड़े होकर|लोगों को|हाथ से|ऊपर खींचते रहे।", cap: "Wo *seedhi ke|*aakhri *dande par khade hokar|*logon ko|*haath se|*oopar kheenchte rahe.", shots: ["w_flood_supply", {block: "w_flood_checkup@dawn", at: 2}], mood: drive, big: "AAKHRI DANDA"}
+- {say: "दिल के मरीज़,|गर्भवती औरतें,|बुज़ुर्ग, बच्चे,|कुल एक हज़ार दो लोग|सुरक्षित निकले।", cap: "*Dil ke *mareez,|*garbhvati *auratein,|*buzurg, *bacche,|kul *1002 *log|*surakshit nikle.", shots: ["w_flood_rescued", {block: "w_hills_people@dawn", at: 2}], mood: hope, big: "1002 LOG"}
+- {say: "दोनों को|वायु सेना medal मिला।|एक ने helicopter थामा,|दूसरे ने|हाथ।", cap: "*Dono ko|*Vayu *Sena *Medal mila.|*Ek ne *helicopter *thaama,|*doosre ne|*haath.", shots: ["w_hills_salute@dawn", {block: "w_hills_flag@dawn", at: 2}], mood: hope, big: "EK NE THAAMA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka Mi-17 rescue mein (file photo, 2014), PIB / GODL-India"}   # https://commons.wikimedia.org/wiki/File:IAF_MI-17_V5_helicopter_during_Rescue_and_Relief_operation,_in_J&K_on_September_13,_2014.jpg

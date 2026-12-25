@@ -1,0 +1,22 @@
+# Wg Cdr Anshul Saxena, Zursar post, 11 March 2017, Vayu Sena Medal. Every fact below is in the listed reports.
+name: saxena-17000
+title: "17,000 feet par heart attack"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1517883
+- https://www.aviation-defence-universe.com/wing-commander-anshul-saxena-flying-pilot-gets-vayu-sena-medal-gallantry
+notes: "ITBP jawan with a major heart attack; post at 17,000 feet on the border; two helicopters; visibility fell to 500 m; second helicopter told to hold in the valley; unprepared helipad; thin air, snow bowl."
+cover: w_snow_choppers
+lines:
+- {say: "सत्रह हज़ार feet की चौकी,|एक जवान के सीने में|तेज़ दर्द,|और आस पास|कोई अस्पताल नहीं।", cap: "*17,000 *feet ki *chowki,|ek *jawan ke *seene mein|*tez *dard,|aur *aas *paas|*koi *aspataal *nahi.", shots: ["w_snow_post", {block: "w_snow_checkup", at: 2}], mood: danger, big: "17,000 FEET"}
+- {say: "तो helicopter|लौट गया|या उतरा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *helicopter|*laut gaya|*ya *utra?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_choppers", {block: "w_snow_cockpit", at: 2}, {block: "w_snow_post:b", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "ग्यारह March 2017,|सुबह साढ़े छह बजे|ख़बर आई।|ITBP के जवान को|बड़ा heart attack|आया था।", cap: "*11 *March *2017,|*subah *saadhe *6 baje|*khabar aayi.|*ITBP ke *jawan ko|*bada *heart *attack|aaya tha.", shots: ["w_snow_people@day", {block: "w_hills_scramble", at: 2}], mood: dark, big: "HEART ATTACK"}
+- {say: "Wing Commander|अंशुल सक्सेना|दो helicopters लेकर|निकल पड़े।", cap: "Wing Commander|*Anshul *Saxena|*do *helicopters lekar|*nikal pade.", shots: ["w_snow_choppers@dawn", {block: "w_snow_cockpit", at: 2}], mood: drive, big: "ANSHUL SAXENA"}
+- {say: "ऊपर हवा|इतनी पतली होती है|कि पंखे|मुश्किल से|वज़न उठा पाते हैं।", cap: "*Oopar *hawa|*itni *patli hoti hai|ki *pankhe|*mushkil se|*wazan utha paate hain.", shots: ["w_snow_choppers:b", {block: "w_rock_choppers@dawn", at: 2}], mood: still, big: "PATLI HAWA"}
+- {say: "मौसम बिगड़ा।|दिखना|सिर्फ़ पाँच सौ meter तक|रह गया,|और border|बिल्कुल पास था।", cap: "*Mausam *bigda.|*Dikhna|sirf *500 *meter tak|reh gaya,|aur *border|*bilkul *paas tha.", shots: ["w_snow_choppers@storm", {block: "w_rock_cockpit", at: 2}], mood: danger, big: "500 METER"}
+- {say: "उन्होंने साथी helicopter को|नीचे घाटी में रोका,|और ख़तरा|अकेले|अपने ऊपर लिया।", cap: "Unhonne *saathi *helicopter ko|*neeche *ghaati mein *roka,|aur *khatra|*akele|*apne *oopar liya.", shots: ["w_rock_choppers@dusty", {block: "w_snow_march@storm", at: 2}], mood: drive, big: "AKELE"}
+- {say: "कच्चे helipad पर,|उड़ती बर्फ़ के बीच,|वो उतरे,|जवान को बिठाया,|और निकल आए।", cap: "*Kacche *helipad par,|*udti *barf ke beech,|wo *utre,|*jawan ko *bithaaya,|aur *nikal aaye.", shots: ["w_snow_heliland", {block: "w_snow_heliland:b", at: 2}], mood: hope, big: "UTAR GAYE"}
+- {say: "उन्हें|वायु सेना medal मिला।|लौट जाने की|पूरी इजाज़त थी।|बस ऊपर|कोई इंतज़ार कर रहा था।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Laut jaane ki|*poori *ijaazat thi.|Bas *oopar|*koi *intezaar kar raha tha.", shots: ["w_snow_salute@dawn", {block: "w_snow_flag@dawn", at: 2}], mood: hope, big: "KOI INTEZAAR MEIN THA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Mi-17 (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2176421

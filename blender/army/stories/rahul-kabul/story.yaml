@@ -1,0 +1,22 @@
+# Gp Capt Rahul Singh, C-17, Operation Devi Shakti, 15 August 2021, Vayu Sena Medal. Every fact below is in the listed reports.
+name: rahul-kabul
+title: "Kabul: na light, na radio, phir bhi C-17 utra"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1851883
+- https://www.thequint.com/news/india/gunfire-night-goggles-taliban-how-did-iaf-pilots-evacuate-indians-in-kabul
+notes: "Landed at night; held about four hours; perimeter broken, crowd rushing; departed for Dushanbe; returned near midnight; ATC evacuated; held near the Durand line for about an hour; contacted US airborne control; cleared at own risk; Garud perimeter; four hours later 153 evacuees; tactical departure."
+cover: w_desert_landj
+lines:
+- {say: "Kabul airport,|रात का अँधेरा,|control tower ख़ाली,|और एक बड़ा plane|उतरने वाला था।", cap: "*Kabul *airport,|*raat ka *andhera,|*control *tower *khaali,|aur ek *bada *plane|*utarne waala tha.", shots: ["w_desert_landj@night", {block: "w_plain_cockpit@night", at: 2}], mood: danger, big: "TOWER KHAALI"}
+- {say: "तो अँधेरे में|उतरे कैसे,|और लौटे कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *andhere mein|*utre *kaise,|aur *laute *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_desert_landj@night:b", {block: "w_plain_cockpit@night:b", at: 2}, {block: "w_desert_landj@night", at: 4}], mood: danger, big: "KAISE?"}
+- {say: "पंद्रह August 2021,|Taliban शहर में|आ चुके थे।|Group Captain राहुल सिंह|C-17 लेकर पहुँचे।", cap: "*15 *August *2021,|*Taliban *sheher mein|*aa chuke the.|Group Captain *Rahul *Singh|*C-17 lekar pahunche.", shots: ["w_rock_flightj@night", {block: "w_desert_brief@night", at: 2}], mood: dark, big: "RAHUL SINGH"}
+- {say: "चार घंटे तक|वो ज़मीन पर|इंतज़ार करते रहे,|पर हमारे लोग|airport तक|पहुँच नहीं पाए।", cap: "*4 *ghante tak|wo *zameen par|*intezaar karte rahe,|par *hamare *log|*airport tak|*pahunch *nahi paaye.", shots: ["w_plain_control@night", {block: "w_desert_landj@night:b", at: 2}], mood: still, big: "4 GHANTE"}
+- {say: "तभी गोलियाँ चलीं,|दीवार टूटी,|और हज़ारों लोग|planes की तरफ़|दौड़ पड़े।", cap: "*Tabhi *goliyan chalin,|*deewar *tooti,|aur *hazaaron *log|*planes ki taraf|*daud pade.", shots: ["w_desert_post@night", {block: "w_desert_people@night", at: 2}], mood: danger, big: "DEEWAR TOOTI"}
+- {say: "Plane को बचाने के लिए|वो उड़ गए,|पर आधी रात को|फिर लौटे,|अँधेरे में देखने वाले|चश्मे लगाकर।", cap: "*Plane ko bachaane ke liye|wo *ud gaye,|par *aadhi *raat ko|*phir *laute,|*andhere mein dekhne waale|*chashme lagaakar.", shots: ["w_rock_flightj@night:b", {block: "w_plain_cockpit@night", at: 2}], mood: drive, big: "PHIR LAUTE"}
+- {say: "उतरने की इजाज़त मिली,|पर एक शर्त पर,|जो भी हो,|ज़िम्मेदारी|आपकी।", cap: "*Utarne ki *ijaazat mili,|par ek *shart par,|*jo *bhi ho,|*zimmedaari|*aapki.", shots: ["w_plain_control@night:b", {block: "w_rock_landj@night", at: 2}], mood: danger, big: "ZIMMEDAARI AAPKI"}
+- {say: "Garud commandos ने|plane को घेरा,|और चार घंटे बाद|एक सौ तिरपन लोग|अंदर बैठे।", cap: "*Garud *commandos ne|*plane ko *ghera,|aur *4 *ghante baad|*153 *log|*andar baithe.", shots: ["w_desert_march@night", {block: "w_desert_board@night", at: 2}], mood: hope, big: "153 LOG"}
+- {say: "गोलियों से बचते हुए|plane अँधेरे में उठा,|और सब|घर की तरफ़ निकले।|उन्हें|वायु सेना medal मिला।", cap: "*Goliyon se *bachte hue|*plane *andhere mein *utha,|aur *sab|*ghar ki taraf nikle.|Unhein|*Vayu *Sena *Medal mila.", shots: ["w_desert_flight@dawn", {block: "w_plain_landj@dawn", at: 2}], mood: hope, big: "GHAR KI TARAF"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_desert_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka C-17 (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1922246
