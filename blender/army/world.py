@@ -1130,6 +1130,108 @@ def citadel():
     person(idle(3,(-10,20),0,hands=lambda t:{'l':((.12,-.40,1.25),(0,-1,.6),(0,0,1)),'r':((-.08,-.18,1.52),(.2,-.1,1),(1,0,0))}),at(.55,1.5,z,-150),4);person(idle(5,(8,0)),at(-.75,1.2,z,150),1)
     lamp((0,.4,z+2.25),46,(1,.70,.38),.12);lamp((0,2.2,z+2.1),12,(1,.12,.06),.1);cams(a=[(0,(.5,-2.6,z+1.8),(-.1,1.4,z+1.05)),(4,(.2,-1.8,z+1.7),(-.1,1.6,z+1.05))],b=[(0,(-1.0,-1.9,z+1.35),(1.9,.6,z+.95)),(4,(-1.1,-1.2,z+1.35),(1.9,.9,z+.95))],lens=15,floor=.2,shake=.006);end(.55)
 import env as env_,scene as scene_
-ACT=dict(patient=patient,childward=childward,dive=dive,airship=airship,cycles=cycles,newcarrier=newcarrier,tunnel=tunnel,carrier=carrier,skijump=skijump,swim=swim,bike=bikes,riders=riders,loadplane=loadplane,locust=locust,climbers=climbers,summit=summit,stitched=stitched,tilt=tilt,zodiac=zodiac,boarders=boarders,tankriver=tankriver,listing=listing,spray=spray,rig=rig,engine=engine,supply=supply,skiff=skiff,drift=drift,cargo=cargo,lostcar=lostcar,carhelp=carhelp,wildfire=wildfire,bambi=bambi,plough=plough,control=control,citadel=citadel,incabin=incabin,childlift=childlift,rescued=rescued,lookout=lookout,barge=barge,digout=digout,langar=langar,stranded=stranded,checkup=checkup,street=street,cockpit=cockpit,lower=lower,ward=ward,scramble=scramble,tarini=tarini,fishboat=fishboat,fishaid=fishaid,fishnavy=fishaid,fireship=fireship,firehose=firehose,shipwinch=shipwinch,overboard=overboard,ropeway=ropeway,snowcars=snowcars,paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
+# ---- today's fighters (kind = twin Su-30/MiG-29, delta Tejas, bison MiG-21, jag Jaguar)
+FK=dict(mig='twin',suk='twin',tej='delta',bis='bison',jag='jag')
+def rock_(t,k):"""nose up and down, wings left and right; k = how violent""";return (9*k*math.sin(t*4.1)+3*k*math.sin(t*9.7),15*k*math.sin(t*3.1+.6)+4*k*math.sin(t*8.3))
+def fpath(v,z,k,x=0,y=0):
+    def J(t):p,r=rock_(t,k);return (x+1.2*k*math.sin(t*2.6),y-v*t,z+1.8*k*math.sin(t*3.3)+.4*math.sin(t*.8))
+    return J,lambda t:Matrix.Translation(J(t))@Matrix.Rotation(rad(rock_(t,k)[1]+5*math.sin(t*.7)*(1-min(k,1))),4,'Y')@Matrix.Rotation(-rad(rock_(t,k)[0]+2),4,'X')
+def trail_(J,at_,n=60,life=1.1,size=1.,col=(.05,.045,.04),fire=True):
+    """smoke that stays where the plane was; flame at its root"""
+    r=np.random.default_rng(5);P=smoke_shapes(soft('fjsmk',col,.7,.03 if col[0]<.2 else .10));F=smoke_shapes(bpy.data.materials.get('flame') or flamemat(),'fl')
+    for i in range(n+(26 if fire else 0)):
+        fl=i>=n;o=bpy.data.objects.new('ft',(F if fl else P)[i%5]);sc.collection.objects.link(o);lf=.16 if fl else life;ph=(i/n if not fl else (i-n)/26)*lf;j=r.normal(0,.25,3);r0=r.uniform(0,6.3,3)
+        for f in range(-1,N+5,2 if fl else 3):
+            t=f/FPS;u=(t+ph)%lf;q=np.array(J(t-u),float)+np.array(at_);s=size*((.55*(1-u/lf)+.08) if fl else (.35+1.9*u))*min(1,(lf-u)*6+.02);s=.001 if u<2.2/FPS and not fl else s;o.location=tuple(q+j*(.25 if fl else 1+2*u)+(0,0,.5*u));o.scale=(s*.8,s*(1.9 if fl else 1),s*.8);o.rotation_euler=(0,0,0) if fl else r0
+            for w in('location','scale'):o.keyframe_insert(w,frame=f)
+        linear(o)
+def pilot(K,fn,kind,hands=None,look=(0,0)):
+    """pilot in the open cockpit: white helmet, dark visor, oxygen mask"""
+    y,z=K.seat;zz=z-.62;h=hands or (lambda t:{'r':((-.05,-.34,.98),(0,-1,.35),(1,0,0)),'l':((.26,-.30,.96),(0,-1,.1),(0,0,-1))})
+    sit(0,y+.25,zz+.18,0,1,jawan,fn,hands=h,uni='air',hat='hair');H=Kit('fh');w=shade('fhw',(.74,.75,.72),.35);v=shade('fhv',(.012,.014,.02),.08,.4);m=shade('fhm',(.05,.055,.05),.6)
+    H.loft([(-.17,.03,.05,.03),(-.135,.105,.115,.03),(-.05,.148,.155,.03),(.05,.150,.158,.035),(.13,.105,.12,.03),(.165,.02,.03,.03)],w,24);H.loft([(-.185,.03,.03,.045),(-.165,.095,.060,.045),(-.11,.137,.075,.05),(-.03,.154,.062,.055)],v,20);H.loft([(-.245,.035,.035,-.075),(-.21,.055,.055,-.07),(-.13,.075,.075,-.05)],m,14);H.cyl(.018,(0,-.23,-.10),(.10,-.18,-.42),m,8)
+    held(H.e,lambda t:fn(t)@Matrix.Translation((0,y+.13+.012*math.sin(t*11),zz+.18+.80))@Matrix.Rotation(rad(look[1]+5*math.sin(t*1.7)),4,'Z')@Matrix.Rotation(rad(8+2*math.sin(t*5)),4,'X'))
+HI=dict(plain=300,hills=330,sea=300,desert=300,snow=420,flood=300,jungle=330)
+def fly_(kind,k=0,fire=False,smoke=False):
+    """one fighter high up; k = how badly it shakes"""
+    sky(SKY);z=HI.get(WORLD,330);J,fn=fpath(75,z,k);K=fjet(kind);held(K.e,fn)
+    if fire or smoke:trail_(J,(1.15 if kind=='twin' else .42 if kind=='jag' else 0,6.2,.15),fire=fire,size=1.15)
+    B=lambda t:(0,-75*t,z);cams(a=ride(B,(12,-17,5),(9.5,-14.5,3.2),(0,1,0),(0,.5,0)),b=ride(B,(10.5 if fire or smoke else -10,20,6.5),(8.5 if fire or smoke else -7.5,17,5),(0,-6,0),(0,-6,0)),c=ride(B,(15,6,1),(13,1,.4),(0,0,.2),(0,-.5,.2)),lens=17,floor=None,base=B);end()
+def city_(kind,smoke=True):
+    """the plane comes low towards a town full of people"""
+    sky(SKY);r=np.random.default_rng(8);J,fn=fpath(38,34,.25,y=20)
+    for i in range(84):
+        x=(-1)**i*r.uniform(4,52);y=-150+175*(i//2)/42;Q=pukka(r.uniform(7,11),r.uniform(7,9),1+int(r.random()*2.6),HOUSE[i%4],roof='flat');put(Q,x,y,r.integers(0,4)*90+r.uniform(-6,6))
+    K=fjet(kind,fire=False);held(K.e,fn)
+    if smoke:trail_(J,(0,6.2,.15),fire=False,size=.9)
+    B=lambda t:(0,20-38*t,34);cams(a=ride(B,(9,19,11),(7,17,9.5),(0,-9,-5),(0,-10,-5.5)),b=ride(B,(13,-15,-4),(10.5,-13,-3),(0,1,.5),(0,1,.5)),lens=16,floor=1.,base=B);end()
+def gale_(kind):
+    """the glass roof of the cockpit flies off and the pilot sits in the storm of wind"""
+    sky(SKY);z=HI.get(WORLD,330);J,fn=fpath(75,z,.22);K=fjet(kind,canopy=False);held(K.e,fn);pilot(K,fn,kind);y,q=K.seat;C=Kit('cano');g=shade('glass2',(.55,.70,.80),.05,.2);C.loft([(-.75,.37,.40,.0),(0,.41,.50,.02),(.9,.32,.36,.0),(1.7,.06,.08,-.04)],g,20)
+    T0=D*.10;held(C.e,lambda t:fn(t)@(Matrix.Translation((0,y,q+.10)) if t<T0 else Matrix.Translation((.5*(t-T0)*3,y+34*(t-T0)**2+3*(t-T0),q+.10+7*(t-T0)))@Matrix.Rotation(-(t-T0)*6,4,'X')))
+    r=np.random.default_rng(2);m=shade('bitg',(.70,.80,.85),.1)
+    for i in range(26):
+        Q=Kit('bit%d'%i);Q.box((0,0,0),(.05,.035,.008),m);o=Q.e;p0=np.array((r.uniform(-.3,.3),y+r.uniform(-.6,.6),q+.35));v=np.array((r.uniform(-2,2),r.uniform(14,26),r.uniform(1,5)));ph=r.uniform(0,1.4);held(o,lambda t,p0=p0,v=v,ph=ph:fn(t)@Matrix.Translation(tuple(p0+v*((t+ph)%1.4)))@Matrix.Rotation(t*17+ph,4,'X'))
+    B=lambda t:J(t);cams(a=ride(B,(1.9,y-3.0,q+1.25),(1.45,y-2.5,q+1.0),(0,y+.2,q+.35),(0,y+.2,q+.38)),b=ride(B,(-1.5,y+2.6,q+1.5),(-1.15,y+2.2,q+1.25),(0,y-1.6,q+.1),(0,y-1.6,q+.15)),c=ride(B,(4.4,y-6.5,q+2.4),(3.6,y-5.4,q+2.0),(0,y+1,q),(0,y+1,q)),lens=17,shake=.02,floor=None,base=B);end()
+def alarm_(k=.5,red=True):
+    """inside a fighter cockpit: warning lights blink, the horizon tips over"""
+    sky(SKY);z=HI.get(WORLD,330);J,fn=fpath(75,z,k);K=Kit('ck1');d=shade('ckd',(.075,.08,.085),.7);g=shade('ckg',(.22,.24,.22),.6);s_=glow('ckscr',(.12,.75,.40),1.3);R=[glow('red%d'%i,(1,.05,.02),6) for i in(0,1)];n=glow('ckw',(.75,.95,.80),1.6)
+    K.box((0,-.86,.62),(1.0,.22,.46),d,.05);K.box((0,-.95,.90),(.86,.30,.12),d,.05);K.box((0,-.2,-.05),(1.0,2.2,.08),d);[K.box((s*.52,-.1,.40),(.14,1.7,.50),d,.04) for s in(-1,1)]
+    for x in(-.31,0,.31):K.box((x,-.745,.60),(.25,.02,.25),g,.01);K.box((x,-.733,.60),(.20,.01,.20),s_ if x else shade('hsi',(.02,.05,.10),.3));K.box((x,-.727,.60+.04*(x==0)),(.13,.006,.012),n)
+    for i in range(12):K.box((-.36+.0655*i,-.745,.785),(.052,.02,.035),(R[i%2] if red else n) if i%3!=1 else g)
+    for s in(-1,1):K.cyl(.008,(s*.13,-.93,.95),(s*.13,-.98,1.22),g,8);K.cyl(.028,(s*.40,-1.02,.92),(s*.24,-.60,1.52),g,10);K.cyl(.028,(s*.24,-.60,1.52),(s*.20,.5,1.62),g,10);K.cyl(.02,(s*.56,-1.0,.86),(s*.52,.7,.86),g,10)
+    K.box((0,-.955,1.09),(.26,.006,.26),shade('hud',(.20,.45,.32),.05));K.cyl(.028,(-.24,-.60,1.52),(.24,-.60,1.52),g,10);held(K.e,fn);bpy.data.materials['hud'].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.16
+    if red:
+        for i,m in enumerate(R):
+            e=[q for q in m.node_tree.nodes if 'Emission Strength' in q.inputs or 'Strength' in q.inputs][0];s=e.inputs['Emission Strength'] if 'Emission Strength' in e.inputs else e.inputs['Strength']
+            for f in range(1,N+6,5):s.default_value=9 if (f//5+i)%2 else .3;s.keyframe_insert('default_value',frame=f)
+    class S:seat=(.02,.62)
+    if ANG in('b','c'):pilot(S,fn,'',hands=lambda t:{'r':((-.06,-.40+.03*math.sin(t*4.1),.98),(0,-1,.35),(1,0,0)),'l':((.10,-.40+.03*math.sin(t*4.1),.96),(0,-1,.35),(-1,0,0)) if k>.3 else ((.34,-.32,.92),(0,-1,.1),(0,0,-1))});st=Kit('stk');st.cyl(.02,(0,-.40,-.02),(0,-.42,.42),d,10);st.box((0,-.42,.46),(.05,.06,.12),d,.02);held(st.e,fn);se=Kit('sea');se.box((0,.46,.62),(.46,.12,1.0),d,.05);held(se.e,fn)
+    for e_,p in((7,(0,.05,1.5)),(5,(.1,-.55,.95))):l=lamp((0,0,0),e_,(1,.55,.45) if red else (.85,.95,1),.25);l.parent=K.e;l.location=p
+    B=lambda t:J(t);cams(a=ride(B,(-.10,.42,1.30),(-.06,.34,1.27),(.04,-1.5,.80),(.02,-1.5,.82)),b=ride(B,(.44,-.92,1.12),(.36,-.98,1.14),(-.02,.2,1.02),(-.02,.2,1.03)),lens=14,floor=None,shake=.008,base=B);end(.3)
+def hose_(kind='twin',tanker='twin',cut=False,link=True):
+    """refuelling in the air: the hose from one plane to the other; cut = the hose is torn and whips about"""
+    sky(SKY);z=HI.get(WORLD,330);J,fn=fpath(70,z,.32 if cut else .05);A=fjet(kind);held(A.e,fn);tz=9.;ty=-(30 if tanker=='jet' else 24);TP=lambda t:(0,ty-70*t,z+tz+.3*math.sin(t*.9))
+    T=transport('jet') if tanker=='jet' else fjet('twin');held(T.e,lambda t:Matrix.Translation(TP(t))@Matrix.Rotation(rad(1.5*math.sin(t)),4,'Y'));pr=np.array((.95,-7.4,1.5));P=Kit('probe');k=shade('chass',(.03,.03,.032),.6);P.cyl(.05,(.55,-6.0,.8),tuple(pr),shade('fhw',(.74,.75,.72),.35),10);held(P.e,fn)
+    a=np.array((0,14.*1.45,1.0) if tanker=='jet' else (0,2.0,-1.0));n=22;seg=[cyl(.055,(0,0,0),(0,0,1),k,8) for _ in range(n)]
+    for o in seg:o.rotation_mode='QUATERNION'
+    dr=Kit('drogue');dr.loft([(-.05,.10,.10,0),(.25,.20,.20,0),(.55,.33,.33,0)],shade('drg',(.55,.55,.52),.6),18,cap=False);dr.e.rotation_mode='QUATERNION'
+    for f in range(-1,N+3,2):
+        t=max(f,0)/FPS;s=np.array(TP(t))+a;e=np.array(fn(t)@Vector(pr));V=np.linspace(0,1,n+1)[:,None]
+        if cut:e=s+(3.2*math.sin(t*6),10+2*math.sin(t*4),-3+3*math.sin(t*7.3))
+        L=s+(e-s)*V+np.array((0,0,-1.5))*np.sin(np.pi*V)+(np.array((1.,0,1.))*np.sin(V*9-t*16)*V*1.1 if cut else 0)
+        for i,o in enumerate(seg):q=Vector(L[i+1]-L[i]);o.location=L[i];o.scale=(1,1,q.length);o.rotation_quaternion=Vector((0,0,1)).rotation_difference(q);[o.keyframe_insert(w,frame=f) for w in('location','scale','rotation_quaternion')]
+        q=np.array(fn(t)@Vector(pr)) if cut else e;dr.e.location=q;dr.e.keyframe_insert('location',frame=f)
+    B=lambda t:(0,-70*t,z);cams(a=ride(B,(17,8,9),(14,4,8),(0,-13,5),(0,-13,5)),b=ride(B,(-6.5,6,5.5),(-5,4.5,4.6),(1,-16,5),(1,-16,5)),c=ride(B,(12,-26,6),(9,-23,5),(0,-6,3),(0,-6,3)),lens=16,floor=None,base=B);end()
+def touch_(kind,chute_=True,smoke=False):
+    """one fighter comes in and lands on the long runway; fire engines wait"""
+    sky(SKY);strip();h=1.55;JZ=lambda t:h+max(0,D*.42-t)*4.;Y=lambda t:120-60*t+4.2*t*t;K=fjet(kind,fire=False);held(K.e,lambda t:Matrix.Translation((0,Y(t),JZ(t)))@Matrix.Rotation(-rad(7*max(0,min(1,(D*.62-t)/.8))),4,'X'));k=shade('chass',(.03,.03,.032),.6)
+    for x,y in((-1.3,1.2),(1.3,1.2),(0,-4.2)):K.cyl(.05,(x*.8,y,-.2),(x,y,-1.0),k,8);K.cyl(.34,(x-.11,y,-1.12),(x+.11,y,-1.12),k,20)
+    if chute_:
+        C=chute((.62,.20,.03));held(C.e,lambda t:Matrix.Translation((.3*math.sin(t*5),Y(t)+17,JZ(t)+1.4+.25*math.sin(t*4)))@Matrix.Rotation(rad(90),4,'X')@Matrix.Scale(.42 if t>D*.52 else .02,4))
+        for s in(-1,1):o=cyl(.02,(0,0,0),(s*1.0,10,1.1),k,6);held(o,lambda t:Matrix.Translation((0,Y(t)+7,JZ(t)+.4)) if t>D*.52 else Matrix.Translation((0,0,-50)))
+    if smoke:trail_(lambda t:(0,Y(t),JZ(t)),(0,6.6,.2),fire=smoke=='fire',size=.8)
+    for i,(x,y) in enumerate(((16,14),(16.5,2),(-17,8))):put(truck((.42,.03,.02),(.42,.03,.02)),x,y,(-90 if x>0 else 90)+15);jawan(idle(i),still(x*.84,y-3,-90 if x>0 else 90),uni='air',hat='helmet')
+    if SKY=='night':[cyl(.12,(s*11.4,y,.1),(s*11.4,y,.35),glow('rwl',(1,.85,.55),18),8) for s in(-1,1) for y in range(-60,200,14)]
+    B=lambda t:(0,Y(t),h);cams(a=ride(B,(14,-24,1.6),(10,-19,1.2),(0,2,1),(0,2,1)),b=ride(B,(-13,26,6),(-9.5,22,4.6),(0,-6,0),(0,-6,0)),lens=17,floor=.8,base=B);end(.2)
+def flipjet():
+    """a Jaguar lies upside down beside the runway; foam, a fire engine, one pilot runs to the cockpit"""
+    sky(SKY);strip();K=fjet('jag',fire=False);K.e.rotation_mode='XYZ';K.e.location=(3.5,-2,1.35);K.e.rotation_euler=(rad(4),rad(172),rad(24));puff_smoke(5.6,3.6,.6,16,1.3,2.6,(1.4,.4),fire=False);w=soft('foam',(.93,.94,.95),1.4,.12,.5);r=np.random.default_rng(1)
+    for i in range(60):o=bpy.data.objects.new('fo',smoke_shapes(w,'f')[i%5]);sc.collection.objects.link(o);s=r.uniform(.25,.7);o.location=(3.5+r.normal(0,3.0),r.normal(1,3.6),.16);o.scale=(s*1.5,s*1.5,s*.5)
+    put(truck((.42,.03,.02),(.42,.03,.02)),-6.5,8,35);put(truck((.42,.03,.02),(.42,.03,.02)),12,10,-30);jawan(run_(2.6),march(-1.6,-10,-160,2.0),uni='air',hat='helmet')
+    for i,(x,y,a) in enumerate(((-2.0,3.6,70),(-2.6,1.8,80),(8.4,6.0,-60))):jawan(idle(i,(6,0)),still(x,y,a),uni='khaki',hat='helmet')
+    air();cams(a=[(0,(-9,-14,4.2),(3,-1,1.1)),(4,(-6.2,-11.5,2.9),(3,-1.5,1.1))],b=[(0,(10,-12,6.5),(2.5,0,.8)),(4,(7.5,-10.5,4.6),(2.5,-.5,.9))],lens=17,shake=.02,floor=1.);end()
+def ambush():
+    """a lone army lorry is fired at from the ridge; the men answer from behind it"""
+    sky(SKY);put(truck(),0,0,8);r=np.random.default_rng(3);S=((-30,-46,13),(-14,-58,16),(16,-52,14))
+    for i,(x,y,z) in enumerate(S):
+        zz=gz(x,y)+1.6;flash(x,y,zz,[.2+.37*i+.55*j for j in range(12)],2600,size=.25);tracers(9,(x,y,zz),(r.uniform(-2,2),-2,1.6),1.6,seed=i,speed=150)
+    for x,y,a in((2.4,2.6,-10),(-2.3,3.0,8),(3.9,4.6,-14)):kneel(x,y,a)
+    puff_smoke(-5,-7,0,10,.9,1.8,(.8,.2),(.30,.27,.22),fire=False);air();cams(a=[(0,(6.5,13,4.6),(-1,-8,1.6)),(4,(4.6,10.5,3.2),(-1.5,-9,1.8))],b=[(0,(-7.5,-6.5,2.0),(1.2,2,1.3)),(4,(-6.4,-5,1.8),(1.2,2.4,1.2))],lens=17,shake=.03,floor=.8);end(.1)
+FT={}
+for _k,_v in FK.items():
+    FT.update({_k+'fly':(lambda v=_v:fly_(v)),_k+'shake':(lambda v=_v:fly_(v,1.)),_k+'fire':(lambda v=_v:fly_(v,.12,True,True)),_k+'smoke':(lambda v=_v:fly_(v,.10,False,True)),_k+'city':(lambda v=_v:city_(v)),_k+'gale':(lambda v=_v:gale_(v)),_k+'land':(lambda v=_v:touch_(v)),_k+'landfire':(lambda v=_v:touch_(v,False,'fire'))})
+FT.update(alarm=lambda:alarm_(.6),fcockpit=lambda:alarm_(.08,False),refuel=lambda:hose_('twin','jet'),buddy=lambda:hose_('twin','twin'),hosecut=lambda:hose_('twin','twin',True),flipjet=flipjet,ambush=ambush)
+ACT=dict(FT,patient=patient,childward=childward,dive=dive,airship=airship,cycles=cycles,newcarrier=newcarrier,tunnel=tunnel,carrier=carrier,skijump=skijump,swim=swim,bike=bikes,riders=riders,loadplane=loadplane,locust=locust,climbers=climbers,summit=summit,stitched=stitched,tilt=tilt,zodiac=zodiac,boarders=boarders,tankriver=tankriver,listing=listing,spray=spray,rig=rig,engine=engine,supply=supply,skiff=skiff,drift=drift,cargo=cargo,lostcar=lostcar,carhelp=carhelp,wildfire=wildfire,bambi=bambi,plough=plough,control=control,citadel=citadel,incabin=incabin,childlift=childlift,rescued=rescued,lookout=lookout,barge=barge,digout=digout,langar=langar,stranded=stranded,checkup=checkup,street=street,cockpit=cockpit,lower=lower,ward=ward,scramble=scramble,tarini=tarini,fishboat=fishboat,fishaid=fishaid,fishnavy=fishaid,fireship=fireship,firehose=firehose,shipwinch=shipwinch,overboard=overboard,ropeway=ropeway,snowcars=snowcars,paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
 if __name__=='__main__':
     t=time.time();ACT[ACTION]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)
