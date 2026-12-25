@@ -1,0 +1,22 @@
+# INSV Kaundinya, Porbandar to Muscat, 29 December 2025 to 14 January 2026. Every fact below is in the listed reports.
+name: kaundinya-18
+title: "Rassi se sila hua jahaaz, aur saamne khula samudra"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2209572
+- https://www.tribuneindia.com/news/world/stitched-sailing-vessel-insv-kaundinya-successfully-concludes-historic-18-day-voyage-to-muscat/
+notes: "Ship modelled on a 5th century painting in the Ajanta caves; planks stitched with coir rope, fibre and resin by artisans from Kerala under Babu Sankaran; four officers and thirteen sailors; skipper Commander Vikas Sheoran; Porbandar 29 December 2025, Muscat 14 January 2026."
+cover: w_sea_stitched
+lines:
+- {say: "ये जहाज़|रस्सी से सिला हुआ है,|और इसे|पार करना था|पूरा अरब सागर।", cap: "Ye *jahaaz|*rassi se *sila hua hai,|aur ise|*paar karna tha|poora *Arab *Saagar.", shots: ["w_sea_stitched", {block: "w_sea_stitched:c", at: 2}], mood: danger, big: "RASSI SE SILA"}
+- {say: "तो क्या ये जहाज़|वहाँ पहुँच पाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To kya ye *jahaaz|*wahan *pahunch *paaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_stitched@dusty", {block: "w_sea_flight@dusty", at: 2}, {block: "w_sea_stitched:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "इसका नक़्शा|किसी computer में नहीं,|अजंता की गुफ़ा में था,|डेढ़ हज़ार साल पुरानी|एक तस्वीर में।", cap: "Iska *naksha|kisi *computer mein *nahi,|*Ajanta ki *gufa mein tha,|*1500 *saal *puraani|ek *tasveer mein.", shots: ["w_hills_people@dawn", {block: "w_hills_village@dawn", at: 2}], mood: still, big: "AJANTA"}
+- {say: "Kerala के कारीगरों ने|लकड़ी के तख़्ते|नारियल की रस्सी से|हाथ से सिले।", cap: "*Kerala ke *kaarigaron ne|*lakdi ke *takhte|*naariyal ki *rassi se|*haath se *sile.", shots: ["w_plain_village", {block: "w_sea_stitched@dawn:b", at: 2}], mood: drive, big: "HAATH SE SILE"}
+- {say: "उनतीस December 2025,|Gujarat का Porbandar,|सत्रह नौसैनिक|और बड़े पाल।", cap: "*29 *December *2025,|Gujarat ka *Porbandar,|*17 *nausainik|aur *bade *paal.", shots: ["w_sea_salute", {block: "w_sea_stitched@dawn", at: 2}], mood: dark, big: "17 NAUSAINIK"}
+- {say: "आज के जहाज़ जैसी|लोहे की दीवार नहीं,|हर लहर पर|लकड़ी हिलती,|और रस्सी थामे रखती।", cap: "*Aaj ke jahaaz jaisi|*lohe ki *deewar *nahi,|*har *lehar par|*lakdi hilti,|aur *rassi *thaame rakhti.", shots: ["w_sea_stitched@rain:b", {block: "w_sea_lookout@rain", at: 2}], mood: danger, big: "LOHA NAHI"}
+- {say: "रास्ते का मालिक था|हवा का रुख़,|और वो चलते रहे,|वैसे ही|जैसे पुराने नाविक चलते थे।", cap: "Raaste ka *malik tha|*hawa ka *rukh,|aur wo *chalte rahe,|*waise hi|jaise *puraane *naavik chalte the.", shots: ["w_sea_stitched@night", {block: "w_sea_lookout@night", at: 2}], mood: drive, big: "HAWA KA RUKH"}
+- {say: "अठारह दिन बाद,|चौदह January को,|सामने दिखा|Oman का|Muscat।", cap: "*18 *din baad,|*14 *January ko,|saamne dikha|*Oman ka|*Muscat.", shots: ["w_sea_flight@dawn", {block: "w_sea_stitched@dawn:c", at: 2}], mood: hope, big: "18 DIN"}
+- {say: "सदियों पहले|भारत इसी रास्ते|दुनिया तक जाता था,|और उस दिन|वो रास्ता फिर जाग गया।", cap: "*Sadiyon *pehle|*Bharat *isi raaste|*duniya tak jaata tha,|aur us din|wo *raasta *phir *jaag gaya.", shots: ["w_sea_ship@dawn", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "RAASTA JAAGA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INSV Kaundinya, December 2025, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2209572

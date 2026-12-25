@@ -1,0 +1,22 @@
+# Relics of the Buddha's disciples flown to Mongolia, 30 May 2026. Every fact below is in the listed reports.
+name: gajraj-mongolia
+title: "Fauji jahaaz, par andar na hathiyar, na sipahi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2267150
+- https://www.tribuneindia.com/news/india/iaf-plane-with-lord-buddhas-relics-lands-in-mongolia/
+notes: "IL-76 Gajraj flew overnight from Delhi and landed in Mongolia at 11:25 am IST on 30 May 2026 with relics of Sariputta and Mahamoggallana, chief disciples of the Buddha; shown to the public for ten days."
+cover: w_plain_landj
+lines:
+- {say: "वायुसेना का|सबसे भारी जहाज़ों में से एक,|और अंदर|न हथियार,|न tank।", cap: "*Vayusena ka|*sabse *bhaari jahaazon mein se ek,|aur andar|*na *hathiyar,|*na *tank.", shots: ["w_plain_landj@dusty", {block: "w_desert_flight@night", at: 2}], mood: danger, big: "NA HATHIYAR"}
+- {say: "तो इस जहाज़ में|था क्या?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To is *jahaaz mein|*tha *kya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_landj@night", {block: "w_sea_flightj@night", at: 2}, {block: "w_plain_landj@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "May 2026,|Delhi की रात,|जहाज़ का नाम|गजराज,|और मंज़िल Mongolia।", cap: "*May *2026,|*Delhi ki *raat,|jahaaz ka naam|*Gajraj,|aur manzil *Mongolia.", shots: ["w_plain_landj@night:b", {block: "w_plain_salute@night", at: 2}], mood: dark, big: "GAJRAJ"}
+- {say: "अंदर थे|दो लोगों के पवित्र अवशेष,|जो ढाई हज़ार साल पहले|बुद्ध के साथ|चले थे।", cap: "Andar the|*2 *logon ke *pavitra *avshesh,|jo *2500 *saal *pehle|*Buddha ke *saath|chale the.", shots: ["w_hills_people@dawn", {block: "w_hills_village@dusty", at: 2}], mood: still, big: "2500 SAAL"}
+- {say: "सारिपुत्त|और महामोग्गल्लान,|बुद्ध के|दो सबसे बड़े शिष्य।", cap: "*Sariputta|aur *Maha *Moggallana,|*Buddha ke|*2 *sabse *bade *shishya.", shots: ["w_hills_people", {block: "w_hills_langar@dawn", at: 2}], mood: still, big: "BUDDHA KE SHISHYA"}
+- {say: "रात भर उड़ान चली,|हज़ारों kilometre,|पहाड़ों और रेगिस्तान के ऊपर,|और अंदर|पूरी ज़िम्मेदारी।", cap: "*Raat *bhar *udaan chali,|*hazaaron *kilometre,|*pahaadon aur *registaan ke *upar,|aur *andar|*poori *zimmedari.", shots: ["w_snow_flight@night", {block: "w_desert_flight@blue", at: 2}], mood: drive, big: "RAAT BHAR"}
+- {say: "तीस May की सुबह|ग्यारह बजकर पच्चीस पर|पहिए ज़मीन से लगे।", cap: "*30 *May ki *subah|*11 *bajkar *25 par|*pahiye *zameen se lage.", shots: ["w_plain_landj@dawn", {block: "w_plain_landj@dawn:b", at: 2}], mood: hope, big: "11:25"}
+- {say: "Mongolia में|बहुत लोग|बुद्ध को मानते हैं,|और दस दिन तक|लोग दर्शन को आते रहे।", cap: "*Mongolia mein|*bahut log|*Buddha ko maante hain,|aur *10 *din tak|log *darshan ko aate rahe.", shots: ["w_plain_people@dawn", {block: "w_hills_people@dawn:b", at: 2}], mood: hope, big: "10 DIN"}
+- {say: "हर उड़ान|जंग के लिए नहीं होती,|कुछ उड़ानें|दो देशों के|दिल जोड़ती हैं।", cap: "*Har *udaan|*jung ke liye *nahi hoti,|*kuchh *udaanein|*2 *deshon ke|*dil *jodti hain.", shots: ["w_sea_flightj@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "DIL JODTI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: IL-76, Mongolia, May 2026, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2267150

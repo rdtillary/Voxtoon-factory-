@@ -1,0 +1,22 @@
+# Women's cycling expedition Longewala to Delhi, September to October 2021. Every fact below is in the listed reports.
+name: cycle-longewala
+title: "14 mahila officer, 1009 kilometre, aur sirf cycle"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1762583
+- https://www.lokmattimes.com/national/tri-service-women-cycling-expedition-reaches-national-war-memorial
+notes: "Flagged off at the Longewala war memorial on 25 September 2021; 14 women officers led by Squadron Leader Snehal Satija; 1,009 km in 12 days; met students and villagers; ended at the National War Memorial, New Delhi."
+cover: w_desert_cycles
+lines:
+- {say: "नीचे तपती रेत,|सामने हज़ार kilometre,|और चलने के लिए|सिर्फ़|एक cycle।", cap: "Neeche *tapti *ret,|saamne *hazaar *kilometre,|aur chalne ke liye|*sirf|ek *cycle.", shots: ["w_desert_cycles", {block: "w_desert_cycles:c", at: 2}], mood: danger, big: "1009 KILOMETRE"}
+- {say: "तो रेगिस्तान से|Delhi तक कैसे पहुँचीं?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *registaan se|*Delhi tak *kaise pahunchin?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_desert_cycles@dawn", {block: "w_desert_march@dawn", at: 2}, {block: "w_desert_cycles:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "पच्चीस September 2021,|राजस्थान का लोंगेवाला,|जहाँ 1971 में|मुट्ठी भर जवानों ने|tank रोक दिए थे।", cap: "*25 *September *2021,|Rajasthan ka *Longewala,|jahan *1971 mein|*mutthi bhar *jawanon ne|*tank *rok diye the.", shots: ["w_desert_post@dusty", {block: "w_desert_burning", at: 2}], mood: dark, big: "LONGEWALA"}
+- {say: "वहीं से निकलीं|चौदह महिला officer,|तीनों सेनाओं की|साझी team।", cap: "*Wahin se nikli|*14 *mahila *officer,|*teeno *senaon ki|*saajhi team.", shots: ["w_desert_salute", {block: "w_desert_cycles:b", at: 2}], mood: drive, big: "14 OFFICER"}
+- {say: "आगे थीं|squadron leader स्नेहल,|और रास्ते में|न बहाना,|बस pedal।", cap: "*Aage thin|*squadron *leader *Snehal,|aur *raaste mein|*na *bahaana,|bas *pedal.", shots: ["w_desert_cycles@dawn:b", {block: "w_plain_cycles@dusty", at: 2}], mood: drive, big: "SNEHAL"}
+- {say: "हर दिन|क़रीब पचासी kilometre,|धूप में, हवा में,|थके हुए पैरों से।", cap: "*Har *din|*kareeb *85 *kilometre,|*dhoop mein, *hawa mein,|*thake hue *pairon se.", shots: ["w_plain_cycles", {block: "w_plain_cycles:b", at: 2}], mood: danger, big: "ROZ 85 KM"}
+- {say: "रास्ते में गाँव आते,|school आते,|और वो रुककर|लड़कियों से कहतीं,|तुम भी आ सकती हो।", cap: "Raaste mein *gaon aate,|*school aate,|aur wo *rukkar|*ladkiyon se kehtin,|*tum *bhi aa sakti ho.", shots: ["w_plain_village@dusty", {block: "w_plain_people@dawn", at: 2}], mood: hope, big: "TUM BHI"}
+- {say: "बारहवें दिन|सामने था|Delhi का|National War Memorial।", cap: "*12ve *din|saamne tha|*Delhi ka|*National *War *Memorial.", shots: ["w_plain_cycles@dawn", {block: "w_plain_cycles@dawn:c", at: 2}], mood: hope, big: "12 DIN"}
+- {say: "जहाँ से चलीं|वहाँ भी शहीदों के नाम थे,|जहाँ पहुँचीं|वहाँ भी,|बीच में था उनका सलाम।", cap: "*Jahan se chali|wahan bhi *shaheedon ke *naam the,|*jahan pahunchin|*wahan *bhi,|beech mein tha unka *salaam.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "SALAAM"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_desert_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: cycling team, October 2021, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1762583

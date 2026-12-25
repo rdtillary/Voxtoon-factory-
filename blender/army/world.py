@@ -432,6 +432,50 @@ def stitched():
     fn=lambda t:Matrix.Translation((0,2-1.6*t,-.35+.18*math.sin(t*1.1)))@Matrix.Rotation(.05*math.sin(t*.9),4,'Y')@Matrix.Rotation(.025*math.sin(t*1.1+1),4,'X');held(K.e,fn)
     for i,(x,y,a) in enumerate(((-1.2,.4,20),(1.2,1.6,-30),(-.6,7.2,10),(1.0,6.4,-20),(.2,-1.2,180))):jawan(idle(i),lambda t,x=x,y=y,a=a:fn(t)@Matrix.Translation((x,y,D+.05))@Matrix.Rotation(rad(a),4,'Z'),uni='navy',hat='hat')
     air();cams(a=[(0,(17,-24,6),(0,0,5)),(4,(14,-23,5),(0,-3,5))],b=[(0,(-9,-15,3),(0,0,4.6)),(4,(-8.4,-18,3),(0,-4,4.6))],c=[(0,(20,8,24),(0,0,3)),(4,(18,2,25),(0,-4,3))],lens=17,floor=1.6,shake=.03);end(.1)
+def dive():
+    """deep under water: two divers with lamps come down to an old wreck on the sea bed"""
+    sky('night');z=60.;K=Kit('uw');w=glow('uwall',(.004,.030,.055),1.0);bed=dirty('ubed',(.10,.14,.13),.95,.9);h=dirty('uhull',(.16,.13,.10),.9,1.);r=np.random.default_rng(4)
+    K.ball((0,0,8),(46,46,46),w);n=30;vs=[(-44+88*i/n,-44+88*j/n,.35*math.sin(i*.9)*math.cos(j*.7)+.12*r.normal()) for j in range(n+1) for i in range(n+1)];K.add(mesh('bed',vs,[[j*(n+1)+i,j*(n+1)+i+1,(j+1)*(n+1)+i+1,(j+1)*(n+1)+i] for j in range(n) for i in range(n)],bed))
+    K.cyl(2.7,(-9,9,1.5),(10,7.4,2.1),h,28,1.7);[K.cyl(2.78-.055*i,(-7.6+i*1.9,8.9-.16*i,1.55+.06*i),(-7.4+i*1.9,8.88-.16*i,1.56+.06*i),h,28) for i in range(9)];K.box((-1.5,8,4.7),(4.2,1.5,2.4),h,.4);K.cyl(.10,(-1,8,5.8),(-2.4,8.3,9.4),h,8);K.box((9.8,7.4,2.2),(.2,5.2,1.0),h);K.box((9.8,7.4,2.2),(.2,1.0,4.6),h)
+    for i in range(70):x,y=r.uniform(-16,16),r.uniform(-9,18);K.ball((x,y,.1),(r.uniform(.1,.55),r.uniform(.1,.5),r.uniform(.08,.3)),h)
+    put(K,0,0,0,z);b=soft('bub',(.75,.92,1),.35,0);tk=shade('tank',(.55,.42,.05),.4,.3)
+    for i,(x,y,hz,a) in enumerate(((-1.5,1.0,2.7,172),(1.7,2.4,3.5,190))):
+        f=lambda t,x=x,y=y,hz=hz,a=a,i=i:Matrix.Translation((x,y+.30*t,z+hz-.16*t+.08*math.sin(t*1.3+i)))@Matrix.Rotation(rad(a),4,'Z')@Matrix.Rotation(rad(62),4,'X')
+        Man(lambda t,i=i:dict(head=(-24,6*math.sin(t+i)),hands={'r':((-.16,-.62,1.42),(0,-1,.3),(0,0,-1)),'l':((.30,-.30,1.05),(.2,-1,0),(0,0,-1))},feet={'l':(.12,.16*math.sin(t*2.4+i),.10,30,0),'r':(-.12,-.16*math.sin(t*2.4+i),.10,30,0)}),f,kit=dict(plain=(.02,.022,.026),legs=(.02,.022,.026),hatcol=(.60,.45,.04),boot=(.03,.03,.03),tone=.5),hat='helmet')
+        T=Kit('tk');[T.cyl(.085,(s*.10,.24,.95),(s*.10,.24,1.50),tk,14) for s in(-1,1)];held(T.e,f)
+        L=Kit('dl');L.ball((0,0,0),(.05,.05,.05),glow('dlamp',(1,.95,.8),30));g=lambda t,f=f:Matrix.Translation(f(t)@Vector((-.16,-.72,1.46)));held(L.e,g);l=lamp((0,0,0),420,(.85,.97,1),.12,'SPOT',angle=1.25);tg=Vector((x*.8,8,z+2.2));held(l,lambda t,g=g,tg=tg:(lambda p:Matrix.Translation(p)@(p-tg).to_track_quat('Z','Y').to_matrix().to_4x4())(g(t).translation))
+        for q in range(16):
+            o=Kit('bb');s=.018+.022*r.random();o.ball((0,0,0),(s,s,s*.8),b);p0=r.uniform(0,4);dx=r.uniform(-.12,.12);held(o.e,lambda t,f=f,p0=p0,dx=dx,q=q:Matrix.Translation(f(0)@Vector((0,-.1,1.7))+Vector((dx+.06*math.sin(t*5+q),.2*t+dx,((t*.9+p0)%4)*1.0))))
+        R=lambda t:0
+        cyl(.018,(x,y+.6,z+hz+1.3),(x*.6,y-1.5,z+26),shade('ropel',(.50,.38,.20),.9),6)
+    lamp((0,-3,z+16),7500,(.18,.55,.75),6.);cams(a=[(0,(4.4,-5.4,z+3.4),(-.3,4,z+2.6)),(4,(3.6,-4.6,z+3.0),(-.3,4.6,z+2.4))],b=[(0,(-5.2,-1.2,z+1.6),(1.0,5.0,z+3.0)),(4,(-4.6,-.6,z+1.5),(1.0,5.6,z+2.6))],c=[(0,(0,-12,z+7.0),(0,6,z+2)),(4,(0,-10.6,z+6.4),(0,6,z+2))],lens=17,shake=.02);end()
+def airship():
+    """a big white airship without crew rises into the sky, small team on the ground; b: high up next to it"""
+    sky(SKY);A=Kit('as');w=shade('asw',(.78,.79,.80),.55);g=shade('asg',(.35,.37,.40),.6);A.ball((0,0,0),(3.0,10.5,3.0),w)
+    for a in(45,135,225,315):c,s_=math.cos(rad(a)),math.sin(rad(a));A.add(mesh('fin',[(c*1.6,6.4,s_*1.6),(c*4.2,8.4,s_*4.2),(c*4.2,10.4,s_*4.2),(c*.7,10.2,s_*.7)],[[0,1,2,3]],g))
+    A.box((0,-.6,-3.3),(1.1,2.6,.8),g,.15);[A.cyl(.02,(s*.4,y,-2.9),(s*1.2,y*2.2,-2.6),g,5) for s in(-1,1) for y in(-1.4,.4)];high=ANG=='b'
+    if high:
+        z=330.;held(A.e,lambda t:Matrix.Translation((.4*t,-1.0*t,z+.9*t))@Matrix.Rotation(rad(-7),4,'X'));air(600);cams(a=[(0,(17,-24,z+5),(0,0,z)),(4,(15,-25,z+6.5),(.8,-2,z+2.6))],lens=17)
+    else:
+        held(A.e,lambda t:Matrix.Translation((.5*t,2-.4*t,gz(0,0)+10+1.7*t))@Matrix.Rotation(rad(-10-2*t),4,'X'))
+        for i,(x,y,a) in enumerate(((-2.4,-3,160),(-1.2,-4,175),(.6,-3.4,186),(2.0,-4.4,200),(3.4,-2.6,215))):person(idle(i,(-26,0)),still(x,y,a),i)
+        put(jeep(),-7,1,30);air(300);cams(a=[(0,(5,-15,1.7),(0,1,8.0)),(4,(4,-14,1.7),(1,1,11.5))],lens=15,floor=.5)
+    end()
+def cycles():
+    """a group on bicycles on the road, blue jerseys and helmets"""
+    sky(SKY);v=4.2;d=shade('chass',(.03,.03,.032),.6);m=shade('mbm',(.35,.35,.36),.3,.8);k=shade('tyre',(.018,.018,.019),.9)
+    for i,(x,y) in enumerate(((0,0),(1.3,2.6),(-1.2,3.8),(.4,6.4),(-1.0,8.8))):
+        K=Kit('cy');c=shade('cyc%d'%i,((.45,.03,.03),(.03,.10,.35),(.55,.55,.55),(.03,.20,.10),(.45,.24,.02))[i],.4)
+        for yy in(-.52,.50):
+            [K.cyl(.013,(0,yy+.33*math.cos(a),.35+.33*math.sin(a)),(0,yy+.33*math.cos(a+.33),.35+.33*math.sin(a+.33)),k,6) for a in np.arange(0,6.28,.314)]
+            [K.cyl(.003,(0,yy,.35),(0,yy+.33*math.cos(a),.35+.33*math.sin(a)),m,4) for a in np.arange(0,6.28,.52)]
+        for a,b in(((0,-.40,.88),(0,-.02,.30)),((0,-.40,.92),(0,.20,.86)),((0,-.02,.30),(0,.22,.96)),((0,-.02,.30),(0,.50,.35)),((0,.20,.80),(0,.50,.35)),((0,-.38,.98),(0,-.52,.35))):K.cyl(.017,a,b,c,8)
+        K.box((0,.23,.98),(.13,.25,.05),d,.02);K.cyl(.013,(-.24,-.44,1.02),(.24,-.44,1.02),d,8);K.cyl(.012,(-.12,-.02,.30),(.12,-.02,.30),m,8)
+        fn=lambda t,x=x,y=y,i=i:Matrix.Translation((x,y+8-v*t,gz(x,y+8-v*t)))@Matrix.Rotation(rad(1.6*math.sin(t*3+i)),4,'Y');held(K.e,fn)
+        def pose(t,i=i):
+            a=t*7+i*1.7;F=lambda s,a:(s*.11,-.30+.16*math.cos(a),.24+.16*math.sin(a),10,0);return dict(hip=(0,.0,.06),lean=34,head=(-26,4*math.sin(t+i)),feet={'l':F(1,a),'r':F(-1,a+math.pi)},hands={'l':((.21,-.70,1.02),(0,-1,-.3),(0,0,-1)),'r':((-.21,-.70,1.02),(0,-1,-.3),(0,0,-1))},knee={'l':(.12,-3,1.2),'r':(-.12,-3,1.2)})
+        Man(pose,lambda t,fn=fn:fn(t)@Matrix.Translation((0,.27,0)),kit=dict(plain=(.04,.14,.38),legs=(.03,.03,.04),hatcol=(.70,.70,.68),boot=(.05,.05,.06),tone=.5),hat='helmet')
+    air();B=lambda t:(0,11-v*t,gz(0,11-v*t));cams(a=ride(B,(3.2,-7.2,1.6),(2.6,-6.6,1.5),(0,0,.9),(0,0,.9)),b=ride(B,(-4.6,-1.4,1.5),(-4.2,-2.2,1.5),(0,-.4,.9),(0,-.4,.9)),c=ride(B,(7,-9,6),(6,-10,5.6),(0,1,.6),(0,1,.6)),lens=18,floor=.5);end()
 def custody():
     """men with raised hands sit on deck, commandos around them"""
     sky(SKY);K=Kit('dk');d=dirty('deck2',(.15,.09,.065),.8,.6);g=dirty('navy2',(.50,.49,.44),.6);K.box((0,6,4.9),(26,60,.2),d);[K.cyl(.035,(s*12.6,y,5),(s*12.6,y,6.1),g,6) for s in(-1,1) for y in range(-20,34,2)];[K.cyl(.03,(s*12.6,-22,z),(s*12.6,34,z),g,6) for s in(-1,1) for z in(5.55,6.08)];K.box((0,26,10),(20,8,10),g,.2);[K.box((x,21.9,z),(1.2,.2,1.0),shade('glass',(.02,.03,.045),.06,.3)) for x in np.linspace(-8,8,8) for z in(8,11.5,14)];K.box((0,13,5.8),(12,7,1.6),d,.2)
@@ -796,18 +840,27 @@ def lower():
     c=cyl(.018,(0,0,0),(0,0,1),shade('chass',(.03,.03,.032),.6),6);c.rotation_mode='QUATERNION'
     for f in range(-1,N+3,2):t=max(f-1,0)/FPS;a=Vector((*sw(t),up(t)+1.75));b=Vector(hp(t))+Vector((1.2,-1.5,-.3));c.location=a;c.rotation_quaternion=(b-a).to_track_quat('Z','Y');c.scale=(1,1,(b-a).length);[c.keyframe_insert(q,frame=f) for q in('location','rotation_quaternion','scale')]
     air();cams(a=[(0,(2.9,-1.0,14.4),(1.0,1.2,6)),(4,(2.4,-1.7,11.0),(.8,1.4,3.6))],b=[(0,(-3.4,-4.6,4.0),(1.0,1.2,8.5)),(4,(-2.6,-5.2,3.8),(1.1,1.2,7.0))],lens=15,shake=.02);end()
-def ward():
-    """hospital room: the mother in bed with her newborn"""
+def ward(kind='mother'):
+    """hospital room: the mother in bed with her newborn (patient: a man with an oxygen cylinder, childward: a child; doctors in white)"""
     sky(SKY);z=gz(0,0)+.6;wl=shade('wardw',(.62,.66,.62),.8);lo=shade('wardl',(.22,.40,.38),.7);fl=shade('wardf',(.42,.40,.36),.35);wh=shade('white',(.8,.8,.8),.6);st=shade('steel',(.55,.57,.60),.3,.8);K=Kit('room')
     K.box((0,0,-.35),(7,7,.7),fl);K.box((0,2.6,.6),(7,.16,1.2),lo);K.box((0,2.6,2.8),(7,.16,.8),wl);[K.box((x,2.6,1.8),(w,.16,1.2),wl) for x,w in((-2.6,1.8),(2.6,1.8),(0,1.0))];K.box((-3.4,0,1.6),(.16,7,3.2),wl);K.box((3.4,0,1.6),(.16,7,3.2),wl);K.box((0,.2,3.25),(7,5.2,.1),wh)
     [K.box((x+d,2.58,1.8),(.05,.1,1.2),wh) for x in(-1.1,1.1) for d in(-.58,0,.58)]
     K.box((0,.95,.50),(1.0,2.1,.10),st,.02);K.box((0,.95,.62),(.96,2.05,.16),wh,.06);K.box((0,1.72,.76),(.62,.38,.14),wh,.06);[K.cyl(.025,(sx*.47,y,0),(sx*.47,y,.9 if y<0 else 1.15),st,10) for sx in(-1,1) for y in(-.1,2.0)];[K.cyl(.02,(-.47,y,h_),(.47,y,h_),st,10) for y,h_ in((-.1,.9),(2.0,1.15),(2.0,.9))]
     K.box((0,.42,.91),(.94,1.16,.42),shade('blank',(.16,.30,.46),.95),.12);K.cyl(.015,(.95,1.9,0),(.95,1.9,1.9),st,8);K.box((.95,1.84,1.75),(.13,.05,.22),shade('drip',(.7,.78,.8),.2),.02)
-    K.ball((.02,1.17,.96),(.21,.12,.11),shade('babyc',(.80,.62,.30),.95));K.ball((-.19,1.21,.99),(.075,.075,.075),shade('babys',(.34,.17,.10),.55));K.ball((-.20,1.235,1.015),(.074,.074,.066),shade('babyc',(.80,.62,.30),.95));put(K,0,0,0,z)
-    L=Matrix.Translation((0,.12,z+.72))@Matrix.Rotation(rad(-86),4,'X');person(lambda t:dict(lean=0,head=(16,10+4*math.sin(t*.6)),hands={'l':((.16,-.26,1.12),(-.8,-.1,.1),(0,1,0)),'r':((-.18,-.24,1.18),(.8,-.1,.1),(0,1,0))},feet={'l':(.10,-.02,0,-20,8),'r':(-.10,-.02,0,-20,-8)}),lambda t:L,1,woman=True)
-    person(idle(0,(24,10)),at(-1.02,1.25,z,70),2);person(idle(2,(20,-8)),at(.98,.75,z,-82),4,woman=True);person(idle(4,(14,0)),at(-.98,.45,z,80),3,child=.66)
+    K.cyl(.11,(1.25,1.95,0),(1.25,1.95,1.25),shade('oxy',(.03,.10,.06),.4),16) if kind!='mother' else None;K.ball((1.25,1.95,1.27),(.10,.10,.09),wh) if kind!='mother' else None
+    if kind=='mother':K.ball((.02,1.17,.96),(.21,.12,.11),shade('babyc',(.80,.62,.30),.95));K.ball((-.19,1.21,.99),(.075,.075,.075),shade('babys',(.34,.17,.10),.55));K.ball((-.20,1.235,1.015),(.074,.074,.066),shade('babyc',(.80,.62,.30),.95))
+    put(K,0,0,0,z)
+    if kind!='mother':
+        kid=kind=='childward';sc_=.68 if kid else 1.;L=Matrix.Translation((0,.62 if kid else .12,z+.72))@Matrix.Rotation(rad(-86),4,'X')@Matrix.Scale(sc_,4);dr=dict(plain=(.74,.76,.76),legs=(.08,.09,.12),boot=(.05,.04,.035),tone=.5)
+        person(lambda t:dict(lean=0,head=(12,6*math.sin(t*.6)),hands={'l':((.24,-.10,1.02),(0,-.2,-1),(0,1,0)),'r':((-.24,-.10,1.02),(0,-.2,-1),(0,1,0))},feet={'l':(.10,-.02,0,-20,8),'r':(-.10,-.02,0,-20,-8)}),lambda t:L,1 if kid else 4)
+        Man(idle(0,(22,8),6,hands=lambda t:{'r':((-.14,-.50,1.10+.02*math.sin(t*2)),(0,-1,-.2),(0,0,-1))}),at(-1.02,1.0,z,72),kit=dr,hat='hair',curl=.4);Man(idle(2,(20,-8)),at(1.0,.75,z,-82),kit=dr,hat='hair',curl=.4);person(idle(4,(14,0)),at(-1.0,.15,z,60),3,woman=True)
+    else:
+        L=Matrix.Translation((0,.12,z+.72))@Matrix.Rotation(rad(-86),4,'X');person(lambda t:dict(lean=0,head=(16,10+4*math.sin(t*.6)),hands={'l':((.16,-.26,1.12),(-.8,-.1,.1),(0,1,0)),'r':((-.18,-.24,1.18),(.8,-.1,.1),(0,1,0))},feet={'l':(.10,-.02,0,-20,8),'r':(-.10,-.02,0,-20,-8)}),lambda t:L,1,woman=True)
+        person(idle(0,(24,10)),at(-1.02,1.25,z,70),2);person(idle(2,(20,-8)),at(.98,.75,z,-82),4,woman=True);person(idle(4,(14,0)),at(-.98,.45,z,80),3,child=.66)
     lamp((0,-.6,z+2.95),95,(1,.90,.76),.5);lamp((1.6,1.0,z+2.9),45,(1,.92,.80),.4)
     cams(a=[(0,(.75,-1.6,z+2.1),(0,1.0,z+.95)),(3,(.35,-.95,z+2.0),(-.03,1.15,z+.98))],b=[(0,(.42,.15,z+1.95),(-.06,1.28,z+1.0)),(3,(.25,.2,z+1.85),(-.08,1.28,z+1.0))],lens=16,floor=.3,shake=.006);end(.55)
+def patient():ward('patient')
+def childward():ward('childward')
 def scramble():
     """rain on the airfield: the crew runs back to its helicopter"""
     sky(SKY);h=chopper();put(h,0,4,-62,gz(0,4)+1.40)
@@ -1077,6 +1130,6 @@ def citadel():
     person(idle(3,(-10,20),0,hands=lambda t:{'l':((.12,-.40,1.25),(0,-1,.6),(0,0,1)),'r':((-.08,-.18,1.52),(.2,-.1,1),(1,0,0))}),at(.55,1.5,z,-150),4);person(idle(5,(8,0)),at(-.75,1.2,z,150),1)
     lamp((0,.4,z+2.25),46,(1,.70,.38),.12);lamp((0,2.2,z+2.1),12,(1,.12,.06),.1);cams(a=[(0,(.5,-2.6,z+1.8),(-.1,1.4,z+1.05)),(4,(.2,-1.8,z+1.7),(-.1,1.6,z+1.05))],b=[(0,(-1.0,-1.9,z+1.35),(1.9,.6,z+.95)),(4,(-1.1,-1.2,z+1.35),(1.9,.9,z+.95))],lens=15,floor=.2,shake=.006);end(.55)
 import env as env_,scene as scene_
-ACT=dict(newcarrier=newcarrier,tunnel=tunnel,carrier=carrier,skijump=skijump,swim=swim,bike=bikes,riders=riders,loadplane=loadplane,locust=locust,climbers=climbers,summit=summit,stitched=stitched,tilt=tilt,zodiac=zodiac,boarders=boarders,tankriver=tankriver,listing=listing,spray=spray,rig=rig,engine=engine,supply=supply,skiff=skiff,drift=drift,cargo=cargo,lostcar=lostcar,carhelp=carhelp,wildfire=wildfire,bambi=bambi,plough=plough,control=control,citadel=citadel,incabin=incabin,childlift=childlift,rescued=rescued,lookout=lookout,barge=barge,digout=digout,langar=langar,stranded=stranded,checkup=checkup,street=street,cockpit=cockpit,lower=lower,ward=ward,scramble=scramble,tarini=tarini,fishboat=fishboat,fishaid=fishaid,fishnavy=fishaid,fireship=fireship,firehose=firehose,shipwinch=shipwinch,overboard=overboard,ropeway=ropeway,snowcars=snowcars,paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
+ACT=dict(patient=patient,childward=childward,dive=dive,airship=airship,cycles=cycles,newcarrier=newcarrier,tunnel=tunnel,carrier=carrier,skijump=skijump,swim=swim,bike=bikes,riders=riders,loadplane=loadplane,locust=locust,climbers=climbers,summit=summit,stitched=stitched,tilt=tilt,zodiac=zodiac,boarders=boarders,tankriver=tankriver,listing=listing,spray=spray,rig=rig,engine=engine,supply=supply,skiff=skiff,drift=drift,cargo=cargo,lostcar=lostcar,carhelp=carhelp,wildfire=wildfire,bambi=bambi,plough=plough,control=control,citadel=citadel,incabin=incabin,childlift=childlift,rescued=rescued,lookout=lookout,barge=barge,digout=digout,langar=langar,stranded=stranded,checkup=checkup,street=street,cockpit=cockpit,lower=lower,ward=ward,scramble=scramble,tarini=tarini,fishboat=fishboat,fishaid=fishaid,fishnavy=fishaid,fireship=fireship,firehose=firehose,shipwinch=shipwinch,overboard=overboard,ropeway=ropeway,snowcars=snowcars,paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
 if __name__=='__main__':
     t=time.time();ACT[ACTION]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)

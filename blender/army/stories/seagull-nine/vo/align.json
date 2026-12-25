@@ -1,0 +1,381 @@
+{
+ "sec": 50.672375,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*9000 *ton *tel",
+   "say": "नौ हज़ार ton तेल",
+   "a": 0.14,
+   "b": 1.64,
+   "ok": 0.96
+  },
+  {
+   "line": 1,
+   "cap": "se bhara *tanker,",
+   "say": "से भरा tanker,",
+   "a": 1.74,
+   "b": 2.66,
+   "ok": 0.93
+  },
+  {
+   "line": 1,
+   "cap": "usme *paani ghus raha tha,",
+   "say": "उसमें पानी घुस रहा था,",
+   "a": 2.902,
+   "b": 4.254,
+   "ok": 0.98
+  },
+  {
+   "line": 1,
+   "cap": "aur wo",
+   "say": "और वो",
+   "a": 4.516,
+   "b": 4.756,
+   "ok": 0.79
+  },
+  {
+   "line": 1,
+   "cap": "*palatne waala tha.",
+   "say": "पलटने वाला था।",
+   "a": 4.896,
+   "b": 5.736,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "To *doobte *tanker ko",
+   "say": "तो डूबते tanker को",
+   "a": 6.178,
+   "b": 7.278,
+   "ok": 0.9
+  },
+  {
+   "line": 2,
+   "cap": "seedha *kaise kiya gaya?",
+   "say": "सीधा कैसे किया गया?",
+   "a": 7.378,
+   "b": 8.418,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 8.85,
+   "b": 10.042,
+   "ok": 0.9
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 10.122,
+   "b": 11.102,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 11.224,
+   "b": 12.144,
+   "ok": 0.9
+  },
+  {
+   "line": 3,
+   "cap": "*27 *September *2026,",
+   "say": "सत्ताईस September 2026,",
+   "a": 12.636,
+   "b": 14.576,
+   "ok": 0.85
+  },
+  {
+   "line": 3,
+   "cap": "Odisha ka *Paradip,",
+   "say": "Odisha का Paradip,",
+   "a": 14.848,
+   "b": 15.928,
+   "ok": 0.63
+  },
+  {
+   "line": 3,
+   "cap": "subah *saadhe *7 baje",
+   "say": "सुबह साढ़े सात बजे",
+   "a": 16.13,
+   "b": 17.25,
+   "ok": 0.74
+  },
+  {
+   "line": 3,
+   "cap": "jahaaz *Seagull *nine se",
+   "say": "जहाज़ Seagull nine से",
+   "a": 17.462,
+   "b": 18.844,
+   "ok": 0.85
+  },
+  {
+   "line": 3,
+   "cap": "*madad ki pukaar aayi.",
+   "say": "मदद की पुकार आई।",
+   "a": 18.924,
+   "b": 19.784,
+   "ok": 0.85
+  },
+  {
+   "line": 4,
+   "cap": "*Engine *band tha,",
+   "say": "Engine बंद था,",
+   "a": 20.244,
+   "b": 20.944,
+   "ok": 0.78
+  },
+  {
+   "line": 4,
+   "cap": "neeche ki ek *tank",
+   "say": "नीचे की एक tank",
+   "a": 21.226,
+   "b": 22.186,
+   "ok": 0.89
+  },
+  {
+   "line": 4,
+   "cap": "*paani se bhar rahi thi,",
+   "say": "पानी से भर रही थी,",
+   "a": 22.306,
+   "b": 23.266,
+   "ok": 0.93
+  },
+  {
+   "line": 4,
+   "cap": "aur andar",
+   "say": "और अंदर",
+   "a": 23.508,
+   "b": 23.888,
+   "ok": 0.91
+  },
+  {
+   "line": 4,
+   "cap": "*23 *log the.",
+   "say": "तेईस लोग थे।",
+   "a": 23.988,
+   "b": 24.628,
+   "ok": 0.87
+  },
+  {
+   "line": 5,
+   "cap": "*Coast *Guard ka",
+   "say": "Coast Guard का",
+   "a": 25.06,
+   "b": 25.7,
+   "ok": 0.9
+  },
+  {
+   "line": 5,
+   "cap": "jahaaz *Vishwast pahuncha,",
+   "say": "जहाज़ Vishwast पहुँचा,",
+   "a": 25.8,
+   "b": 27.02,
+   "ok": 0.88
+  },
+  {
+   "line": 5,
+   "cap": "aur ek *special *team",
+   "say": "और एक special team",
+   "a": 27.282,
+   "b": 28.102,
+   "ok": 0.95
+  },
+  {
+   "line": 5,
+   "cap": "usi *jhuke hue jahaaz par",
+   "say": "उसी झुके हुए जहाज़ पर",
+   "a": 28.262,
+   "b": 29.482,
+   "ok": 0.9
+  },
+  {
+   "line": 5,
+   "cap": "*chadh gayi.",
+   "say": "चढ़ गई।",
+   "a": 29.562,
+   "b": 29.902,
+   "ok": 0.71
+  },
+  {
+   "line": 6,
+   "cap": "*Pump utaare gaye,",
+   "say": "Pump उतारे गए,",
+   "a": 30.304,
+   "b": 31.084,
+   "ok": 0.68
+  },
+  {
+   "line": 6,
+   "cap": "paani *bahar phenka,",
+   "say": "पानी बाहर फेंका,",
+   "a": 31.286,
+   "b": 32.146,
+   "ok": 0.91
+  },
+  {
+   "line": 6,
+   "cap": "aur *toote hue *pipe",
+   "say": "और टूटे हुए pipe",
+   "a": 32.388,
+   "b": 33.308,
+   "ok": 0.88
+  },
+  {
+   "line": 6,
+   "cap": "*ek *ek karke",
+   "say": "एक एक करके",
+   "a": 33.448,
+   "b": 33.988,
+   "ok": 0.95
+  },
+  {
+   "line": 6,
+   "cap": "*band kiye.",
+   "say": "बंद किए।",
+   "a": 34.068,
+   "b": 34.468,
+   "ok": 0.81
+  },
+  {
+   "line": 7,
+   "cap": "Upar se",
+   "say": "ऊपर से",
+   "a": 34.95,
+   "b": 35.31,
+   "ok": 0.92
+  },
+  {
+   "line": 7,
+   "cap": "*Dornier vimaan *nazar rakhe tha,",
+   "say": "Dornier विमान नज़र रखे था,",
+   "a": 35.41,
+   "b": 36.89,
+   "ok": 0.89
+  },
+  {
+   "line": 7,
+   "cap": "ki *tel samudra mein",
+   "say": "कि तेल समुद्र में",
+   "a": 37.112,
+   "b": 38.072,
+   "ok": 0.72
+  },
+  {
+   "line": 7,
+   "cap": "*na *phail jaaye.",
+   "say": "न फैल जाए।",
+   "a": 38.132,
+   "b": 38.692,
+   "ok": 0.64
+  },
+  {
+   "line": 8,
+   "cap": "Jahaaz *sambhal gaya,",
+   "say": "जहाज़ सँभल गया,",
+   "a": 39.134,
+   "b": 39.954,
+   "ok": 0.53
+  },
+  {
+   "line": 8,
+   "cap": "*23 ke *23 log",
+   "say": "तेईस के तेईस लोग",
+   "a": 40.176,
+   "b": 41.116,
+   "ok": 0.58
+  },
+  {
+   "line": 8,
+   "cap": "*surakshit rahe,",
+   "say": "सुरक्षित रहे,",
+   "a": 41.176,
+   "b": 41.796,
+   "ok": 0.75
+  },
+  {
+   "line": 8,
+   "cap": "aur ek *tug",
+   "say": "और एक tug",
+   "a": 42.028,
+   "b": 42.46,
+   "ok": 0.65
+  },
+  {
+   "line": 8,
+   "cap": "use *kheench kar le gayi.",
+   "say": "उसे खींचकर ले गई।",
+   "a": 42.52,
+   "b": 43.44,
+   "ok": 0.67
+  },
+  {
+   "line": 9,
+   "cap": "*Log bhi bache,",
+   "say": "लोग भी बचे,",
+   "a": 43.88,
+   "b": 44.5,
+   "ok": 0.64
+  },
+  {
+   "line": 9,
+   "cap": "aur *samudra bhi",
+   "say": "और समुद्र भी",
+   "a": 44.76,
+   "b": 45.4,
+   "ok": 0.74
+  },
+  {
+   "line": 9,
+   "cap": "*saaf raha.",
+   "say": "साफ़ रहा।",
+   "a": 45.48,
+   "b": 45.92,
+   "ok": 0.68
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 46.332,
+   "b": 47.012,
+   "ok": 0.6
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 47.052,
+   "b": 47.712,
+   "ok": 0.74
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 48.064,
+   "b": 49.104,
+   "ok": 0.59
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 49.304,
+   "b": 49.844,
+   "ok": 0.68
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 49.884,
+   "b": 50.564,
+   "ok": 0.59
+  }
+ ]
+}

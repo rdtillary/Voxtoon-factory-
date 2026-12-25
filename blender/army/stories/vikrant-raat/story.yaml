@@ -1,0 +1,22 @@
+# First night landing of a MiG-29K on INS Vikrant, 24 May 2023. Every fact below is in the listed reports.
+name: vikrant-raat
+title: "Raat, samudra, aur chalte jahaaz par fighter jet utaarna"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1927354
+- https://www.tribuneindia.com/news/nation/mig-29k-fighter-makes-maiden-night-landing-on-ins-vikrant-navy-terms-it-historic-milestone-511201
+notes: "First day landing of LCA Navy and MiG-29K on 6 February 2023; first night landing on 24 May 2023."
+cover: w_sea_carrier
+lines:
+- {say: "काली रात,|काला समुद्र,|और एक pilot को|हिलते हुए जहाज़ पर|उतरना था।", cap: "*Kaali *raat,|*kaala *samudra,|aur ek *pilot ko|*hilte hue jahaaz par|*utarna tha.", shots: ["w_sea_carrier@night:b", {block: "w_sea_newcarrier@night", at: 2}], mood: danger, big: "KAALI RAAT"}
+- {say: "तो अँधेरे में|ये jet कैसे उतरा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *andhere mein|ye *jet *kaise utra?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_carrier@night", {block: "w_sea_lookout@night", at: 2}, {block: "w_sea_carrier@night:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "चौबीस May 2023,|जहाज़ INS Vikrant,|और jet|MiG उनतीस K।", cap: "*24 *May *2023,|jahaaz *INS *Vikrant,|aur jet|*MiG *29 *K.", shots: ["w_sea_newcarrier@blue", {block: "w_sea_newcarrier@night:b", at: 2}], mood: dark, big: "MiG-29K"}
+- {say: "ज़मीन पर runway|दो kilometre से लंबा होता है,|यहाँ जगह है|बस कुछ सौ metre।", cap: "Zameen par *runway|*2 *kilometre se *lamba hota hai,|yahan *jagah hai|bas *kuchh *sau *metre.", shots: ["w_plain_takeoff", {block: "w_sea_newcarrier:c", at: 2}], mood: danger, big: "KUCHH SAU METRE"}
+- {say: "दिन में ये काम|तीन महीने पहले|हो चुका था,|पर रात में|आँखें धोखा देती हैं।", cap: "*Din mein ye kaam|*3 *mahine *pehle|ho chuka tha,|par *raat mein|*aankhein *dhokha deti hain.", shots: ["w_sea_carrier", {block: "w_sea_skijump@dusty", at: 2}], mood: still, big: "AANKHEIN DHOKHA"}
+- {say: "न ज़मीन दिखती है,|न आसमान,|बस छोटी सी रोशनी,|और उस पर|पूरा भरोसा।", cap: "*Na *zameen dikhti hai,|*na *aasmaan,|bas *chhoti si *roshni,|aur us par|*poora *bharosa.", shots: ["w_sea_jets@night", {block: "w_sea_control", at: 2}], mood: danger, big: "BAS ROSHNI"}
+- {say: "Jet नीचे आया,|पीछे का hook|deck पर लगी तार में फँसा,|और कुछ ही second में|वो रुक गया।", cap: "*Jet *neeche aaya,|peeche ka *hook|deck par lagi *taar mein *phansa,|aur *kuchh hi *second mein|wo *ruk gaya.", shots: ["w_sea_carrier@blue", {block: "w_sea_carrier@blue:b", at: 2}], mood: drive, big: "HOOK, TAAR, STOP"}
+- {say: "नौसेना ने कहा,|ये एक|ऐतिहासिक पड़ाव है,|क्योंकि अब Vikrant|रात में भी जागता है।", cap: "*Nausena ne kaha,|ye ek|*aitihaasik *padaav hai,|kyunki ab *Vikrant|*raat mein bhi *jaagta hai.", shots: ["w_sea_newcarrier@dawn:b", {block: "w_sea_salute@dawn", at: 2}], mood: hope, big: "RAAT MEIN BHI"}
+- {say: "जहाज़ भी अपना,|deck भी अपना,|और हौसला|तो हमेशा से|अपना था।", cap: "*Jahaaz bhi *apna,|*deck bhi *apna,|aur *hausla|to *hamesha se|*apna tha.", shots: ["w_sea_skijump@dawn", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "APNA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: MiG-29K, INS Vikrant, May 2023, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1927354

@@ -1,0 +1,22 @@
+# INS Sharda takes oxygen to Lakshadweep, 25 April 2021. Every fact below is in the listed reports.
+name: sharda-dweep
+title: "Chhote dweep, aur oxygen sirf jahaaz se aa sakti thi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1713976
+- https://maritime-executive.com/article/as-india-s-covid-crisis-grows-its-navy-takes-active-role-in-response
+notes: "INS Sharda from Kochi reached Kavaratti early on 25 April 2021 with 35 cylinders, test kits, PPE; went on to Minicoy; 41 empty cylinders back to Kochi on the vessel Meghna; doctor and team to Kadmat; ten beds kept free in Kochi."
+cover: w_sea_ship
+lines:
+- {say: "समुद्र के बीच|छोटे छोटे द्वीप,|वहाँ मरीज़ बढ़ रहे थे,|और oxygen का|कोई कारख़ाना नहीं।", cap: "*Samudra ke beech|*chhote chhote *dweep,|wahan *mareez badh rahe the,|aur *oxygen ka|*koi *kaarkhaana *nahi.", shots: ["w_sea_flight@dusty:b", {block: "w_hills_patient", at: 2}], mood: danger, big: "DWEEP"}
+- {say: "तो इन द्वीपों तक|साँसें कैसे पहुँचीं?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To in *dweepon tak|*saansein *kaise pahunchin?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_ferry@dusty", {block: "w_sea_ship@dusty:b", at: 2}, {block: "w_sea_flight@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "April 2021,|Lakshadweep,|Kerala के तट से|सैकड़ों kilometre दूर।", cap: "*April *2021,|*Lakshadweep,|*Kerala ke tat se|*sainkdon *kilometre *door.", shots: ["w_sea_flight@dawn", {block: "w_sea_cargo@dusty", at: 2}], mood: dark, big: "LAKSHADWEEP"}
+- {say: "यहाँ सड़क नहीं जाती,|जो भी चाहिए,|या तो हवा से आता है,|या लहरों से।", cap: "Yahan *sadak *nahi jaati,|jo bhi chahiye,|ya to *hawa se aata hai,|ya *lehron se.", shots: ["w_sea_lookout", {block: "w_sea_shipheli", at: 2}], mood: still, big: "SADAK NAHI"}
+- {say: "तो नौसेना ने|एक mission शुरू किया,|नाम रखा|Oxygen Express।", cap: "To *Nausena ne|ek *mission shuru kiya,|naam rakha|*Oxygen *Express.", shots: ["w_sea_control", {block: "w_sea_ship@night", at: 2}], mood: drive, big: "OXYGEN EXPRESS"}
+- {say: "पच्चीस April,|सुबह होने से पहले,|INS शारदा|पैंतीस cylinder लेकर|कवरत्ती पहुँच गया।", cap: "*25 *April,|*subah hone se *pehle,|INS *Sharda|*35 *cylinder lekar|*Kavaratti pahunch gaya.", shots: ["w_sea_ship@blue", {block: "w_sea_ferry@blue", at: 2}], mood: drive, big: "35 CYLINDER"}
+- {say: "सामान उतरा,|और जहाज़ रुका नहीं,|सीधा अगले द्वीप,|Minicoy की तरफ़।", cap: "*Saamaan utra,|aur jahaaz *ruka *nahi,|seedha *agle *dweep,|*Minicoy ki taraf.", shots: ["w_sea_ship@dawn", {block: "w_sea_lookout@dawn", at: 2}], mood: drive, big: "RUKA NAHI"}
+- {say: "इकतालीस ख़ाली cylinder|दूसरे जहाज़ से|वापस Kochi गए,|भरकर|फिर लौटने के लिए।", cap: "*41 *khaali *cylinder|*doosre jahaaz se|*waapas *Kochi gaye,|*bharkar|phir *lautne ke liye.", shots: ["w_sea_cargo@dawn", {block: "w_sea_engine", at: 2}], mood: drive, big: "41 KHAALI"}
+- {say: "और एक द्वीप पर|नौसेना का doctor|ख़ुद रुक गया,|ताकि कोई|अकेला न रहे।", cap: "Aur ek *dweep par|*Nausena ka *doctor|*khud *ruk gaya,|taaki koi|*akela *na *rahe.", shots: ["w_hills_patient:b", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "AKELA NA RAHE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Lakshadweep, April 2021, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1713976

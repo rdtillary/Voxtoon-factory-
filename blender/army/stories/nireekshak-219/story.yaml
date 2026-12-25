@@ -1,0 +1,22 @@
+# INS Nireekshak, deepest salvage in Indian waters, Arabian Sea, early 2023. Every fact below is in the listed reports.
+name: nireekshak-219
+title: "219 metre neeche, jahan suraj kabhi nahi pahunchta"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1900823
+- https://theprint.in/india/ins-nireekshak-awarded-on-the-spot-navy-chief-unit-citation-for-salvage-ops/1387481
+notes: "Salvage at 219 m, deepest in the country's waters; record dive 257 m; dive support and submarine rescue ship built 1985; wreath at 80 m for INS Khukri; Navy chief gave the unit citation on the spot, 20 February 2023."
+cover: w_sea_dive
+lines:
+- {say: "ऊपर दो सौ उन्नीस metre पानी,|चारों तरफ़ अँधेरा,|और वहाँ|इंसान|काम कर रहे थे।", cap: "*Upar *219 *metre *paani,|chaaron taraf *andhera,|aur wahan|*insaan|*kaam kar rahe the.", shots: ["w_sea_dive", {block: "w_sea_dive:b", at: 2}], mood: danger, big: "219 METRE"}
+- {say: "तो इतनी गहराई में|कोई काम कैसे करता है?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itni *gehraai mein|koi *kaam *kaise karta hai?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_dive:c", {block: "w_sea_ship@dusty", at: 2}, {block: "w_sea_dive:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "2023 की शुरुआत,|अरब सागर,|और जहाज़ का नाम|INS निरीक्षक।", cap: "*2023 ki *shuruaat,|*Arab *Saagar,|aur jahaaz ka naam|INS *Nireekshak.", shots: ["w_sea_ship@dawn", {block: "w_sea_ship@dawn:b", at: 2}], mood: dark, big: "NIREEKSHAK"}
+- {say: "ये जहाज़|लड़ने के लिए नहीं है,|ये उन चीज़ों|और लोगों के लिए है|जो नीचे रह गए।", cap: "Ye jahaaz|*ladne ke liye *nahi hai,|ye un *cheezon|aur *logon ke liye hai|jo *neeche *reh gaye.", shots: ["w_sea_lookout", {block: "w_sea_engine", at: 2}], mood: still, big: "JO NEECHE REH GAYE"}
+- {say: "इतनी गहराई में|पानी का दबाव|ज़मीन के मुक़ाबले|क़रीब बाईस गुना होता है।", cap: "Itni *gehraai mein|*paani ka *dabaav|*zameen ke *mukable|*kareeb *22 *guna hota hai.", shots: ["w_sea_dive@dusty:b", {block: "w_sea_dive", at: 2}], mood: danger, big: "22 GUNA DABAAV"}
+- {say: "साधारण हवा|वहाँ ज़हर बन जाती है,|इसलिए diver|एक ख़ास gas में|साँस लेते हैं।", cap: "*Saadharan *hawa|wahan *zehar ban jaati hai,|isliye *diver|ek *khaas *gas mein|*saans lete hain.", shots: ["w_sea_control", {block: "w_sea_shipheli", at: 2}], mood: danger, big: "KHAAS GAS"}
+- {say: "फिर भी|काम पूरा हुआ,|भारत के समुद्र में|उस वक़्त तक का|सबसे गहरा salvage।", cap: "Phir bhi|*kaam *poora hua,|*Bharat ke samudra mein|*us *waqt *tak ka|*sabse *gehra *salvage.", shots: ["w_sea_dive@dawn:c", {block: "w_sea_lookout@dawn", at: 2}], mood: hope, big: "SABSE GEHRA"}
+- {say: "नौसेना प्रमुख|ख़ुद जहाज़ पर आए,|और वहीं खड़े खड़े|पूरे जहाज़ को|सम्मान दिया।", cap: "*Nausena *pramukh|*khud jahaaz par aaye,|aur *wahin *khade *khade|*poore jahaaz ko|*sammaan diya.", shots: ["w_sea_salute", {block: "w_sea_salute@dawn", at: 2}], mood: hope, big: "SAMMAAN"}
+- {say: "ऐसा नौसेना में|पहली बार हुआ,|उन लोगों के लिए|जिनका काम|कोई देख नहीं पाता।", cap: "Aisa *Nausena mein|*pehli *baar hua,|un *logon ke liye|jinka *kaam|*koi *dekh *nahi paata.", shots: ["w_sea_ship@blue", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "PEHLI BAAR"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INS Nireekshak, February 2023, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1900823

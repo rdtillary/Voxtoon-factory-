@@ -1,0 +1,22 @@
+# Bone marrow transplant for Sushant, 7, Army Hospital Delhi, 30 November 2023. Every fact below is in the listed reports.
+name: sushant-7
+title: "Sipahi ka beta, jise mamooli bukhaar bhi maar sakta tha"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1987514
+- https://medicaldialogues.in/news/health/hospital-diagnostics/army-hospital-in-delhi-successfully-conducts-life-saving-bone-marrow-transplant-in-a-child-121749
+notes: "Son of Sepoy Pradip Paudel; ARPC1b immunodeficiency found at age one; no matching sibling; unrelated volunteer donor; high dose chemotherapy; transplant on 30 November 2023; first of its kind in India to the hospital's knowledge."
+cover: w_hills_childward
+lines:
+- {say: "सात साल का बच्चा,|जिसके शरीर में|बीमारी से लड़ने वाली|फ़ौज|कमज़ोर थी।", cap: "*7 *saal ka *bachcha,|jiske *shareer mein|*beemari se *ladne waali|*fauj|*kamzor thi.", shots: ["w_hills_childward", {block: "w_plain_people@dusty", at: 2}], mood: danger, big: "7 SAAL KA"}
+- {say: "तो सुशांत को|नई ज़िंदगी किसने दी?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Sushant ko|*nayi *zindagi *kisne di?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_childward:b", {block: "w_plain_hospital@dusty", at: 2}, {block: "w_hills_childward", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "नाम सुशांत,|पिता सेना में सिपाही,|और बीमारी इतनी rare|कि नाम भी|कम ही लोग जानते हैं।", cap: "Naam *Sushant,|*pita *Sena mein *sipahi,|aur beemari itni *rare|ki *naam bhi|*kam *hi log jaante hain.", shots: ["w_hills_post", {block: "w_hills_march@dawn", at: 2}], mood: dark, big: "SUSHANT"}
+- {say: "एक साल की उम्र से|हर छोटा infection|उसके लिए|जानलेवा था।", cap: "*Ek *saal ki umar se|har *chhota *infection|uske liye|*jaanleva tha.", shots: ["w_plain_hospital", {block: "w_hills_childward@dusty:b", at: 2}], mood: danger, big: "HAR INFECTION"}
+- {say: "इलाज एक ही था,|bone marrow transplant,|पर परिवार में|भाई बहन का|match नहीं मिला।", cap: "*Ilaaj *ek hi tha,|*bone *marrow *transplant,|par *parivaar mein|*bhai *behen ka|*match *nahi mila.", shots: ["w_sea_control", {block: "w_plain_people@dawn", at: 2}], mood: danger, big: "MATCH NAHI"}
+- {say: "फिर मिला|एक अनजान इंसान,|जो इस बच्चे को|जानता भी नहीं था,|पर मदद को तैयार था।", cap: "Phir mila|ek *anjaan *insaan,|jo is *bachche ko|*jaanta bhi *nahi tha,|par *madad ko *taiyaar tha.", shots: ["w_hills_people@dawn", {block: "w_hills_patient:b", at: 2}], mood: hope, big: "ANJAAN INSAAN"}
+- {say: "तीस November 2023,|Delhi का Army Hospital,|पहले पुराने cell मिटाए,|फिर नए|उसकी रगों में उतारे।", cap: "*30 *November *2023,|Delhi ka *Army *Hospital,|pehle *puraane *cell *mitaaye,|phir *naye|uski *ragon mein utaare.", shots: ["w_plain_hospital@dawn", {block: "w_hills_childward@dawn", at: 2}], mood: drive, big: "30 NOVEMBER"}
+- {say: "ख़तरा बहुत था,|पर transplant|सफल रहा,|और डॉक्टरों के मुताबिक़|ये देश में पहली बार था।", cap: "*Khatra *bahut tha,|par *transplant|*safal raha,|aur *doctoron ke *mutaabik|ye *desh mein *pehli *baar tha.", shots: ["w_hills_childward@dawn:b", {block: "w_plain_salute@dawn", at: 2}], mood: hope, big: "PEHLI BAAR"}
+- {say: "पिता देश की|हिफ़ाज़त करते हैं,|और उस दिन सेना ने|उनके बेटे की|हिफ़ाज़त की।", cap: "*Pita *desh ki|*hifaazat karte hain,|aur us din *Sena ne|unke *bete ki|*hifaazat ki.", shots: ["w_hills_salute@dawn", {block: "w_hills_flag@dawn", at: 2}], mood: hope, big: "BETE KI HIFAAZAT"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Army Hospital (R&R), December 2023, PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1987514

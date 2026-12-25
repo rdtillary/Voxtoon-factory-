@@ -1,0 +1,22 @@
+# First all-women maritime reconnaissance mission, Porbandar, 3 August 2022. Every fact below is in the listed reports.
+name: paanch-dornier
+title: "Hawai jahaaz mein 5 log, aur paanchon mahila officer"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1848366
+- https://www.tribuneindia.com/news/nation/a-first-navys-all-woman-crew-conducts-recce-surveillance-op-418905
+notes: "INAS 314, Porbandar; Dornier 228; captain Lt Cdr Aanchal Sharma, pilots Lt Shivangi and Lt Apurva Gite, tactical and sensor officers Lt Pooja Panda and SLt Pooja Shekhawat; months of training; North Arabian Sea."
+cover: w_sea_flight
+lines:
+- {say: "एक जहाज़ उड़ा,|अंदर पाँच लोग थे,|और भारत में|ऐसा|पहले कभी नहीं हुआ था।", cap: "Ek *jahaaz uda,|andar *5 *log the,|aur Bharat mein|*aisa|*pehle *kabhi *nahi hua tha.", shots: ["w_plain_land@dusty", {block: "w_sea_flight", at: 2}], mood: danger, big: "PEHLE KABHI NAHI"}
+- {say: "तो ये उड़ान|इतनी ख़ास क्यों थी?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To ye *udaan|itni *khaas *kyun thi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_flight@dusty", {block: "w_sea_patrol@dusty", at: 2}, {block: "w_plain_land@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तीन August 2022,|Gujarat का Porbandar,|नौसेना का|हवाई अड्डा।", cap: "*3 *August *2022,|Gujarat ka *Porbandar,|*Nausena ka|*hawai *adda.", shots: ["w_plain_land@dawn", {block: "w_plain_brief@dawn", at: 2}], mood: dark, big: "PORBANDAR"}
+- {say: "Captain थीं|lieutenant commander आँचल,|pilot थीं|शिवांगी और अपूर्वा।", cap: "*Captain thin|*lieutenant *commander *Aanchal,|*pilot thin|*Shivangi aur *Apurva.", shots: ["w_plain_salute", {block: "w_plain_salute:b", at: 2}], mood: still, big: "AANCHAL"}
+- {say: "पीछे screen पर|नज़र रखने वाली भी|दो पूजा थीं,|यानी पूरा crew|महिला officer।", cap: "Peeche *screen par|*nazar rakhne waali bhi|*2 *Pooja thin,|yaani *poora *crew|*mahila *officer.", shots: ["w_sea_control", {block: "w_sea_control:b", at: 2}], mood: drive, big: "POORA CREW"}
+- {say: "इसके पीछे थी|महीनों की तैयारी,|हर नक़्शा,|हर signal,|हर ख़तरा याद।", cap: "Iske peeche thi|*mahinon ki *taiyaari,|har *naksha,|har *signal,|har *khatra *yaad.", shots: ["w_plain_brief", {block: "w_plain_march@dawn", at: 2}], mood: drive, big: "MAHINON KI TAIYAARI"}
+- {say: "और काम असली था,|अरब सागर के ऊपर|घंटों उड़कर|हर जहाज़ को|पहचानना।", cap: "Aur *kaam *asli tha,|*Arab *Saagar ke upar|*ghanton udkar|*har *jahaaz ko|*pehchaanna.", shots: ["w_sea_patrol@dawn", {block: "w_sea_cargo@dawn", at: 2}], mood: danger, big: "ASLI MISSION"}
+- {say: "नीचे जो जहाज़ थे,|उन्हें पता भी नहीं था|कि ऊपर|इतिहास|गुज़र रहा है।", cap: "*Neeche jo jahaaz the,|unhe *pata bhi *nahi tha|ki *upar|*itihaas|*guzar raha hai.", shots: ["w_sea_ship@dawn", {block: "w_sea_flight@dawn:b", at: 2}], mood: hope, big: "ITIHAAS"}
+- {say: "पाँचों|mission पूरा करके|लौटीं,|और एक रास्ता|हमेशा के लिए खुल गया।", cap: "*Paanchon|*mission *poora karke|*lautin,|aur ek *raasta|*hamesha ke liye *khul gaya.", shots: ["w_plain_land@dawn:b", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "RAASTA KHULA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Porbandar, August 2022, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1848366

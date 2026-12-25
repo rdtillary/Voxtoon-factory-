@@ -1,0 +1,22 @@
+# Army Engineers turn liquid oxygen into gas at the bedside, Delhi, May 2021. Every fact below is in the listed reports.
+name: sapper-7din
+title: "Oxygen thi, phir bhi mareez tak nahi pahunch rahi thi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1719940
+- https://www.tribuneindia.com/news/chandigarh/army-engineers-come-up-with-innovative-solution-for-conversion-of-liquid-oxygen-to-bedside-oxygen-covid-19-patients-255304
+notes: "Team under Major General Sanjay Rihani with CSIR and DRDO; seven days; vaporiser, valves, 250 litre self pressurising liquid cylinders; 40 beds for two to three days at Base Hospital Delhi Cantt; no electricity needed."
+cover: w_plain_brief
+lines:
+- {say: "Oxygen थी,|मरीज़ भी वहीं था,|फिर भी|दोनों के बीच|एक दीवार थी।", cap: "*Oxygen thi,|*mareez bhi *wahin tha,|phir bhi|*dono ke beech|ek *deewar thi.", shots: ["w_hills_patient", {block: "w_plain_hospital@dusty", at: 2}], mood: danger, big: "EK DEEWAR"}
+- {say: "तो सेना के engineer ने|क्या बनाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Sena ke *engineer ne|*kya *banaaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_brief@dusty", {block: "w_sea_engine:b", at: 2}, {block: "w_hills_patient:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "May 2021,|Delhi,|और अस्पतालों में|cylinder बदलते बदलते|लोग थक चुके थे।", cap: "*May *2021,|*Delhi,|aur *aspataalon mein|*cylinder *badalte badalte|log *thak chuke the.", shots: ["w_plain_hospital", {block: "w_plain_hospital@dusty:b", at: 2}], mood: dark, big: "MAY 2021"}
+- {say: "Oxygen tanker में|बर्फ़ से भी ठंडा|liquid बनकर आती है,|उसे पहले|gas बनाना पड़ता है।", cap: "Oxygen *tanker mein|*barf se bhi *thanda|*liquid bankar aati hai,|use *pehle|*gas *banaana padta hai.", shots: ["w_plain_loadplane@dusty:b", {block: "w_plain_convoy@dusty", at: 2}], mood: still, big: "LIQUID SE GAS"}
+- {say: "सेना के engineer|आमतौर पर|पुल और सड़कें बनाते हैं,|इस बार उन्हें|साँसें बनानी थीं।", cap: "*Sena ke *engineer|*aamtaur par|*pul aur *sadkein banaate hain,|*is *baar unhe|*saansein banaani thin.", shots: ["w_valley_bridge", {block: "w_plain_brief@dawn", at: 2}], mood: drive, big: "SAANSEIN BANAANI"}
+- {say: "वक़्त मिला|सात दिन,|और सामान|DRDO और CSIR से।", cap: "*Waqt mila|*7 *din,|aur *saamaan|*DRDO aur *CSIR se.", shots: ["w_sea_control", {block: "w_plain_march@night", at: 2}], mood: danger, big: "7 DIN"}
+- {say: "उन्होंने जोड़ा|एक ख़ास pipe,|कुछ valve,|और ढाई सौ litre के|छोटे cylinder।", cap: "Unhone *joda|ek *khaas *pipe,|kuchh *valve,|aur *250 *litre ke|*chhote *cylinder.", shots: ["w_sea_engine", {block: "w_rock_engine:b", at: 2}], mood: drive, big: "PIPE + VALVE"}
+- {say: "न बिजली चाहिए,|न बार बार cylinder बदलना,|और चालीस बिस्तरों को|दो से तीन दिन|oxygen।", cap: "*Na *bijli chahiye,|*na *baar *baar cylinder badalna,|aur *40 *bistaron ko|*2 se *3 *din|*oxygen.", shots: ["w_plain_hospital@dawn", {block: "w_hills_patient:b", at: 2}], mood: hope, big: "40 BISTAR"}
+- {say: "कभी कभी|फ़ौजी की सबसे बड़ी जीत|बंदूक़ से नहीं,|एक pipe से|होती है।", cap: "*Kabhi *kabhi|*fauji ki sabse *badi *jeet|*bandook se *nahi,|ek *pipe se|hoti hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "EK PIPE SE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Army Engineers, May 2021, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1719940

@@ -1,0 +1,22 @@
+# Nechiphu Tunnel, Arunachal Pradesh, 2020 to 2023. Every fact below is in the listed reports.
+name: nechiphu-kohra
+title: "Sadak thi, par kohre mein dikhti nahi thi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1826890
+- https://indiatvnews.com/news/india/nechiphu-tunnel-built-by-bro-in-arunachal-pradesh-ready-for-inauguration-pm-modi-rajnath-singh-updates-2023-09-09-891643
+notes: "Nechiphu Pass on the road to Tawang, thick fog for decades; 500 m D-shaped tunnel at 5,700 ft; foundation 12 October 2020; breakthrough blast on 20 May 2022 set off from Delhi; opened September 2023."
+cover: w_hills_tunnel
+lines:
+- {say: "गाड़ी चल रही थी,|और driver को|अपने ही आगे की सड़क|दिखाई नहीं दे रही थी।", cap: "*Gaadi chal rahi thi,|aur *driver ko|apne hi *aage ki *sadak|*dikhaai *nahi de rahi thi.", shots: ["w_hills_convoy@storm:b", {block: "w_hills_convoy@storm", at: 2}], mood: danger, big: "KUCHH NAHI DIKHTA"}
+- {say: "तो इस कोहरे को|कैसे हराया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To is *kohre ko|*kaise *haraaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_convoy@storm", {block: "w_hills_tunnel", at: 2}, {block: "w_hills_convoy@storm:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "अरुणाचल का|Nechiphu Pass,|इसी रास्ते से|फ़ौज|Tawang जाती है।", cap: "*Arunachal ka|*Nechiphu *Pass,|*isi raaste se|*fauj|*Tawang jaati hai.", shots: ["w_hills_village@storm", {block: "w_hills_march@storm", at: 2}], mood: dark, big: "NECHIPHU"}
+- {say: "यहाँ का कोहरा|इतना घना है|कि दशकों से|क़ाफ़िले|रुक रुक कर चलते थे।", cap: "Yahan ka *kohra|itna *ghana hai|ki *dashakon se|*kaafile|*ruk *ruk kar chalte the.", shots: ["w_hills_street@storm", {block: "w_hills_people@storm", at: 2}], mood: danger, big: "GHANA KOHRA"}
+- {say: "कोहरा हटाया|नहीं जा सकता,|तो BRO ने कहा,|हम उसके नीचे से|निकल जाएँगे।", cap: "*Kohra *hataaya|*nahi jaa sakta,|to *BRO ne kaha,|hum uske *neeche se|*nikal jaayenge.", shots: ["w_hills_brief@dusty", {block: "w_hills_brief@dawn", at: 2}], mood: drive, big: "NEECHE SE"}
+- {say: "October 2020 में|नींव रखी गई,|और पहाड़ में|पाँच सौ metre की|सुरंग कटने लगी।", cap: "*October *2020 mein|*neenv rakhi gayi,|aur *pahaad mein|*500 *metre ki|*surang *katne lagi.", shots: ["w_hills_tunnel:b", {block: "w_sea_engine", at: 2}], mood: drive, big: "500 METRE"}
+- {say: "बीस May 2022,|Delhi में एक button दबा,|और हज़ारों kilometre दूर|आख़िरी चट्टान|टूट गई।", cap: "*20 *May *2022,|*Delhi mein ek *button *daba,|aur *hazaaron kilometre door|*aakhri *chattaan|*toot gayi.", shots: ["w_sea_control", {block: "w_rock_tunnel", at: 2}], mood: hope, big: "EK BUTTON"}
+- {say: "सुरंग के आर पार|रोशनी आई,|और September 2023 में|गाड़ियाँ|चलने लगीं।", cap: "*Surang ke *aar *paar|*roshni aayi,|aur *September *2023 mein|*gaadiyan|*chalne lagin.", shots: ["w_rock_tunnel:b", {block: "w_hills_convoy@dawn", at: 2}], mood: hope, big: "SEPTEMBER 2023"}
+- {say: "बाहर कोहरा|आज भी वैसा ही है,|बस अब वो|किसी का रास्ता|नहीं रोकता।", cap: "*Bahar *kohra|*aaj *bhi *waisa hi hai,|bas *ab wo|kisi ka *raasta|*nahi *rokta.", shots: ["w_hills_choppers@dawn", {block: "w_hills_flag@dawn", at: 2}], mood: hope, big: "AB NAHI ROKTA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Nechiphu Tunnel, May 2022, BRO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1826890

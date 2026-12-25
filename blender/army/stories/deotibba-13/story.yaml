@@ -1,0 +1,22 @@
+# Navy women on Mount Deo Tibba, Himachal, 10 June 2018. Every fact below is in the listed reports.
+name: deotibba-13
+title: "Samudra waali 13 officer, aur saamne 6001 metre ka pahaad"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1535529
+- https://forceindia.net/?p=6483
+notes: "All-women naval team led by Lt Cdr Kokila Sajwan; Deo Tibba, 6,001 m; base camp 4,250 m, summit camp 5,250 m; white-outs, heavy snow and wind; about 12 hours of climbing; on top at 1 pm on 10 June 2018."
+cover: w_snow_climbers
+lines:
+- {say: "इनका काम|समुद्र में था,|पर इस बार|सामने थी|बर्फ़ की एक दीवार।", cap: "Inka *kaam|*samudra mein tha,|par *is *baar|saamne thi|*barf ki ek *deewar.", shots: ["w_snow_climbers", {block: "w_sea_ship", at: 2}], mood: danger, big: "SAMUDRA SE PAHAAD"}
+- {say: "तो नौसेना की ये team|ऊपर कैसे पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Nausena ki ye *team|*upar *kaise pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_flight@dusty", {block: "w_snow_choppers@dusty", at: 2}, {block: "w_snow_climbers:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "June 2018,|Himachal का Deo Tibba,|छह हज़ार एक metre,|और तेरह|महिला officer।", cap: "*June *2018,|Himachal ka *Deo *Tibba,|*6001 *metre,|aur *13|*mahila *officer.", shots: ["w_snow_flight@dawn", {block: "w_hills_people@dawn", at: 2}], mood: dark, big: "DEO TIBBA"}
+- {say: "आगे थीं|lieutenant commander कोकिला,|और पीछे|बारह साथी,|एक ही इरादे से जुड़ीं।", cap: "*Aage thin|*lieutenant *commander *Kokila,|aur peeche|*12 *saathi,|*ek *hi *iraade se *judi.", shots: ["w_hills_march@dawn", {block: "w_snow_climbers@dawn", at: 2}], mood: still, big: "KOKILA"}
+- {say: "ऊपर जाते जाते|मौसम बिगड़ा,|चारों तरफ़ सफ़ेद,|न ज़मीन दिखे,|न आसमान।", cap: "Upar jaate jaate|*mausam *bigda,|*chaaron *taraf *safed,|*na *zameen dikhe,|*na *aasmaan.", shots: ["w_snow_climbers@storm", {block: "w_snow_climbers@storm:b", at: 2}], mood: danger, big: "SAB SAFED"}
+- {say: "इसे white out कहते हैं,|इसमें|एक ग़लत क़दम|आख़िरी हो सकता है।", cap: "Ise *white *out kehte hain,|isme|ek *galat *kadam|*aakhri ho sakta hai.", shots: ["w_snow_village@storm", {block: "w_snow_flag@storm", at: 2}], mood: danger, big: "WHITE OUT"}
+- {say: "आख़िरी चढ़ाई|लगभग बारह घंटे चली,|थकान,|तेज़ हवा,|क़दम दर क़दम।", cap: "*Aakhri *chadhai|*lagbhag *12 *ghante chali,|*thakaan,|*tez *hawa,|*kadam *dar *kadam.", shots: ["w_snow_climbers@blue", {block: "w_snow_climbers:c", at: 2}], mood: drive, big: "12 GHANTE"}
+- {say: "दस June,|दोपहर एक बजे,|सबसे ऊपर|पहुँच गई|पूरी team।", cap: "*10 *June,|*dopahar *1 *baje,|*sabse *upar|*pahunch *gayi|*poori *team.", shots: ["w_snow_summit@day", {block: "w_snow_summit@day:b", at: 2}], mood: hope, big: "1 BAJE"}
+- {say: "लहरें हों|या बर्फ़,|हौसला|दोनों को|एक जैसा देखता है।", cap: "*Lehrein hon|ya *barf,|*hausla|*dono ko|*ek *jaisa dekhta hai.", shots: ["w_snow_summit@dawn", {block: "w_snow_flag@dawn", at: 2}], mood: hope, big: "HAUSLA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Deo Tibba team, June 2018, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1535529

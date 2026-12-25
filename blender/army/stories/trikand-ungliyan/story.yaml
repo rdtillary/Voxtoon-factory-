@@ -1,0 +1,22 @@
+# INS Trikand helps an injured Pakistani crewman, central Arabian Sea, 4 April 2025. Every fact below is in the listed reports.
+name: trikand-ungliyan
+title: "Pakistani machhuara, aur use bachaane aaye Bhartiya commando"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2119512
+- https://www.tribuneindia.com/news/india/navys-3-hour-mid-sea-procedure-saves-pak-fishermans-hand
+notes: "About 350 nautical miles east of Oman; dhow Al Omeedi called for help; hand crushed in the engine; moved to FV Abdul Rehman Hanzia (11 Pakistanis, 5 Iranians); medical officer, MARCOS and boarding team; operation of more than three hours; medicine left until Iran."
+cover: w_sea_fishnavy
+lines:
+- {say: "एक Pakistani मछुआरा,|engine में फँसा हाथ,|बहता हुआ ख़ून,|और चारों तरफ़|सिर्फ़ समुद्र।", cap: "Ek *Pakistani *machhuara,|*engine mein *phansa haath,|behta hua *khoon,|aur *chaaron *taraf|sirf *samudra.", shots: ["w_sea_engine", {block: "w_sea_fishboat@dusty:b", at: 2}], mood: danger, big: "PAKISTANI MACHHUARA"}
+- {say: "तो उसका हाथ|किसने बचाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To uska *haath|*kisne *bachaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fishboat@dawn:c", {block: "w_sea_ship@dusty", at: 2}, {block: "w_sea_engine:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "चार April 2025,|अरब सागर,|Oman से|साढ़े तीन सौ समुद्री मील दूर।", cap: "*4 *April *2025,|*Arab *Saagar,|*Oman se|*350 *samudri *meel door.", shots: ["w_sea_fishboat@dawn", {block: "w_sea_flight@dawn", at: 2}], mood: dark, big: "OMAN SE DOOR"}
+- {say: "Radio पर|मदद की पुकार गई,|और सुनने वाला|जहाज़ था|भारत का INS Trikand।", cap: "*Radio par|*madad ki *pukaar gayi,|aur *sunne waala|jahaaz tha|*Bharat ka INS *Trikand.", shots: ["w_sea_control", {block: "w_sea_ship@dawn", at: 2}], mood: still, big: "TRIKAND"}
+- {say: "उसने ये नहीं पूछा|कि वो किस देश का है,|जहाज़ ने|फ़ौरन रास्ता बदल दिया।", cap: "Usne ye *nahi *poocha|ki wo *kis *desh ka hai,|jahaaz ne|*fauran *raasta *badal diya.", shots: ["w_sea_ship", {block: "w_sea_lookout@dawn", at: 2}], mood: drive, big: "RAASTA BADLA"}
+- {say: "नाव पर चढ़े|नौसेना के doctor,|और उनके साथ|marine commando।", cap: "Naav par chadhe|*Nausena ke *doctor,|aur unke saath|*marine *commando.", shots: ["w_sea_fishnavy@dusty", {block: "w_sea_fishnavy@dawn:b", at: 2}], mood: drive, big: "DOCTOR + COMMANDO"}
+- {say: "हिलती हुई नाव पर|तीन घंटे से ज़्यादा|operation चला,|टाँके लगे,|हड्डियाँ सीधी की गईं।", cap: "*Hilti hui *naav par|*3 *ghante se *zyada|*operation chala,|*taanke lage,|*haddiyan *seedhi ki gayin.", shots: ["w_hills_patient", {block: "w_hills_patient:b", at: 3}], mood: danger, big: "3 GHANTE"}
+- {say: "थोड़ी देर और होती|तो उँगलियाँ|काटनी पड़ सकती थीं,|पर ख़ून|वक़्त पर रुक गया।", cap: "*Thodi *der aur hoti|to *ungliyan|*kaatni pad sakti thin,|par *khoon|*waqt par *ruk gaya.", shots: ["w_sea_fishnavy@dawn", {block: "w_sea_rescued@dawn", at: 2}], mood: hope, big: "WAQT PAR"}
+- {say: "समुद्र में|दुश्मन कोई नहीं होता,|सिर्फ़ एक इंसान होता है|जिसे मदद चाहिए।", cap: "*Samudra mein|*dushman *koi *nahi hota,|sirf ek *insaan hota hai|jise *madad chahiye.", shots: ["w_sea_ship@dawn:b", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "EK INSAAN"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INS Trikand ki team, April 2025, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2119512

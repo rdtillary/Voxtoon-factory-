@@ -1,0 +1,22 @@
+# Operation Meghdoot, Siachen, 13 April 1984. Every fact below is in the listed reports.
+name: meghdoot-1984
+title: "Ek din pehle pahunche, aur duniya ka sabse ooncha maidan jeet liya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2017834
+- https://en.wikipedia.org/wiki/Operation_Meghdoot
+notes: "13 April 1984; helicopters Mi-17, Mi-8, Chetak and Cheetah carried men far above the makers' limits; An-12, An-32, IL-76 brought stores; about 300 soldiers on the key peaks and passes before Pakistan's troops came; first Chetak landing on the glacier October 1978."
+cover: w_snow_choppers
+lines:
+- {say: "दो देशों की नज़र|एक ही बर्फ़ पर थी,|और जो|पहले पहुँचता,|वही जीतता।", cap: "*2 *deshon ki nazar|*ek *hi *barf par thi,|aur jo|*pehle *pahunchta,|*wahi *jeetta.", shots: ["w_snow_flight@dawn", {block: "w_snow_post@dawn", at: 2}], mood: danger, big: "JO PEHLE"}
+- {say: "तो इतनी ऊँचाई पर|जवान कैसे पहुँचे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itni *oonchai par|*jawan *kaise pahunche?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_heliland@dusty", {block: "w_snow_choppers", at: 2}, {block: "w_snow_flight@dawn:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "April 1984,|सियाचिन,|हवा कम,|और ठंड ऐसी|कि साँस जम जाए।", cap: "*April *1984,|*Siachen,|*hawa *kam,|aur *thand aisi|ki *saans *jam jaaye.", shots: ["w_snow_choppers@dawn", {block: "w_snow_march@storm", at: 2}], mood: dark, big: "SIACHEN"}
+- {say: "ख़बर मिली|कि Pakistan की फ़ौज|इन चोटियों की|तैयारी कर रही है।", cap: "*Khabar mili|ki *Pakistan ki *fauj|in *chotiyon ki|*taiyaari kar rahi hai.", shots: ["w_snow_brief@dusty", {block: "w_snow_brief", at: 2}], mood: danger, big: "KHABAR MILI"}
+- {say: "तारीख़ चुनी गई|तेरह April,|और mission का नाम,|मेघदूत।", cap: "*Taareekh chuni gayi|*13 *April,|aur *mission ka naam,|*Meghdoot.", shots: ["w_sea_control", {block: "w_snow_march@dawn", at: 2}], mood: drive, big: "13 APRIL"}
+- {say: "Helicopter|अपनी तय हद से|कहीं ऊपर उड़े,|और एक एक करके|जवानों को उतारा।", cap: "*Helicopter|apni *tay *had se|*kaheen *upar ude,|aur *ek *ek karke|*jawanon ko *utaara.", shots: ["w_snow_cockpit", {block: "w_snow_heliland@dawn", at: 2}], mood: drive, big: "HAD SE UPAR"}
+- {say: "बड़े जहाज़|रसद लाते रहे,|और छोटी सी टुकड़ी|बर्फ़ में|पैदल आगे बढ़ी।", cap: "*Bade *jahaaz|*rasad laate rahe,|aur *chhoti si *tukdi|*barf mein|*paidal aage badhi.", shots: ["w_snow_flight", {block: "w_snow_march", at: 2}], mood: drive, big: "PAIDAL"}
+- {say: "जब तक|दूसरी फ़ौज आई,|क़रीब तीन सौ जवान|ज़रूरी दर्रों पर|बैठ चुके थे।", cap: "*Jab *tak|*doosri *fauj aayi,|kareeb *300 *jawan|*zaroori *darron par|*baith chuke the.", shots: ["w_snow_post", {block: "w_snow_post@storm", at: 2}], mood: hope, big: "300 JAWAN"}
+- {say: "चालीस साल से|ज़्यादा हो गए,|और आज भी|वहाँ कोई न कोई|पहरे पर खड़ा है।", cap: "*40 *saal se|*zyada ho gaye,|aur *aaj *bhi|wahan *koi *na *koi|*pehre par khada hai.", shots: ["w_snow_post@dawn:b", {block: "w_snow_flag@dawn", at: 2}], mood: hope, big: "AAJ BHI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Siachen, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2017834

@@ -1,0 +1,22 @@
+# INS Aditya helps fisherman Vipin, off Goa, 3 February 2022. Every fact below is in the listed reports.
+name: aditya-vipin
+title: "Haath kuchla gaya, aur kinaara 140 kilometre door"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1795363
+- https://www.freepressjournal.in/mumbai/mumbai-ins-aditya-provides-prompt-medical-aid-to-critically-injured-fisherman-near-goa-see-pics
+notes: "Fishing boat Mahonnathan, about 75 nautical miles west of Goa; crushed fingers, heavy blood loss, low oxygen; oxygen and first aid in the boat, then treated on board; food for the crew; returned stable."
+cover: w_sea_fishnavy
+lines:
+- {say: "मछली पकड़ते हुए|उसका हाथ|कुचला गया,|ख़ून रुक नहीं रहा था,|और साँस कम पड़ रही थी।", cap: "*Machhli pakadte hue|uska *haath|*kuchla gaya,|*khoon *ruk *nahi raha tha,|aur *saans *kam pad rahi thi.", shots: ["w_sea_fishboat@dusty", {block: "w_sea_fishboat@dusty:b", at: 2}], mood: danger, big: "KHOON NAHI RUKA"}
+- {say: "तो विपिन तक|मदद कैसे पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Vipin tak|*madad *kaise pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fishboat@dusty:c", {block: "w_sea_ship@rain", at: 2}, {block: "w_sea_fishboat@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तीन February 2022,|Goa से|पचहत्तर समुद्री मील दूर,|नाम था विपिन।", cap: "*3 *February *2022,|*Goa se|*75 *samudri *meel door,|naam tha *Vipin.", shots: ["w_sea_flight@dusty", {block: "w_sea_fishboat@dawn", at: 2}], mood: dark, big: "VIPIN"}
+- {say: "साथियों ने|radio उठाया,|और बस|मदद के लिए|पुकारते रहे।", cap: "*Saathiyon ne|*radio uthaya,|aur *bas|*madad ke liye|*pukaarte rahe.", shots: ["w_sea_fishboat@dawn:b", {block: "w_sea_control", at: 2}], mood: danger, big: "PUKAAR"}
+- {say: "आवाज़ पहुँची|INS आदित्य तक,|ये एक tanker है,|जो जंगी जहाज़ों को|तेल देता है।", cap: "*Aawaaz pahunchi|INS *Aditya tak,|ye ek *tanker hai,|jo *jungi *jahaazon ko|*tel deta hai.", shots: ["w_sea_cargo@dusty:b", {block: "w_sea_ship@dusty", at: 2}], mood: still, big: "INS ADITYA"}
+- {say: "उस दिन|उसने एक|छोटी सी नाव की तरफ़|अपना रास्ता मोड़ा।", cap: "*Us *din|usne ek|*chhoti si *naav ki taraf|apna *raasta *moda.", shots: ["w_sea_lookout@dusty", {block: "w_sea_ship@dawn", at: 2}], mood: drive, big: "RAASTA MODA"}
+- {say: "Doctor नाव में उतरे,|पहले oxygen लगाई,|फिर विपिन को|जहाज़ पर लाए।", cap: "*Doctor naav mein *utre,|pehle *oxygen lagaayi,|phir *Vipin ko|*jahaaz par laaye.", shots: ["w_sea_fishnavy", {block: "w_sea_fishnavy:b", at: 2}], mood: drive, big: "OXYGEN"}
+- {say: "टूटी हुई उँगलियाँ संभालीं,|ख़ून रोका,|और उसकी नाव के|साथियों को|गरम खाना भी दिया।", cap: "*Tooti hui *ungliyan *sambhaali,|*khoon *roka,|aur uski naav ke|*saathiyon ko|*garam *khaana bhi diya.", shots: ["w_hills_patient", {block: "w_hills_patient:b", at: 2}], mood: hope, big: "KHOON RUKA"}
+- {say: "जब उसकी हालत संभली,|तो वो लौटा|अपनी ही नाव पर,|अपने ही|लोगों के बीच।", cap: "Jab uski *haalat *sambhli,|to wo *lauta|*apni *hi *naav par,|*apne *hi|*logon ke beech.", shots: ["w_sea_fishnavy@dawn", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "APNI NAAV"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INS Aditya, February 2022, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1795363

@@ -1,0 +1,22 @@
+# Road to Dharchula washed away, Uttarakhand, 30 August 2021. Every fact below is in the listed reports.
+name: dharchula-500
+title: "500 metre sadak nadi mein chali gayi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1751305
+- https://swarajyamag.com/news-brief/uttarakhand-bro-deploys-special-team-to-restore-connectivity-in-flash-flood-hit-dharchula-town-in-pithoragarh
+notes: "30 August 2021, cloudburst near Dobat on the Pithoragarh to Tawaghat highway; about 500 m gone; 80 BRO people, excavators and JCBs day and night; foot track first; food packets for cut off villagers."
+cover: w_valley_gorge
+lines:
+- {say: "कल तक|यहाँ एक सड़क थी,|आज वहाँ|सिर्फ़ नदी|बह रही थी।", cap: "*Kal tak|yahan ek *sadak thi,|*aaj wahan|*sirf *nadi|beh rahi thi.", shots: ["w_valley_gorge@rain", {block: "w_flood_flood@rain", at: 2}], mood: danger, big: "SADAK GAAYAB"}
+- {say: "तो इन लोगों तक|पहला रास्ता किसने बनाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To in *logon tak|*pehla *raasta *kisne banaaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_valley_gorge@rain:b", {block: "w_hills_convoy@rain:b", at: 2}, {block: "w_valley_gorge@rain", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तीस August 2021,|उत्तराखंड का Dharchula,|Nepal की सरहद के पास,|और फटा|एक बादल।", cap: "*30 *August *2021,|Uttarakhand ka *Dharchula,|*Nepal ki sarhad ke paas,|aur *phata|ek *baadal.", shots: ["w_hills_village@rain", {block: "w_hills_street@rain", at: 2}], mood: dark, big: "DHARCHULA"}
+- {say: "पाँच सौ metre सड़क|एक झटके में गई,|और ऊपर के गाँव|अकेले|रह गए।", cap: "*500 *metre *sadak|*ek *jhatke mein gayi,|aur upar ke *gaon|*akele|reh gaye.", shots: ["w_valley_gorge@dusty", {block: "w_hills_people@rain", at: 2}], mood: danger, big: "500 METRE"}
+- {say: "BRO के अस्सी लोग,|बड़ी machine के साथ|वहाँ पहुँचे,|और काम शुरू हुआ,|दिन रात।", cap: "*BRO ke *80 *log,|badi *machine ke saath|*wahan pahunche,|aur kaam shuru hua,|*din *raat.", shots: ["w_hills_convoy@rain", {block: "w_hills_brief@rain", at: 2}], mood: drive, big: "80 LOG"}
+- {say: "सड़क बनने में|वक़्त लगता,|इसलिए सबसे पहले|उन्होंने|एक पगडंडी काटी।", cap: "*Sadak banne mein|*waqt lagta,|isliye *sabse *pehle|unhone|ek *pagdandi *kaati.", shots: ["w_hills_march@dusty", {block: "w_hills_march@dusty:b", at: 2}], mood: drive, big: "PAGDANDI"}
+- {say: "उसी पगडंडी से|लोग निकले,|और उसी से|खाने के packet|अंदर गए।", cap: "*Usi pagdandi se|log *nikle,|aur usi se|*khaane ke *packet|*andar gaye.", shots: ["w_hills_langar@dusty", {block: "w_hills_people@dusty", at: 2}], mood: hope, big: "KHAANE KE PACKET"}
+- {say: "मुख्यमंत्री वहाँ पहुँचे,|तो machine के शोर के बीच|यही लोग|काम करते मिले।", cap: "*Mukhyamantri wahan pahunche,|to *machine ke *shor ke beech|*yahi *log|*kaam karte mile.", shots: ["w_hills_brief@dawn", {block: "w_hills_convoy@dawn", at: 2}], mood: still, big: "WAHI LOG"}
+- {say: "पहाड़ रास्ता तोड़ता है,|और ये लोग|फिर से जोड़ देते हैं,|हर साल,|हर बारिश में।", cap: "*Pahaad raasta *todta hai,|aur ye *log|*phir se *jod dete hain,|*har *saal,|*har *baarish mein.", shots: ["w_valley_bridge@dawn", {block: "w_hills_flag@dawn", at: 2}], mood: hope, big: "PHIR SE JOD"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Dharchula, September 2021, BRO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1751305

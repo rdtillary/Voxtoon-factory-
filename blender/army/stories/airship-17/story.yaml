@@ -1,0 +1,22 @@
+# DRDO stratospheric airship, Sheopur, 3 May 2025. Every fact below is in the listed reports.
+name: airship-17
+title: "Na pilot, na pankh, phir bhi 17 kilometre upar"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2126640
+- https://www.tribuneindia.com/news/india/india-conducts-maiden-flight-trials-of-stratospheric-airship-platform
+notes: "First flight trial from Sheopur, Madhya Pradesh; built by ADRDE Agra; about 17 km up with instruments; envelope pressure control and emergency deflation tested; about 62 minutes; recovered."
+cover: w_plain_airship
+lines:
+- {say: "ये हवाई जहाज़ नहीं है,|इसके पंख नहीं हैं,|इसमें pilot भी नहीं,|और ये जाता है|बादलों से ऊपर।", cap: "Ye *hawai *jahaaz *nahi hai,|iske *pankh *nahi hain,|isme *pilot *bhi *nahi,|aur ye jaata hai|*baadalon se *upar.", shots: ["w_plain_airship", {block: "w_plain_airship:b", at: 2}], mood: danger, big: "NA PILOT NA PANKH"}
+- {say: "तो ये चीज़|आसमान में क्या करने गई?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To ye cheez|*aasmaan mein *kya karne gayi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_airship@dusty", {block: "w_plain_airship@dawn:b", at: 2}, {block: "w_plain_airship:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तीन May 2025,|Madhya Pradesh का श्योपुर,|और DRDO की|एक team।", cap: "*3 *May *2025,|*Madhya *Pradesh ka *Sheopur,|aur *DRDO ki|ek *team.", shots: ["w_plain_people", {block: "w_plain_convoy@dawn", at: 2}], mood: dark, big: "SHEOPUR"}
+- {say: "Fighter jet|कुछ घंटे उड़ता है,|satellite बहुत दूर होता है,|और बीच की जगह|ख़ाली रह जाती है।", cap: "*Fighter *jet|*kuchh *ghante udta hai,|*satellite *bahut *door hota hai,|aur *beech ki jagah|*khaali reh jaati hai.", shots: ["w_plain_jets@dawn", {block: "w_sea_control", at: 2}], mood: still, big: "BEECH KI JAGAH"}
+- {say: "इसी के लिए|Agra की lab ने|ये airship बनाया,|हल्की gas से भरा|एक बड़ा platform।", cap: "*Isi ke liye|*Agra ki *lab ne|ye *airship banaaya,|*halki *gas se bhara|ek *bada *platform.", shots: ["w_sea_engine", {block: "w_plain_brief@dusty", at: 2}], mood: drive, big: "AIRSHIP"}
+- {say: "वो उठा,|और उठता गया,|सत्रह kilometre तक,|जहाँ यात्री जहाज़ भी|नहीं जाते।", cap: "Wo *utha,|aur *uthta gaya,|*17 *kilometre tak,|jahan *yatri *jahaaz bhi|*nahi jaate.", shots: ["w_plain_airship@dusty:b", {block: "w_sea_flightj", at: 2}], mood: danger, big: "17 KILOMETRE"}
+- {say: "ऊपर उसकी जाँच हुई,|दबाव संभालना,|और ज़रूरत पड़े|तो सुरक्षित|नीचे आना।", cap: "*Upar uski *jaanch hui,|*dabaav *sambhaalna,|aur *zaroorat pade|to *surakshit|*neeche aana.", shots: ["w_sea_control:b", {block: "w_plain_brief@dawn", at: 2}], mood: drive, big: "JAANCH"}
+- {say: "बासठ minute बाद|test पूरा हुआ,|और team ने|उसे|वापस हासिल कर लिया।", cap: "*62 *minute baad|*test *poora hua,|aur *team ne|use|*waapas *hasil kar liya.", shots: ["w_plain_convoy@dusty", {block: "w_plain_people@dawn", at: 2}], mood: hope, big: "62 MINUTE"}
+- {say: "ऐसी तकनीक|दुनिया में|गिने चुने देशों के पास है,|और अब उनमें|एक नाम भारत का है।", cap: "*Aisi *takneek|*duniya mein|*gine *chune deshon ke paas hai,|aur ab unme|*ek naam *Bharat ka hai.", shots: ["w_plain_airship:b", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "BHARAT"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: airship, Sheopur, 3 May 2025, DRDO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2126640

@@ -1,0 +1,22 @@
+# First live jump with the high altitude parachute, Nyoma, Ladakh, autumn 2026. Every fact below is in the listed reports.
+name: nyoma-16000
+title: "16,000 foot par parachute kholna itna khatarnaak kyun?"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2319589
+- https://swarajyamag.com/defence/india-tests-indigenous-high-altitude-parachute-for-mass-paratrooper-drops-in-extreme-mountain-terrain
+notes: "Jump at 16,000 ft above sea level, parachute open at 15,500 ft, landing at Mudh, Nyoma, 13,700 ft; made by ADRDE Agra and the Ordnance Parachute Factory Kanpur; for use up to 18,000 ft; high opening shock and fast descent make such jumps risky."
+cover: w_snow_paradrop
+lines:
+- {say: "ऊँचाई सोलह हज़ार foot,|हवा इतनी पतली|कि parachute भी|मुश्किल से|थाम पाए।", cap: "*Oonchai *16,000 *foot,|*hawa itni *patli|ki *parachute bhi|*mushkil se|*thaam *paaye.", shots: ["w_snow_paradrop", {block: "w_snow_paradrop:b", at: 2}], mood: danger, big: "16,000 FOOT"}
+- {say: "तो पहली छलाँग|कैसे लगी?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *pehli *chhalaang|*kaise lagi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_paradrop@dusty", {block: "w_snow_flight", at: 2}, {block: "w_snow_paradrop:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "2026,|Ladakh का Nyoma,|सरहद के पास,|जहाँ ज़मीन ख़ुद|तेरह हज़ार सात सौ foot पर है।", cap: "*2026,|*Ladakh ka *Nyoma,|*sarhad ke paas,|jahan *zameen *khud|*13,700 *foot par hai.", shots: ["w_rock_choppers@dusty", {block: "w_rock_convoy", at: 2}], mood: dark, big: "NYOMA"}
+- {say: "मैदान में parachute|आराम से उतारता है,|यहाँ पतली हवा में|जवान|तेज़ी से नीचे आता है।", cap: "*Maidan mein *parachute|*aaraam se utaarta hai,|yahan *patli *hawa mein|*jawan|*tezi se *neeche aata hai.", shots: ["w_plain_paradrop", {block: "w_rock_flight@dusty", at: 2}], mood: danger, big: "TEZI SE NEECHE"}
+- {say: "और parachute खुलते ही|शरीर को लगता है|एक ज़बरदस्त|झटका।", cap: "Aur parachute *khulte hi|*shareer ko lagta hai|ek *zabardast|*jhatka.", shots: ["w_snow_paradrop@dawn:b", {block: "w_plain_flight@dusty", at: 2}], mood: danger, big: "JHATKA"}
+- {say: "तो Agra में|DRDO की lab ने|नया parachute बनाया,|और Kanpur की factory ने|उसे तैयार किया।", cap: "To *Agra mein|*DRDO ki *lab ne|*naya *parachute banaaya,|aur *Kanpur ki *factory ne|use *taiyaar kiya.", shots: ["w_sea_control", {block: "w_plain_brief@dusty", at: 2}], mood: drive, big: "AGRA + KANPUR"}
+- {say: "Test का दिन आया,|जहाज़ का दरवाज़ा खुला,|और असली इंसान|असली ऊँचाई से|कूद गए।", cap: "*Test ka din aaya,|jahaaz ka *darwaza *khula,|aur *asli *insaan|*asli *oonchai se|*kood gaye.", shots: ["w_rock_flight@dawn", {block: "w_rock_paradrop@dawn", at: 2}], mood: drive, big: "ASLI CHHALAANG"}
+- {say: "Parachute खुला|पंद्रह हज़ार पाँच सौ foot पर,|और छलाँग|सफल रही।", cap: "Parachute *khula|*15,500 *foot par,|aur *chhalaang|*safal rahi.", shots: ["w_rock_paradrop@dawn:b", {block: "w_rock_salute@dawn", at: 2}], mood: hope, big: "15,500 FOOT"}
+- {say: "अब हमारे जवान|उन पहाड़ों पर भी|आसमान से उतर सकते हैं,|जहाँ साँस लेना भी|मुश्किल है।", cap: "Ab hamare *jawan|un *pahaadon par bhi|*aasmaan se *utar sakte hain,|jahan *saans lena bhi|*mushkil hai.", shots: ["w_snow_march@dawn", {block: "w_rock_flag@dawn", at: 2}], mood: hope, big: "AASMAAN SE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_rock_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Nyoma, Ladakh, 2026, DRDO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2319589

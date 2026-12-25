@@ -1,0 +1,22 @@
+# IAF trekkers save a man on the frozen Zanskar, January 2019. Every fact below is in the listed reports.
+name: chadar-sagar
+title: "Barf tooti, aur wo minus 20 ke paani mein tha"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1559963
+- https://www.asianage.com/metros/mumbai/140119/iaf-saves-engineer-from-ladakh-river.html
+notes: "Seven air warriors of Air Force Station Thoise under Wing Commander Vikrant Uniyal on the Chadar trek, 65 km in five days, minus 15 to minus 25 degrees; Sagar, an engineer from Mumbai, broke through the ice; pulled out with ropes and their gear."
+cover: w_snow_climbers
+lines:
+- {say: "वो नदी के ऊपर चल रहा था,|नदी जमी हुई थी,|और अचानक|उसके नीचे की बर्फ़|टूट गई।", cap: "Wo *nadi ke *upar chal raha tha,|nadi *jami hui thi,|aur *achanak|uske *neeche ki *barf|*toot gayi.", shots: ["w_snow_climbers@dusty:b", {block: "w_snow_flag@storm", at: 2}], mood: danger, big: "BARF TOOTI"}
+- {say: "तो सागर को|बाहर किसने निकाला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Sagar ko|*bahar *kisne nikaala?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_people@dusty", {block: "w_snow_march@dusty", at: 2}, {block: "w_snow_climbers@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "January 2019,|Ladakh की Zanskar नदी,|जो सर्दी में|बर्फ़ की सड़क|बन जाती है।", cap: "*January *2019,|Ladakh ki *Zanskar nadi,|jo *sardi mein|*barf ki *sadak|ban jaati hai.", shots: ["w_snow_village@dawn", {block: "w_snow_flight@dawn", at: 2}], mood: dark, big: "ZANSKAR"}
+- {say: "लोग इसे|चादर trek कहते हैं,|दिन में भी|तापमान रहता है|माइनस बीस तक।", cap: "Log ise|*Chadar *trek kehte hain,|*din mein bhi|*taapmaan rehta hai|*minus *20 *tak.", shots: ["w_snow_people", {block: "w_snow_climbers@dawn:b", at: 2}], mood: still, big: "CHADAR"}
+- {say: "Mumbai का engineer सागर|उसी पानी में था,|जहाँ इंसान|ज़्यादा देर|नहीं टिक पाता।", cap: "*Mumbai ka *engineer *Sagar|*usi *paani mein tha,|jahan *insaan|*zyada *der|*nahi *tik paata.", shots: ["w_snow_people@storm", {block: "w_snow_climbers@storm", at: 2}], mood: danger, big: "BARFEELA PAANI"}
+- {say: "उसकी चीख़|पास ही चल रहे|सात लोगों ने सुनी,|वो वायुसेना के|जवान थे।", cap: "Uski *cheekh|*paas hi *chal rahe|*7 *logon ne suni,|wo *Vayusena ke|*jawan the.", shots: ["w_snow_march@dawn", {block: "w_snow_march@dawn:b", at: 2}], mood: drive, big: "7 LOG"}
+- {say: "ये लोग|गणतंत्र दिवस के सम्मान में|trek पर निकले थे,|और उनके पास|रस्सियाँ थीं।", cap: "Ye log|*Gantantra *Diwas ke *samman mein|*trek par nikle the,|aur unke paas|*rassiyan thin.", shots: ["w_snow_climbers@dawn", {block: "w_snow_brief@dawn", at: 2}], mood: drive, big: "RASSIYAN"}
+- {say: "Wing commander Vikrant की|team ने रस्सी डाली,|और सागर को|बर्फ़ के ऊपर|खींच लिया।", cap: "*Wing *commander *Vikrant ki|*team ne *rassi daali,|aur *Sagar ko|*barf ke *upar|*kheench liya.", shots: ["w_snow_climbers", {block: "w_snow_checkup@dawn", at: 2}], mood: hope, big: "KHEENCH LIYA"}
+- {say: "वो trek पर|गणतंत्र दिवस के लिए निकले थे,|और लौटे|एक ज़िंदगी|बचाकर।", cap: "Wo *trek par|*Gantantra *Diwas ke liye nikle the,|aur *laute|ek *zindagi|*bachaakar.", shots: ["w_snow_summit@dawn:b", {block: "w_snow_flag@dawn", at: 2}], mood: hope, big: "EK ZINDAGI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Chadar trek team, January 2019, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1559963
