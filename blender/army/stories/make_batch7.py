@@ -4,7 +4,7 @@ B='https://';P=B+'pib.gov.in/PressReleasePage.aspx?PRID=';story=m.story
 m.ASK.update({
  'sikkim-barracks':('तो इतने लोगों को|उस रात किसने बचाया?','To itne logon ko|us raat *kisne bachaya?',['w_snow_stranded','w_snow_march@storm 2']),
  'rsn-beacon':('तो सिर्फ़ एक signal से|वो boat कैसे मिली?','To sirf ek *signal se|wo boat *kaise mili?',['w_sea_control','w_sea_patrol@dawn 2']),
- 'vikram-tauktae':('तो उस तूफ़ान में|उन तक कौन पहुँचा?','To us *toofaan mein|un tak *kaun pahuncha?',['w_sea_fishboat@storm','w_sea_ship@storm 2']),
+ 'vikram-tauktae':('तो उस तूफ़ान में|उन तक कौन पहुँचा?','To us *toofaan mein|un tak *kaun pahuncha?',['w_sea_fishboat@rain:b','w_sea_ship@storm 2']),
  'rosary-tow':('तो इतनी दूर से|वो boat वापस कैसे आई?','To itni *door se|wo boat wapas *kaise aayi?',['w_sea_fishboat@dawn:b','w_sea_lookout 2']),
  'kochi-scorpion':('तो वो boat|पकड़ी कैसे गई?','To wo boat|*pakdi *kaise gayi?',['w_sea_patrol','w_sea_fishnavy 2']),
  'nuh-midnight':('तो अँधेरे में|वो boat कैसे पकड़ी गई?','To *andhere mein|wo boat *kaise pakdi gayi?',['w_sea_fishboat@night:b','w_sea_lookout@night 2']),
@@ -46,10 +46,10 @@ story('rsn-beacon','Ek button ne 7 jaanein bacha li','Fishing boat RSN-Two, off 
 Sources: PIB (Ministry of Defence), Telangana Today
 Aakhri photo: Indian Coast Guard / PIB''','#IndianCoastGuard #ISRO #Andaman #SSB #CDS','w_sea_fishboat@dusty',('1732054',0,'Asli photo: RSN-Two, Andaman Sea, July 2021, Indian Coast Guard / PIB'))
 story('vikram-tauktae','Toofaan, raat, aur 3 machhuaare','Fishing boat Badhriya, off Kannur, Cyclone Tauktae, 14 May 2021',[P+'1718797',B+'www.onmanorama.com/news/kerala/2021/05/15/coast-guard-rescues-fishermen-stranded-in-sea-off-kannur.html'],'Left Thalassery harbour 9 May; rescued in the night of 14 May by ICGS Vikram; three crew, first aid on board.',[
-('सामने cyclone,|चारों तरफ़ अँधेरा,|और समुद्र में|तीन मछुआरे|अकेले।','Saamne *cyclone,|chaaron taraf *andhera,|aur samudra mein|*3 *machhuaare|*akele.',['w_sea_fishboat@storm','w_sea_fishboat@night:c 2'],'danger','CYCLONE'),
+('सामने cyclone,|चारों तरफ़ अँधेरा,|और समुद्र में|तीन मछुआरे|अकेले।','Saamne *cyclone,|chaaron taraf *andhera,|aur samudra mein|*3 *machhuaare|*akele.',['w_sea_fishboat@rain','w_sea_fishboat@night:c 2'],'danger','CYCLONE'),
 ('नौ May 2021 को|Kerala के|Thalassery harbour से|Badhriya नाम की|एक छोटी boat निकली।','*9 May 2021 ko|*Kerala ke|*Thalassery harbour se|*Badhriya naam ki|ek *chhoti boat nikli.',['w_sea_fishboat@dawn','w_sea_fishboat@dawn:b 3'],'dark','KERALA 2021'),
 ('और तभी|Arabian Sea में|cyclone Tauktae बनने लगा,|और लहरें|ऊँची होती गईं।','Aur tabhi|*Arabian *Sea mein|cyclone *Tauktae banne laga,|aur *lehren|oonchi hoti gayin.',['w_sea_ship@storm:b','w_sea_cockpit@rain:b 3'],'danger','TAUKTAE'),
-('बाक़ी boats|किनारे लौट रही थीं,|पर Badhriya|बीच समुद्र में|फँस चुकी थी।','Baaki boats|*kinaare laut rahi thin,|par *Badhriya|beech samudra mein|*phans chuki thi.',['w_sea_mboats@dawn:b','w_sea_fishboat@rain 2'],'still'),
+('बाक़ी boats|किनारे लौट रही थीं,|पर Badhriya|बीच समुद्र में|फँस चुकी थी।','Baaki boats|*kinaare laut rahi thin,|par *Badhriya|beech samudra mein|*phans chuki thi.',['w_sea_mboats@dawn:b','w_sea_fishboat@dusty 2'],'still'),
 ('चौदह May की रात,|Coast Guard का जहाज़|Vikram|उन ऊँची लहरों के बीच|आगे बढ़ा।','*14 May ki raat,|*Coast *Guard ka jahaaz|*Vikram|un oonchi *lehron ke beech|aage badha.',['w_sea_control','w_sea_ship@rain 2'],'drive','VIKRAM'),
 ('अँधेरे में|उन्होंने boat ढूँढी,|और तीनों को|अपने जहाज़ पर|ले आए।','*Andhere mein|unhone boat *dhoondhi,|aur *teenon ko|apne jahaaz par|le aaye.',['w_sea_lookout@night:b','w_sea_fishaid@night 2'],'drive'),
 ('वहीं जहाज़ पर|उन्हें तुरंत|इलाज मिला,|और तीनों|सुरक्षित थे।','Wahin jahaaz par|unhe *turant|*ilaaj mila,|aur teenon|*surakshit the.',['w_sea_fishaid@night:b','w_sea_rescued@dawn 3'],'hope','3 ZINDAGI'),
@@ -59,7 +59,7 @@ story('vikram-tauktae','Toofaan, raat, aur 3 machhuaare','Fishing boat Badhriya,
 14 May 2021 ki raat, Kerala ke Kannur se door. Cyclone Tauktae ke beech Coast Guard ke jahaaz Vikram ne boat Badhriya ko dhoondha, aur teenon ko bacha liya.
 
 Sources: PIB (Ministry of Defence), Onmanorama
-Aakhri photo: Indian Coast Guard / PIB''','#IndianCoastGuard #CycloneTauktae #Kerala #SSB #CDS','w_sea_fishboat@storm',('1718797',0,'Asli photo: Bachaye gaye machhuaare, May 2021, Indian Coast Guard / PIB'))
+Aakhri photo: Indian Coast Guard / PIB''','#IndianCoastGuard #CycloneTauktae #Kerala #SSB #CDS','w_sea_fishboat@rain',('1718797',0,'Asli photo: Bachaye gaye machhuaare, May 2021, Indian Coast Guard / PIB'))
 story('rosary-tow','Kinaare se 400 km door, engine band','Fishing boat Rosary, off Karwar, 13 to 16 April 2024',[P+'2018032',B+'udayavani.com/english-news/indian-coast-guard-rescues-stranded-fishing-boat-off-karwar'],'215 nautical miles is about 398 km. Distress call 13 April, ICGS Savitribai Phule, engine could not be repaired, towed, handed to IFB Shree Laxmi Narayan. The number of crew is not in the reports, so none is given.',[
 ('किनारे से|चार सौ kilometer दूर,|engine बंद,|और चारों तरफ़|सिर्फ़ समुद्र।','Kinaare se|*400 *kilometer door,|*engine *band,|aur chaaron taraf|sirf *samudra.',['w_sea_fishboat','w_sea_fishboat@dusty:c 3'],'danger','400 KM DOOR'),
 ('April 2024,|Karnataka के Karwar से दूर,|Rosary नाम की|मछली पकड़ने वाली boat|अचानक रुक गई।','*April 2024,|Karnataka ke *Karwar se door,|*Rosary naam ki|machhli pakadne wali boat|achanak *ruk gayi.',['w_sea_fishboat@blue','w_sea_fishboat@blue:c 3'],'dark','KARWAR'),
