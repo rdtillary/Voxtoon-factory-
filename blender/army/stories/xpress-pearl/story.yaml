@@ -1,0 +1,23 @@
+# MV X-Press Pearl fire off Colombo, May 2021. Every fact below is in the listed reports.
+name: xpress-pearl
+title: "1486 container aur tezaab: jalta hua jahaaz"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1721975
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1722574
+- https://www.ft.lk/news/Fire-spreads-onboard-MV-X-Press-Pearl-India-dispatches-Coast-Guard-to-assist/56-718425
+notes: "1,486 containers with nitric acid and other hazardous chemicals; Coast Guard ships Vaibhav (25 May) and Vajra (26 May), later Samudra Prahari; water and foam; the ship leaned and containers fell. The ship was finally lost, so the script says only that the fire was fought and held back from spreading forward."
+cover: w_sea_spray
+lines:
+- {say: "चौदह सौ छियासी containers,|अंदर तेज़ाब और chemicals,|और पूरे जहाज़ पर|आग।", cap: "*1486 *containers,|andar *tezaab aur *chemicals,|aur *poore jahaaz par|*aag.", shots: ["w_sea_spray:c", {block: "w_sea_fireship:c", at: 2}], mood: danger, big: "TEZAAB KA JAHAAZ"}
+- {say: "तो इस आग से|कौन लड़ा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To is *aag se|*kaun lada?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fireship@night", {block: "w_sea_spray@dawn", at: 2}, {block: "w_sea_spray:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "May 2021,|Sri Lanka के Colombo के पास|खड़ा था|X-Press Pearl,|और उसमें आग भड़क उठी।", cap: "*May *2021,|*Sri *Lanka ke *Colombo ke paas|khada tha|*X-Press *Pearl,|aur usme *aag bhadak uthi.", shots: ["w_sea_listing@dawn:c", {block: "w_sea_fireship@dawn:b", at: 3}], mood: dark, big: "COLOMBO"}
+- {say: "गर्मी इतनी थी|कि containers टूटकर|समुद्र में|गिरने लगे,|और जहाज़ झुक गया।", cap: "*Garmi itni thi|ki *containers toot kar|*samudra mein|*girne lage,|aur jahaaz *jhuk gaya.", shots: ["w_sea_firehose:b", {block: "w_sea_listing:b", at: 2}], mood: danger, big: "JAHAAZ JHUK GAYA"}
+- {say: "Sri Lanka ने|भारत से मदद माँगी,|और Coast Guard का जहाज़ Vaibhav|उसी दिन|उस तरफ़ मोड़ दिया गया।", cap: "*Sri *Lanka ne|*Bharat se madad maangi,|aur Coast Guard ka jahaaz *Vaibhav|*usi *din|us taraf mod diya gaya.", shots: ["w_sea_control", {block: "w_sea_lookout@dusty:b", at: 2}], mood: drive, big: "VAIBHAV"}
+- {say: "अगली सुबह|Vajra भी आ गया,|और दोनों जहाज़ों ने|आग पर|पानी और foam बरसाया।", cap: "Agli subah|*Vajra bhi aa gaya,|aur *dono jahaazon ne|aag par|*paani aur *foam barsaya.", shots: ["w_sea_ship@dawn", {block: "w_sea_spray", at: 2}], mood: drive, big: "VAJRA"}
+- {say: "उन्हें बार बार|जलते जहाज़ के पास जाना था,|और ऊपर लटके|containers से|बचना भी था।", cap: "Unhe *baar *baar|*jalte jahaaz ke *paas jaana tha,|aur upar *latke|*containers se|*bachna bhi tha.", shots: ["w_sea_spray:b", {block: "w_sea_listing@dusty", at: 2}], mood: danger, big: "BAAR BAAR"}
+- {say: "दिन रात की|इस लड़ाई ने|आग को|जहाज़ के अगले हिस्से तक|फैलने से रोक दिया।", cap: "*Din *raat ki|is *ladaai ne|*aag ko|jahaaz ke *agle hisse tak|phailne se *rok diya.", shots: ["w_sea_spray@night", {block: "w_sea_firehose@night", at: 2}], mood: hope, big: "AAG ROKI"}
+- {say: "पड़ोसी के घर|आग लगी थी,|और भारत|मदद के लिए पहुँचा।", cap: "*Padosi ke ghar|aag lagi thi,|aur *Bharat|*madad ke liye *pahuncha.", shots: ["w_sea_patrol@dawn", {block: "w_sea_salute@dawn", at: 2}], mood: hope, big: "PADOSI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: X-Press Pearl, May 2021, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1721975

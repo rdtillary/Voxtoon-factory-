@@ -1,0 +1,22 @@
+# Medical evacuation from motor tanker Zeal, off Mangrol, Gujarat, 21 July 2024. Every fact below is in the listed reports.
+name: zeal-tanker
+title: "Tez hawa, baarish, aur neeche hilta hua tanker"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2034778
+- https://www.marineinsight.com/indian-coast-guard-rescues-sick-crew-member-from-motor-tanker-amid-severe-weather-off-gujarat-coast/
+notes: "About 20 km off Mangrol; Indian national, very low pulse, numbness in the lower body; ALH from Porbandar; strong wind, heavy rain; rescue basket."
+cover: w_sea_shipwinch
+lines:
+- {say: "Pulse गिर रही थी,|पैर सुन्न हो चुके थे,|और वो आदमी|समुद्र के बीच|एक tanker पर था।", cap: "*Pulse gir rahi thi,|*pair *sunn ho chuke the,|aur wo *aadmi|samudra ke *beech|ek *tanker par tha.", shots: ["w_hills_ward", {block: "w_sea_cargo@rain:c", at: 3}], mood: danger, big: "PULSE GIR RAHI THI"}
+- {say: "तो उस तूफ़ानी मौसम में|उसे कैसे निकाला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To us *toofaani mausam mein|use *kaise nikala?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_cargo@rain", {block: "w_plain_scramble@dusty", at: 2}, {block: "w_hills_ward:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "इक्कीस July 2024,|Gujarat के Mangrol से|बीस kilometer दूर,|जहाज़ का नाम|Zeal।", cap: "*21 *July *2024,|Gujarat ke *Mangrol se|*20 *kilometer door,|jahaaz ka naam|*Zeal.", shots: ["w_sea_cargo@dusty", {block: "w_sea_cargo@dusty:c", at: 2}], mood: dark, big: "TANKER ZEAL"}
+- {say: "Boat से|किनारे लाने में|बहुत वक़्त लगता,|और उस भारतीय के पास|वक़्त ही नहीं था।", cap: "*Boat se|*kinaare laane mein|*bahut *waqt lagta,|aur us *bhartiya ke paas|*waqt hi *nahi tha.", shots: ["w_sea_drift@rain", {block: "w_sea_citadel", at: 3}], mood: danger, big: "WAQT NAHI THA"}
+- {say: "Porbandar में|Coast Guard का helicopter|फ़ौरन तैयार हुआ,|पर बाहर|तेज़ हवा और बारिश थी।", cap: "*Porbandar mein|*Coast *Guard ka helicopter|*fauran taiyaar hua,|par bahar|*tez *hawa aur *baarish thi.", shots: ["w_sea_control:b", {block: "w_plain_scramble@rain", at: 1}], mood: drive, big: "PORBANDAR"}
+- {say: "वो फिर भी उड़े,|और बादलों के बीच से|होते हुए|जहाज़ के|ठीक ऊपर पहुँचे।", cap: "Wo *phir *bhi ude,|aur *baadalon ke beech se|hote hue|jahaaz ke|*theek *upar pahunche.", shots: ["w_sea_cockpit@rain", {block: "w_sea_shipwinch@rain:b", at: 3}], mood: drive}
+- {say: "नीचे जहाज़ हिल रहा था,|ऊपर helicopter,|और बीच में|एक rescue basket|नीचे उतारी गई।", cap: "Neeche jahaaz *hil raha tha,|upar *helicopter,|aur *beech mein|ek *rescue *basket|neeche utaari gayi.", shots: ["w_sea_shipwinch@rain"], mood: danger, big: "RESCUE BASKET"}
+- {say: "मरीज़ को उसमें|बिठाया गया,|ऊपर खींचा,|और helicopter|सीधा Porbandar लौटा।", cap: "*Mareez ko usme|*bithaya gaya,|*upar kheencha,|aur helicopter|*seedha *Porbandar lauta.", shots: ["w_plain_choppers@rain", {block: "w_plain_heliland@rain:b", at: 3}], mood: drive}
+- {say: "वहाँ doctor के पास|उसे पहुँचाया गया,|और एक ज़िंदगी|को मौक़ा मिल गया।", cap: "Wahan *doctor ke paas|use *pahunchaya gaya,|aur ek *zindagi|ko *mauka mil gaya.", shots: ["w_plain_hospital", {block: "w_hills_ward:b", at: 2}], mood: hope, big: "EK ZINDAGI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Porbandar, July 2024, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2034778

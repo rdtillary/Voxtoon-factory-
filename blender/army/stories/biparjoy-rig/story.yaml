@@ -1,0 +1,22 @@
+# Oil rig Key Singapore, off Okha, Gujarat, 12 to 13 June 2023. Every fact below is in the listed reports.
+name: biparjoy-rig
+title: "Cyclone aa raha tha, aur 50 log samudra ke beech khade the"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1932015
+- https://splash247.com/shelf-drilling-jackup-in-india-evacuated-ahead-of-cyclone/
+notes: "50 crew on a jack-up rig 25 nautical miles west of Okha; request on 12 June; 26 evacuated by that evening, 24 the next day from first light; ICG ship Shoor and helicopter CG 858."
+cover: w_sea_rig
+lines:
+- {say: "नीचे उफनता समुद्र,|सामने से आता cyclone,|और बीच में|एक oil rig पर|पचास लोग।", cap: "Neeche *ufanta *samudra,|saamne se aata *cyclone,|aur beech mein|ek *oil *rig par|*50 *log.", shots: ["w_sea_rig@rain", {block: "w_sea_rig@dusty:c", at: 2}], mood: danger, big: "50 LOG"}
+- {say: "तो पचास लोग|वहाँ से कैसे निकले?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *50 log|wahan se *kaise nikle?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_rig@rain:c", {block: "w_sea_ship@storm", at: 2}, {block: "w_sea_rig@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "June 2023,|Gujarat के Okha से|समुद्र में दूर,|और cyclone का नाम था|Biparjoy।", cap: "*June *2023,|Gujarat ke *Okha se|*samudra mein *door,|aur cyclone ka naam tha|*Biparjoy.", shots: ["w_sea_rig@dusty", {block: "w_sea_cockpit@storm", at: 3}], mood: dark, big: "BIPARJOY"}
+- {say: "Oil rig|लोहे के पैरों पर|समुद्र में खड़ा होता है,|वो जहाज़ की तरह|भाग नहीं सकता।", cap: "*Oil *rig|*lohe ke *pairon par|samudra mein *khada hota hai,|wo jahaaz ki tarah|*bhaag *nahi sakta.", shots: ["w_sea_rig@blue:c", {block: "w_sea_ship@rain:b", at: 3}], mood: still, big: "BHAAG NAHI SAKTA"}
+- {say: "बारह June को|Coast Guard से कहा गया,|इन सबको|तूफ़ान से पहले|निकाल लो।", cap: "*12 *June ko|*Coast *Guard se kaha gaya,|in *sabko|*toofaan se *pehle|*nikaal lo.", shots: ["w_sea_control", {block: "w_plain_brief@dusty", at: 2}], mood: dark, big: "TOOFAAN SE PEHLE"}
+- {say: "जहाज़ Shoor|उस तरफ़ मुड़ा,|और Okha से|एक helicopter ने|उड़ान भरी।", cap: "Jahaaz *Shoor|us taraf *muda,|aur *Okha se|ek *helicopter ne|*udaan bhari.", shots: ["w_sea_ship@storm", {block: "w_plain_scramble@dusty", at: 2}], mood: drive, big: "SHOOR"}
+- {say: "तेज़ हवा में|helicopter बार बार|rig पर उतरा,|और शाम तक|छब्बीस लोग निकाल लिए।", cap: "*Tez *hawa mein|helicopter *baar *baar|*rig par utra,|aur *shaam tak|*26 *log nikaal liye.", shots: ["w_sea_rig@rain:b", {block: "w_plain_heliland@dusty", at: 3}], mood: drive, big: "26 LOG"}
+- {say: "अगली सुबह|पहली रोशनी के साथ|वो फिर उड़े,|और बाक़ी|चौबीस लोग भी आ गए।", cap: "Agli *subah|*pehli *roshni ke saath|wo *phir ude,|aur baaki|*24 *log bhi aa gaye.", shots: ["w_plain_choppers@dawn", {block: "w_sea_rig@dawn:b", at: 2}], mood: hope, big: "BAAKI 24"}
+- {say: "तूफ़ान आने से पहले|rig ख़ाली था,|और पचास लोग|ज़मीन पर।", cap: "*Toofaan aane se *pehle|rig *khaali tha,|aur *50 log|*zameen par.", shots: ["w_plain_people@dawn", {block: "w_plain_salute@dawn", at: 2}], mood: hope, big: "50 LOG SAFE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Okha, June 2023, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1932015

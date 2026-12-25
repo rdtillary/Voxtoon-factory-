@@ -1,0 +1,22 @@
+# MV Nayan, Gulf of Oman, 9 to 11 March 2021. Every fact below is in the listed reports.
+name: talwar-nayan
+title: "Warship ke mechanic ne 7 ghante mein jahaaz zinda kiya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1704309
+- https://raksha-anirveda.com/indian-navys-ins-talwar-resuscitates-stranded-merchant-vessel-mv-nayan-in-gulf-of-oman/
+notes: "Adrift since 9 March; propulsion, power and navigation failed; seven Indian crew; INS Talwar team worked seven hours: both generators, steering pump, sea water pump, compressor, main engine, GPS and navigation lights."
+cover: w_sea_engine
+lines:
+- {say: "Engine बंद,|बिजली बंद,|GPS बंद,|और बीच समुद्र में|सात भारतीय।", cap: "*Engine *band,|*bijli *band,|*GPS *band,|aur beech samudra mein|*7 *bhartiya.", shots: ["w_sea_drift", {block: "w_sea_citadel", at: 3}], mood: danger, big: "SAB BAND"}
+- {say: "तो बीच समुद्र में|जहाज़ ठीक किसने किया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To beech *samudra mein|jahaaz *theek *kisne kiya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_drift@dusty:c", {block: "w_sea_engine:b", at: 2}, {block: "w_sea_drift:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "March 2021,|Gulf of Oman,|cargo जहाज़ MV Nayan|Oman से|Iraq जा रहा था।", cap: "*March *2021,|*Gulf *of *Oman,|cargo jahaaz *MV *Nayan|*Oman se|*Iraq ja raha tha.", shots: ["w_sea_cargo@dusty:b", {block: "w_sea_drift@dusty", at: 2}], mood: dark, big: "MV NAYAN"}
+- {say: "रास्ते में|उसकी machines ने|एक साथ जवाब दे दिया,|और वो दो दिन तक|लहरों पर बहता रहा।", cap: "Raaste mein|uski *machines ne|*ek *saath jawaab de diya,|aur wo *2 *din tak|*lehron par behta raha.", shots: ["w_sea_drift@dawn:c", {block: "w_sea_drift@night:b", at: 3}], mood: danger, big: "2 DIN"}
+- {say: "उन्होंने radio पर|मदद माँगी,|और पुकार सुनी|Navy के warship|INS Talwar ने।", cap: "Unhone *radio par|*madad maangi,|aur pukaar suni|Navy ke *warship|*INS *Talwar ne.", shots: ["w_sea_control@night", {block: "w_sea_ship", at: 3}], mood: drive, big: "INS TALWAR"}
+- {say: "Talwar ने|पहले ऊपर से जहाज़ को देखा,|फिर boat से|अपने technicians|वहाँ भेजे।", cap: "Talwar ne|pehle *upar se jahaaz ko dekha,|phir *boat se|apne *technicians|wahan bheje.", shots: ["w_sea_shipheli@dawn", {block: "w_sea_raid", at: 2}], mood: drive, big: "TECHNICIANS"}
+- {say: "सात घंटे तक|वो engine room में|लगे रहे,|पहले generator,|फिर pump, फिर main engine।", cap: "*7 *ghante tak|wo *engine *room mein|lage rahe,|pehle *generator,|phir *pump, phir *main *engine.", shots: ["w_sea_engine", {block: "w_sea_engine:b", at: 3}], mood: drive, big: "7 GHANTE"}
+- {say: "और फिर|engine चल पड़ा,|बत्तियाँ जल उठीं,|GPS भी|काम करने लगा।", cap: "Aur phir|*engine *chal pada,|*battiyan jal uthin,|*GPS bhi|kaam karne laga.", shots: ["w_sea_drift@blue", {block: "w_sea_cargo@night", at: 2}], mood: hope, big: "ENGINE CHALA"}
+- {say: "Warship सिर्फ़ लड़ते नहीं,|मुश्किल में|साथ भी देते हैं।", cap: "*Warship sirf *ladte nahi,|*mushkil mein|*saath bhi dete hain.", shots: ["w_sea_ship@dawn", {block: "w_sea_salute@dawn", at: 1}], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: MV Nayan, March 2021, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1704309

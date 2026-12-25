@@ -1,0 +1,23 @@
+# MSC ELSA 3, off Kochi, 24 to 25 May 2025. Every fact below is in the listed reports.
+name: elsa-3
+title: "26 degree jhuka jahaaz, 24 log"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2130988
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2131073
+- https://maritime-executive.com/article/msc-boxship-sinks-off-the-coast-of-india
+notes: "26-degree list about 38 nautical miles from Kochi on 24 May; 21 of 24 crew rescued by the Coast Guard that day; three senior crew stayed; the ship sank about 7:50 AM on 25 May; the three were taken by INS Sujata; 640 containers."
+cover: w_sea_listing
+lines:
+- {say: "एक विशाल जहाज़|छब्बीस degree झुक गया,|छह सौ चालीस containers,|और अंदर|चौबीस लोग।", cap: "Ek *vishaal jahaaz|*26 *degree *jhuk gaya,|*640 *containers,|aur andar|*24 *log.", shots: ["w_sea_listing", {block: "w_sea_listing:c", at: 2}], mood: danger, big: "26 DEGREE"}
+- {say: "तो डूबते जहाज़ से|सब लोग कैसे बचे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *doobte jahaaz se|*sab log *kaise bache?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_listing@dusty:c", {block: "w_sea_ship@rain", at: 2}, {block: "w_sea_listing:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "चौबीस May 2025,|Kochi से कुछ दूर,|MSC Elsa 3|एक तरफ़|झुकने लगा।", cap: "*24 *May *2025,|*Kochi se kuchh door,|*MSC *Elsa *3|*ek *taraf|jhukne laga.", shots: ["w_sea_cargo:c", {block: "w_sea_listing@dawn", at: 2}], mood: dark, big: "MSC ELSA 3"}
+- {say: "इतना झुका जहाज़|कभी भी पलट सकता है,|तो crew ने|मदद माँगी,|और कुछ life raft में उतर गए।", cap: "Itna jhuka jahaaz|*kabhi bhi *palat sakta hai,|to *crew ne|*madad maangi,|aur kuchh *life *raft mein utar gaye.", shots: ["w_sea_citadel", {block: "w_sea_overboard", at: 3}], mood: danger, big: "PALAT SAKTA HAI"}
+- {say: "Coast Guard के Dornier ने|ऊपर से|दो life raft ढूँढ निकाले,|और जहाज़ों को|वहाँ भेजा।", cap: "*Coast *Guard ke *Dornier ne|*upar se|*2 *life *raft dhoondh nikale,|aur *jahaazon ko|wahan bheja.", shots: ["w_sea_patrol", {block: "w_sea_cockpit", at: 2}], mood: drive, big: "DORNIER"}
+- {say: "रात होने तक|इक्कीस लोग बच चुके थे,|पर तीन बड़े अफ़सर|जहाज़ पर ही रुके,|उसे बचाने के लिए।", cap: "*Raat hone tak|*21 *log bach chuke the,|par *3 *bade *afsar|jahaaz par *hi *ruke,|use *bachane ke liye.", shots: ["w_sea_pickup@dusty", {block: "w_sea_listing@night", at: 2}], mood: dark, big: "21 BACHE"}
+- {say: "सुबह जहाज़|डूबने लगा,|तीनों को|उसे छोड़ना पड़ा,|और नीचे समुद्र था।", cap: "*Subah jahaaz|*doobne laga,|*teeno ko|use *chhodna pada,|aur neeche *samudra tha.", shots: ["w_sea_listing@dawn:b", {block: "w_sea_overboard@dawn:b", at: 2}], mood: danger, big: "DOOBNE LAGA"}
+- {say: "पर पास ही|Navy का INS Sujata|मौजूद था,|जिसने तीनों को|उठा लिया।", cap: "Par paas hi|Navy ka *INS *Sujata|*maujood tha,|jisne *teeno ko|*utha liya.", shots: ["w_sea_ship@dawn:b", {block: "w_sea_raid@dawn:b", at: 2}], mood: drive, big: "INS SUJATA"}
+- {say: "जहाज़ डूब गया,|पर चौबीस के चौबीस लोग|बच गए।", cap: "Jahaaz *doob gaya,|par *24 ke *24 log|*bach gaye.", shots: ["w_sea_rescued@dawn", {block: "w_sea_salute@dawn", at: 1}], mood: hope, big: "24 KE 24"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: MSC Elsa 3, May 2025, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2130988

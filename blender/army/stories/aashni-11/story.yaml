@@ -1,0 +1,22 @@
+# Fishing boat Aashni, 80 nautical miles off Kochi, 16 to 17 July 2024. Every fact below is in the listed reports.
+name: aashni-11
+title: "Boat mein chhed, aur andar 11 log"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2033895
+- https://www.thestatesman.com/india/indian-coast-guard-rescues-stranded-indian-fishing-boat-with-11-people-onboard-off-kerala-coast-1503321699.html
+notes: "Hull ruptured near the keel, flooding, no propulsion; found by a Dornier on the night of 16 July; ICG ships Saksham and Abhinav and a helicopter; technical team pumped the water out; all 11 and the boat saved."
+cover: w_sea_fishaid
+lines:
+- {say: "Boat के नीचे|छेद हो चुका था,|पानी अंदर आ रहा था,|और ऊपर थे|ग्यारह लोग।", cap: "Boat ke *neeche|*chhed ho chuka tha,|*paani *andar aa raha tha,|aur upar the|*11 *log.", shots: ["w_sea_fishboat@rain:b", {block: "w_sea_fishboat@rain", at: 2}], mood: danger, big: "BOAT MEIN CHHED"}
+- {say: "तो डूबती boat को|किसने बचाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *doobti boat ko|*kisne bachaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_fishboat@night:c", {block: "w_sea_ship@night:b", at: 2}, {block: "w_sea_fishboat@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "July 2024,|Kochi से बहुत दूर,|boat का नाम|Aashni,|और engine भी बंद।", cap: "*July *2024,|*Kochi se *bahut *door,|boat ka naam|*Aashni,|aur *engine bhi band.", shots: ["w_sea_fishboat@blue:c", {block: "w_sea_fishboat@blue", at: 2}], mood: dark, big: "AASHNI"}
+- {say: "बारिश तेज़ थी,|लहरें ऊँची थीं,|और हर minute|ख़तरा और|बढ़ रहा था।", cap: "*Baarish tez thi,|*lehrein oonchi thin,|aur *har *minute|khatra *aur|*badh raha tha.", shots: ["w_sea_lookout@rain", {block: "w_sea_fishboat@rain:c", at: 2}], mood: danger, big: "HAR MINUTE"}
+- {say: "रात में|Coast Guard का Dornier|गश्त पर था,|और उसी ने|उन्हें ढूँढ निकाला।", cap: "*Raat mein|*Coast *Guard ka *Dornier|*gasht par tha,|aur *usi ne|unhe *dhoondh nikala.", shots: ["w_sea_flight@night", {block: "w_sea_cockpit@night", at: 1}], mood: drive, big: "DORNIER"}
+- {say: "जहाज़ Saksham|फ़ौरन मोड़ा गया,|फिर दूसरा जहाज़|Abhinav,|और एक helicopter भी।", cap: "Jahaaz *Saksham|*fauran moda gaya,|phir *doosra jahaaz|*Abhinav,|aur ek *helicopter bhi.", shots: ["w_sea_ship@night", {block: "w_sea_lookout@rain:b", at: 2}, {block: "w_sea_shipheli@rain", at: 4}], mood: drive, big: "SAKSHAM"}
+- {say: "Technical team|डूबती boat पर चढ़ी,|pump लगाए,|और अंदर भरा पानी|बाहर निकालने लगी।", cap: "*Technical *team|*doobti boat par *chadhi,|*pump lagaye,|aur andar bhara *paani|*bahar nikaalne lagi.", shots: ["w_sea_fishaid@rain", {block: "w_sea_engine", at: 2}], mood: drive, big: "PUMP LAGAYE"}
+- {say: "पानी निकला,|boat सँभल गई,|और ग्यारह के ग्यारह लोग|सुरक्षित|निकाल लिए गए।", cap: "*Paani nikla,|boat *sambhal gayi,|aur *11 ke *11 log|*surakshit|nikaal liye gaye.", shots: ["w_sea_fishaid@dawn", {block: "w_sea_fishaid@dawn:b", at: 2}], mood: hope, big: "11 KE 11"}
+- {say: "लोग भी बचे,|और उनकी रोज़ी,|वो boat भी।", cap: "*Log bhi bache,|aur unki *rozi,|wo *boat bhi.", shots: ["w_sea_rescued@dawn"], mood: hope, big: "BOAT BHI BACHI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Aashni, July 2024, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2033895

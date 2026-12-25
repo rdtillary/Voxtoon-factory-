@@ -1,0 +1,22 @@
+# Bailey bridge in the Jauljibi sector, Pithoragarh, July to August 2020. Every fact below is in the listed reports.
+name: jauljibi-bridge
+title: "Pul beh gaya, 20 gaon kat gaye"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1646382
+- https://www.deccanherald.com/india/bro-constructs-180-ft-long-bailey-bridge-in-uttarakhand-874298.html
+notes: "A 50 m concrete bridge washed out on 27 July 2020 after a cloudburst; 180 ft bailey bridge ready on 16 August, less than three weeks; about 15,000 people in 20 villages; 66 km road Jauljibi to Munsiyari."
+cover: w_valley_gorge
+lines:
+- {say: "एक दिन बादल फटा,|concrete का पूरा पुल|बह गया,|और बीस गाँव|दुनिया से कट गए।", cap: "Ek din *baadal *phata,|*concrete ka poora *pul|*beh gaya,|aur *20 *gaon|duniya se *kat gaye.", shots: ["w_valley_gorge@rain:c", {block: "w_valley_gorge@rain:b", at: 1}, {block: "w_hills_people@rain", at: 3}], mood: danger, big: "PUL BEH GAYA"}
+- {say: "तो बीस गाँव|फिर से कैसे जुड़े?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *20 *gaon|phir se *kaise jude?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_village@rain", {block: "w_valley_gorge@rain", at: 2}, {block: "w_valley_gorge@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "सत्ताईस July 2020,|Uttarakhand का Pithoragarh,|जहाँ पहाड़ों से|पानी और मिट्टी|एक साथ उतर आई।", cap: "*27 *July *2020,|Uttarakhand ka *Pithoragarh,|jahan *pahaadon se|*paani aur *mitti|ek saath utar aayi.", shots: ["w_hills_street@rain", {block: "w_hills_convoy@rain:b", at: 2}], mood: dark, big: "PITHORAGARH"}
+- {say: "पंद्रह हज़ार लोग|फँसे हुए थे,|न दवाई आ सकती थी,|न राशन।", cap: "*15000 *log|phanse hue the,|na *dawai aa sakti thi,|na *raashan.", shots: ["w_hills_village@dusty", {block: "w_hills_ward", at: 2}], mood: danger, big: "15000 LOG"}
+- {say: "Border Roads को|नया पुल बनाना था,|पर पुल का सामान|वहाँ तक पहुँचाना ही|सबसे मुश्किल था।", cap: "*Border *Roads ko|*naya pul banana tha,|par pul ka *samaan|wahan tak *pahunchana hi|*sabse *mushkil tha.", shots: ["w_hills_brief@rain", {block: "w_hills_convoy@rain", at: 2}], mood: dark, big: "SABSE MUSHKIL"}
+- {say: "रास्ते में|बार बार पहाड़ गिर रहे थे,|और बारिश थी|कि रुक ही नहीं रही थी।", cap: "Raaste mein|*baar *baar *pahaad gir rahe the,|aur *baarish thi|ki *ruk hi nahi rahi thi.", shots: ["w_hills_march@rain", {block: "w_hills_pull@rain", at: 2}], mood: danger}
+- {say: "फिर भी|एक एक हिस्सा जोड़कर|एक सौ अस्सी feet लंबा|लोहे का पुल|खड़ा कर दिया गया।", cap: "Phir bhi|*ek *ek *hissa jod kar|*180 *feet lamba|*lohe ka pul|*khada kar diya gaya.", shots: ["w_valley_bridge@rain", {block: "w_valley_bridge@rain:c", at: 2}], mood: drive, big: "180 FEET"}
+- {say: "तीन हफ़्ते से भी|कम वक़्त में|रास्ता खुला,|और बीसों गाँव|फिर से जुड़ गए।", cap: "*3 *hafte se bhi|*kam waqt mein|raasta *khula,|aur *beeson gaon|phir se *jud gaye.", shots: ["w_valley_cross", {block: "w_hills_langar", at: 2}], mood: hope, big: "3 HAFTE"}
+- {say: "पहाड़ ने रास्ता तोड़ा,|और जवानों ने|फिर जोड़ दिया।", cap: "*Pahaad ne raasta *toda,|aur *jawanon ne|phir *jod diya.", shots: ["w_hills_people@dawn", {block: "w_hills_salute", at: 1}], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Jauljibi bridge, August 2020, BRO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1646382

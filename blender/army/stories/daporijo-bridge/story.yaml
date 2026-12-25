@@ -1,0 +1,22 @@
+# Daporijo bridge over the Subansiri, Arunachal Pradesh, March to April 2020. Every fact below is in the listed reports.
+name: daporijo-bridge
+title: "Poora desh band tha, aur 27 din mein bana pul"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1616451
+- https://www.businessinsider.in/india/news/bro-constructs-strategic-bridge-over-subansiri-river-in-arunachal-during-coronavirus-lockdown/amp_articleshow/75255490.cms
+notes: "Work 17 March to 14 April 2020 by 23 BRTF, 27 days; old bridge had cracks; class 24 to class 40 tons; road towards the LAC. A bus accident on the old bridge in 1992 is mentioned without numbers."
+cover: w_valley_bridge
+lines:
+- {say: "पूरा देश lockdown में|घर के अंदर था,|और उसी वक़्त|एक टीम|उफनती नदी पर पुल बना रही थी।", cap: "*Poora *desh *lockdown mein|ghar ke *andar tha,|aur usi waqt|ek *team|ufanti nadi par *pul bana rahi thi.", shots: ["w_valley_bridge", {block: "w_valley_bridge:c", at: 3}], mood: danger, big: "LOCKDOWN 2020"}
+- {say: "तो lockdown में|ये पुल कैसे बना?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *lockdown mein|ye *pul *kaise bana?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_valley_gorge@dawn:b", {block: "w_valley_bridge@dawn", at: 2}, {block: "w_valley_bridge:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "March 2020,|Arunachal Pradesh का Daporijo,|जहाँ Subansiri नदी पर|एक पुराना पुल था।", cap: "*March *2020,|Arunachal Pradesh ka *Daporijo,|jahan *Subansiri nadi par|ek *puraana *pul tha.", shots: ["w_valley_gorge:c", {block: "w_valley_cross@dawn", at: 2}], mood: dark, big: "DAPORIJO"}
+- {say: "उसमें दरारें|आ चुकी थीं,|और China सरहद की तरफ़ का|सारा राशन|इसी पुल से जाता था।", cap: "Usme *daraarein|aa chuki thin,|aur *China sarhad ki taraf ka|saara *raashan|*isi pul se jaata tha.", shots: ["w_valley_gorge", {block: "w_jungle_convoy", at: 2}], mood: danger, big: "DARAAREIN"}
+- {say: "ये डर नया नहीं था,|1992 में|इसी जगह|एक bus|पुल से गिर चुकी थी।", cap: "Ye darr *naya *nahi tha,|*1992 mein|isi jagah|ek *bus|pul se *gir chuki thi.", shots: ["w_valley_gorge@rain:b", {block: "w_valley_gorge@night", at: 1}], mood: sad, big: "1992"}
+- {say: "तो सत्रह March को|Border Roads की टीम ने|काम शुरू किया,|और एक हफ़्ते बाद|पूरा देश बंद हो गया।", cap: "To *17 *March ko|*Border *Roads ki team ne|kaam shuru kiya,|aur ek *hafte baad|poora desh *band ho gaya.", shots: ["w_jungle_brief", {block: "w_hills_street", at: 3}], mood: dark, big: "17 MARCH"}
+- {say: "पर काम बंद नहीं हुआ,|corona के सारे नियम मानकर|जवान लोहे के टुकड़े|जोड़ते गए।", cap: "Par kaam *band *nahi hua,|*corona ke saare *niyam maan kar|jawan *lohe ke tukde|*jodte gaye.", shots: ["w_valley_bridge@dawn:c", {block: "w_plain_repair", at: 2}], mood: drive}
+- {say: "सिर्फ़ सत्ताईस दिन में|नया पुल तैयार,|जो पहले|चौबीस ton उठाता था,|और अब चालीस ton।", cap: "Sirf *27 *din mein|*naya pul *taiyaar,|jo pehle|*24 *ton uthata tha,|aur ab *40 *ton.", shots: ["w_valley_bridge:b", {block: "w_valley_cross", at: 2}], mood: hope, big: "27 DIN"}
+- {say: "देश रुका था,|पर सरहद का रास्ता|नहीं रुका।", cap: "Desh *ruka tha,|par *sarhad ka *raasta|*nahi ruka.", shots: ["w_hills_convoy@dawn", {block: "w_hills_salute@dawn", at: 1}], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Daporijo bridge, April 2020, BRO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1616451

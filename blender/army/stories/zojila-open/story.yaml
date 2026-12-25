@@ -1,0 +1,22 @@
+# Zojila Pass, 11,649 ft, January 2022. Every fact below is in the listed reports.
+name: zojila-open
+title: "31 December ke baad pehli baar khula Zojila"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1787454
+- https://www.tribuneindia.com/news/j-k/bro-creates-a-record-keeps-strategically-vital-zoji-la-open-for-traffic-in-early-january-358150
+notes: "Kept open past 31 December for the first time; about 178 vehicles crossed in the first three days of 2022; temperature down to minus 20; Projects Beacon and Vijayak of BRO."
+cover: w_snow_plough
+lines:
+- {say: "Minus बीस degree,|चारों तरफ़ बर्फ़,|और एक रास्ता|जो इतिहास में पहली बार|January में भी खुला रहा।", cap: "*Minus *20 *degree,|charon taraf *baraf,|aur ek raasta|jo itihaas mein *pehli *baar|*January mein bhi khula raha.", shots: ["w_snow_snowcars@storm", {block: "w_snow_plough:c", at: 2}], mood: danger, big: "MINUS 20"}
+- {say: "तो इस रास्ते को|खुला कैसे रखा गया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To is *raaste ko|*khula *kaise rakha gaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_convoy@storm", {block: "w_snow_plough", at: 2}, {block: "w_snow_snowcars@storm:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "ये है Zojila,|ग्यारह हज़ार feet से ऊपर,|जो Kashmir को|Ladakh से जोड़ता है।", cap: "Ye hai *Zojila,|*11000 *feet se upar,|jo *Kashmir ko|*Ladakh se jodta hai.", shots: ["w_snow_choppers:b", {block: "w_snow_convoy:b", at: 2}], mood: dark, big: "ZOJILA"}
+- {say: "हर साल सर्दियों में|यहाँ इतनी बर्फ़ गिरती है|कि रास्ता|बंद करना पड़ता है।", cap: "Har saal *sardiyon mein|yahan *itni *baraf girti hai|ki raasta|*band karna padta hai.", shots: ["w_snow_street@storm", {block: "w_snow_snowcars:c", at: 2}], mood: still}
+- {say: "और रास्ता बंद,|मतलब Ladakh के लोगों का|और वहाँ तैनात जवानों का|सामान भी बंद।", cap: "Aur raasta band,|matlab *Ladakh ke logon ka|aur wahan tainaat *jawanon ka|*samaan bhi *band.", shots: ["w_snow_village", {block: "w_snow_post@storm", at: 2}], mood: danger, big: "SAMAAN BAND"}
+- {say: "इस बार Border Roads की|teams ने|हर दिन,|दिन रात,|बर्फ़ हटाई।", cap: "Is baar *Border *Roads ki|*teams ne|*har *din,|*din *raat,|*baraf hatayi.", shots: ["w_snow_brief@day", {block: "w_snow_plough:b", at: 2}, {block: "w_snow_plough@night", at: 3}], mood: drive, big: "DIN RAAT"}
+- {say: "सड़क पर पाला जमता था,|गाड़ियाँ फिसल सकती थीं,|तो बर्फ़ हटाने के बाद भी|सड़क की|रोज़ मरम्मत हुई।", cap: "Sadak par *paala jamta tha,|gaadiyan *phisal sakti thin,|to baraf hataane ke baad bhi|sadak ki|*roz *marammat hui.", shots: ["w_snow_convoy@dawn", {block: "w_snow_digout@day", at: 2}], mood: drive}
+- {say: "नतीजा,|January 2022 के|पहले तीन दिन में|एक सौ अठहत्तर गाड़ियाँ|Zojila पार कर गईं।", cap: "*Nateeja,|*January *2022 ke|pehle *3 *din mein|*178 *gaadiyan|Zojila *paar kar gayin.", shots: ["w_snow_snowcars", {block: "w_snow_snowcars:b", at: 3}], mood: hope, big: "178 GAADIYAN"}
+- {say: "जो रास्ता बंद होना था,|उसे इन लोगों ने|खुला रखा।", cap: "Jo raasta *band hona tha,|use in logon ne|*khula rakha.", shots: ["w_snow_march@dawn", {block: "w_snow_salute@dawn", at: 1}], mood: hope, big: "KHULA RAKHA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Zojila Pass, January 2022, BRO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1787454

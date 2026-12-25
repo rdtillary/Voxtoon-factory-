@@ -1,0 +1,23 @@
+# Flood relief at Chiplun and Ratnagiri, 22 to 25 July 2021. Every fact below is in the listed reports.
+name: chiplun-mi17
+title: "Mausam ne roka, par helicopter phir uda"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1738143
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1738743
+- https://www.aljazeera.com/news/2021/7/30/maharashtra-deadly-floods-chiplun-konkan-region
+notes: "Message about 1:30 PM on 22 July; Mi-17 from Mumbai 3:40 PM, Ratnagiri 5 PM, weather stopped further flying; next day 11:35 AM, two people rescued; NDRF team of 10 with about one ton of load; Army teams in Chiplun; Coast Guard total 215 in three states by 25 July."
+cover: w_flood_flood
+lines:
+- {say: "पूरा शहर|पानी के नीचे,|लोग छतों पर,|और मौसम इतना ख़राब|कि helicopter भी रुक गए।", cap: "Poora *shehar|*paani ke *neeche,|log *chhaton par,|aur mausam itna *kharaab|ki *helicopter bhi *ruk gaye.", shots: ["w_flood_flood", {block: "w_flood_stranded", at: 2}, {block: "w_flood_choppers@storm", at: 3}], mood: danger, big: "SHEHAR DOOBA"}
+- {say: "तो उस ख़राब मौसम में|मदद कैसे पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To us *kharaab mausam mein|madad *kaise pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_street@rain", {block: "w_flood_choppers@rain:b", at: 2}, {block: "w_flood_flood:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "बाईस July 2021,|Maharashtra का Chiplun,|जहाँ तेज़ बारिश ने|सब कुछ डुबो दिया।", cap: "*22 *July *2021,|Maharashtra ka *Chiplun,|jahan *tez baarish ne|*sab *kuchh dubo diya.", shots: ["w_flood_gorge", {block: "w_flood_street", at: 2}], mood: dark, big: "CHIPLUN"}
+- {say: "दोपहर डेढ़ बजे|Air Force को message मिला,|और मौसम थोड़ा खुलते ही|Mumbai से Mi-17 उड़ा।", cap: "Dopahar *1:30 baje|*Air *Force ko message mila,|aur mausam *thoda *khulte hi|*Mumbai se *Mi-17 uda.", shots: ["w_plain_brief", {block: "w_plain_scramble", at: 2}], mood: drive, big: "MI-17"}
+- {say: "वो Ratnagiri पहुँचा,|पर शाम को|मौसम फिर बिगड़ गया,|और उड़ान रोकनी पड़ी।", cap: "Wo *Ratnagiri pahuncha,|par *shaam ko|mausam phir *bigad gaya,|aur *udaan *rokni padi.", shots: ["w_flood_cockpit@rain", {block: "w_plain_heliland@rain", at: 2}], mood: danger, big: "UDAAN RUKI"}
+- {say: "अगले दिन|helicopter फिर उड़ा,|ऊपर से इलाक़ा देखा,|और फँसे हुए|लोगों को खींच लिया।", cap: "Agle din|helicopter *phir *uda,|upar se ilaaqa *dekha,|aur phanse hue|logon ko *kheench liya.", shots: ["w_flood_airlift@dawn", {block: "w_flood_winch", at: 3}], mood: drive, big: "PHIR UDA"}
+- {say: "साथ में NDRF की टीम|और एक ton सामान भी|हवा के रास्ते|वहाँ पहुँचाया गया।", cap: "Saath mein *NDRF ki team|aur *1 *ton samaan bhi|*hawa ke raaste|wahan pahunchaya gaya.", shots: ["w_flood_supply", {block: "w_flood_boat", at: 2}], mood: drive, big: "NDRF"}
+- {say: "नीचे Army की टीमें,|पानी में Navy|और Coast Guard की नावें,|सब एक साथ|लगे रहे।", cap: "Neeche *Army ki teamein,|paani mein *Navy|aur *Coast *Guard ki naavein,|*sab *ek *saath|lage rahe.", shots: ["w_flood_boat:b", {block: "w_flood_checkup", at: 3}], mood: hope, big: "SAB EK SAATH"}
+- {say: "मौसम ने रोका,|पर वो|फिर लौटकर आए।", cap: "*Mausam ne *roka,|par wo|*phir *laut kar aaye.", shots: ["w_flood_rescued"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Ratnagiri, July 2021, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1738143

@@ -1,0 +1,22 @@
+# Godavari flood relief, Eluru district, 14 July 2022. Every fact below is in the listed reports.
+name: eluru-godavari
+title: "Asmaan se aaya khaana"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1841565
+- https://www.outlookindia.com/national/godavari-flood-navy-performs-rescue-relief-operations-in-marooned-villages-in-andhra-pradesh-s-eluru-news-209286
+notes: "Two UH-3H helicopters from INS Dega, operating from Rajahmundry; Koida (7 habitations) and Katkur (9 habitations); more than 2,000 kg food, medicine, milk, bread."
+cover: w_flood_supply
+lines:
+- {say: "सोलह बस्तियाँ,|चारों तरफ़ Godavari का पानी,|और खाना|पहुँचने का कोई रास्ता नहीं।", cap: "*16 *bastiyan,|charon taraf *Godavari ka *paani,|aur *khaana|pahunchne ka koi raasta nahi.", shots: ["w_flood_gorge:b", {block: "w_flood_stranded:c", at: 2}], mood: danger, big: "16 BASTIYAN"}
+- {say: "तो इन गाँवों तक|खाना कैसे पहुँचा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To in *gaon tak|*khaana *kaise pahuncha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_flood@dawn", {block: "w_flood_airlift", at: 2}, {block: "w_flood_gorge:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "July 2022,|Andhra Pradesh का Eluru,|जहाँ Godavari इतनी बढ़ी|कि सड़कें|ग़ायब हो गईं।", cap: "*July *2022,|Andhra Pradesh ka *Eluru,|jahan *Godavari itni badhi|ki *sadkein|*gaayab ho gayin.", shots: ["w_flood_flood@dawn:b", {block: "w_flood_street", at: 3}], mood: dark, big: "GODAVARI"}
+- {say: "Koida और Katkur गाँव|के लोग|न बाहर जा सकते थे,|न कोई|अंदर आ सकता था।", cap: "*Koida aur *Katkur gaon|ke log|na *bahar ja sakte the,|na koi|*andar aa sakta tha.", shots: ["w_flood_checkup", {block: "w_flood_stranded:b", at: 2}], mood: danger}
+- {say: "प्रशासन ने|Navy से मदद माँगी,|और Visakhapatnam से|दो बड़े helicopter|उड़ चले।", cap: "Prashasan ne|*Navy se madad maangi,|aur *Visakhapatnam se|*2 *bade *helicopter|ud chale.", shots: ["w_plain_scramble@dawn", {block: "w_plain_choppers@dawn", at: 2}], mood: drive, big: "2 HELICOPTER"}
+- {say: "उनमें खाना भरा था,|दूध, bread,|दवाइयाँ,|और ज़रूरत|का सामान।", cap: "Unme *khaana bhara tha,|*doodh, *bread,|*dawaiyan,|aur *zaroorat|ka samaan.", shots: ["w_plain_heliland", {block: "w_flood_cockpit", at: 2}], mood: still, big: "DOODH AUR BREAD"}
+- {say: "गाँव में|पहुँचना मुश्किल था,|तो packet|ऊपर से ही|नीचे गिराए गए।", cap: "Gaon mein|*pahunchna *mushkil tha,|to *packet|*upar se hi|*neeche giraye gaye.", shots: ["w_flood_choppers", {block: "w_flood_supply:b", at: 2}], mood: drive, big: "UPAR SE"}
+- {say: "एक ही दिन में|दो हज़ार kilo से ज़्यादा|राहत का सामान|लोगों तक|पहुँच गया।", cap: "*Ek *hi *din mein|*2000 *kilo se zyada|*raahat ka samaan|logon tak|*pahunch gaya.", shots: ["w_flood_supply", {block: "w_flood_airlift:b", at: 3}], mood: hope, big: "2000 KILO"}
+- {say: "बाढ़ ने|रास्ते बंद किए थे,|आसमान नहीं।", cap: "*Baadh ne|*raaste band kiye the,|*aasmaan nahi.", shots: ["w_flood_choppers@dawn"], mood: hope}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Eluru, July 2022, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1841565

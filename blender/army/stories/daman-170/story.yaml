@@ -1,0 +1,22 @@
+# Flood rescues in Daman, Silvassa and South Gujarat, 22 to 24 July 2026. Every fact below is in the listed reports.
+name: daman-170
+title: "2 din, 11 operation, 170 zindagi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=2289282
+- https://aninews.in/news/national/general-news/indian-coast-guard-rescues-170-stranded-people-in-flood-rescue-operations20260724233649/
+notes: "170 people in 11 operations; 60 from an industrial area at night; seven from a bus; ten including a nine-month pregnant woman; 33 by two helicopters from Mendar village, Navsari."
+cover: w_flood_boat
+lines:
+- {say: "रात का अँधेरा,|सड़क पर नदी जैसा पानी,|और बीच में फँसी|एक bus,|जिसमें लोग थे।", cap: "*Raat ka *andhera,|sadak par *nadi jaisa paani,|aur beech mein phansi|ek *bus,|jisme *log the.", shots: ["w_flood_street@night:b", {block: "w_flood_flood@night:b", at: 2}], mood: danger, big: "PHANSI BUS"}
+- {say: "तो इतने लोगों को|कैसे निकाला गया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To itne *logon ko|*kaise nikala gaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_street@night", {block: "w_flood_boat@night", at: 2}, {block: "w_flood_street@night:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "July 2026,|Daman, Silvassa|और South Gujarat,|जहाँ बारिश|रुक ही नहीं रही थी।", cap: "*July *2026,|*Daman, *Silvassa|aur *South *Gujarat,|jahan *baarish|*ruk hi *nahi rahi thi.", shots: ["w_flood_gorge@rain", {block: "w_flood_street@storm", at: 2}], mood: dark, big: "SOUTH GUJARAT"}
+- {say: "Coast Guard,|जो समुद्र में काम करती है,|इस बार|शहर की सड़कों पर|नावें लेकर उतरी।", cap: "*Coast *Guard,|jo *samudra mein kaam karti hai,|is baar|*shehar ki *sadkon par|*naavein lekar utri.", shots: ["w_sea_ship@dawn", {block: "w_flood_boat@rain", at: 3}], mood: drive, big: "SADAK PAR NAAV"}
+- {say: "एक factory इलाक़े में|साठ लोग घिरे थे,|वहाँ का हर रास्ता|डूब चुका था,|तो रात में ही सबको निकाला।", cap: "Ek *factory ilaaqe mein|*60 *log ghire the,|wahan ka *har raasta|*doob chuka tha,|to *raat mein hi sabko nikala.", shots: ["w_flood_stranded@night", {block: "w_flood_boat@night:b", at: 3}], mood: drive, big: "60 LOG"}
+- {say: "Bus में फँसे|सात लोग बचाए गए,|और फिर|एक और जगह|से ख़बर आई।", cap: "*Bus mein phanse|*7 log bachaye gaye,|aur phir|*ek *aur jagah|se khabar aayi.", shots: ["w_flood_boat@night", {block: "w_sea_control@night", at: 2}], mood: dark}
+- {say: "वहाँ नौ महीने की|गर्भवती औरत थी,|जिसे वक़्त रहते|doctor तक|पहुँचा दिया गया।", cap: "Wahan *9 *mahine ki|*garbhvati aurat thi,|jise *waqt *rehte|*doctor tak|pahuncha diya gaya.", shots: ["w_flood_checkup@rain", {block: "w_hills_ward", at: 3}], mood: hope, big: "9 MAHINE"}
+- {say: "और Navsari के एक गाँव से|दो helicopter ने|तैंतीस लोगों को|एक ही दिन में|उठा लिया।", cap: "Aur *Navsari ke ek gaon se|*2 *helicopter ne|*33 *logon ko|*ek hi din mein|*utha liya.", shots: ["w_flood_choppers@dawn:b", {block: "w_flood_childlift", at: 2}], mood: drive, big: "33 LOG"}
+- {say: "कुल एक सौ सत्तर लोग|बचा लिए गए।", cap: "Kul *170 *log|*bacha *liye gaye.", shots: ["w_flood_rescued@dawn"], mood: hope, big: "170 ZINDAGI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: July 2026, Indian Coast Guard / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2289282
