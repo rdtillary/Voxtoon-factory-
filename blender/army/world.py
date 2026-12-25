@@ -1188,7 +1188,7 @@ def alarm_(k=.5,red=True):
     class S:seat=(.02,.62)
     if ANG in('b','c'):pilot(S,fn,'',hands=lambda t:{'r':((-.06,-.40+.03*math.sin(t*4.1),.98),(0,-1,.35),(1,0,0)),'l':((.10,-.40+.03*math.sin(t*4.1),.96),(0,-1,.35),(-1,0,0)) if k>.3 else ((.34,-.32,.92),(0,-1,.1),(0,0,-1))});st=Kit('stk');st.cyl(.02,(0,-.40,-.02),(0,-.42,.42),d,10);st.box((0,-.42,.46),(.05,.06,.12),d,.02);held(st.e,fn);se=Kit('sea');se.box((0,.46,.62),(.46,.12,1.0),d,.05);held(se.e,fn)
     for e_,p in((7,(0,.05,1.5)),(5,(.1,-.55,.95))):l=lamp((0,0,0),e_,(1,.55,.45) if red else (.85,.95,1),.25);l.parent=K.e;l.location=p
-    B=lambda t:J(t);cams(a=ride(B,(-.10,.42,1.30),(-.06,.34,1.27),(.04,-1.5,.80),(.02,-1.5,.82)),b=ride(B,(.44,-.92,1.12),(.36,-.98,1.14),(-.02,.2,1.02),(-.02,.2,1.03)),lens=14,floor=None,shake=.008,base=B);end(.3)
+    B=lambda t:J(t);cams(a=ride(B,(-.10,.42,1.30),(-.06,.34,1.27),(.04,-1.5,.80),(.02,-1.5,.82)),b=ride(B,(.10,-1.35,1.30),(.05,-1.45,1.28),(0,.2,1.02),(0,.2,1.03)),lens=14,floor=None,shake=.008,base=B);end(.3)
 def hose_(kind='twin',tanker='twin',cut=False,link=True):
     """refuelling in the air: the hose from one plane to the other; cut = the hose is torn and whips about"""
     sky(SKY);z=HI.get(WORLD,330);J,fn=fpath(70,z,.32 if cut else .05);A=fjet(kind);held(A.e,fn);tz=9.;ty=-(30 if tanker=='jet' else 24);TP=lambda t:(0,ty-70*t,z+tz+.3*math.sin(t*.9))
@@ -1220,7 +1220,7 @@ def flipjet():
     for i in range(60):o=bpy.data.objects.new('fo',smoke_shapes(w,'f')[i%5]);sc.collection.objects.link(o);s=r.uniform(.25,.7);o.location=(3.5+r.normal(0,3.0),r.normal(1,3.6),.16);o.scale=(s*1.5,s*1.5,s*.5)
     put(truck((.42,.03,.02),(.42,.03,.02)),-6.5,8,35);put(truck((.42,.03,.02),(.42,.03,.02)),12,10,-30);jawan(run_(2.6),march(-1.6,-10,-160,2.0),uni='air',hat='helmet')
     for i,(x,y,a) in enumerate(((-2.0,3.6,70),(-2.6,1.8,80),(8.4,6.0,-60))):jawan(idle(i,(6,0)),still(x,y,a),uni='khaki',hat='helmet')
-    air();cams(a=[(0,(-9,-14,4.2),(3,-1,1.1)),(4,(-6.2,-11.5,2.9),(3,-1.5,1.1))],b=[(0,(10,-12,6.5),(2.5,0,.8)),(4,(7.5,-10.5,4.6),(2.5,-.5,.9))],lens=17,shake=.02,floor=1.);end()
+    air();cams(a=[(0,(-10,-15,9.5),(2.6,-.5,.8)),(4,(-7.5,-13,7.5),(2.6,-.5,.8))],b=[(0,(13,-14,6.5),(2.5,0,.8)),(4,(10,-12.5,5.0),(2.5,-.5,.9))],lens=17,shake=.02,floor=1.);end()
 def ambush():
     """a lone army lorry is fired at from the ridge; the men answer from behind it"""
     sky(SKY);put(truck(),0,0,8);r=np.random.default_rng(3);S=((-30,-46,13),(-14,-58,16),(16,-52,14))
