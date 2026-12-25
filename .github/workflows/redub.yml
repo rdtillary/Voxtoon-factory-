@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
-      CUTOFF: "2026-12-25T18:00:00Z"
+      CUTOFF: "2026-12-25T18:50:00Z"
       TRPILOT_URL: https://trpilot.vercel.app
       GH_TOKEN: ${{ github.token }}
     steps:

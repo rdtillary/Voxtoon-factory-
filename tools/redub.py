@@ -33,6 +33,18 @@ own = os.path.join(rd, "voice"); MODELS = [m.strip() for m in os.environ.get("TT
 import importlib.util
 spec = importlib.util.spec_from_file_location("b", os.path.join(T, "build.py")); B = importlib.util.module_from_spec(spec); spec.loader.exec_module(B)
 ks, state, dead, new = None, {"i": 0}, set(), {}
+from vo_join import tighten
+
+
+def clean(pcm, maxgap):
+    """same cleanup the factory gives every take: the TTS end buzz cut (audio/declick.py, it needs the digital silence after the take), long pauses tightened, trimmed"""
+    import tempfile
+    a = np.concatenate([pcm.astype(np.float32) / 32768, np.zeros(int(0.5 * 24000), np.float32)])
+    t1, t2 = tempfile.mktemp(suffix=".wav"), tempfile.mktemp(suffix=".wav"); sf.write(t1, a, 24000, subtype="PCM_24")
+    subprocess.run([sys.executable, os.path.join(ROOT, "audio", "declick.py"), t1, t2], check=True)
+    b = sf.read(t2, always_2d=True)[0].mean(1); os.remove(t1); os.remove(t2)
+    b = tighten(b, maxgap)
+    return G.trim((b * 32768).clip(-32768, 32767).astype(np.int16)).astype(np.float32) / 32768
 for d in lines:
     t2 = deva(d["text"])
     if t2 == d["text"]: continue
@@ -46,7 +58,7 @@ for d in lines:
             except Exception as e: print(f"TTS {m}: {e}"); dead.add(m); state["i"] = 0
         if pcm is None: print("voice quota used up"); sys.exit(75)
         os.makedirs(B.CACHE, exist_ok=True); sf.write(os.path.join(B.CACHE, B.line_hash(d2, m) + ".wav"), pcm, 24000, subtype="PCM_16"); print(d["id"], "new take", t2)
-    new[d["id"]] = G.trim(np.asarray(pcm, dtype=np.int16)).astype(np.float32) / 32768
+    new[d["id"]] = clean(np.asarray(pcm, dtype=np.int16), d.get("maxgap", 0.16))
 
 # 3. fit each new take into its old place: same start, stretched (within 0.8..1.25) to the old length, same loudness
 vo, sr = sf.read(os.path.join(wd, "vo.wav"), always_2d=True); vo = vo.mean(1)
