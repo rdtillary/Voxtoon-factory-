@@ -1,2 +1,5 @@
 voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
 stories/shivangi-pilot/vo/full1.wav gemini-2.5-flash-preview-tts 51.47
+voice models: ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts', 'gemini-3.1-flash-tts-preview', 'gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts']
+  gemini-2.5-flash-preview-tts key 3 429 ['GenerateRequestsPerDayPerProjectPerModel-FreeTier']
+stories/shivangi-pilot/vo/full1.wav gemini-2.5-flash-preview-tts 48.17
