@@ -19,4 +19,4 @@ lines:
 - {say: "Plane दाईं तरफ़ झुका,|runway से उतरा,|घिसटा,|और रुक गया।|तीनों|दौड़कर बाहर निकले।", cap: "*Plane *daayin taraf *jhuka,|*runway se *utra,|*ghista,|aur *ruk gaya.|*Teeno|*daudkar *baahar nikle.", shots: ["w_plain_convoy@night:b", {block: "w_plain_board@night", at: 2}], mood: hope, big: "TEENO BAAHAR"}
 - {say: "उन्हें|वायु सेना medal मिला।|रास्ता जब|कोई न बचे,|तो सब्र ही|सबसे बड़ा|हुनर है।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Raasta jab|*koi na *bache,|to *sabr hi|sabse *bada|*hunar hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "SABR"}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
-photo: {file: photo.jpg, credit: "3"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=a
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka An-32 (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349107

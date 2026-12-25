@@ -19,4 +19,4 @@ lines:
 - {say: "पूरी brake,|और आख़िर में|लगी हुई जाली ने|plane को|थाम लिया।", cap: "*Poori *brake,|aur *aakhir mein|lagi hui *jaali ne|*plane ko|*thaam liya.", shots: ["w_plain_tejland@night", {block: "w_plain_convoy@night", at: 2}], mood: hope, big: "THAAM LIYA"}
 - {say: "दोनों|सही सलामत बाहर आए।|शौर्य चक्र|दीपक कुमार को मिला,|और cadet को|सबसे बड़ा सबक़।", cap: "*Dono|*sahi *salaamat baahar aaye.|*Shaurya *Chakra|*Deepak *Kumar ko mila,|aur *cadet ko|sabse bada *sabak.", shots: ["w_plain_salute@dawn", {block: "w_plain_brief@dawn", at: 2}], mood: hope, big: "SABSE BADA SABAK"}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
-photo: {file: photo.jpg, credit: "r"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=k
+photo: {file: photo.jpg, credit: "Asli photo: HJT-16 Kiran trainer, Navy (file photo), Indian Navy / GODL-India"}   # https://commons.wikimedia.org/wiki/File:HAL_HJT-16_Kiran_of_Indian_Navy.JPG

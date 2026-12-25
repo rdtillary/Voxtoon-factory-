@@ -19,4 +19,4 @@ lines:
 - {say: "तीसरी कोशिश में|plane धीमा हुआ,|और उन्होंने उसे|runway पर|रोक लिया।", cap: "*Teesri *koshish mein|*plane *dheema hua,|aur unhonne use|*runway par|*rok liya.", shots: ["w_plain_migland@dusty", {block: "w_plain_migland:b", at: 2}], mood: hope, big: "TEESRI KOSHISH"}
 - {say: "उन्हें|वायु सेना medal मिला।|जीत हमेशा|दुश्मन से नहीं होती,|कभी अपने ही|plane से होती है।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Jeet hamesha|*dushman se *nahi hoti,|kabhi apne hi|*plane se hoti hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "JEET"}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
-photo: {file: photo.jpg, credit: "g"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=m
+photo: {file: photo.jpg, credit: "Asli photo: Navy ka MiG-29K (file photo), Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1927354

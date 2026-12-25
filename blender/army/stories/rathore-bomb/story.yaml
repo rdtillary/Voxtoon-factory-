@@ -19,4 +19,4 @@ lines:
 - {say: "आख़िरी सिरे पर|लगी जाली ने|उसे रोक लिया,|और वो तुरंत|बाहर निकल आए।", cap: "*Aakhri *sire par|lagi *jaali ne|use *rok liya,|aur wo *turant|*baahar nikal aaye.", shots: ["w_plain_convoy", {block: "w_plain_brief@dawn", at: 2}], mood: hope, big: "ROK LIYA"}
 - {say: "जाँच में पता चला|कि उड़ जाते|तो बचना मुश्किल था।|कभी कभी|सबसे बहादुर फ़ैसला|रुकना होता है।", cap: "*Jaanch mein *pata chala|ki *ud jaate|to *bachna *mushkil tha.|*Kabhi *kabhi|sabse *bahadur *faisla|*rukna hota hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "RUKNA"}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
-photo: {file: photo.jpg, credit: "g"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=j
+photo: {file: photo.jpg, credit: "Asli photo: Jaguar se do 1000 pound bam (file photo), Indian Air Force / GODL-India"}   # https://commons.wikimedia.org/wiki/File:IAF_Jaguar_dropping_two_1000_lb_bombs.jpg

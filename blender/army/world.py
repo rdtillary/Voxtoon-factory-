@@ -384,10 +384,10 @@ def bikes(n=1):
         h=lambda t:{'l':((.32,-.60,1.14),(0,-1,-.2),(0,0,-1)),'r':((-.32,-.60,1.14),(0,-1,-.2),(0,0,-1))};jawan(lambda t,i=i:dict(hip=(0,.02,0),lean=14,head=(-8,5*math.sin(t*.7+i)),feet={'l':(.20,-.02,.42,0,0),'r':(-.20,-.02,.42,0,0)},hands=h(t),knee={'l':(.4,-3,1.0),'r':(-.4,-3,1.0)}),lambda t,fn=fn:fn(t)@Matrix.Translation((0,.28,-.02)),hat='helmet')
     air();B=lambda t:(0,12-v*t,gz(0,12-v*t));cams(a=ride(B,(3.0,-5.4,1.7),(2.4,-4.6,1.5),(0,.6,.95),(0,.6,.95)),b=ride(B,(-2.4,5.4,2.6),(-1.6,6.0,2.8),(0,-6,.8),(0,-6,.8)),c=ride(B,(10,-10,8),(8,-12,7),(0,2,.6),(0,2,.6)),lens=17,floor=.5);end()
 def riders():bikes(4)
-def loadplane():
+def loadplane(what='tanker'):
     """an oxygen tanker lorry goes up the ramp into a big transport plane"""
     sky(SKY);strip();K=transport('jet');put(K,0,-16,0,K.ground+.09);p=dirty('trpjet',(.24,.27,.29));K.box((0,14.4,-2.9),(4.4,10.5,.18),p,0,(rad(-15),0,0));K.box((0,9.6,-.5),(4.6,.1,3.9),glow('hold',(1,.62,.30),1.6))
-    T=gastanker();fn=lambda t:Matrix.Translation((0,7.2-.55*t,.12+max(0,(1.2-(7.2-.55*t))*.05)));held(T.e,fn)
+    T=dict(tanker=gastanker,tank=lambda:tank(OL),truck=truck)[what]();fn=lambda t:Matrix.Translation((0,7.2-.55*t,.12+max(0,(1.2-(7.2-.55*t))*.05)));held(T.e,fn)
     sg=lambda t:{'r':((-.34,-.30,1.72+.10*math.sin(t*3)),(-.2,-.6,.8),(0,-1,0)),'l':((.34,-.30,1.72-.10*math.sin(t*3)),(.2,-.6,.8),(0,-1,0))}
     for i,(x,y,a) in enumerate(((-3.6,2.2,-150),(3.8,4.0,120),(-4.2,9,-80),(4.4,11,70),(-3.4,15,-30))):jawan(idle(i,hands=sg if i in(0,4) else None),still(x,y,a),uni='air',hat='helmet')
     if SKY in('night','blue'):lamp((-6,16,8),2600,(1,.80,.52),1.);lamp((7,4,8),1600,(1,.80,.52),1.)
@@ -1391,10 +1391,19 @@ def station():
     for o in list(S.e.children)+list(C.e.children):o.visible_shadow=False
     q=bpy.data.materials['spcw'].node_tree.nodes['Principled BSDF'];q.inputs['Base Color'].default_value=(0,0,0,1);q.inputs['Specular IOR Level'].default_value=0
     cams(a=[(0,(34,-84,z+30),(0,0,z-8)),(4,(27,-78,z+27),(0,0,z-8))],b=[(0,(-22,-64,z-1),(-4,-24,z-6)),(4,(-19,-60,z-1),(-4,-22,z-6))],c=[(0,(-70,-60,z+46),(0,0,z-14)),(4,(-62,-60,z+42),(0,0,z-14))],lens=20,floor=-1e6,shake=0);sc.camera.data.clip_end=4000;end(-.2)
+def freefall():
+    """three jumpers fall through the high sky before their parachutes open"""
+    sky(SKY);z=420.;K=Kit('ffl');B=lambda t:Vector((0,0,z-9*t));rg=np.random.default_rng(2)
+    for i,(x,y,h,a) in enumerate(((0,0,0,0),(2.5,2.2,.7,40),(-2.3,2.8,-.6,-35))):
+        q=i*1.7;f=lambda t,x=x,y=y,h=h,a=a,q=q:Matrix.Translation(B(t)+Vector((x+.12*math.sin(t*1.1+q),y,h+.14*math.sin(t*1.5+q))))@Matrix.Rotation(rad(a+4*math.sin(t*.7+q)),4,'Z')@Matrix.Rotation(rad(78),4,'X')@Matrix.Translation((0,0,-1.1))
+        jw=lambda t,q=q:.03*math.sin(t*17+q);jawan(lambda t,jw=jw:dict(lean=-8,head=(-34,3*math.sin(t+q)),hands={'l':((.62,-.02+jw(t),1.62),(.3,.2,1),(0,-1,0)),'r':((-.62,-.02-jw(t),1.62),(-.3,.2,1),(0,-1,0))},feet={'l':(.30,.42+jw(t),.12,30,0),'r':(-.30,.42-jw(t),.12,30,0)}),f,hat='helmet')
+        P=Kit('pack');P.box((0,.24,1.22),(.40,.24,.56),shade('pk',(.07,.08,.045),.85),.07);held(P.e,f)
+    b=lambda t:tuple(B(t)-Vector((0,0,z)));p=lambda t,o:tuple(B(t)+Vector(o))
+    cams(a=[(0,p(0,(4.4,-6.8,2.3)),p(0,(0,1,0))),(D,p(D,(3.4,-5.9,1.8)),p(D,(0,1,0)))],b=[(0,p(0,(-3.6,-3.6,5.6)),p(0,(0,1.2,0))),(D,p(D,(-3.0,-3.0,6.4)),p(D,(0,1.2,0)))],lens=18,base=b,floor=-1e6,shake=.03);end()
 FT={}
 for _k,_v in FK.items():
     FT.update({_k+'fly':(lambda v=_v:fly_(v)),_k+'shake':(lambda v=_v:fly_(v,1.)),_k+'fire':(lambda v=_v:fly_(v,.12,True,True)),_k+'smoke':(lambda v=_v:fly_(v,.10,False,True)),_k+'city':(lambda v=_v:city_(v)),_k+'gale':(lambda v=_v:gale_(v)),_k+'land':(lambda v=_v:touch_(v)),_k+'landfire':(lambda v=_v:touch_(v,False,'fire'))})
-FT.update(dsrv=dsrv,capsule=capsule,chutepod=chutepod,barque=barque,raillaunch=raillaunch,rocket=rocket,station=station,ditch=ditch,flightfire=flightfire,alarm=lambda:alarm_(.6),fcockpit=lambda:alarm_(.08,False),refuel=lambda:hose_('twin','jet'),buddy=lambda:hose_('twin','twin'),hosecut=lambda:hose_('twin','twin',True),flipjet=flipjet,ambush=ambush)
+FT.update(loadtank=lambda:loadplane('tank'),loadtruck=lambda:loadplane('truck'),freefall=freefall,dsrv=dsrv,capsule=capsule,chutepod=chutepod,barque=barque,raillaunch=raillaunch,rocket=rocket,station=station,ditch=ditch,flightfire=flightfire,alarm=lambda:alarm_(.6),fcockpit=lambda:alarm_(.08,False),refuel=lambda:hose_('twin','jet'),buddy=lambda:hose_('twin','twin'),hosecut=lambda:hose_('twin','twin',True),flipjet=flipjet,ambush=ambush)
 ACT=dict(FT,patient=patient,childward=childward,dive=dive,airship=airship,cycles=cycles,newcarrier=newcarrier,tunnel=tunnel,carrier=carrier,skijump=skijump,swim=swim,bike=bikes,riders=riders,loadplane=loadplane,locust=locust,climbers=climbers,summit=summit,stitched=stitched,tilt=tilt,zodiac=zodiac,boarders=boarders,tankriver=tankriver,listing=listing,spray=spray,rig=rig,engine=engine,supply=supply,skiff=skiff,drift=drift,cargo=cargo,lostcar=lostcar,carhelp=carhelp,wildfire=wildfire,bambi=bambi,plough=plough,control=control,citadel=citadel,incabin=incabin,childlift=childlift,rescued=rescued,lookout=lookout,barge=barge,digout=digout,langar=langar,stranded=stranded,checkup=checkup,street=street,cockpit=cockpit,lower=lower,ward=ward,scramble=scramble,tarini=tarini,fishboat=fishboat,fishaid=fishaid,fishnavy=fishaid,fireship=fireship,firehose=firehose,shipwinch=shipwinch,overboard=overboard,ropeway=ropeway,snowcars=snowcars,paradrop=paradrop,ferry=ferry,landj=landj,airlift=airlift,heliland=heliland,oil=oil,mboats=mboats,launch=launch,shiphit=shiphit,line=lineup,show=show,tanks=tanks,post=post,jets=jets,burning=burning,bombed=bombed,repair=repair,hide=hide,takeoff=takeoff,land=land,board=board,flight=flight,flood=flood,winch=winch,thanks=thanks,boat=boat,hospital=hospital,gorge=gorge,bridge=bridge,cross=cross,ship=ship,hijack=hijack,drop=drop,raid=raid,custody=custody,yacht=yacht,wreck=wreck,patrol=patrol,pickup=pickup,shipheli=shipheli,cliffman=cliffman,rope=rope,cliffup=cliffup,pull=pull,cliffheli=cliffheli,march=march2,convoy=convoy,brief=brief,salute=salute2,flag=flag2,choppers=choppers,smoke=smoke,people=people,flightj=flightj,village=village2)
 if __name__=='__main__':
     t=time.time();ACT[ACTION]();sc.frame_set(1);bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True);print('BUILT',BLOCK,round(time.time()-t,1),flush=True)

@@ -19,4 +19,4 @@ lines:
 - {say: "फिर उन्होंने|बायाँ engine|दोबारा जलाने की कोशिश की,|और इस बार|वो चल पड़ा।", cap: "Phir unhonne|*baayan *engine|*dobaara jalaane ki koshish ki,|aur *is *baar|wo *chal *pada.", shots: ["w_plain_fcockpit:b", {block: "w_plain_jagfly@dawn", at: 2}], mood: hope, big: "CHAL PADA"}
 - {say: "एक engine पर|plane उतर आया।|नीचे किसी को|पता भी नहीं चला|कि मौत|मुड़ गई थी।", cap: "*Ek *engine par|*plane *utar aaya.|*Neeche kisi ko|*pata bhi *nahi chala|ki *maut|*mud gayi thi.", shots: ["w_plain_jagland", {block: "w_plain_jagland:b", at: 2}], mood: hope, big: "MAUT MUD GAYI"}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
-photo: {file: photo.jpg, credit: "g"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=j
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Jaguar (file photo), PIB / GODL-India"}   # https://commons.wikimedia.org/wiki/File:IAF_Jaguars_Aero_India_2025.jpg

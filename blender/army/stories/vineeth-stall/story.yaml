@@ -19,3 +19,4 @@ lines:
 - {say: "एक ही engine पर|वो सबको लेकर|runway पर|लौट आए।", cap: "*Ek hi *engine par|wo *sabko lekar|*runway par|*laut aaye.", shots: ["w_plain_land", {block: "w_plain_land@dusty:b", at: 2}], mood: hope, big: "LAUT AAYE"}
 - {say: "उन्हें|वायु सेना medal मिला।|उस दिन|नए pilots ने सीखा|कि ठंडा दिमाग़|क्या होता है।", cap: "Unhein|*Vayu *Sena *Medal mila.|*Us *din|*naye *pilots ne *seekha|ki *thanda *dimaag|*kya hota hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_brief@dawn", at: 2}], mood: hope, big: "THANDA DIMAAG"}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ka An-32 (file photo), IAF / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349107

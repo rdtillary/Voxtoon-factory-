@@ -19,4 +19,4 @@ lines:
 - {say: "आधे बेहोश साथी को|बाहर निकाला,|ख़ुद first aid दी,|और stretcher पर|लिटाया।", cap: "*Aadhe *behosh *saathi ko|*baahar nikaala,|khud *first *aid di,|aur *stretcher par|*litaaya.", shots: ["w_hills_patient", {block: "w_plain_airlift", at: 2}], mood: hope, big: "BAAHAR NIKAALA"}
 - {say: "उन्हें|वायु सेना medal मिला।|जब सब|आग से दूर भागते हैं,|कोई एक|उसकी तरफ़|दौड़ता है।", cap: "Unhein|*Vayu *Sena *Medal mila.|Jab *sab|*aag se *door bhaagte hain,|koi *ek|uski *taraf|*daudta hai.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "KOI EK"}
 - {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
-photo: {file: photo.jpg, credit: "g"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=j
+photo: {file: photo.jpg, credit: "Asli photo: Vayu Sena ke Jaguar (file photo), PIB / GODL-India"}   # https://commons.wikimedia.org/wiki/File:IAF_Jaguars_Aero_India_2025.jpg
