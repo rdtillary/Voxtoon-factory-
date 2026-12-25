@@ -1,0 +1,365 @@
+{
+ "sec": 45.25983333333333,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*1080 *yatri,",
+   "say": "एक हज़ार अस्सी यात्री,",
+   "a": 0.1,
+   "b": 1.18,
+   "ok": 0.98
+  },
+  {
+   "line": 1,
+   "cap": "saamne *Himalaya,",
+   "say": "सामने Himalaya,",
+   "a": 1.5,
+   "b": 2.24,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "aur aage ka *raasta",
+   "say": "और आगे का रास्ता",
+   "a": 2.522,
+   "b": 3.322,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "itna *kharaab",
+   "say": "इतना ख़राब",
+   "a": 3.402,
+   "b": 3.942,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "ki *bharosa *nahi.",
+   "say": "कि भरोसा नहीं।",
+   "a": 4.002,
+   "b": 4.702,
+   "ok": 0.9
+  },
+  {
+   "line": 2,
+   "cap": "To inhe *wahan tak",
+   "say": "तो इन्हें वहाँ तक",
+   "a": 5.042,
+   "b": 5.662,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "*kisne pahunchaya?",
+   "say": "किसने पहुँचाया?",
+   "a": 5.722,
+   "b": 6.402,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.834,
+   "b": 7.914,
+   "ok": 0.91
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 7.994,
+   "b": 8.834,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 8.894,
+   "b": 9.694,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "*June *2018,",
+   "say": "June 2018,",
+   "a": 10.216,
+   "b": 11.136,
+   "ok": 0.89
+  },
+  {
+   "line": 3,
+   "cap": "*Kailash *Mansarovar ki yatra,",
+   "say": "कैलाश मानसरोवर की यात्रा,",
+   "a": 11.348,
+   "b": 12.768,
+   "ok": 0.96
+  },
+  {
+   "line": 3,
+   "cap": "jiske liye log",
+   "say": "जिसके लिए लोग",
+   "a": 13.03,
+   "b": 13.63,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "*barson *intezaar karte hain.",
+   "say": "बरसों इंतज़ार करते हैं।",
+   "a": 13.71,
+   "b": 14.83,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "Uttarakhand mein",
+   "say": "उत्तराखंड में",
+   "a": 15.27,
+   "b": 15.89,
+   "ok": 0.96
+  },
+  {
+   "line": 4,
+   "cap": "*Pithoragarh se",
+   "say": "Pithoragarh से",
+   "a": 15.95,
+   "b": 16.61,
+   "ok": 0.8
+  },
+  {
+   "line": 4,
+   "cap": "*Gunji gaon tak pahunchna",
+   "say": "गुंजी गाँव तक पहुँचना",
+   "a": 16.69,
+   "b": 17.73,
+   "ok": 0.88
+  },
+  {
+   "line": 4,
+   "cap": "sabse *mushkil hissa tha.",
+   "say": "सबसे मुश्किल हिस्सा था।",
+   "a": 17.81,
+   "b": 18.83,
+   "ok": 1.0
+  },
+  {
+   "line": 5,
+   "cap": "*Videsh *mantralay ne",
+   "say": "विदेश मंत्रालय ने",
+   "a": 19.292,
+   "b": 20.132,
+   "ok": 0.93
+  },
+  {
+   "line": 5,
+   "cap": "*Vayusena se poocha,",
+   "say": "वायुसेना से पूछा,",
+   "a": 20.212,
+   "b": 21.132,
+   "ok": 0.86
+  },
+  {
+   "line": 5,
+   "cap": "kya aap inhe",
+   "say": "क्या आप इन्हें",
+   "a": 21.354,
+   "b": 21.874,
+   "ok": 0.75
+  },
+  {
+   "line": 5,
+   "cap": "*udaakar le jaa sakte hain?",
+   "say": "उड़ाकर ले जा सकते हैं?",
+   "a": 21.914,
+   "b": 22.914,
+   "ok": 0.96
+  },
+  {
+   "line": 6,
+   "cap": "*3 *bade helicopter aaye,",
+   "say": "तीन बड़े helicopter आए,",
+   "a": 23.306,
+   "b": 24.426,
+   "ok": 0.85
+  },
+  {
+   "line": 6,
+   "cap": "aur beech *aasmaan mein",
+   "say": "और बीच आसमान में",
+   "a": 24.628,
+   "b": 25.508,
+   "ok": 0.93
+  },
+  {
+   "line": 6,
+   "cap": "ban gaya",
+   "say": "बन गया",
+   "a": 25.568,
+   "b": 25.888,
+   "ok": 0.93
+  },
+  {
+   "line": 6,
+   "cap": "ek *pul.",
+   "say": "एक पुल।",
+   "a": 25.948,
+   "b": 26.268,
+   "ok": 0.86
+  },
+  {
+   "line": 7,
+   "cap": "Gunji ki *oonchai hai",
+   "say": "गुंजी की ऊँचाई है",
+   "a": 26.75,
+   "b": 27.67,
+   "ok": 0.83
+  },
+  {
+   "line": 7,
+   "cap": "*3100 *metre,",
+   "say": "तीन हज़ार एक सौ metre,",
+   "a": 27.79,
+   "b": 28.81,
+   "ok": 0.86
+  },
+  {
+   "line": 7,
+   "cap": "yahan *hawa *patli hai,",
+   "say": "यहाँ हवा पतली है,",
+   "a": 29.072,
+   "b": 29.912,
+   "ok": 0.92
+  },
+  {
+   "line": 7,
+   "cap": "aur utarne ki *jagah",
+   "say": "और उतरने की जगह",
+   "a": 30.174,
+   "b": 30.994,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "*bahut *chhoti.",
+   "say": "बहुत छोटी।",
+   "a": 31.074,
+   "b": 31.574,
+   "ok": 0.93
+  },
+  {
+   "line": 8,
+   "cap": "Phir bhi *roz",
+   "say": "फिर भी रोज़",
+   "a": 31.994,
+   "b": 32.514,
+   "ok": 0.91
+  },
+  {
+   "line": 8,
+   "cap": "*60 se *80 *log,",
+   "say": "साठ से अस्सी लोग,",
+   "a": 32.574,
+   "b": 33.434,
+   "ok": 0.9
+  },
+  {
+   "line": 8,
+   "cap": "pehle *jaane ka safar,",
+   "say": "पहले जाने का सफ़र,",
+   "a": 33.586,
+   "b": 34.566,
+   "ok": 0.95
+  },
+  {
+   "line": 8,
+   "cap": "phir *waapas aane ka.",
+   "say": "फिर वापस आने का।",
+   "a": 34.768,
+   "b": 35.588,
+   "ok": 0.94
+  },
+  {
+   "line": 9,
+   "cap": "*3 *mahine ki duty,",
+   "say": "तीन महीने की duty,",
+   "a": 36.028,
+   "b": 36.948,
+   "ok": 0.88
+  },
+  {
+   "line": 9,
+   "cap": "kareeb *300 *ghante ki udaan,",
+   "say": "क़रीब तीन सौ घंटे की उड़ान,",
+   "a": 37.18,
+   "b": 38.5,
+   "ok": 0.87
+  },
+  {
+   "line": 9,
+   "cap": "taaki kisi ki",
+   "say": "ताकि किसी की",
+   "a": 38.702,
+   "b": 39.342,
+   "ok": 0.93
+  },
+  {
+   "line": 9,
+   "cap": "barson ki *ichchha",
+   "say": "बरसों की इच्छा",
+   "a": 39.422,
+   "b": 40.102,
+   "ok": 0.93
+  },
+  {
+   "line": 9,
+   "cap": "*raaste mein *na *ruke.",
+   "say": "रास्ते में न रुके।",
+   "a": 40.182,
+   "b": 40.922,
+   "ok": 0.86
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 41.322,
+   "b": 41.942,
+   "ok": 0.87
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 42.002,
+   "b": 42.622,
+   "ok": 0.95
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 42.882,
+   "b": 43.762,
+   "ok": 0.88
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 43.962,
+   "b": 44.482,
+   "ok": 0.94
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 44.542,
+   "b": 45.162,
+   "ok": 0.81
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+{
+ "sec": 42.60933333333333,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Ek taraf *jalta hua *jungle,",
+   "say": "एक तरफ़ जलता हुआ जंगल,",
+   "a": 0.1,
+   "b": 1.402,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "doosri taraf",
+   "say": "दूसरी तरफ़",
+   "a": 1.664,
+   "b": 2.264,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*Vaishno *Devi jaane waale",
+   "say": "वैष्णो देवी जाने वाले",
+   "a": 2.384,
+   "b": 3.484,
+   "ok": 0.87
+  },
+  {
+   "line": 1,
+   "cap": "*hazaaron *yatri.",
+   "say": "हज़ारों यात्री।",
+   "a": 3.604,
+   "b": 4.244,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "To *pahaad par lagi",
+   "say": "तो पहाड़ पर लगी",
+   "a": 4.626,
+   "b": 5.446,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ye *aag *kisne roki?",
+   "say": "ये आग किसने रोकी?",
+   "a": 5.526,
+   "b": 6.386,
+   "ok": 0.89
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.818,
+   "b": 7.88,
+   "ok": 0.9
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 7.96,
+   "b": 8.82,
+   "ok": 0.97
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 8.88,
+   "b": 9.7,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "*23 *May *2018,",
+   "say": "तेईस May 2018,",
+   "a": 10.102,
+   "b": 11.322,
+   "ok": 0.82
+  },
+  {
+   "line": 3,
+   "cap": "Jammu ka *Katra,",
+   "say": "जम्मू का कटरा,",
+   "a": 11.564,
+   "b": 12.284,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "*Trikuta ki pahadiyon par",
+   "say": "त्रिकूटा की पहाड़ियों पर",
+   "a": 12.456,
+   "b": 13.556,
+   "ok": 0.96
+  },
+  {
+   "line": 3,
+   "cap": "*aag *phail rahi thi.",
+   "say": "आग फैल रही थी।",
+   "a": 13.716,
+   "b": 14.376,
+   "ok": 0.9
+  },
+  {
+   "line": 4,
+   "cap": "*Yatra *rok di gayi,",
+   "say": "यात्रा रोक दी गई,",
+   "a": 14.836,
+   "b": 15.596,
+   "ok": 0.91
+  },
+  {
+   "line": 4,
+   "cap": "kareeb *10,000 *log",
+   "say": "क़रीब दस हज़ार लोग",
+   "a": 15.798,
+   "b": 16.758,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "Katra ke paas",
+   "say": "कटरा के पास",
+   "a": 16.798,
+   "b": 17.378,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "*intezaar karte rahe.",
+   "say": "इंतज़ार करते रहे।",
+   "a": 17.478,
+   "b": 18.258,
+   "ok": 0.98
+  },
+  {
+   "line": 5,
+   "cap": "Agli *subah",
+   "say": "अगली सुबह",
+   "a": 18.7,
+   "b": 19.18,
+   "ok": 0.69
+  },
+  {
+   "line": 5,
+   "cap": "*Vayusena ke *2 *helicopter",
+   "say": "वायुसेना के दो helicopter",
+   "a": 19.26,
+   "b": 20.54,
+   "ok": 0.6
+  },
+  {
+   "line": 5,
+   "cap": "ude,",
+   "say": "उड़े,",
+   "a": 20.6,
+   "b": 20.72,
+   "ok": 0.7
+  },
+  {
+   "line": 5,
+   "cap": "aur unke neeche",
+   "say": "और उनके नीचे",
+   "a": 20.942,
+   "b": 21.522,
+   "ok": 0.78
+  },
+  {
+   "line": 5,
+   "cap": "*latki thi ek *badi *baalti.",
+   "say": "लटकी थी एक बड़ी बाल्टी।",
+   "a": 21.582,
+   "b": 22.662,
+   "ok": 0.71
+  },
+  {
+   "line": 6,
+   "cap": "Iska naam hai",
+   "say": "इसका नाम है",
+   "a": 23.082,
+   "b": 23.622,
+   "ok": 0.76
+  },
+  {
+   "line": 6,
+   "cap": "*Bambi *bucket,",
+   "say": "Bambi bucket,",
+   "a": 23.722,
+   "b": 24.262,
+   "ok": 0.62
+  },
+  {
+   "line": 6,
+   "cap": "ek baar mein",
+   "say": "एक बार में",
+   "a": 24.434,
+   "b": 24.914,
+   "ok": 0.7
+  },
+  {
+   "line": 6,
+   "cap": "kareeb *2500 *litre paani,",
+   "say": "क़रीब ढाई हज़ार litre पानी,",
+   "a": 24.974,
+   "b": 26.254,
+   "ok": 0.64
+  },
+  {
+   "line": 6,
+   "cap": "seedha *Reasi ke jalashay se.",
+   "say": "सीधा Reasi के जलाशय से।",
+   "a": 26.516,
+   "b": 27.836,
+   "ok": 0.62
+  },
+  {
+   "line": 7,
+   "cap": "*Mushkil ye thi",
+   "say": "मुश्किल ये थी",
+   "a": 28.296,
+   "b": 28.896,
+   "ok": 0.56
+  },
+  {
+   "line": 7,
+   "cap": "ki pahaad *khade the,",
+   "say": "कि पहाड़ खड़े थे,",
+   "a": 28.956,
+   "b": 29.736,
+   "ok": 0.74
+  },
+  {
+   "line": 7,
+   "cap": "aur beech mein *phaile the",
+   "say": "और बीच में फैले थे",
+   "a": 29.916,
+   "b": 30.756,
+   "ok": 0.69
+  },
+  {
+   "line": 7,
+   "cap": "*high *tension *taar.",
+   "say": "high tension तार।",
+   "a": 30.856,
+   "b": 31.536,
+   "ok": 0.73
+  },
+  {
+   "line": 8,
+   "cap": "Phir bhi *pehli *bauchhaar",
+   "say": "फिर भी पहली बौछार",
+   "a": 31.916,
+   "b": 32.816,
+   "ok": 0.69
+  },
+  {
+   "line": 8,
+   "cap": "seedhe *usi *raaste ke paas giri",
+   "say": "सीधे उसी रास्ते के पास गिरी",
+   "a": 32.896,
+   "b": 34.176,
+   "ok": 0.78
+  },
+  {
+   "line": 8,
+   "cap": "jahan se",
+   "say": "जहाँ से",
+   "a": 34.338,
+   "b": 34.638,
+   "ok": 0.84
+  },
+  {
+   "line": 8,
+   "cap": "*yatri *upar jaate hain.",
+   "say": "यात्री ऊपर जाते हैं।",
+   "a": 34.698,
+   "b": 35.598,
+   "ok": 0.82
+  },
+  {
+   "line": 9,
+   "cap": "*Chakkar par *chakkar lage,",
+   "say": "चक्कर पर चक्कर लगे,",
+   "a": 35.978,
+   "b": 36.998,
+   "ok": 0.69
+  },
+  {
+   "line": 9,
+   "cap": "aur *yatra",
+   "say": "और यात्रा",
+   "a": 37.21,
+   "b": 37.63,
+   "ok": 0.61
+  },
+  {
+   "line": 9,
+   "cap": "*phir se",
+   "say": "फिर से",
+   "a": 37.69,
+   "b": 37.91,
+   "ok": 0.7
+  },
+  {
+   "line": 9,
+   "cap": "*shuru ho gayi.",
+   "say": "शुरू हो गई।",
+   "a": 37.99,
+   "b": 38.41,
+   "ok": 0.76
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 38.77,
+   "b": 39.33,
+   "ok": 0.53
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 39.41,
+   "b": 39.99,
+   "ok": 0.8
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 40.31,
+   "b": 41.21,
+   "ok": 0.56
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 41.412,
+   "b": 41.892,
+   "ok": 0.68
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 41.932,
+   "b": 42.512,
+   "ok": 0.62
+  }
+ ]
+}

@@ -1,0 +1,365 @@
+{
+ "sec": 44.40904166666667,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Desh ko *oxygen chahiye thi,",
+   "say": "देश को oxygen चाहिए थी,",
+   "a": 0.12,
+   "b": 1.42,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "aur ek *bada",
+   "say": "और एक बड़ा",
+   "a": 1.642,
+   "b": 2.082,
+   "ok": 0.97
+  },
+  {
+   "line": 1,
+   "cap": "*oxygen *plant",
+   "say": "oxygen plant",
+   "a": 2.222,
+   "b": 2.862,
+   "ok": 0.93
+  },
+  {
+   "line": 1,
+   "cap": "*6 *saal se",
+   "say": "छह साल से",
+   "a": 3.022,
+   "b": 3.682,
+   "ok": 0.83
+  },
+  {
+   "line": 1,
+   "cap": "*band pada tha.",
+   "say": "बंद पड़ा था।",
+   "a": 3.742,
+   "b": 4.202,
+   "ok": 0.95
+  },
+  {
+   "line": 2,
+   "cap": "To *6 *saal se *band",
+   "say": "तो छह साल से बंद",
+   "a": 4.602,
+   "b": 5.502,
+   "ok": 0.85
+  },
+  {
+   "line": 2,
+   "cap": "*plant *kaise chala?",
+   "say": "plant कैसे चला?",
+   "a": 5.562,
+   "b": 6.382,
+   "ok": 0.97
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.784,
+   "b": 7.866,
+   "ok": 0.9
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 7.946,
+   "b": 8.806,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 8.908,
+   "b": 9.728,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "*May *2021,",
+   "say": "May 2021,",
+   "a": 10.23,
+   "b": 11.39,
+   "ok": 0.3
+  },
+  {
+   "line": 3,
+   "cap": "Andhra Pradesh ka *Nellore,",
+   "say": "Andhra Pradesh का Nellore,",
+   "a": 11.662,
+   "b": 12.742,
+   "ok": 0.86
+  },
+  {
+   "line": 3,
+   "cap": "*aspataal *bhare hue the,",
+   "say": "अस्पताल भरे हुए थे,",
+   "a": 12.954,
+   "b": 13.994,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "aur *cylinder *khaali.",
+   "say": "और cylinder ख़ाली।",
+   "a": 14.226,
+   "b": 15.006,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "Rajya ne *Nausena se kaha,",
+   "say": "राज्य ने नौसेना से कहा,",
+   "a": 15.546,
+   "b": 16.646,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "kya aap",
+   "say": "क्या आप",
+   "a": 16.838,
+   "b": 17.078,
+   "ok": 0.72
+  },
+  {
+   "line": 4,
+   "cap": "ise *zinda",
+   "say": "इसे ज़िंदा",
+   "a": 17.118,
+   "b": 17.518,
+   "ok": 0.94
+  },
+  {
+   "line": 4,
+   "cap": "*kar sakte hain?",
+   "say": "कर सकते हैं?",
+   "a": 17.598,
+   "b": 18.098,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "Jo log",
+   "say": "जो लोग",
+   "a": 18.57,
+   "b": 18.85,
+   "ok": 1.0
+  },
+  {
+   "line": 5,
+   "cap": "*jungi *jahaaz *theek karte hain,",
+   "say": "जंगी जहाज़ ठीक करते हैं,",
+   "a": 18.91,
+   "b": 20.05,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "unhe *Dornier mein bithakar",
+   "say": "उन्हें Dornier में बिठाकर",
+   "a": 20.282,
+   "b": 21.402,
+   "ok": 0.92
+  },
+  {
+   "line": 5,
+   "cap": "*wahan bheja gaya.",
+   "say": "वहाँ भेजा गया।",
+   "a": 21.462,
+   "b": 22.082,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "*Compressor *khola gaya,",
+   "say": "Compressor खोला गया,",
+   "a": 22.602,
+   "b": 23.482,
+   "ok": 0.95
+  },
+  {
+   "line": 6,
+   "cap": "*har *purza *saaf hua,",
+   "say": "हर पुर्ज़ा साफ़ हुआ,",
+   "a": 23.724,
+   "b": 24.624,
+   "ok": 0.95
+  },
+  {
+   "line": 6,
+   "cap": "jo *nahi mila",
+   "say": "जो नहीं मिला",
+   "a": 24.886,
+   "b": 25.426,
+   "ok": 1.0
+  },
+  {
+   "line": 6,
+   "cap": "wo *dockyard mein",
+   "say": "वो dockyard में",
+   "a": 25.608,
+   "b": 26.248,
+   "ok": 0.86
+  },
+  {
+   "line": 6,
+   "cap": "*khud *banaaya.",
+   "say": "ख़ुद बनाया।",
+   "a": 26.308,
+   "b": 26.768,
+   "ok": 0.97
+  },
+  {
+   "line": 7,
+   "cap": "Oxygen banaane ke liye",
+   "say": "Oxygen बनाने के लिए",
+   "a": 27.25,
+   "b": 28.17,
+   "ok": 0.94
+  },
+  {
+   "line": 7,
+   "cap": "*taapmaan chahiye tha",
+   "say": "तापमान चाहिए था",
+   "a": 28.23,
+   "b": 29.01,
+   "ok": 0.98
+  },
+  {
+   "line": 7,
+   "cap": "*minus *186 *degree,",
+   "say": "माइनस एक सौ छियासी degree,",
+   "a": 29.13,
+   "b": 30.45,
+   "ok": 0.86
+  },
+  {
+   "line": 7,
+   "cap": "aur *7 *din ki mehnat.",
+   "say": "और सात दिन की मेहनत।",
+   "a": 30.85,
+   "b": 31.91,
+   "ok": 0.96
+  },
+  {
+   "line": 8,
+   "cap": "*16 *May ki *subah,",
+   "say": "सोलह May की सुबह,",
+   "a": 32.352,
+   "b": 33.172,
+   "ok": 0.75
+  },
+  {
+   "line": 8,
+   "cap": "*machine *chal padi,",
+   "say": "machine चल पड़ी,",
+   "a": 33.392,
+   "b": 34.052,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "din mein",
+   "say": "दिन में",
+   "a": 34.294,
+   "b": 34.534,
+   "ok": 1.0
+  },
+  {
+   "line": 8,
+   "cap": "*400 *bade *cylinder",
+   "say": "चार सौ बड़े cylinder",
+   "a": 34.634,
+   "b": 35.554,
+   "ok": 0.95
+  },
+  {
+   "line": 8,
+   "cap": "bharne ki *taaqat.",
+   "say": "भरने की ताक़त।",
+   "a": 35.614,
+   "b": 36.314,
+   "ok": 0.97
+  },
+  {
+   "line": 9,
+   "cap": "*Paas ka *doosra plant bhi",
+   "say": "पास का दूसरा plant भी",
+   "a": 36.736,
+   "b": 37.796,
+   "ok": 0.98
+  },
+  {
+   "line": 9,
+   "cap": "unhone *theek kiya,",
+   "say": "उन्होंने ठीक किया,",
+   "a": 37.856,
+   "b": 38.516,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "aur *aspataalon ko",
+   "say": "और अस्पतालों को",
+   "a": 38.768,
+   "b": 39.428,
+   "ok": 1.0
+  },
+  {
+   "line": 9,
+   "cap": "*saans mili.",
+   "say": "साँस मिली।",
+   "a": 39.528,
+   "b": 39.968,
+   "ok": 0.84
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 40.48,
+   "b": 41.04,
+   "ok": 0.92
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 41.1,
+   "b": 41.72,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 42.04,
+   "b": 42.94,
+   "ok": 0.95
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 43.152,
+   "b": 43.632,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 43.692,
+   "b": 44.312,
+   "ok": 0.94
+  }
+ ]
+}

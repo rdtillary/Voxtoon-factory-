@@ -1,0 +1,365 @@
+{
+ "sec": 43.90754166666667,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Baadal *phata,",
+   "say": "बादल फटा,",
+   "a": 0.14,
+   "b": 0.74,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "nadi *ufni,",
+   "say": "नदी उफ़नी,",
+   "a": 1.112,
+   "b": 1.692,
+   "ok": 0.98
+  },
+  {
+   "line": 1,
+   "cap": "aur *180 *foot ka",
+   "say": "और एक सौ अस्सी foot का",
+   "a": 1.994,
+   "b": 3.094,
+   "ok": 0.97
+  },
+  {
+   "line": 1,
+   "cap": "*lohe ka *pul",
+   "say": "लोहे का पुल",
+   "a": 3.194,
+   "b": 3.814,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*gaayab ho gaya.",
+   "say": "ग़ायब हो गया।",
+   "a": 3.974,
+   "b": 4.554,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "To *Lachen ka raasta",
+   "say": "तो Lachen का रास्ता",
+   "a": 5.114,
+   "b": 6.014,
+   "ok": 0.93
+  },
+  {
+   "line": 2,
+   "cap": "*phir se *kaise juda?",
+   "say": "फिर से कैसे जुड़ा?",
+   "a": 6.114,
+   "b": 6.914,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.346,
+   "b": 8.506,
+   "ok": 0.95
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.586,
+   "b": 9.506,
+   "ok": 1.0
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.546,
+   "b": 10.426,
+   "ok": 0.92
+  },
+  {
+   "line": 3,
+   "cap": "*June *2019,",
+   "say": "June 2019,",
+   "a": 11.046,
+   "b": 12.026,
+   "ok": 0.84
+  },
+  {
+   "line": 3,
+   "cap": "*North *Sikkim,",
+   "say": "North Sikkim,",
+   "a": 12.326,
+   "b": 12.966,
+   "ok": 0.9
+  },
+  {
+   "line": 3,
+   "cap": "*Teesta nadi,",
+   "say": "तीस्ता नदी,",
+   "a": 13.188,
+   "b": 13.768,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "*Chungthang ke paas.",
+   "say": "Chungthang के पास।",
+   "a": 14.02,
+   "b": 14.84,
+   "ok": 0.96
+  },
+  {
+   "line": 4,
+   "cap": "Us paar tha",
+   "say": "उस पार था",
+   "a": 15.34,
+   "b": 15.82,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "*Lachen,",
+   "say": "लाचेन,",
+   "a": 15.9,
+   "b": 16.2,
+   "ok": 0.79
+  },
+  {
+   "line": 4,
+   "cap": "wahan ke *log,",
+   "say": "वहाँ के लोग,",
+   "a": 16.502,
+   "b": 17.102,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "aur *sarhad par khade *jawan.",
+   "say": "और सरहद पर खड़े जवान।",
+   "a": 17.304,
+   "b": 18.504,
+   "ok": 0.94
+  },
+  {
+   "line": 5,
+   "cap": "*Sena ne",
+   "say": "सेना ने",
+   "a": 19.124,
+   "b": 19.484,
+   "ok": 0.98
+  },
+  {
+   "line": 5,
+   "cap": "apni *band *zameen *khol di,",
+   "say": "अपनी बंद ज़मीन खोल दी,",
+   "a": 19.564,
+   "b": 20.744,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "taaki tab tak",
+   "say": "ताकि तब तक",
+   "a": 20.986,
+   "b": 21.566,
+   "ok": 0.86
+  },
+  {
+   "line": 5,
+   "cap": "*gaadiyan",
+   "say": "गाड़ियाँ",
+   "a": 21.626,
+   "b": 21.926,
+   "ok": 0.87
+  },
+  {
+   "line": 5,
+   "cap": "wahan se *niklein.",
+   "say": "वहाँ से निकलें।",
+   "a": 21.986,
+   "b": 22.586,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "*October mein",
+   "say": "October में",
+   "a": 23.106,
+   "b": 23.626,
+   "ok": 0.94
+  },
+  {
+   "line": 6,
+   "cap": "*BRO ki company aayi,",
+   "say": "BRO की company आई,",
+   "a": 23.686,
+   "b": 24.686,
+   "ok": 0.92
+  },
+  {
+   "line": 6,
+   "cap": "aur is baar *pul",
+   "say": "और इस बार पुल",
+   "a": 24.938,
+   "b": 25.578,
+   "ok": 0.95
+  },
+  {
+   "line": 6,
+   "cap": "pehle se *doguna *lamba.",
+   "say": "पहले से दोगुना लंबा।",
+   "a": 25.678,
+   "b": 26.778,
+   "ok": 0.9
+  },
+  {
+   "line": 7,
+   "cap": "*360 *foot,",
+   "say": "तीन सौ साठ foot,",
+   "a": 27.258,
+   "b": 28.058,
+   "ok": 0.88
+  },
+  {
+   "line": 7,
+   "cap": "aur neeche",
+   "say": "और नीचे",
+   "a": 28.278,
+   "b": 28.698,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "*koi *sahaara *nahi,",
+   "say": "कोई सहारा नहीं,",
+   "a": 28.798,
+   "b": 29.518,
+   "ok": 0.97
+  },
+  {
+   "line": 7,
+   "cap": "sirf *behti *nadi.",
+   "say": "सिर्फ़ बहती नदी।",
+   "a": 29.778,
+   "b": 30.578,
+   "ok": 0.98
+  },
+  {
+   "line": 8,
+   "cap": "Sikkim ki *thand mein",
+   "say": "Sikkim की ठंड में",
+   "a": 31.218,
+   "b": 32.058,
+   "ok": 0.93
+  },
+  {
+   "line": 8,
+   "cap": "*kaam chalta raha,",
+   "say": "काम चलता रहा,",
+   "a": 32.118,
+   "b": 32.818,
+   "ok": 1.0
+  },
+  {
+   "line": 8,
+   "cap": "aur *January tak",
+   "say": "और January तक",
+   "a": 33.078,
+   "b": 33.778,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "*pul *khada tha.",
+   "say": "पुल खड़ा था।",
+   "a": 33.84,
+   "b": 34.36,
+   "ok": 0.93
+  },
+  {
+   "line": 9,
+   "cap": "*21 *March *2020,",
+   "say": "इक्कीस March 2020,",
+   "a": 34.9,
+   "b": 36.2,
+   "ok": 0.94
+  },
+  {
+   "line": 9,
+   "cap": "pehli *gaadiyan *paar huin,",
+   "say": "पहली गाड़ियाँ पार हुईं,",
+   "a": 36.44,
+   "b": 37.5,
+   "ok": 0.89
+  },
+  {
+   "line": 9,
+   "cap": "aur *Lachen",
+   "say": "और लाचेन",
+   "a": 37.72,
+   "b": 38.18,
+   "ok": 0.86
+  },
+  {
+   "line": 9,
+   "cap": "*phir se",
+   "say": "फिर से",
+   "a": 38.26,
+   "b": 38.52,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "*desh se *jud gaya.",
+   "say": "देश से जुड़ गया।",
+   "a": 38.58,
+   "b": 39.26,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 39.78,
+   "b": 40.4,
+   "ok": 0.81
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 40.46,
+   "b": 41.04,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 41.392,
+   "b": 42.332,
+   "ok": 0.86
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 42.532,
+   "b": 43.072,
+   "ok": 0.98
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 43.132,
+   "b": 43.812,
+   "ok": 0.87
+  }
+ ]
+}

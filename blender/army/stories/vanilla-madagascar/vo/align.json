@@ -1,0 +1,381 @@
+{
+ "sec": 44.83804166666667,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Bharat se",
+   "say": "भारत से",
+   "a": 0.1,
+   "b": 0.56,
+   "ok": 0.76
+  },
+  {
+   "line": 1,
+   "cap": "*hazaaron *kilometre *door,",
+   "say": "हज़ारों kilometre दूर,",
+   "a": 0.68,
+   "b": 1.76,
+   "ok": 0.7
+  },
+  {
+   "line": 1,
+   "cap": "ek poora *desh",
+   "say": "एक पूरा देश",
+   "a": 1.982,
+   "b": 2.722,
+   "ok": 0.74
+  },
+  {
+   "line": 1,
+   "cap": "*paani mein ghira tha,",
+   "say": "पानी में घिरा था,",
+   "a": 2.802,
+   "b": 3.482,
+   "ok": 0.76
+  },
+  {
+   "line": 1,
+   "cap": "aur *madad ka *intezaar tha.",
+   "say": "और मदद का इंतज़ार था।",
+   "a": 3.734,
+   "b": 4.814,
+   "ok": 0.77
+  },
+  {
+   "line": 2,
+   "cap": "To *sabse *pehle",
+   "say": "तो सबसे पहले",
+   "a": 5.214,
+   "b": 5.894,
+   "ok": 0.8
+  },
+  {
+   "line": 2,
+   "cap": "*wahan *kaun pahuncha?",
+   "say": "वहाँ कौन पहुँचा?",
+   "a": 5.974,
+   "b": 6.694,
+   "ok": 0.63
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.086,
+   "b": 8.166,
+   "ok": 0.63
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.226,
+   "b": 9.066,
+   "ok": 0.69
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.126,
+   "b": 9.966,
+   "ok": 0.72
+  },
+  {
+   "line": 3,
+   "cap": "*January *2020,",
+   "say": "January 2020,",
+   "a": 10.468,
+   "b": 11.588,
+   "ok": 0.59
+  },
+  {
+   "line": 3,
+   "cap": "*Africa ke paas",
+   "say": "Africa के पास",
+   "a": 11.9,
+   "b": 12.56,
+   "ok": 0.65
+  },
+  {
+   "line": 3,
+   "cap": "*Madagascar,",
+   "say": "Madagascar,",
+   "a": 12.66,
+   "b": 13.24,
+   "ok": 0.57
+  },
+  {
+   "line": 3,
+   "cap": "wahan aaya",
+   "say": "वहाँ आया",
+   "a": 13.482,
+   "b": 13.942,
+   "ok": 0.65
+  },
+  {
+   "line": 3,
+   "cap": "*Diane naam ka *toofan.",
+   "say": "Diane नाम का तूफ़ान।",
+   "a": 14.062,
+   "b": 15.042,
+   "ok": 0.68
+  },
+  {
+   "line": 4,
+   "cap": "*Usi waqt",
+   "say": "उसी वक़्त",
+   "a": 15.462,
+   "b": 15.902,
+   "ok": 0.69
+  },
+  {
+   "line": 4,
+   "cap": "Nausena ka jahaaz *Airavat",
+   "say": "नौसेना का जहाज़ ऐरावत",
+   "a": 16.042,
+   "b": 17.402,
+   "ok": 0.69
+  },
+  {
+   "line": 4,
+   "cap": "*Hind *Mahasagar ke",
+   "say": "हिंद महासागर के",
+   "a": 17.444,
+   "b": 18.264,
+   "ok": 0.72
+  },
+  {
+   "line": 4,
+   "cap": "*dakshin mein",
+   "say": "दक्षिण में",
+   "a": 18.344,
+   "b": 18.724,
+   "ok": 0.69
+  },
+  {
+   "line": 4,
+   "cap": "*gasht par tha.",
+   "say": "गश्त पर था।",
+   "a": 18.804,
+   "b": 19.284,
+   "ok": 0.63
+  },
+  {
+   "line": 5,
+   "cap": "*26 *January,",
+   "say": "छब्बीस January,",
+   "a": 19.756,
+   "b": 20.436,
+   "ok": 0.87
+  },
+  {
+   "line": 5,
+   "cap": "yaani *Gantantra *Diwas,",
+   "say": "यानी गणतंत्र दिवस,",
+   "a": 20.678,
+   "b": 21.678,
+   "ok": 0.81
+  },
+  {
+   "line": 5,
+   "cap": "usi din *order aaya,",
+   "say": "उसी दिन order आया,",
+   "a": 21.93,
+   "b": 22.73,
+   "ok": 0.82
+  },
+  {
+   "line": 5,
+   "cap": "*raasta *badlo.",
+   "say": "रास्ता बदलो।",
+   "a": 23.03,
+   "b": 23.57,
+   "ok": 0.91
+  },
+  {
+   "line": 6,
+   "cap": "Is mission ka naam tha",
+   "say": "इस mission का नाम था",
+   "a": 24.032,
+   "b": 24.892,
+   "ok": 0.89
+  },
+  {
+   "line": 6,
+   "cap": "*Operation *Vanilla,",
+   "say": "Operation Vanilla,",
+   "a": 25.052,
+   "b": 25.792,
+   "ok": 0.8
+  },
+  {
+   "line": 6,
+   "cap": "aur Airavat",
+   "say": "और ऐरावत",
+   "a": 26.024,
+   "b": 26.584,
+   "ok": 0.93
+  },
+  {
+   "line": 6,
+   "cap": "wahan pahunchne waali",
+   "say": "वहाँ पहुँचने वाली",
+   "a": 26.644,
+   "b": 27.384,
+   "ok": 0.88
+  },
+  {
+   "line": 6,
+   "cap": "*pehli *videshi *madad bana.",
+   "say": "पहली विदेशी मदद बना।",
+   "a": 27.464,
+   "b": 28.524,
+   "ok": 0.91
+  },
+  {
+   "line": 7,
+   "cap": "Jahaaz se utre",
+   "say": "जहाज़ से उतरे",
+   "a": 28.996,
+   "b": 29.636,
+   "ok": 0.87
+  },
+  {
+   "line": 7,
+   "cap": "*tent, *kambal, *kapde,",
+   "say": "tent, कंबल, कपड़े,",
+   "a": 29.736,
+   "b": 30.82,
+   "ok": 0.89
+  },
+  {
+   "line": 7,
+   "cap": "*khaana",
+   "say": "खाना",
+   "a": 31.062,
+   "b": 31.342,
+   "ok": 0.94
+  },
+  {
+   "line": 7,
+   "cap": "aur *dawaiyan.",
+   "say": "और दवाइयाँ।",
+   "a": 31.514,
+   "b": 32.034,
+   "ok": 0.89
+  },
+  {
+   "line": 8,
+   "cap": "Nausena ke *doctor ne",
+   "say": "नौसेना के doctor ने",
+   "a": 32.454,
+   "b": 33.334,
+   "ok": 0.86
+  },
+  {
+   "line": 8,
+   "cap": "wahin *camp lagaaya,",
+   "say": "वहीं camp लगाया,",
+   "a": 33.394,
+   "b": 34.134,
+   "ok": 0.9
+  },
+  {
+   "line": 8,
+   "cap": "aur *2 *din",
+   "say": "और दो दिन",
+   "a": 34.376,
+   "b": 34.836,
+   "ok": 0.93
+  },
+  {
+   "line": 8,
+   "cap": "logon ka *ilaaj kiya.",
+   "say": "लोगों का इलाज किया।",
+   "a": 34.916,
+   "b": 35.756,
+   "ok": 0.88
+  },
+  {
+   "line": 9,
+   "cap": "*Desh *doosra tha,",
+   "say": "देश दूसरा था,",
+   "a": 36.216,
+   "b": 36.916,
+   "ok": 0.94
+  },
+  {
+   "line": 9,
+   "cap": "*bhasha *doosri thi,",
+   "say": "भाषा दूसरी थी,",
+   "a": 37.168,
+   "b": 37.888,
+   "ok": 0.92
+  },
+  {
+   "line": 9,
+   "cap": "par madad ke liye",
+   "say": "पर मदद के लिए",
+   "a": 38.12,
+   "b": 38.78,
+   "ok": 0.86
+  },
+  {
+   "line": 9,
+   "cap": "itna *kaafi tha",
+   "say": "इतना काफ़ी था",
+   "a": 38.84,
+   "b": 39.44,
+   "ok": 0.96
+  },
+  {
+   "line": 9,
+   "cap": "ki wo *museebat mein the.",
+   "say": "कि वो मुसीबत में थे।",
+   "a": 39.52,
+   "b": 40.4,
+   "ok": 0.83
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 40.842,
+   "b": 41.422,
+   "ok": 0.8
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 41.482,
+   "b": 42.082,
+   "ok": 0.95
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 42.434,
+   "b": 43.354,
+   "ok": 0.84
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 43.554,
+   "b": 44.054,
+   "ok": 0.92
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 44.114,
+   "b": 44.734,
+   "ok": 0.83
+  }
+ ]
+}
