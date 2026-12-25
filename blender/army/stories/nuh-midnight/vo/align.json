@@ -1,0 +1,389 @@
+{
+ "sec": 42.28308333333333,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Aadhi *raat,",
+   "say": "आधी रात,",
+   "a": 0.08,
+   "b": 0.56,
+   "ok": 0.9
+  },
+  {
+   "line": 1,
+   "cap": "India ke samudra mein",
+   "say": "India के समुद्र में",
+   "a": 0.78,
+   "b": 1.72,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "ek *anjaan boat,",
+   "say": "एक अनजान boat,",
+   "a": 1.76,
+   "b": 2.552,
+   "ok": 0.93
+  },
+  {
+   "line": 1,
+   "cap": "aur usme",
+   "say": "और उसमें",
+   "a": 2.794,
+   "b": 3.174,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*30 *packet.",
+   "say": "तीस packet।",
+   "a": 3.286,
+   "b": 3.866,
+   "ok": 0.96
+  },
+  {
+   "line": 2,
+   "cap": "To *andhere mein",
+   "say": "तो अँधेरे में",
+   "a": 4.286,
+   "b": 4.886,
+   "ok": 0.91
+  },
+  {
+   "line": 2,
+   "cap": "wo boat *kaise pakdi gayi?",
+   "say": "वो boat कैसे पकड़ी गई?",
+   "a": 4.926,
+   "b": 6.028,
+   "ok": 0.93
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 6.44,
+   "b": 7.502,
+   "ok": 0.92
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 7.562,
+   "b": 8.482,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 8.574,
+   "b": 9.434,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "*13 April 2021,",
+   "say": "तेरह April 2021,",
+   "a": 9.846,
+   "b": 11.166,
+   "ok": 0.75
+  },
+  {
+   "line": 3,
+   "cap": "*Gujarat *ATS ko",
+   "say": "Gujarat ATS को",
+   "a": 11.446,
+   "b": 12.246,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "ek *khabar mili,",
+   "say": "एक ख़बर मिली,",
+   "a": 12.306,
+   "b": 12.886,
+   "ok": 0.99
+  },
+  {
+   "line": 3,
+   "cap": "ki *sarhad ke paas",
+   "say": "कि सरहद के पास",
+   "a": 13.058,
+   "b": 13.938,
+   "ok": 0.9
+  },
+  {
+   "line": 3,
+   "cap": "*drugs aane wale hain.",
+   "say": "drugs आने वाले हैं।",
+   "a": 14.078,
+   "b": 14.898,
+   "ok": 0.84
+  },
+  {
+   "line": 4,
+   "cap": "Unhone *Coast *Guard ko bataya,",
+   "say": "उन्होंने Coast Guard को बताया,",
+   "a": 15.33,
+   "b": 16.61,
+   "ok": 0.95
+  },
+  {
+   "line": 4,
+   "cap": "aur dono ki team",
+   "say": "और दोनों की टीम",
+   "a": 16.852,
+   "b": 17.592,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "ek *tez boat mein",
+   "say": "एक तेज़ boat में",
+   "a": 17.632,
+   "b": 18.344,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "*chupchaap",
+   "say": "चुपचाप",
+   "a": 18.444,
+   "b": 18.804,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "nikal padi.",
+   "say": "निकल पड़ी।",
+   "a": 18.864,
+   "b": 19.284,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "Raat *gehri hui,",
+   "say": "रात गहरी हुई,",
+   "a": 19.756,
+   "b": 20.456,
+   "ok": 0.98
+  },
+  {
+   "line": 5,
+   "cap": "aur sabki *nazar",
+   "say": "और सबकी नज़र",
+   "a": 20.616,
+   "b": 21.296,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "us *andhere",
+   "say": "उस अँधेरे",
+   "a": 21.336,
+   "b": 21.776,
+   "ok": 0.75
+  },
+  {
+   "line": 5,
+   "cap": "samudra par",
+   "say": "समुद्र पर",
+   "a": 21.856,
+   "b": 22.316,
+   "ok": 1.0
+  },
+  {
+   "line": 5,
+   "cap": "*tiki thi.",
+   "say": "टिकी थी।",
+   "a": 22.356,
+   "b": 22.696,
+   "ok": 0.95
+  },
+  {
+   "line": 6,
+   "cap": "Phir *Nuh naam ki",
+   "say": "फिर Nuh नाम की",
+   "a": 23.118,
+   "b": 23.858,
+   "ok": 0.97
+  },
+  {
+   "line": 6,
+   "cap": "ek *Pakistani boat",
+   "say": "एक Pakistani boat",
+   "a": 23.918,
+   "b": 24.798,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "*hamare *paani mein",
+   "say": "हमारे पानी में",
+   "a": 24.878,
+   "b": 25.558,
+   "ok": 1.0
+  },
+  {
+   "line": 6,
+   "cap": "andar aa gayi.",
+   "say": "अंदर आ गई।",
+   "a": 25.618,
+   "b": 26.078,
+   "ok": 0.91
+  },
+  {
+   "line": 7,
+   "cap": "Team ne",
+   "say": "टीम ने",
+   "a": 26.618,
+   "b": 26.898,
+   "ok": 1.0
+  },
+  {
+   "line": 7,
+   "cap": "use turant *gher liya,",
+   "say": "उसे तुरंत घेर लिया,",
+   "a": 26.938,
+   "b": 27.838,
+   "ok": 0.86
+  },
+  {
+   "line": 7,
+   "cap": "upar *chadhe,",
+   "say": "ऊपर चढ़े,",
+   "a": 28.058,
+   "b": 28.558,
+   "ok": 0.97
+  },
+  {
+   "line": 7,
+   "cap": "aur *ek *ek kone ki",
+   "say": "और एक एक कोने की",
+   "a": 28.79,
+   "b": 29.65,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "talaashi li.",
+   "say": "तलाशी ली।",
+   "a": 29.71,
+   "b": 30.17,
+   "ok": 0.9
+  },
+  {
+   "line": 8,
+   "cap": "*30 packet mein",
+   "say": "तीस packet में",
+   "a": 30.602,
+   "b": 31.302,
+   "ok": 0.84
+  },
+  {
+   "line": 8,
+   "cap": "*30 *kilo *heroin mili,",
+   "say": "तीस kilo heroin मिली,",
+   "a": 31.394,
+   "b": 32.434,
+   "ok": 0.88
+  },
+  {
+   "line": 8,
+   "cap": "aur boat ke",
+   "say": "और boat के",
+   "a": 32.666,
+   "b": 33.126,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "*aathon log",
+   "say": "आठों लोग",
+   "a": 33.306,
+   "b": 33.746,
+   "ok": 0.97
+  },
+  {
+   "line": 8,
+   "cap": "pakde gaye.",
+   "say": "पकड़े गए।",
+   "a": 33.826,
+   "b": 34.246,
+   "ok": 0.94
+  },
+  {
+   "line": 9,
+   "cap": "Kinaare par",
+   "say": "किनारे पर",
+   "a": 34.678,
+   "b": 35.158,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "sab *so rahe the,",
+   "say": "सब सो रहे थे,",
+   "a": 35.218,
+   "b": 35.898,
+   "ok": 0.99
+  },
+  {
+   "line": 9,
+   "cap": "kyunki samudra mein",
+   "say": "क्योंकि समुद्र में",
+   "a": 36.11,
+   "b": 36.93,
+   "ok": 0.98
+  },
+  {
+   "line": 9,
+   "cap": "*koi *jaag raha tha.",
+   "say": "कोई जाग रहा था।",
+   "a": 37.01,
+   "b": 37.83,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 38.272,
+   "b": 38.892,
+   "ok": 0.96
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 38.952,
+   "b": 39.552,
+   "ok": 0.98
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 39.892,
+   "b": 40.772,
+   "ok": 0.94
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 40.932,
+   "b": 41.432,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 41.492,
+   "b": 42.172,
+   "ok": 0.95
+  }
+ ]
+}

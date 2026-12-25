@@ -1,0 +1,389 @@
+{
+ "sec": 46.87745833333334,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*7.7 ka *bhookamp,",
+   "say": "सात point सात का भूकंप,",
+   "a": 0.14,
+   "b": 1.562,
+   "ok": 0.82
+  },
+  {
+   "line": 1,
+   "cap": "*toota hua shehar,",
+   "say": "टूटा हुआ शहर,",
+   "a": 1.694,
+   "b": 2.574,
+   "ok": 0.88
+  },
+  {
+   "line": 1,
+   "cap": "aur *India se aaye",
+   "say": "और India से आए",
+   "a": 2.786,
+   "b": 3.646,
+   "ok": 0.89
+  },
+  {
+   "line": 1,
+   "cap": "*118 log",
+   "say": "एक सौ अठारह लोग",
+   "a": 3.806,
+   "b": 4.866,
+   "ok": 0.92
+  },
+  {
+   "line": 1,
+   "cap": "ek poora *hospital lekar.",
+   "say": "एक पूरा hospital लेकर।",
+   "a": 4.926,
+   "b": 6.066,
+   "ok": 0.89
+  },
+  {
+   "line": 2,
+   "cap": "To itni *jaldi",
+   "say": "तो इतनी जल्दी",
+   "a": 6.468,
+   "b": 7.128,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "wahan madad *kaise pahunchi?",
+   "say": "वहाँ मदद कैसे पहुँची?",
+   "a": 7.188,
+   "b": 8.168,
+   "ok": 0.91
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 8.59,
+   "b": 9.73,
+   "ok": 0.85
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 9.79,
+   "b": 10.67,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 10.77,
+   "b": 11.63,
+   "ok": 0.71
+  },
+  {
+   "line": 3,
+   "cap": "*28 March 2025,",
+   "say": "अट्ठाईस March 2025,",
+   "a": 12.082,
+   "b": 13.622,
+   "ok": 0.81
+  },
+  {
+   "line": 3,
+   "cap": "hamara padosi desh *Myanmar,",
+   "say": "हमारा पड़ोसी देश Myanmar,",
+   "a": 13.874,
+   "b": 15.254,
+   "ok": 0.91
+  },
+  {
+   "line": 3,
+   "cap": "aur *ek hi jhatke mein",
+   "say": "और एक ही झटके में",
+   "a": 15.456,
+   "b": 16.356,
+   "ok": 0.96
+  },
+  {
+   "line": 3,
+   "cap": "*hazaaron log",
+   "say": "हज़ारों लोग",
+   "a": 16.476,
+   "b": 16.976,
+   "ok": 0.96
+  },
+  {
+   "line": 3,
+   "cap": "museebat mein the.",
+   "say": "मुसीबत में थे।",
+   "a": 17.056,
+   "b": 17.676,
+   "ok": 0.91
+  },
+  {
+   "line": 4,
+   "cap": "*Agle *hi *din",
+   "say": "अगले ही दिन",
+   "a": 18.216,
+   "b": 18.716,
+   "ok": 0.94
+  },
+  {
+   "line": 4,
+   "cap": "Army ki",
+   "say": "Army की",
+   "a": 18.916,
+   "b": 19.236,
+   "ok": 0.93
+  },
+  {
+   "line": 4,
+   "cap": "*Shatrujeet *Brigade ke doctor",
+   "say": "Shatrujeet Brigade के doctor",
+   "a": 19.316,
+   "b": 20.576,
+   "ok": 0.7
+  },
+  {
+   "line": 4,
+   "cap": "aur jawan",
+   "say": "और जवान",
+   "a": 20.656,
+   "b": 21.036,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "udne ko *taiyaar the.",
+   "say": "उड़ने को तैयार थे।",
+   "a": 21.176,
+   "b": 21.976,
+   "ok": 0.91
+  },
+  {
+   "line": 5,
+   "cap": "Inhe kehte hain",
+   "say": "इन्हें कहते हैं",
+   "a": 22.448,
+   "b": 23.088,
+   "ok": 0.95
+  },
+  {
+   "line": 5,
+   "cap": "*Airborne *Angels,",
+   "say": "Airborne Angels,",
+   "a": 23.208,
+   "b": 23.968,
+   "ok": 0.76
+  },
+  {
+   "line": 5,
+   "cap": "aur inke *leader the",
+   "say": "और इनके leader थे",
+   "a": 24.2,
+   "b": 24.94,
+   "ok": 0.99
+  },
+  {
+   "line": 5,
+   "cap": "Lieutenant Colonel",
+   "say": "Lieutenant Colonel",
+   "a": 25.172,
+   "b": 25.892,
+   "ok": 0.73
+  },
+  {
+   "line": 5,
+   "cap": "*Jagneet *Gill.",
+   "say": "Jagneet Gill।",
+   "a": 25.952,
+   "b": 26.492,
+   "ok": 0.82
+  },
+  {
+   "line": 6,
+   "cap": "*Mandalay shehar mein",
+   "say": "Mandalay शहर में",
+   "a": 26.954,
+   "b": 27.734,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "inhone *60 *bed ka",
+   "say": "इन्होंने साठ bed का",
+   "a": 27.854,
+   "b": 28.754,
+   "ok": 0.92
+  },
+  {
+   "line": 6,
+   "cap": "hospital khada kiya,",
+   "say": "hospital खड़ा किया,",
+   "a": 28.834,
+   "b": 29.654,
+   "ok": 0.75
+  },
+  {
+   "line": 6,
+   "cap": "*operation *theatre",
+   "say": "operation theatre",
+   "a": 29.916,
+   "b": 30.596,
+   "ok": 0.74
+  },
+  {
+   "line": 6,
+   "cap": "ke saath.",
+   "say": "के साथ।",
+   "a": 30.636,
+   "b": 30.956,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "*Ghayal log aate gaye,",
+   "say": "घायल लोग आते गए,",
+   "a": 31.358,
+   "b": 32.258,
+   "ok": 0.98
+  },
+  {
+   "line": 7,
+   "cap": "aur wahan ke hospital bhi",
+   "say": "और वहाँ के hospital भी",
+   "a": 32.47,
+   "b": 33.47,
+   "ok": 0.79
+  },
+  {
+   "line": 7,
+   "cap": "apne *mareez",
+   "say": "अपने मरीज़",
+   "a": 33.55,
+   "b": 34.07,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "*inhi ke paas",
+   "say": "इन्हीं के पास",
+   "a": 34.17,
+   "b": 34.67,
+   "ok": 0.94
+  },
+  {
+   "line": 7,
+   "cap": "bhejne lage.",
+   "say": "भेजने लगे।",
+   "a": 34.75,
+   "b": 35.23,
+   "ok": 0.88
+  },
+  {
+   "line": 8,
+   "cap": "*2500 *se *zyada logon ka",
+   "say": "ढाई हज़ार से ज़्यादा लोगों का",
+   "a": 35.732,
+   "b": 36.992,
+   "ok": 0.82
+  },
+  {
+   "line": 8,
+   "cap": "*ilaaj hua,",
+   "say": "इलाज हुआ,",
+   "a": 37.052,
+   "b": 37.472,
+   "ok": 0.83
+  },
+  {
+   "line": 8,
+   "cap": "aur *65 bade",
+   "say": "और पैंसठ बड़े",
+   "a": 37.724,
+   "b": 38.484,
+   "ok": 0.82
+  },
+  {
+   "line": 8,
+   "cap": "*operation.",
+   "say": "operation।",
+   "a": 38.564,
+   "b": 38.944,
+   "ok": 0.82
+  },
+  {
+   "line": 9,
+   "cap": "*Desh alag tha,",
+   "say": "देश अलग था,",
+   "a": 39.484,
+   "b": 40.084,
+   "ok": 0.97
+  },
+  {
+   "line": 9,
+   "cap": "*bhasha alag thi,",
+   "say": "भाषा अलग थी,",
+   "a": 40.304,
+   "b": 41.004,
+   "ok": 0.89
+  },
+  {
+   "line": 9,
+   "cap": "par *dard",
+   "say": "पर दर्द",
+   "a": 41.206,
+   "b": 41.606,
+   "ok": 0.93
+  },
+  {
+   "line": 9,
+   "cap": "sabka *ek *jaisa tha.",
+   "say": "सबका एक जैसा था।",
+   "a": 41.686,
+   "b": 42.526,
+   "ok": 0.98
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 42.958,
+   "b": 43.538,
+   "ok": 0.69
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 43.598,
+   "b": 44.198,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 44.56,
+   "b": 45.48,
+   "ok": 0.83
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 45.62,
+   "b": 46.12,
+   "ok": 0.88
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 46.16,
+   "b": 46.8,
+   "ok": 0.78
+  }
+ ]
+}

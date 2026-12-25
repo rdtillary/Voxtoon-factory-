@@ -1,0 +1,389 @@
+{
+ "sec": 46.8115,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Baraf mein phanse",
+   "say": "बर्फ़ में फँसे",
+   "a": 0.12,
+   "b": 0.82,
+   "ok": 0.91
+  },
+  {
+   "line": 1,
+   "cap": "*1200 *log,",
+   "say": "बारह सौ लोग,",
+   "a": 0.94,
+   "b": 1.58,
+   "ok": 0.89
+  },
+  {
+   "line": 1,
+   "cap": "aur unhe bachane ke liye",
+   "say": "और उन्हें बचाने के लिए",
+   "a": 1.752,
+   "b": 2.812,
+   "ok": 0.95
+  },
+  {
+   "line": 1,
+   "cap": "jawanon ne",
+   "say": "जवानों ने",
+   "a": 3.044,
+   "b": 3.504,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "apne *kamre *khaali kar diye.",
+   "say": "अपने कमरे ख़ाली कर दिए।",
+   "a": 3.584,
+   "b": 4.704,
+   "ok": 0.9
+  },
+  {
+   "line": 2,
+   "cap": "To itne logon ko",
+   "say": "तो इतने लोगों को",
+   "a": 5.024,
+   "b": 5.884,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "us raat *kisne bachaya?",
+   "say": "उस रात किसने बचाया?",
+   "a": 6.004,
+   "b": 7.004,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.384,
+   "b": 8.496,
+   "ok": 0.92
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 8.556,
+   "b": 9.476,
+   "ok": 1.0
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.556,
+   "b": 10.416,
+   "ok": 0.87
+  },
+  {
+   "line": 3,
+   "cap": "*13 December 2023,",
+   "say": "तेरह December 2023,",
+   "a": 10.848,
+   "b": 12.288,
+   "ok": 0.8
+  },
+  {
+   "line": 3,
+   "cap": "*East *Sikkim ke",
+   "say": "East Sikkim के",
+   "a": 12.58,
+   "b": 13.2,
+   "ok": 0.81
+  },
+  {
+   "line": 3,
+   "cap": "oonche pahaad,",
+   "say": "ऊँचे पहाड़,",
+   "a": 13.36,
+   "b": 13.9,
+   "ok": 0.93
+  },
+  {
+   "line": 3,
+   "cap": "aur achanak",
+   "say": "और अचानक",
+   "a": 14.092,
+   "b": 14.592,
+   "ok": 0.99
+  },
+  {
+   "line": 3,
+   "cap": "bhaari *barafbaari shuru ho gayi.",
+   "say": "भारी बर्फ़बारी शुरू हो गई।",
+   "a": 14.652,
+   "b": 15.852,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "*Tourists ki gaadiyan",
+   "say": "Tourists की गाड़ियाँ",
+   "a": 16.264,
+   "b": 17.084,
+   "ok": 0.9
+  },
+  {
+   "line": 4,
+   "cap": "raaste mein *ruk gayin,",
+   "say": "रास्ते में रुक गईं,",
+   "a": 17.144,
+   "b": 17.884,
+   "ok": 0.96
+  },
+  {
+   "line": 4,
+   "cap": "aur unme *buzurg bhi the,",
+   "say": "और उनमें बुज़ुर्ग भी थे,",
+   "a": 18.076,
+   "b": 19.056,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "auratein bhi,",
+   "say": "औरतें भी,",
+   "a": 19.336,
+   "b": 19.756,
+   "ok": 0.87
+  },
+  {
+   "line": 4,
+   "cap": "aur *bachche bhi.",
+   "say": "और बच्चे भी।",
+   "a": 19.956,
+   "b": 20.516,
+   "ok": 0.87
+  },
+  {
+   "line": 5,
+   "cap": "Khabar milte hi",
+   "say": "ख़बर मिलते ही",
+   "a": 20.998,
+   "b": 21.658,
+   "ok": 0.8
+  },
+  {
+   "line": 5,
+   "cap": "Army ki *Trishakti *Corps ke",
+   "say": "Army की Trishakti Corps के",
+   "a": 21.798,
+   "b": 23.038,
+   "ok": 0.76
+  },
+  {
+   "line": 5,
+   "cap": "jawan nikal pade,",
+   "say": "जवान निकल पड़े,",
+   "a": 23.118,
+   "b": 23.838,
+   "ok": 0.87
+  },
+  {
+   "line": 5,
+   "cap": "aur *baraf mein",
+   "say": "और बर्फ़ में",
+   "a": 24.07,
+   "b": 24.59,
+   "ok": 0.91
+  },
+  {
+   "line": 5,
+   "cap": "un tak *pahunche.",
+   "say": "उन तक पहुँचे।",
+   "a": 24.69,
+   "b": 25.27,
+   "ok": 0.77
+  },
+  {
+   "line": 6,
+   "cap": "Wo logon ko",
+   "say": "वो लोगों को",
+   "a": 25.732,
+   "b": 26.232,
+   "ok": 0.85
+  },
+  {
+   "line": 6,
+   "cap": "*haath pakad kar",
+   "say": "हाथ पकड़कर",
+   "a": 26.332,
+   "b": 26.952,
+   "ok": 0.94
+  },
+  {
+   "line": 6,
+   "cap": "*surakshit jagah tak laaye,",
+   "say": "सुरक्षित जगह तक लाए,",
+   "a": 27.032,
+   "b": 27.952,
+   "ok": 0.84
+  },
+  {
+   "line": 6,
+   "cap": "aur *doctor ne",
+   "say": "और doctor ने",
+   "a": 28.174,
+   "b": 28.714,
+   "ok": 0.82
+  },
+  {
+   "line": 6,
+   "cap": "sabki jaanch ki.",
+   "say": "सबकी जाँच की।",
+   "a": 28.814,
+   "b": 29.474,
+   "ok": 0.8
+  },
+  {
+   "line": 7,
+   "cap": "Par itne log",
+   "say": "पर इतने लोग",
+   "a": 30.014,
+   "b": 30.594,
+   "ok": 0.97
+  },
+  {
+   "line": 7,
+   "cap": "raat ko *soyenge *kahan?",
+   "say": "रात को सोएँगे कहाँ?",
+   "a": 30.674,
+   "b": 31.614,
+   "ok": 0.87
+  },
+  {
+   "line": 7,
+   "cap": "To jawanon ne",
+   "say": "तो जवानों ने",
+   "a": 31.906,
+   "b": 32.526,
+   "ok": 0.95
+  },
+  {
+   "line": 7,
+   "cap": "apne *barracks",
+   "say": "अपने barracks",
+   "a": 32.586,
+   "b": 33.166,
+   "ok": 0.88
+  },
+  {
+   "line": 7,
+   "cap": "unke liye *khaali kar diye.",
+   "say": "उनके लिए ख़ाली कर दिए।",
+   "a": 33.266,
+   "b": 34.226,
+   "ok": 0.79
+  },
+  {
+   "line": 8,
+   "cap": "*Garam *kapde diye,",
+   "say": "गरम कपड़े दिए,",
+   "a": 34.566,
+   "b": 35.326,
+   "ok": 0.86
+  },
+  {
+   "line": 8,
+   "cap": "*garam *khaana diya,",
+   "say": "गरम खाना दिया,",
+   "a": 35.566,
+   "b": 36.326,
+   "ok": 0.84
+  },
+  {
+   "line": 8,
+   "cap": "aur *aadhi *raat tak",
+   "say": "और आधी रात तक",
+   "a": 36.578,
+   "b": 37.358,
+   "ok": 0.94
+  },
+  {
+   "line": 8,
+   "cap": "*1217 log",
+   "say": "बारह सौ सत्रह लोग",
+   "a": 37.438,
+   "b": 38.278,
+   "ok": 0.83
+  },
+  {
+   "line": 8,
+   "cap": "*surakshit the.",
+   "say": "सुरक्षित थे।",
+   "a": 38.358,
+   "b": 38.878,
+   "ok": 0.78
+  },
+  {
+   "line": 9,
+   "cap": "*Sarhad ki pehredaari bhi,",
+   "say": "सरहद की पहरेदारी भी,",
+   "a": 39.558,
+   "b": 40.678,
+   "ok": 0.91
+  },
+  {
+   "line": 9,
+   "cap": "aur *mehmaanon ki",
+   "say": "और मेहमानों की",
+   "a": 40.918,
+   "b": 41.558,
+   "ok": 0.94
+  },
+  {
+   "line": 9,
+   "cap": "*dekhbhaal bhi.",
+   "say": "देखभाल भी।",
+   "a": 41.618,
+   "b": 42.138,
+   "ok": 0.94
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 42.738,
+   "b": 43.378,
+   "ok": 0.68
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 43.438,
+   "b": 44.058,
+   "ok": 0.97
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 44.358,
+   "b": 45.258,
+   "ok": 0.8
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 45.458,
+   "b": 45.978,
+   "ok": 0.87
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 46.038,
+   "b": 46.698,
+   "ok": 0.83
+  }
+ ]
+}

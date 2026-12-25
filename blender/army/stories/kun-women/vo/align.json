@@ -1,0 +1,381 @@
+{
+ "sec": 47.148208333333336,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*7000 *meter oonchi choti,",
+   "say": "सात हज़ार meter ऊँची चोटी,",
+   "a": 0.12,
+   "b": 1.68,
+   "ok": 0.92
+  },
+  {
+   "line": 1,
+   "cap": "*barfeela toofaan,",
+   "say": "बर्फ़ीला तूफ़ान,",
+   "a": 2.0,
+   "b": 2.84,
+   "ok": 0.96
+  },
+  {
+   "line": 1,
+   "cap": "aur us par chadhne niklin",
+   "say": "और उस पर चढ़ने निकलीं",
+   "a": 3.082,
+   "b": 4.202,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "Army ki",
+   "say": "Army की",
+   "a": 4.282,
+   "b": 4.642,
+   "ok": 0.99
+  },
+  {
+   "line": 1,
+   "cap": "*10 *women *officers.",
+   "say": "दस women officers।",
+   "a": 4.742,
+   "b": 5.662,
+   "ok": 0.87
+  },
+  {
+   "line": 2,
+   "cap": "To wo us *choti tak",
+   "say": "तो वो उस चोटी तक",
+   "a": 6.142,
+   "b": 7.062,
+   "ok": 0.92
+  },
+  {
+   "line": 2,
+   "cap": "*kaise pahunchin?",
+   "say": "कैसे पहुँचीं?",
+   "a": 7.122,
+   "b": 7.702,
+   "ok": 0.95
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 8.114,
+   "b": 9.374,
+   "ok": 0.93
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 9.454,
+   "b": 10.354,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 10.394,
+   "b": 11.174,
+   "ok": 0.97
+  },
+  {
+   "line": 3,
+   "cap": "*July 2019,",
+   "say": "July 2019,",
+   "a": 11.854,
+   "b": 13.054,
+   "ok": 0.47
+  },
+  {
+   "line": 3,
+   "cap": "Ladakh ka *Leh,",
+   "say": "Ladakh का Leh,",
+   "a": 13.296,
+   "b": 14.036,
+   "ok": 0.9
+  },
+  {
+   "line": 3,
+   "cap": "aur *22 logon ki",
+   "say": "और बाईस लोगों की",
+   "a": 14.268,
+   "b": 15.068,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "ek team",
+   "say": "एक टीम",
+   "a": 15.168,
+   "b": 15.488,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "*Mount *Kun ki taraf nikli.",
+   "say": "Mount Kun की तरफ़ निकली।",
+   "a": 15.688,
+   "b": 16.828,
+   "ok": 0.96
+  },
+  {
+   "line": 4,
+   "cap": "Inke *leader the",
+   "say": "इनके leader थे",
+   "a": 17.388,
+   "b": 18.028,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "Colonel *Mohit *Thapa,",
+   "say": "Colonel Mohit Thapa,",
+   "a": 18.128,
+   "b": 18.988,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "aur team mein",
+   "say": "और टीम में",
+   "a": 19.2,
+   "b": 19.7,
+   "ok": 0.65
+  },
+  {
+   "line": 4,
+   "cap": "kareeb *aadhi",
+   "say": "करीब आधी",
+   "a": 19.832,
+   "b": 20.332,
+   "ok": 0.4
+  },
+  {
+   "line": 4,
+   "cap": "*women officers thin.",
+   "say": "women officers थीं।",
+   "a": 20.392,
+   "b": 21.232,
+   "ok": 0.41
+  },
+  {
+   "line": 5,
+   "cap": "Raaste mein",
+   "say": "रास्ते में",
+   "a": 21.772,
+   "b": 22.172,
+   "ok": 0.71
+  },
+  {
+   "line": 5,
+   "cap": "baraf ki *gehri *daraarein thin,",
+   "say": "बर्फ़ की गहरी दरारें थीं,",
+   "a": 22.232,
+   "b": 23.372,
+   "ok": 0.61
+  },
+  {
+   "line": 5,
+   "cap": "jahan *ek *galat kadam",
+   "say": "जहाँ एक ग़लत क़दम",
+   "a": 23.654,
+   "b": 24.614,
+   "ok": 0.59
+  },
+  {
+   "line": 5,
+   "cap": "aur sab *khatam.",
+   "say": "और सब ख़त्म।",
+   "a": 24.754,
+   "b": 25.354,
+   "ok": 0.54
+  },
+  {
+   "line": 6,
+   "cap": "Phir *barfeele *toofaan aaye,",
+   "say": "फिर बर्फ़ीले तूफ़ान आए,",
+   "a": 25.814,
+   "b": 26.894,
+   "ok": 0.62
+  },
+  {
+   "line": 6,
+   "cap": "par team ne",
+   "say": "पर टीम ने",
+   "a": 27.076,
+   "b": 27.556,
+   "ok": 0.54
+  },
+  {
+   "line": 6,
+   "cap": "*himmat *nahi haari,",
+   "say": "हिम्मत नहीं हारी,",
+   "a": 27.636,
+   "b": 28.356,
+   "ok": 0.62
+  },
+  {
+   "line": 6,
+   "cap": "aur dheere dheere",
+   "say": "और धीरे धीरे",
+   "a": 28.716,
+   "b": 29.336,
+   "ok": 0.55
+  },
+  {
+   "line": 6,
+   "cap": "*aage badhti rahi.",
+   "say": "आगे बढ़ती रही।",
+   "a": 29.436,
+   "b": 30.116,
+   "ok": 0.59
+  },
+  {
+   "line": 7,
+   "cap": "Aage thi",
+   "say": "आगे थी",
+   "a": 30.716,
+   "b": 31.036,
+   "ok": 0.6
+  },
+  {
+   "line": 7,
+   "cap": "*chattaan aur *baraf ki",
+   "say": "चट्टान और बर्फ़ की",
+   "a": 31.116,
+   "b": 31.916,
+   "ok": 0.61
+  },
+  {
+   "line": 7,
+   "cap": "lagbhag *seedhi *deewar,",
+   "say": "लगभग सीधी दीवार,",
+   "a": 31.976,
+   "b": 32.896,
+   "ok": 0.54
+  },
+  {
+   "line": 7,
+   "cap": "aur us par bhi",
+   "say": "और उस पर भी",
+   "a": 33.118,
+   "b": 33.638,
+   "ok": 0.61
+  },
+  {
+   "line": 7,
+   "cap": "wo *chadhte gaye.",
+   "say": "वो चढ़ते गए।",
+   "a": 33.698,
+   "b": 34.318,
+   "ok": 0.51
+  },
+  {
+   "line": 8,
+   "cap": "*13 aur *16 August ko",
+   "say": "तेरह और सोलह August को",
+   "a": 34.778,
+   "b": 36.058,
+   "ok": 0.51
+  },
+  {
+   "line": 8,
+   "cap": "wo *choti par the,",
+   "say": "वो चोटी पर थे,",
+   "a": 36.138,
+   "b": 36.818,
+   "ok": 0.59
+  },
+  {
+   "line": 8,
+   "cap": "*7077 *meter",
+   "say": "सात हज़ार सतहत्तर meter",
+   "a": 37.12,
+   "b": 38.34,
+   "ok": 0.58
+  },
+  {
+   "line": 8,
+   "cap": "upar.",
+   "say": "ऊपर।",
+   "a": 38.4,
+   "b": 38.6,
+   "ok": 0.57
+  },
+  {
+   "line": 9,
+   "cap": "*Pahaad ne ye nahi poochha",
+   "say": "पहाड़ ने ये नहीं पूछा",
+   "a": 39.14,
+   "b": 40.2,
+   "ok": 0.49
+  },
+  {
+   "line": 9,
+   "cap": "ki tum *kaun ho,",
+   "say": "कि तुम कौन हो,",
+   "a": 40.26,
+   "b": 40.86,
+   "ok": 0.49
+  },
+  {
+   "line": 9,
+   "cap": "bas ye dekha",
+   "say": "बस ये देखा",
+   "a": 41.1,
+   "b": 41.66,
+   "ok": 0.5
+  },
+  {
+   "line": 9,
+   "cap": "ki *ruke ya *nahi.",
+   "say": "कि रुके या नहीं।",
+   "a": 41.72,
+   "b": 42.4,
+   "ok": 0.53
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 43.0,
+   "b": 43.64,
+   "ok": 0.48
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 43.7,
+   "b": 44.32,
+   "ok": 0.66
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 44.58,
+   "b": 45.58,
+   "ok": 0.56
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 45.782,
+   "b": 46.302,
+   "ok": 0.59
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 46.362,
+   "b": 47.002,
+   "ok": 0.51
+  }
+ ]
+}
