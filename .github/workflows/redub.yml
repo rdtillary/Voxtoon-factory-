@@ -1,0 +1,66 @@
+name: Redub queued reels
+# rd, 25 Dec 2026: reels waiting in TR Pilot get their voice again (English words spelled in Devanagari = one Indian accent),
+# picture untouched (tools/redub.py). The new MP4 goes into TR Pilot and the old copy is deleted, only while it is still waiting.
+# A reel already posted or booked is left alone. Runs daily after the voice quota resets until nothing older than the fix is waiting.
+on:
+  workflow_dispatch:
+    inputs:
+      only: {description: "reel names, comma separated (empty = every waiting reel from before the fix)", required: false, default: ""}
+  schedule:
+    - cron: "20 8 * * *"
+permissions:
+  contents: read
+concurrency: {group: redub, cancel-in-progress: false}
+jobs:
+  redub:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      CUTOFF: "2026-12-25T18:00:00Z"
+      TRPILOT_URL: https://trpilot.vercel.app
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q pyyaml numpy soundfile scipy
+      - uses: actions/cache@v4
+        with:
+          path: cache/tts
+          key: tts-${{ github.run_id }}
+          restore-keys: tts-
+      - name: Redub
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
+        run: |
+          set -u
+          curl -fsS "$TRPILOT_URL/api/reels" > /tmp/q.json
+          # waiting reels from before the fix, in queue order: id <tab> title
+          jq -r --arg c "$CUTOFF" '.reels | map(select(.status=="queued" and .createdAt < $c)) | sort_by(.queuePosition // 0, .createdAt) | .[] | [.id, .title] | @tsv' /tmp/q.json > /tmp/todo.tsv
+          python3 - > /tmp/map.tsv <<'EOF'
+          import glob, yaml
+          for f in sorted(glob.glob("reels/*/reel.yaml")):
+              y = yaml.safe_load(open(f, encoding="utf-8")); n = f.split("/")[1]
+              print(f"{(y.get('trpilot_title') or y.get('title') or n).strip()}\t{n}")
+          EOF
+          done_n=0
+          while IFS=$'\t' read -r id title; do
+            r=$(awk -F'\t' -v t="$title" '$1==t {print $2; exit}' /tmp/map.tsv)
+            [ -z "$r" ] && { echo "::warning::no reel for '$title'"; continue; }
+            if [ -n "${{ inputs.only }}" ] && ! echo ",${{ inputs.only }}," | grep -q ",$r,"; then continue; fi
+            echo "::group::$r ($id)"
+            rel=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --jq "[.[] | select(.tag_name | startswith(\"$r-20\"))] | sort_by(.created_at) | last | .tag_name")
+            [ -z "$rel" ] || [ "$rel" = null ] && { echo "::warning::no release for $r"; echo "::endgroup::"; continue; }
+            mkdir -p "dl/$r" && gh release download "$rel" -R "${{ github.repository }}" -D "dl/$r" -p "*.mp4" -p "caption.txt" --clobber
+            set +e; python tools/redub.py "$r" "work/$r" "dl/$r/$r.mp4" "dl/$r/new.mp4"; code=$?; set -e
+            if [ $code -eq 75 ]; then echo "voice quota used up: the rest waits for the next run"; echo "::endgroup::"; break; fi
+            [ $code -ne 0 ] && { echo "::warning::$r not redubbed (exit $code)"; echo "::endgroup::"; continue; }
+            [ -f "dl/$r/new.mp4" ] || { echo "::endgroup::"; continue; }
+            out=$(TRPILOT_TYPE=$(python3 -c "import yaml;print(yaml.safe_load(open('reels/$r/reel.yaml',encoding='utf-8')).get('type') or 'story')") TRPILOT_CAPTION_FILE="dl/$r/caption.txt" node tools/trpilot_upload.mjs "dl/$r/new.mp4" "$title")
+            echo "$out"; nid=$(echo "$out" | grep -o '"id":"[^"]*"' | head -1 | cut -d'"' -f4)
+            st=$(curl -fsS "$TRPILOT_URL/api/reels" | jq -r --arg i "$id" '.reels[] | select(.id==$i) | .status')
+            if [ "$st" = queued ]; then curl -fsS -X DELETE "$TRPILOT_URL/api/reels/$id" > /dev/null && echo "old copy $id deleted"
+            elif [ -n "$nid" ]; then echo "old copy went out meanwhile ($st): removing the new one"; curl -fsS -X DELETE "$TRPILOT_URL/api/reels/$nid" > /dev/null; fi
+            done_n=$((done_n+1)); echo "::endgroup::"; sleep 20
+          done < /tmp/todo.tsv
+          echo "redubbed $done_n reels"
