@@ -56,6 +56,7 @@ texts:
       - ''
     - - Bade bhai jaisi
       - ''
+    rollHide: true
 lines:
 - who: io
   say: बैठो। चाय लोगे?

@@ -71,6 +71,7 @@ texts:
       - ''
     - - Formal dress
       - ''
+    rollHide: true
 lines:
 - who: io
   say: Call letter लाए हो?

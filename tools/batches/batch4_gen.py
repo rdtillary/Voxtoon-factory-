@@ -38,7 +38,7 @@ def pitch():
 def reel(name, kind, title, lines, caption, app=None, end=None, board=None, piq=None, hero="blue", io="navy", wall="teal", big=None, top=None, ref="", frame=60, voice="Achird"):
     a = dict(APP); a.update(dict(zip(("q1", "a1", "q2"), app or ("Apne baare mein batao", "Sir...", "Aur?")))); a.update(end or {})
     t = {"app": a, "look": {"wall": WALL[wall][0], "curtain": WALL[wall][1], "hero": HEROES[hero], "io": IOS[io]}}
-    if board: t["boardTitle"], t["boardSub"], t["roll"] = board
+    if board: t["boardTitle"], t["boardSub"], t["roll"] = board; t["rollHide"] = True  # rows stay blank until their cue (no spoilers)
     if piq: t["piq"] = piq
     R.append((name, {"title": title, "type": kind, "manual": True, "voice": "Sadaltager", "tempo": 1.08, "hold": 1.6, "cast": {"io": {"voice": "Charon"}, "hero": {"voice": voice}},
                      "cover": {"frame": frame, "top": top, "big": big, "sub": "SSB ARENA"}, "caption": caption + "\n\n" + TAGS, "texts": {"iop": t}, "lines": lines}, ref))

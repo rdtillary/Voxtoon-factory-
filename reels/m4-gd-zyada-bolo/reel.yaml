@@ -78,6 +78,7 @@ texts:
       - ''
     - - Summary
       - ''
+    rollHide: true
 lines:
 - who: hero
   say: GD में सबसे ज़्यादा बोलूँगा, तो पक्का select।

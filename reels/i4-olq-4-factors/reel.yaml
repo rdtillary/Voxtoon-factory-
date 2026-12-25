@@ -76,6 +76,7 @@ texts:
       - ''
     - - Dynamic
       - ''
+    rollHide: true
 lines:
 - who: io
   say: पंद्रह OLQ के नाम याद हैं?

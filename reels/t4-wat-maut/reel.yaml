@@ -68,6 +68,7 @@ texts:
       - ''
     - - Farz chhodne se darr
       - ''
+    rollHide: true
 lines:
 - who: io
   say: पंद्रह second। एक word। पहला sentence जो दिमाग में आए।

@@ -73,6 +73,7 @@ texts:
       - ''
     - - Mission poora
       - ''
+    rollHide: true
 lines:
 - who: io
   say: Mission पे हो। Time दस minute। और तुम्हारा दोस्त घायल पड़ा है।

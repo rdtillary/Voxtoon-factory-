@@ -65,6 +65,7 @@ texts:
       - ''
     - - Jawab
       - '30'
+    rollHide: true
 lines:
 - who: io
   say: दस second। Series पूरी करो।

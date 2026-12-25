@@ -69,6 +69,7 @@ texts:
       - ''
     - - '"Ek sawal reh gaya"'
       - ''
+    rollHide: true
 lines:
 - who: io
   say: School, college, दोस्त, teachers, घर, ज़िम्मेदारी, खेल, और future। सब बताओ।

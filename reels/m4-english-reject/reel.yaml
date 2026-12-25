@@ -65,6 +65,7 @@ texts:
       - ✅
     - - Pehle pooch lo
       - ''
+    rollHide: true
 lines:
 - who: hero
   say: Sir, मेरी English कमज़ोर है। मैं तो reject हो जाऊँगा ना?

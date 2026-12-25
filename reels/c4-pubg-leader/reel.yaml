@@ -57,6 +57,7 @@ texts:
       - ''
     - - Nateeja?
       - ''
+    rollHide: true
 lines:
 - who: io
   say: PIQ में लिखा है, leadership. कोई example?
