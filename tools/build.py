@@ -9,6 +9,7 @@
 """
 import hashlib, urllib.error, json, os, re, shutil, subprocess, sys
 import yaml
+from hinglish import deva  # English words spelled in Devanagari so the voice keeps one Indian accent
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINE = os.path.join(ROOT, "engine")
@@ -29,7 +30,7 @@ def vo_lines(y):
     for i, l in enumerate(y["lines"]):
         who = l.get("who", "narrator")
         voice = l.get("voice") or (cast.get(who, {}) or {}).get("voice") or y.get("voice", "Sadaltager")
-        d = {"id": f"L{i + 1:02d}", "text": str(l["say"]).strip(), "tags": l.get("tags", "") if os.environ.get("TTS_TAGS") == "1" else "", "voice": voice, "speaker": who}
+        d = {"id": f"L{i + 1:02d}", "text": deva(str(l["say"]).strip()), "tags": l.get("tags", "") if os.environ.get("TTS_TAGS") == "1" else "", "voice": voice, "speaker": who}
         for k in ("gap", "maxgap"):
             if k in l:
                 d[k] = l[k]
