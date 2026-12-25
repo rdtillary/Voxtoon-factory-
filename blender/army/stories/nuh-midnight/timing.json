@@ -121,26 +121,26 @@
    "id": "04b"
   },
   {
-   "block": "w_sea_launch@night",
+   "block": "w_sea_raid@blue",
    "line": 4,
    "f0": 423,
    "n": 64,
    "id": "05"
   },
   {
-   "block": "w_sea_mboats@night",
+   "block": "w_sea_raid@night:b",
    "at": 3,
    "line": 4,
    "f0": 487,
    "n": 59,
-   "id": "06"
+   "id": "05b"
   },
   {
    "block": "w_sea_lookout@night",
    "line": 5,
    "f0": 546,
    "n": 94,
-   "id": "07"
+   "id": "06"
   },
   {
    "block": "w_sea_lookout@night:b",
@@ -148,14 +148,14 @@
    "line": 6,
    "f0": 640,
    "n": 97,
-   "id": "07b"
+   "id": "06b"
   },
   {
-   "block": "w_sea_mboats@night:b",
+   "block": "w_sea_fishnavy@night",
    "line": 7,
    "f0": 737,
    "n": 54,
-   "id": "07bb"
+   "id": "07"
   },
   {
    "block": "w_sea_raid@night",

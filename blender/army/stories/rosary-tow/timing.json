@@ -121,11 +121,11 @@
    "id": "03c"
   },
   {
-   "block": "w_sea_wreck@rain",
+   "block": "w_sea_fishboat@rain:c",
    "line": 4,
    "f0": 445,
    "n": 54,
-   "id": "04"
+   "id": "03cc"
   },
   {
    "block": "w_sea_control",
@@ -133,14 +133,14 @@
    "line": 4,
    "f0": 499,
    "n": 74,
-   "id": "05"
+   "id": "04"
   },
   {
    "block": "w_sea_lookout@dusty",
    "line": 5,
    "f0": 573,
    "n": 54,
-   "id": "06"
+   "id": "05"
   },
   {
    "block": "w_sea_ship@dusty",
@@ -148,7 +148,7 @@
    "line": 5,
    "f0": 627,
    "n": 67,
-   "id": "07"
+   "id": "06"
   },
   {
    "block": "w_sea_fishaid@dusty:b",
@@ -156,14 +156,14 @@
    "line": 6,
    "f0": 694,
    "n": 99,
-   "id": "07b"
+   "id": "06b"
   },
   {
    "block": "w_sea_fishboat@dawn",
    "line": 7,
    "f0": 793,
    "n": 54,
-   "id": "08"
+   "id": "07"
   },
   {
    "block": "w_sea_ship@dawn:b",
@@ -171,7 +171,7 @@
    "line": 7,
    "f0": 847,
    "n": 59,
-   "id": "08b"
+   "id": "07b"
   },
   {
    "block": "w_sea_rescued@dawn",
@@ -179,21 +179,21 @@
    "line": 8,
    "f0": 906,
    "n": 107,
-   "id": "09"
+   "id": "08"
   },
   {
    "block": "photo",
    "line": 9,
    "f0": 1013,
    "n": 60,
-   "id": "10"
+   "id": "09"
   },
   {
    "block": "w_sea_flag",
    "line": 10,
    "f0": 1073,
    "n": 140,
-   "id": "11"
+   "id": "10"
   }
  ]
 }
