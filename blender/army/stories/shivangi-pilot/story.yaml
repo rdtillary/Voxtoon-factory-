@@ -1,0 +1,22 @@
+# Sub Lieutenant Shivangi, first woman pilot of the Navy, Kochi, 2 December 2019. Every fact below is in the listed reports.
+name: shivangi-pilot
+title: "School mein helicopter dekha, aur zindagi badal gayi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1594603
+- https://onmanorama.com/lifestyle/women/2019/11/23/first-woman-pilot-indian-navy.amp.html
+notes: "From Muzaffarpur, Bihar; idea came when a minister landed by helicopter at a school function; MTech student in Jaipur when selected in 2018; Air Force Academy Dundigal and INAS 550 Kochi; wings on 2 December 2019 from Vice Admiral AK Chawla; Dornier."
+cover: w_sea_flight
+lines:
+- {say: "School में एक दिन|helicopter उतरा,|सब लोग मंत्री को देख रहे थे,|और एक लड़की|सिर्फ़ उस machine को।", cap: "School mein ek din|*helicopter *utra,|sab log *mantri ko dekh rahe the,|aur ek *ladki|*sirf us *machine ko.", shots: ["w_plain_heliland", {block: "w_plain_people@dusty", at: 2}], mood: still, big: "EK HELICOPTER"}
+- {say: "तो एक गाँव की लड़की|नौसेना की pilot कैसे बनी?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To ek *gaon ki ladki|*Nausena ki *pilot *kaise bani?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_village@dawn", {block: "w_sea_flight@dusty", at: 2}, {block: "w_plain_heliland:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "Bihar का मुज़फ़्फ़रपुर,|समुद्र से|सैकड़ों kilometre दूर,|नाम था शिवांगी।", cap: "Bihar ka *Muzaffarpur,|*samudra se|*sainkdon *kilometre *door,|naam tha *Shivangi.", shots: ["w_plain_village", {block: "w_plain_village:b", at: 2}], mood: dark, big: "SHIVANGI"}
+- {say: "पढ़ाई चलती रही,|engineering,|फिर MTech,|पर वो helicopter|दिमाग़ से नहीं निकला।", cap: "*Padhai chalti rahi,|*engineering,|phir *MTech,|par wo *helicopter|*dimaag se *nahi nikla.", shots: ["w_plain_people@dawn", {block: "w_plain_choppers@dawn", at: 2}], mood: still, big: "ENGINEERING"}
+- {say: "2018 में|नौसेना ने उन्हें चुना,|और एक साल में|उन्होंने हवाई जहाज़|उड़ाना सीखा।", cap: "*2018 mein|*Nausena ne unhe *chuna,|aur *ek *saal mein|unhone *hawai *jahaaz|*udaana seekha.", shots: ["w_plain_march@dawn", {block: "w_plain_brief@dawn", at: 2}], mood: drive, big: "NAUSENA"}
+- {say: "फिर Kochi,|और Dornier,|वो जहाज़ जो|समुद्र के ऊपर|घंटों पहरा देता है।", cap: "Phir *Kochi,|aur *Dornier,|wo jahaaz jo|*samudra ke upar|*ghanton *pehra deta hai.", shots: ["w_sea_flight", {block: "w_sea_flight@dawn:b", at: 2}], mood: drive, big: "DORNIER"}
+- {say: "दो December 2019,|vice admiral ने|उनकी वर्दी पर|सुनहरे wings लगाए।", cap: "*2 *December *2019,|*vice *admiral ne|unki *vardi par|*sunehre *wings lagaaye.", shots: ["w_plain_salute@dawn", {block: "w_plain_salute@dawn:b", at: 2}], mood: hope, big: "SUNEHRE WINGS"}
+- {say: "और उस दिन|भारतीय नौसेना को मिली|उसकी पहली|महिला pilot।", cap: "Aur *us *din|bhartiya *Nausena ko mili|uski *pehli|*mahila *pilot.", shots: ["w_plain_land@dawn", {block: "w_sea_ship@dawn", at: 2}], mood: hope, big: "PEHLI PILOT"}
+- {say: "जो समुद्र से|इतनी दूर पली थी,|वो अब|समुद्र के ऊपर उड़ती थी।", cap: "Jo *samudra se|itni *door pali thi,|wo ab|*samudra ke *upar *udti thi.", shots: ["w_sea_flight@blue"], mood: hope, big: "SAMUDRA KE UPAR"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Shivangi, 2 December 2019, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1594603

@@ -1,0 +1,22 @@
+# Air bridge Pithoragarh to Gunji, June 2018. Every fact below is in the listed reports.
+name: mansarovar-pul
+title: "1080 yatri, aur aage ka raasta kharaab"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1535974
+- https://thebetterindia.com/146831/iaf-kailash-mansarovar-yatra-airbridge-service-pilgrims-news
+notes: "From 18 June 2018 for three months; 1,080 registered pilgrims; Gunji 3,100 m; three medium lift helicopters of Kirpan and Nubra Warriors units; 60 to 80 passengers a day; about 300 flying hours; asked by the foreign ministry because the road link was poor."
+cover: w_rock_choppers
+lines:
+- {say: "एक हज़ार अस्सी यात्री,|सामने Himalaya,|और आगे का रास्ता|इतना ख़राब|कि भरोसा नहीं।", cap: "*1080 *yatri,|saamne *Himalaya,|aur aage ka *raasta|itna *kharaab|ki *bharosa *nahi.", shots: ["w_rock_people", {block: "w_valley_gorge@dawn", at: 2}], mood: danger, big: "1080 YATRI"}
+- {say: "तो इन्हें वहाँ तक|किसने पहुँचाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To inhe *wahan tak|*kisne pahunchaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_rock_people@dusty", {block: "w_rock_choppers@dawn", at: 2}, {block: "w_rock_people:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "June 2018,|कैलाश मानसरोवर की यात्रा,|जिसके लिए लोग|बरसों इंतज़ार करते हैं।", cap: "*June *2018,|*Kailash *Mansarovar ki yatra,|jiske liye log|*barson *intezaar karte hain.", shots: ["w_rock_people@dawn:b", {block: "w_snow_flight@dawn", at: 2}], mood: still, big: "MANSAROVAR"}
+- {say: "उत्तराखंड में|Pithoragarh से|गुंजी गाँव तक पहुँचना|सबसे मुश्किल हिस्सा था।", cap: "Uttarakhand mein|*Pithoragarh se|*Gunji gaon tak pahunchna|sabse *mushkil hissa tha.", shots: ["w_hills_village@dawn", {block: "w_hills_convoy@rain", at: 2}], mood: dark, big: "GUNJI"}
+- {say: "विदेश मंत्रालय ने|वायुसेना से पूछा,|क्या आप इन्हें|उड़ाकर ले जा सकते हैं?", cap: "*Videsh *mantralay ne|*Vayusena se poocha,|kya aap inhe|*udaakar le jaa sakte hain?", shots: ["w_sea_control", {block: "w_hills_brief@dawn", at: 2}], mood: drive, big: "VAYUSENA SE"}
+- {say: "तीन बड़े helicopter आए,|और बीच आसमान में|बन गया|एक पुल।", cap: "*3 *bade helicopter aaye,|aur beech *aasmaan mein|ban gaya|ek *pul.", shots: ["w_hills_heliland@dawn", {block: "w_rock_choppers", at: 2}], mood: hope, big: "AASMAAN KA PUL"}
+- {say: "गुंजी की ऊँचाई है|तीन हज़ार एक सौ metre,|यहाँ हवा पतली है,|और उतरने की जगह|बहुत छोटी।", cap: "Gunji ki *oonchai hai|*3100 *metre,|yahan *hawa *patli hai,|aur utarne ki *jagah|*bahut *chhoti.", shots: ["w_rock_cockpit", {block: "w_rock_cockpit:b", at: 2}], mood: danger, big: "3100 METRE"}
+- {say: "फिर भी रोज़|साठ से अस्सी लोग,|पहले जाने का सफ़र,|फिर वापस आने का।", cap: "Phir bhi *roz|*60 se *80 *log,|pehle *jaane ka safar,|phir *waapas aane ka.", shots: ["w_rock_heliland", {block: "w_rock_heliland:b", at: 2}], mood: drive, big: "ROZ 80 LOG"}
+- {say: "तीन महीने की duty,|क़रीब तीन सौ घंटे की उड़ान,|ताकि किसी की|बरसों की इच्छा|रास्ते में न रुके।", cap: "*3 *mahine ki duty,|kareeb *300 *ghante ki udaan,|taaki kisi ki|barson ki *ichchha|*raaste mein *na *ruke.", shots: ["w_rock_choppers@dusty:b", {block: "w_rock_flag@dawn", at: 2}], mood: hope, big: "300 GHANTE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_rock_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Pithoragarh, June 2018, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1535974

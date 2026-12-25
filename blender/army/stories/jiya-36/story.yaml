@@ -1,0 +1,23 @@
+# Jiya Rai, Bandra-Worli Sea Link to Gateway of India, 17 February 2021. Every fact below is in the listed reports.
+name: jiya-36
+title: "12 saal ki ladki, raat, aur 36 kilometre ka samudra"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1699006
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1808143
+- https://www.thequint.com/good-news/12-year-old-jiya-rai-swims-36-km-to-create-awareness-about-autism
+notes: "Daughter of Navy sailor Madan Rai, aged 12, on the autism spectrum; began 3:50 am, finished 12:30 pm, 36 km in 8 h 40 min; earlier 14 km from Elephanta; on 20 March 2022 swam the Palk Strait, 29 km in 13 h 10 min."
+cover: w_sea_swim
+lines:
+- {say: "रात के|तीन बजकर पचास मिनट,|काला समुद्र,|और उसमें उतरी|बारह साल की एक लड़की।", cap: "*Raat ke|*3 *bajkar *50 *minute,|*kaala *samudra,|aur usme utri|*12 *saal ki ek *ladki.", shots: ["w_sea_swim@night", {block: "w_sea_swim@night:c", at: 2}], mood: danger, big: "12 SAAL"}
+- {say: "तो इतनी दूर|वो तैरी कैसे?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *itni *door|wo *tairi *kaise?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_swim@night:b", {block: "w_sea_ship@blue", at: 2}, {block: "w_sea_swim@night", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "सत्रह February 2021,|Mumbai,|नाम जिया राय,|पिता नौसेना में|sailor।", cap: "*17 *February *2021,|*Mumbai,|naam *Jiya *Rai,|*pita *Nausena mein|*sailor.", shots: ["w_sea_ship@night", {block: "w_plain_salute@dusty", at: 2}], mood: dark, big: "JIYA RAI"}
+- {say: "जिया को autism है,|वो दुनिया को|अलग तरह से समझती है,|और पानी में|वो किसी से कम नहीं।", cap: "Jiya ko *autism hai,|wo *duniya ko|*alag tarah se samajhti hai,|aur *paani mein|wo *kisi se *kam nahi.", shots: ["w_hills_ward", {block: "w_plain_people@dawn", at: 2}], mood: still, big: "ALAG TARAH SE"}
+- {say: "सामने था|छत्तीस kilometre का रास्ता,|Bandra Worli sea link से|Gateway of India तक।", cap: "Saamne tha|*36 *kilometre ka raasta,|*Bandra *Worli *sea *link se|*Gateway *of *India tak.", shots: ["w_sea_flight@blue", {block: "w_sea_cargo@blue", at: 2}], mood: danger, big: "36 KILOMETRE"}
+- {say: "घंटे बीतते गए,|लहरें आती रहीं,|सूरज निकल आया,|और उसके हाथ|रुके नहीं।", cap: "*Ghante beette gaye,|*lehrein aati rahin,|*suraj *nikal aaya,|aur uske *haath|*ruke *nahi.", shots: ["w_sea_swim@dawn", {block: "w_sea_swim@dawn:b", at: 2}], mood: drive, big: "HAATH RUKE NAHI"}
+- {say: "आठ घंटे चालीस मिनट,|और दोपहर|साढ़े बारह बजे|उसने किनारा छू लिया।", cap: "*8 *ghante *40 *minute,|aur *dopahar|*saadhe *12 *baje|usne *kinaara *chhoo liya.", shots: ["w_sea_lookout@dawn", {block: "w_sea_swim:c", at: 2}], mood: hope, big: "8 GHANTE 40"}
+- {say: "अगले साल वो|श्रीलंका से भारत तक तैरी,|उनतीस kilometre,|तेरह घंटे दस मिनट।", cap: "Agle saal wo|*Sri *Lanka se *Bharat tak *tairi,|*29 *kilometre,|*13 *ghante *10 *minute.", shots: ["w_sea_ship@dawn:b", {block: "w_sea_fishaid@dawn", at: 2}], mood: drive, big: "SRI LANKA SE"}
+- {say: "जो लोग कहते हैं|ये बच्चे नहीं कर सकते,|जिया ने उन्हें|लहरों पर|जवाब लिखकर दिया।", cap: "Jo log kehte hain|ye *bachche *nahi kar sakte,|*Jiya ne unhe|*lehron par|*jawab *likhkar diya.", shots: ["w_plain_salute@dawn", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "JAWAB"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Jiya Rai, 17 February 2021, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1699006

@@ -1,0 +1,22 @@
+# Navy repairs oxygen plants at Nellore and Srikalahasti, May 2021. Every fact below is in the listed reports.
+name: nellore-plant
+title: "6 saal se band plant, aur logon ko saans chahiye thi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1719030
+- https://www.thestatesman.com/india/indian-navy-team-repairs-two-major-oxygen-plants-andhra-pradesh-1502967745.html
+notes: "Team of Naval Dockyard Visakhapatnam under Commander Dipayan flown by Dornier; Nellore plant dead for six years, 400 jumbo cylinders a day, minus 186 degrees; Srikalahasti 16,000 litres a minute; about seven days; parts made in the dockyard; both ran on 16 May 2021."
+cover: w_sea_engine
+lines:
+- {say: "देश को oxygen चाहिए थी,|और एक बड़ा|oxygen plant|छह साल से|बंद पड़ा था।", cap: "Desh ko *oxygen chahiye thi,|aur ek *bada|*oxygen *plant|*6 *saal se|*band pada tha.", shots: ["w_plain_hospital@dusty", {block: "w_sea_engine", at: 2}], mood: danger, big: "6 SAAL SE BAND"}
+- {say: "तो छह साल से बंद|plant कैसे चला?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *6 *saal se *band|*plant *kaise chala?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_engine:b", {block: "w_plain_flight@dawn", at: 2}, {block: "w_plain_hospital@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "May 2021,|Andhra Pradesh का Nellore,|अस्पताल भरे हुए थे,|और cylinder ख़ाली।", cap: "*May *2021,|Andhra Pradesh ka *Nellore,|*aspataal *bhare hue the,|aur *cylinder *khaali.", shots: ["w_plain_hospital@dusty:b", {block: "w_hills_ward", at: 2}], mood: dark, big: "NELLORE"}
+- {say: "राज्य ने नौसेना से कहा,|क्या आप|इसे ज़िंदा|कर सकते हैं?", cap: "Rajya ne *Nausena se kaha,|kya aap|ise *zinda|*kar sakte hain?", shots: ["w_sea_control", {block: "w_sea_ship@dawn", at: 2}], mood: still, big: "ZINDA KARO"}
+- {say: "जो लोग|जंगी जहाज़ ठीक करते हैं,|उन्हें Dornier में बिठाकर|वहाँ भेजा गया।", cap: "Jo log|*jungi *jahaaz *theek karte hain,|unhe *Dornier mein bithakar|*wahan bheja gaya.", shots: ["w_sea_flight", {block: "w_plain_land@dawn", at: 2}], mood: drive, big: "DORNIER SE"}
+- {say: "Compressor खोला गया,|हर पुर्ज़ा साफ़ हुआ,|जो नहीं मिला|वो dockyard में|ख़ुद बनाया।", cap: "*Compressor *khola gaya,|*har *purza *saaf hua,|jo *nahi mila|wo *dockyard mein|*khud *banaaya.", shots: ["w_rock_engine@dusty", {block: "w_rock_engine:b", at: 3}], mood: drive, big: "HAR PURZA"}
+- {say: "Oxygen बनाने के लिए|तापमान चाहिए था|माइनस एक सौ छियासी degree,|और सात दिन की मेहनत।", cap: "Oxygen banaane ke liye|*taapmaan chahiye tha|*minus *186 *degree,|aur *7 *din ki mehnat.", shots: ["w_plain_brief@night", {block: "w_plain_convoy@dusty", at: 2}], mood: danger, big: "-186 DEGREE"}
+- {say: "सोलह May की सुबह,|machine चल पड़ी,|दिन में|चार सौ बड़े cylinder|भरने की ताक़त।", cap: "*16 *May ki *subah,|*machine *chal padi,|din mein|*400 *bade *cylinder|bharne ki *taaqat.", shots: ["w_plain_convoy@dawn", {block: "w_plain_hospital@dawn", at: 2}], mood: hope, big: "400 CYLINDER"}
+- {say: "पास का दूसरा plant भी|उन्होंने ठीक किया,|और अस्पतालों को|साँस मिली।", cap: "*Paas ka *doosra plant bhi|unhone *theek kiya,|aur *aspataalon ko|*saans mili.", shots: ["w_plain_salute@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "SAANS MILI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: oxygen plant, May 2021, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1719030

@@ -1,0 +1,22 @@
+# Gas leak at Vizag, chemicals by An-32 from Mundra, 9 May 2020. Every fact below is in the listed reports.
+name: vizag-gas
+title: "Zehreeli gas ko rokne ki dawa 1500 kilometre door thi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1623002
+- https://www.thestatesman.com/india/vizag-gas-leak-8-3-tonnes-of-chemicals-needed-to-control-toxicity-airlifted-from-gujarat-1502887317.html
+notes: "Styrene leaked from a tank at the LG Polymers plant in the early hours of 7 May 2020; on 9 May two An-32 brought 8.3 tonnes from Mundra, Gujarat: about 1,100 kg tertiary butylcatechol and 7.2 t inhibitors and retarders; two experts flown in from Delhi and Mumbai."
+cover: w_plain_flight
+lines:
+- {say: "एक शहर की हवा में|ज़हर था,|और उसे रोकने वाली चीज़|देश के|दूसरे कोने में थी।", cap: "Ek *sheher ki *hawa mein|*zehar tha,|aur use *rokne waali cheez|desh ke|*doosre *kone mein thi.", shots: ["w_plain_village@blue", {block: "w_plain_hospital@blue", at: 2}], mood: danger, big: "HAWA MEIN ZEHAR"}
+- {say: "तो वो दवा|वहाँ तक कैसे पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To wo *dawa|*wahan tak *kaise pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_hospital@dusty", {block: "w_plain_flight@dusty", at: 2}, {block: "w_plain_village@blue:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "सात May 2020,|Vizag,|सुबह होने से पहले|एक factory की tank से|gas निकलने लगी।", cap: "*7 *May *2020,|*Vizag,|*subah hone se *pehle|ek *factory ki *tank se|*gas nikalne lagi.", shots: ["w_plain_hospital@night", {block: "w_plain_village@dusty", at: 2}], mood: dark, big: "VIZAG"}
+- {say: "लोग सो रहे थे,|कई लोग|कभी नहीं उठे,|और tank में|अब भी ख़तरा था।", cap: "Log *so *rahe the,|*kai log|*kabhi *nahi *uthe,|aur *tank mein|*ab bhi *khatra tha.", shots: ["w_hills_ward", {block: "w_plain_hospital@dusty:b", at: 2}], mood: sad}
+- {say: "Tank को शांत करने वाले|chemical थे|Gujarat के Mundra में,|और सड़क से|बहुत देर हो जाती।", cap: "Tank ko *shaant karne waale|*chemical the|Gujarat ke *Mundra mein,|aur *sadak se|bahut *der ho jaati.", shots: ["w_sea_control", {block: "w_hills_convoy@dusty", at: 2}], mood: danger, big: "MUNDRA"}
+- {say: "नौ May को|वायुसेना के दो|An बत्तीस जहाज़|उड़े।", cap: "*9 *May ko|*Vayusena ke *2|*An *32 *jahaaz|*ude.", shots: ["w_plain_scramble@dusty", {block: "w_plain_flight", at: 2}], mood: drive, big: "2 JAHAAZ"}
+- {say: "अंदर था|आठ हज़ार तीन सौ kilo सामान,|जो उस ज़हर को|फैलने से रोकता।", cap: "Andar tha|*8300 *kilo saamaan,|jo us *zehar ko|*phailne se *rokta.", shots: ["w_desert_flight@dawn", {block: "w_plain_flight:b", at: 2}], mood: drive, big: "8300 KILO"}
+- {say: "दो जानकार भी आए,|एक Delhi से,|एक Mumbai से,|वो भी|वायुसेना के साथ।", cap: "*2 *jaankaar bhi aaye,|ek *Delhi se,|ek *Mumbai se,|wo bhi|*Vayusena ke saath.", shots: ["w_plain_land@dusty", {block: "w_plain_brief@dawn", at: 2}], mood: drive, big: "2 EXPERT"}
+- {say: "जंग सरहद पर नहीं थी,|एक शहर में थी,|और वायुसेना|वहाँ भी पहुँची।", cap: "*Jung *sarhad par *nahi thi,|ek *sheher mein thi,|aur *Vayusena|*wahan *bhi pahunchi.", shots: ["w_plain_land@dawn:b", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "WAHAN BHI"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vizag ke liye chemical, May 2020, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1623002

@@ -1,0 +1,22 @@
+# INS Jalashwa, Male to Kochi, May 2020. Every fact below is in the listed reports.
+name: jalashwa-698
+title: "Flights band, aur 698 log samudra paar phanse"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1622791
+- https://www.oneindia.com/india/naval-ship-arrives-in-kochi-with-698-repatriated-indians-from-maldives-3086072.html
+notes: "Operation Samudra Setu; sailed from Male late on 8 May 2020, entered Kochi about 10 am on 10 May with 698 Indians, among them elderly, children and pregnant women; ship made for troops was changed for the trip; crew in protective suits."
+cover: w_sea_ship
+lines:
+- {say: "Flight बंद,|काम बंद,|और समुद्र के उस पार|छह सौ अट्ठानवे भारतीय|फँसे हुए थे।", cap: "*Flight *band,|*kaam *band,|aur samudra ke us paar|*698 *bhartiya|*phanse hue the.", shots: ["w_sea_flight@dusty", {block: "w_plain_people@dusty", at: 2}], mood: danger, big: "698 LOG"}
+- {say: "तो इन्हें घर|कौन लाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To inhe *ghar|*kaun laaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_ferry", {block: "w_sea_ship@dusty", at: 2}, {block: "w_sea_flight@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "May 2020,|Corona का समय,|जगह थी|Maldives।", cap: "*May *2020,|*Corona ka samay,|jagah thi|*Maldives.", shots: ["w_sea_cargo@dusty", {block: "w_sea_control", at: 2}], mood: dark, big: "MALDIVES"}
+- {say: "इनमें बुज़ुर्ग थे,|छोटे बच्चे थे,|और वो औरतें भी|जो माँ बनने वाली थीं।", cap: "Inme *buzurg the,|*chhote *bachche the,|aur wo *auratein bhi|jo *maa *banne waali thin.", shots: ["w_plain_people", {block: "w_hills_ward", at: 2}], mood: still, big: "MAA BANNE WAALI"}
+- {say: "नौसेना ने भेजा|INS जलाश्व,|एक जहाज़|जो जंग में|फ़ौज ले जाने के लिए बना है।", cap: "*Nausena ne bheja|INS *Jalashwa,|ek jahaaz|jo *jung mein|*fauj le jaane ke liye bana hai.", shots: ["w_sea_ship", {block: "w_sea_ship:b", at: 2}], mood: drive, big: "JALASHWA"}
+- {say: "इस बार|उसी जहाज़ के अंदर|बिस्तर लगे,|खाना रखा गया,|और doctor तैयार थे।", cap: "Is baar|*usi jahaaz ke andar|*bistar lage,|*khaana rakha gaya,|aur *doctor taiyaar the.", shots: ["w_sea_lookout", {block: "w_hills_langar", at: 2}], mood: drive, big: "JAHAAZ BADLA"}
+- {say: "आठ May की रात,|जहाज़ Male से निकला,|नौसैनिक|सिर से पाँव तक|ढके हुए थे।", cap: "*8 *May ki *raat,|jahaaz *Male se nikla,|*nausainik|*sir se *paanv tak|*dhake hue the.", shots: ["w_sea_ship@night", {block: "w_sea_lookout@night:b", at: 2}], mood: still, big: "8 MAY KI RAAT"}
+- {say: "दो रातें समुद्र में,|और दस May की सुबह,|सामने था|Kochi।", cap: "*2 *raatein samudra mein,|aur *10 *May ki *subah,|saamne tha|*Kochi.", shots: ["w_sea_ship@dawn", {block: "w_sea_lookout@dawn:b", at: 2}], mood: hope, big: "KOCHI"}
+- {say: "जंग का जहाज़ था,|पर उस दिन|वो छह सौ अट्ठानवे लोगों को|घर लाया।", cap: "*Jung ka *jahaaz tha,|par us din|wo *698 *logon ko|*ghar laaya.", shots: ["w_sea_ferry@dawn:b", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "GHAR LAAYA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INS Jalashwa, May 2020, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1622791

@@ -1,0 +1,22 @@
+# Operation Vanilla, INS Airavat, Madagascar, January 2020. Every fact below is in the listed reports.
+name: vanilla-madagascar
+title: "Hazaaron kilometre door ek desh doob raha tha"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1601590
+- https://www.deccanherald.com/amp/national/operation-vanilla-indian-navy-diverts-ship-to-madagascar-799075.html
+notes: "INS Airavat was on patrol in the southern Indian Ocean, diverted on 26 January 2020 after Cyclone Diane; first foreign help; tents, blankets, clothes, food, medicine handed over at Antsiranana on 1 February in the presence of the prime minister; medical camp."
+cover: w_sea_ship
+lines:
+- {say: "भारत से|हज़ारों kilometre दूर,|एक पूरा देश|पानी में घिरा था,|और मदद का इंतज़ार था।", cap: "Bharat se|*hazaaron *kilometre *door,|ek poora *desh|*paani mein ghira tha,|aur *madad ka *intezaar tha.", shots: ["w_flood_flood@rain", {block: "w_flood_flood@rain:b", at: 2}], mood: danger, big: "EK POORA DESH"}
+- {say: "तो सबसे पहले|वहाँ कौन पहुँचा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *sabse *pehle|*wahan *kaun pahuncha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_stranded@dusty", {block: "w_sea_ship@rain:b", at: 2}, {block: "w_flood_flood@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "January 2020,|Africa के पास|Madagascar,|वहाँ आया|Diane नाम का तूफ़ान।", cap: "*January *2020,|*Africa ke paas|*Madagascar,|wahan aaya|*Diane naam ka *toofan.", shots: ["w_flood_street@rain", {block: "w_flood_stranded@rain", at: 2}], mood: dark, big: "MADAGASCAR"}
+- {say: "उसी वक़्त|नौसेना का जहाज़ ऐरावत|हिंद महासागर के|दक्षिण में|गश्त पर था।", cap: "*Usi waqt|Nausena ka jahaaz *Airavat|*Hind *Mahasagar ke|*dakshin mein|*gasht par tha.", shots: ["w_sea_ship@dusty", {block: "w_sea_lookout@dusty", at: 2}], mood: still, big: "AIRAVAT"}
+- {say: "छब्बीस January,|यानी गणतंत्र दिवस,|उसी दिन order आया,|रास्ता बदलो।", cap: "*26 *January,|yaani *Gantantra *Diwas,|usi din *order aaya,|*raasta *badlo.", shots: ["w_sea_control", {block: "w_sea_ship@dawn", at: 2}], mood: drive, big: "26 JANUARY"}
+- {say: "इस mission का नाम था|Operation Vanilla,|और ऐरावत|वहाँ पहुँचने वाली|पहली विदेशी मदद बना।", cap: "Is mission ka naam tha|*Operation *Vanilla,|aur Airavat|wahan pahunchne waali|*pehli *videshi *madad bana.", shots: ["w_sea_ship@dawn:b", {block: "w_sea_lookout@dawn", at: 2}], mood: drive, big: "OP VANILLA"}
+- {say: "जहाज़ से उतरे|tent, कंबल, कपड़े,|खाना|और दवाइयाँ।", cap: "Jahaaz se utre|*tent, *kambal, *kapde,|*khaana|aur *dawaiyan.", shots: ["w_sea_ferry@dawn", {block: "w_hills_langar@dusty", at: 2}], mood: hope, big: "KHAANA, DAWA"}
+- {say: "नौसेना के doctor ने|वहीं camp लगाया,|और दो दिन|लोगों का इलाज किया।", cap: "Nausena ke *doctor ne|wahin *camp lagaaya,|aur *2 *din|logon ka *ilaaj kiya.", shots: ["w_plain_hospital@dusty", {block: "w_hills_checkup@dusty", at: 2}], mood: hope, big: "MEDICAL CAMP"}
+- {say: "देश दूसरा था,|भाषा दूसरी थी,|पर मदद के लिए|इतना काफ़ी था|कि वो मुसीबत में थे।", cap: "*Desh *doosra tha,|*bhasha *doosri thi,|par madad ke liye|itna *kaafi tha|ki wo *museebat mein the.", shots: ["w_hills_people@dawn", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "DESH DOOSRA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Madagascar, February 2020, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1601590

@@ -1,0 +1,22 @@
+# Bridge over the Teesta at Munshithang, North Sikkim, June 2019 to March 2020. Every fact below is in the listed reports.
+name: teesta-360
+title: "Baadal phata, aur loha ka pul bah gaya"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1607461
+- https://www.tribuneindia.com/news/nation/teesta-river-bridge-opened-for-public-59189
+notes: "A 180 ft steel bridge was destroyed by a cloudburst in June 2019; traffic went over restricted army land; 86 Road Construction Company began a 360 ft bailey suspension bridge in October 2019 and finished in January 2020; opened 21 March 2020."
+cover: w_valley_bridge
+lines:
+- {say: "बादल फटा,|नदी उफ़नी,|और एक सौ अस्सी foot का|लोहे का पुल|ग़ायब हो गया।", cap: "*Baadal *phata,|nadi *ufni,|aur *180 *foot ka|*lohe ka *pul|*gaayab ho gaya.", shots: ["w_flood_flood@rain", {block: "w_valley_gorge@rain", at: 2}], mood: danger, big: "PUL GAAYAB"}
+- {say: "तो Lachen का रास्ता|फिर से कैसे जुड़ा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *Lachen ka raasta|*phir se *kaise juda?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_valley_gorge@dusty", {block: "w_valley_bridge@dawn", at: 2}, {block: "w_flood_flood@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "June 2019,|North Sikkim,|तीस्ता नदी,|Chungthang के पास।", cap: "*June *2019,|*North *Sikkim,|*Teesta nadi,|*Chungthang ke paas.", shots: ["w_valley_gorge@rain:b", {block: "w_hills_village@rain", at: 2}], mood: dark, big: "NORTH SIKKIM"}
+- {say: "उस पार था|लाचेन,|वहाँ के लोग,|और सरहद पर खड़े जवान।", cap: "Us paar tha|*Lachen,|wahan ke *log,|aur *sarhad par khade *jawan.", shots: ["w_hills_village@dawn", {block: "w_snow_post@dawn", at: 2}], mood: still, big: "US PAAR"}
+- {say: "सेना ने|अपनी बंद ज़मीन खोल दी,|ताकि तब तक|गाड़ियाँ|वहाँ से निकलें।", cap: "*Sena ne|apni *band *zameen *khol di,|taaki tab tak|*gaadiyan|wahan se *niklein.", shots: ["w_hills_convoy@dusty", {block: "w_hills_convoy@dawn:b", at: 2}], mood: drive, big: "SENA KI ZAMEEN"}
+- {say: "October में|BRO की company आई,|और इस बार पुल|पहले से दोगुना लंबा।", cap: "*October mein|*BRO ki company aayi,|aur is baar *pul|pehle se *doguna *lamba.", shots: ["w_valley_bridge", {block: "w_hills_brief@dawn", at: 2}], mood: drive, big: "DOGUNA LAMBA"}
+- {say: "तीन सौ साठ foot,|और नीचे|कोई सहारा नहीं,|सिर्फ़ बहती नदी।", cap: "*360 *foot,|aur neeche|*koi *sahaara *nahi,|sirf *behti *nadi.", shots: ["w_valley_bridge:b", {block: "w_valley_bridge@dusty", at: 2}], mood: danger, big: "360 FOOT"}
+- {say: "Sikkim की ठंड में|काम चलता रहा,|और January तक|पुल खड़ा था।", cap: "Sikkim ki *thand mein|*kaam chalta raha,|aur *January tak|*pul *khada tha.", shots: ["w_snow_convoy@dusty", {block: "w_valley_bridge@dawn:b", at: 2}], mood: drive, big: "JANUARY TAK"}
+- {say: "इक्कीस March 2020,|पहली गाड़ियाँ पार हुईं,|और लाचेन|फिर से|देश से जुड़ गया।", cap: "*21 *March *2020,|pehli *gaadiyan *paar huin,|aur *Lachen|*phir se|*desh se *jud gaya.", shots: ["w_valley_cross@dawn", {block: "w_valley_cross", at: 2}], mood: hope, big: "LACHEN JUDA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_valley_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Teesta ka naya pul, 2020, BRO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1607461

@@ -1,0 +1,22 @@
+# Air Force C-17 and IL-76 fly empty oxygen tankers, April 2021. Every fact below is in the listed reports.
+name: c17-oxygen
+title: "Khaali tanker ko hawai jahaaz mein kyun chadhaya?"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1713580
+- https://yourstory.com/socialstory/2021/04/iaf-airlifts-empty-oxygen-containers-filling-stations
+notes: "From 22 to 23 April 2021 C-17 and IL-76 flew big empty oxygen tankers from the cities to filling stations; full ones came back by road or rail; doctors and nurses flown from Kochi, Mumbai, Vizag and Bangalore to Delhi."
+cover: w_plain_loadplane
+lines:
+- {say: "अस्पतालों में|साँसें रुक रही थीं,|और वायुसेना|ख़ाली tanker को|जहाज़ में चढ़ा रही थी।", cap: "*Aspataalon mein|*saansein *ruk rahi thin,|aur *Vayusena|*khaali *tanker ko|*jahaaz mein chadha rahi thi.", shots: ["w_plain_hospital@dusty", {block: "w_plain_loadplane", at: 2}], mood: danger, big: "SAANSEIN"}
+- {say: "तो ख़ाली tanker को|हवा में क्यों उड़ाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *khaali *tanker ko|*hawa mein *kyun udaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_loadplane@dusty", {block: "w_sea_flightj@dusty", at: 2}, {block: "w_plain_hospital@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "April 2021,|Corona की दूसरी लहर,|हर शहर को|एक ही चीज़ चाहिए थी,|oxygen।", cap: "*April *2021,|*Corona ki *doosri *lehar,|*har *sheher ko|ek hi cheez chahiye thi,|*oxygen.", shots: ["w_hills_ward", {block: "w_plain_hospital@dusty:b", at: 2}], mood: dark, big: "OXYGEN"}
+- {say: "Oxygen बन तो रही थी,|पर कारख़ाने|बहुत दूर थे,|और सड़क से|tanker को दिन लगते थे।", cap: "Oxygen *ban to rahi thi,|par *kaarkhaane|*bahut *door the,|aur *sadak se|tanker ko *din lagte the.", shots: ["w_hills_convoy@dusty", {block: "w_hills_convoy@dusty:b", at: 2}], mood: danger, big: "BAHUT DOOR"}
+- {say: "भरा हुआ tanker|जहाज़ में ले जाना|ख़तरनाक था,|तो किसी ने कहा,|ख़ाली वाला उड़ाओ।", cap: "*Bhara hua tanker|jahaaz mein le jaana|*khatarnaak tha,|to kisi ne kaha,|*khaali *waala *udaao.", shots: ["w_sea_control", {block: "w_plain_brief@dusty", at: 2}], mood: drive, big: "KHAALI UDAAO"}
+- {say: "C सत्रह का|पिछला दरवाज़ा खुला,|और पूरी की पूरी|गाड़ी|अंदर चली गई।", cap: "*C *17 ka|*pichhla *darwaza khula,|aur *poori ki *poori|*gaadi|*andar chali gayi.", shots: ["w_plain_loadplane:b", {block: "w_plain_loadplane@night:b", at: 3}], mood: drive, big: "POORI GAADI"}
+- {say: "एक तरफ़ का सफ़र|दिनों से|घंटों में आ गया,|और tanker|भरकर सड़क से लौटा।", cap: "Ek taraf ka safar|*dinon se|*ghanton mein aa gaya,|aur *tanker|*bharkar sadak se lauta.", shots: ["w_sea_flightj", {block: "w_desert_landj", at: 2}], mood: drive, big: "DIN SE GHANTE"}
+- {say: "साथ में|Kochi, Mumbai,|Vizag और Bangalore से|doctor और nurse भी|Delhi पहुँचाए गए।", cap: "Saath mein|*Kochi, *Mumbai,|*Vizag aur *Bangalore se|*doctor aur *nurse bhi|*Delhi pahunchaaye gaye.", shots: ["w_plain_landj@dawn", {block: "w_hills_checkup@dawn", at: 2}], mood: hope, big: "DOCTOR BHI"}
+- {say: "उन दिनों|हर बचा हुआ घंटा|किसी एक इंसान की|साँस था।", cap: "Un dinon|*har *bacha hua *ghanta|kisi *ek *insaan ki|*saans tha.", shots: ["w_plain_landj@dawn:b", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "EK SAANS"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: oxygen tanker, April 2021, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1713580

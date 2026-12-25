@@ -1,0 +1,22 @@
+# Operation Varsha 21, Gwalior and Chambal floods, August 2021. Every fact below is in the listed reports.
+name: varsha-21
+title: "Nadi ne pul tod diye, aur gaon tapu ban gaye"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1743078
+- https://thestatesman.com/india/army-mobilised-rescue-ops-mp-700-evacuated-1502990916.html
+notes: "3 August 2021; Gwalior, Sheopur, Shivpuri, Datia, Bhind; four columns, about 80 men of Sudarshan Chakra Corps, there within two hours; 150 saved by the morning of 4 August, then 250 more; nine columns later, more than 700 moved to safety."
+cover: w_flood_boat
+lines:
+- {say: "पुल टूट गए,|सड़कें बह गईं,|और पूरे के पूरे गाँव|पानी के बीच|टापू बन गए।", cap: "*Pul *toot gaye,|*sadkein *bah gayin,|aur poore ke poore *gaon|*paani ke beech|*taapu ban gaye.", shots: ["w_flood_gorge@rain:b", {block: "w_flood_flood@rain", at: 2}], mood: danger, big: "GAON TAAPU"}
+- {say: "तो इन गाँवों तक|कौन पहुँचा?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To in *gaon tak|*kaun pahuncha?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_flood_gorge@rain", {block: "w_flood_boat@dusty", at: 2}, {block: "w_flood_gorge@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तीन August 2021,|Madhya Pradesh,|Gwalior और Chambal का इलाक़ा,|नदियाँ उफ़ान पर थीं।", cap: "*3 *August *2021,|*Madhya *Pradesh,|*Gwalior aur *Chambal ka ilaaqa,|*nadiyan *ufaan par thin.", shots: ["w_flood_flood@dusty", {block: "w_flood_street@rain", at: 2}], mood: dark, big: "CHAMBAL"}
+- {say: "सेना को ख़बर मिली,|और दो घंटे के अंदर|अस्सी जवान|पानी तक|पहुँच चुके थे।", cap: "*Sena ko khabar mili,|aur *2 *ghante ke andar|*80 *jawan|*paani *tak|*pahunch *chuke the.", shots: ["w_sea_control", {block: "w_plain_convoy@rain", at: 2}], mood: drive, big: "2 GHANTE"}
+- {say: "नाम रखा गया|Operation वर्षा,|और काम|रात में ही|शुरू हो गया।", cap: "Naam rakha gaya|*Operation *Varsha,|aur *kaam|*raat mein hi|*shuru ho gaya.", shots: ["w_flood_boat@night", {block: "w_flood_boat@night:b", at: 2}], mood: drive, big: "OP VARSHA"}
+- {say: "अँधेरा,|तेज़ धारा,|और छतों पर|मदद माँगते|लोग।", cap: "*Andhera,|*tez *dhaara,|aur *chhaton par|*madad *maangte|*log.", shots: ["w_flood_stranded@night", {block: "w_flood_stranded@blue:b", at: 2}], mood: danger, big: "ANDHERA"}
+- {say: "जवान हर गाँव गए,|आख़िरी वाले तक,|और सुबह होते होते|डेढ़ सौ लोग|बाहर थे।", cap: "*Jawan *har *gaon gaye,|*aakhri waale tak,|aur *subah hote hote|*150 *log|*bahar the.", shots: ["w_flood_boat@dawn", {block: "w_flood_choppers@dawn", at: 2}], mood: hope, big: "150 LOG"}
+- {say: "फिर ढाई सौ और,|और उनके साथ|ग़रीब किसानों के|जानवर भी।", cap: "Phir *250 *aur,|aur unke saath|*gareeb *kisaanon ke|*jaanwar bhi.", shots: ["w_flood_airlift@dawn", {block: "w_hills_langar@dawn", at: 2}], mood: hope, big: "250 AUR"}
+- {say: "कुछ ही दिनों में|सात सौ से ज़्यादा लोग|सुरक्षित थे,|और doctor|उनके बीच थे।", cap: "Kuchh hi dinon mein|*700 se *zyada *log|*surakshit the,|aur *doctor|unke *beech the.", shots: ["w_plain_hospital@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "700 SE ZYADA"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Madhya Pradesh, August 2021, Indian Army / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1743078

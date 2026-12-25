@@ -1,0 +1,22 @@
+# Forest fire at Katra, Jammu, 23 to 24 May 2018. Every fact below is in the listed reports.
+name: katra-fire
+title: "Trikuta ki pahadiyon mein aag, neeche hazaaron yatri"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1533297
+- https://www.thequint.com/news/india/10000-pilgrims-stranded-as-forest-fire-breaks-out-in-katra
+notes: "Two medium lift helicopters, Daring Dragons and Snow Leopards; water from the Reasi reservoir; about 2,500 litres in a Bambi bucket; first drop on the new track Ardhkuwari to Bhawan; high tension cables; about 10,000 pilgrims stopped near Katra."
+cover: w_hills_bambi
+lines:
+- {say: "एक तरफ़ जलता हुआ जंगल,|दूसरी तरफ़|वैष्णो देवी जाने वाले|हज़ारों यात्री।", cap: "Ek taraf *jalta hua *jungle,|doosri taraf|*Vaishno *Devi jaane waale|*hazaaron *yatri.", shots: ["w_hills_wildfire", {block: "w_hills_people@dusty", at: 2}], mood: danger, big: "JALTA JUNGLE"}
+- {say: "तो पहाड़ पर लगी|ये आग किसने रोकी?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *pahaad par lagi|ye *aag *kisne roki?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_hills_wildfire@dusty", {block: "w_hills_choppers", at: 2}, {block: "w_hills_wildfire:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "तेईस May 2018,|जम्मू का कटरा,|त्रिकूटा की पहाड़ियों पर|आग फैल रही थी।", cap: "*23 *May *2018,|Jammu ka *Katra,|*Trikuta ki pahadiyon par|*aag *phail rahi thi.", shots: ["w_hills_wildfire:b", {block: "w_hills_village@dusty", at: 2}], mood: dark, big: "KATRA"}
+- {say: "यात्रा रोक दी गई,|क़रीब दस हज़ार लोग|कटरा के पास|इंतज़ार करते रहे।", cap: "*Yatra *rok di gayi,|kareeb *10,000 *log|Katra ke paas|*intezaar karte rahe.", shots: ["w_hills_people", {block: "w_hills_street@dusty", at: 2}], mood: still, big: "10,000 YATRI"}
+- {say: "अगली सुबह|वायुसेना के दो helicopter|उड़े,|और उनके नीचे|लटकी थी एक बड़ी बाल्टी।", cap: "Agli *subah|*Vayusena ke *2 *helicopter|ude,|aur unke neeche|*latki thi ek *badi *baalti.", shots: ["w_hills_choppers@dawn:b", {block: "w_hills_cockpit", at: 2}], mood: drive, big: "2 HELICOPTER"}
+- {say: "इसका नाम है|Bambi bucket,|एक बार में|क़रीब ढाई हज़ार litre पानी,|सीधा Reasi के जलाशय से।", cap: "Iska naam hai|*Bambi *bucket,|ek baar mein|kareeb *2500 *litre paani,|seedha *Reasi ke jalashay se.", shots: ["w_sea_bambi", {block: "w_sea_bambi:b", at: 3}], mood: drive, big: "2500 LITRE"}
+- {say: "मुश्किल ये थी|कि पहाड़ खड़े थे,|और बीच में फैले थे|high tension तार।", cap: "*Mushkil ye thi|ki pahaad *khade the,|aur beech mein *phaile the|*high *tension *taar.", shots: ["w_hills_cockpit@dusty", {block: "w_hills_choppers@dusty", at: 2}], mood: danger, big: "HIGH TENSION"}
+- {say: "फिर भी पहली बौछार|सीधे उसी रास्ते के पास गिरी|जहाँ से|यात्री ऊपर जाते हैं।", cap: "Phir bhi *pehli *bauchhaar|seedhe *usi *raaste ke paas giri|jahan se|*yatri *upar jaate hain.", shots: ["w_hills_bambi", {block: "w_hills_bambi:b", at: 3}], mood: hope, big: "PEHLI BAUCHHAAR"}
+- {say: "चक्कर पर चक्कर लगे,|और यात्रा|फिर से|शुरू हो गई।", cap: "*Chakkar par *chakkar lage,|aur *yatra|*phir se|*shuru ho gayi.", shots: ["w_hills_bambi@dawn", {block: "w_hills_people@dawn", at: 2}], mood: hope, big: "YATRA SHURU"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_hills_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Katra, May 2018, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1533297

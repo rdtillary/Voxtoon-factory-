@@ -1,0 +1,22 @@
+# Kanchan Ugursandi, solo ride to Umlingla, June to July 2021. Every fact below is in the listed reports.
+name: kanchan-umlingla
+title: "Akeli ladki, ek motorcycle, aur 19,300 foot"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1733451
+- https://www.tribuneindia.com/news/nation/kanchan-ugursandi-finishes-worlds-1st-solo-motorcycle-expedition-covering-18-himalayan-passes-279617
+notes: "Flagged off in Delhi on 11 June 2021, ended 7 July 2021; 18 passes, 3,187 km, 25 days; first solo woman biker at Umlingla, 19,300 ft, road built by BRO; from Seraikela, Jharkhand."
+cover: w_rock_bike
+lines:
+- {say: "अकेली लड़की,|एक motorcycle,|और सामने|Himalaya के|अठारह दर्रे।", cap: "*Akeli *ladki,|*ek *motorcycle,|aur saamne|*Himalaya ke|*18 *darre.", shots: ["w_rock_bike", {block: "w_rock_flight@dawn", at: 2}], mood: danger, big: "18 DARRE"}
+- {say: "तो वो अकेली|वहाँ तक कैसे पहुँची?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To wo *akeli|*wahan tak *kaise pahunchi?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_rock_bike@dusty", {block: "w_snow_bike:b", at: 2}, {block: "w_rock_bike:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "ग्यारह June 2021,|Delhi से निकली|Kanchan,|Jharkhand के एक|छोटी सी जगह की बेटी।", cap: "*11 *June *2021,|*Delhi se nikli|*Kanchan,|*Jharkhand ke ek|*chhoti si *jagah ki beti.", shots: ["w_plain_bike@dawn", {block: "w_plain_village@dawn", at: 2}], mood: still, big: "KANCHAN"}
+- {say: "मनाली पार हुआ,|फिर लेह,|और हर दर्रे पर|हवा|थोड़ी और कम।", cap: "*Manali paar hua,|phir *Leh,|aur *har *darre par|*hawa|thodi aur *kam.", shots: ["w_hills_bike", {block: "w_hills_bike:c", at: 2}], mood: drive, big: "HAWA KAM"}
+- {say: "मौसम|हर थोड़ी देर में बदलता,|कभी धूप,|कभी बर्फ़,|और मदद बहुत दूर।", cap: "*Mausam|*har thodi der mein *badalta,|kabhi *dhoop,|kabhi *barf,|aur *madad bahut *door.", shots: ["w_snow_bike@storm", {block: "w_snow_snowcars@dusty", at: 2}], mood: danger, big: "KABHI BARF"}
+- {say: "जिन सड़कों पर वो चल रही थी,|उन्हें BRO ने बनाया,|पहाड़ काटकर,|सालों में।", cap: "Jin *sadkon par wo chal rahi thi,|unhe *BRO ne banaaya,|*pahaad *kaatkar,|*saalon mein.", shots: ["w_rock_convoy@dusty", {block: "w_snow_plough", at: 3}], mood: still, big: "BRO KI SADAK"}
+- {say: "और फिर|उमलिंग ला,|उन्नीस हज़ार तीन सौ foot,|तब दुनिया की|सबसे ऊँची सड़क।", cap: "Aur phir|*Umling *La,|*19,300 *foot,|tab *duniya ki|*sabse *oonchi *sadak.", shots: ["w_rock_bike@dawn:b", {block: "w_snow_flight@dawn", at: 2}], mood: drive, big: "19,300 FOOT"}
+- {say: "वहाँ पहुँचने वाली|वो पहली|अकेली महिला rider बनी,|और उसने|तिरंगा फहराया।", cap: "Wahan pahunchne waali|wo *pehli|*akeli *mahila *rider bani,|aur usne|*tiranga *phehraaya.", shots: ["w_rock_flag@dawn", {block: "w_rock_flag", at: 2}], mood: hope, big: "PEHLI RIDER"}
+- {say: "पच्चीस दिन,|तीन हज़ार|एक सौ सत्तासी kilometre,|और साथ में|सिर्फ़ हौसला।", cap: "*25 *din,|*3187|*kilometre,|aur saath mein|*sirf *hausla.", shots: ["w_hills_bike@dawn", {block: "w_rock_people@dawn", at: 2}], mood: hope, big: "3187 KM"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_rock_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Kanchan Ugursandi, July 2021, BRO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1733451

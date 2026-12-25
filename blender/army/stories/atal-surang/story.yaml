@@ -1,0 +1,23 @@
+# Atal Tunnel, Himachal, 2010 to 2020. Every fact below is in the listed reports.
+name: atal-surang
+title: "Pahaad ke andar se roz 30 lakh litre paani"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1621196
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1661364
+- https://en.wikipedia.org/wiki/Atal_Tunnel
+notes: "9.02 km, above 3,000 m; dug from 2010; water at the Seri Nala fault up to 3 million litres a day in June 2012; roof fall in 2013; both ends met 13 October 2017; ten days stopped by Covid, resumed 5 April 2020; opened 3 October 2020; 46 km shorter."
+cover: w_snow_tunnel
+lines:
+- {say: "पहाड़ के अंदर|सुरंग खुद रही थी,|और अचानक दीवार से|लाखों litre पानी|फूट पड़ा।", cap: "Pahaad ke *andar|*surang khud rahi thi,|aur *achanak deewar se|*laakhon *litre *paani|*phoot pada.", shots: ["w_snow_tunnel@dusty", {block: "w_snow_tunnel:b", at: 2}], mood: danger, big: "PAANI PHOOTA"}
+- {say: "तो इस पहाड़ को|आर पार कैसे किया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To is *pahaad ko|*aar *paar *kaise kiya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_tunnel", {block: "w_snow_flight", at: 2}, {block: "w_snow_tunnel@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "Himachal का रोहतांग,|हर साल छह महीने|बर्फ़ से बंद,|और उसके पीछे|पूरा लाहौल।", cap: "Himachal ka *Rohtang,|har saal *6 *mahine|*barf se *band,|aur uske peeche|poora *Lahaul.", shots: ["w_snow_snowcars", {block: "w_snow_village@dawn", at: 2}], mood: dark, big: "6 MAHINE BAND"}
+- {say: "Idea सीधा था,|पहाड़ के ऊपर से नहीं,|उसके अंदर से|जाओ।", cap: "*Idea *seedha tha,|pahaad ke *upar se *nahi,|uske *andar se|*jaao.", shots: ["w_hills_brief", {block: "w_snow_flight@dawn:b", at: 2}], mood: drive, big: "ANDAR SE"}
+- {say: "2010 में|खुदाई शुरू हुई,|फिर आया सेरी नाला,|जहाँ एक दिन में|तीस लाख litre पानी निकला।", cap: "*2010 mein|*khudai shuru hui,|phir aaya *Seri *Nala,|jahan *ek *din mein|*30 *laakh *litre paani nikla.", shots: ["w_hills_tunnel:b", {block: "w_hills_tunnel", at: 2}], mood: danger, big: "30 LAAKH LITRE"}
+- {say: "काम महीनों|रेंगता रहा,|एक बार|छत का हिस्सा भी|गिर गया।", cap: "Kaam *mahinon|*rengta raha,|ek baar|*chhat ka hissa bhi|*gir gaya.", shots: ["w_sea_engine:b", {block: "w_snow_convoy@storm", at: 2}], mood: danger, big: "CHHAT GIRI"}
+- {say: "पर October 2017 में|दोनों तरफ़ के मज़दूर|पहाड़ के बीचोंबीच|मिल गए।", cap: "Par *October *2017 mein|*dono *taraf ke mazdoor|pahaad ke *beechon *beech|*mil gaye.", shots: ["w_rock_tunnel:b", {block: "w_hills_salute@dawn", at: 2}], mood: hope, big: "MIL GAYE"}
+- {say: "Lockdown में|काम सिर्फ़ दस दिन रुका,|और तीन October 2020 को|सुरंग खुल गई।", cap: "*Lockdown mein|kaam *sirf *10 *din ruka,|aur *3 *October *2020 ko|*surang *khul gayi.", shots: ["w_rock_tunnel", {block: "w_hills_convoy@dawn", at: 2}], mood: hope, big: "3 OCTOBER 2020"}
+- {say: "नौ kilometre लंबी|अटल सुरंग,|और अब बर्फ़|लाहौल को|क़ैद नहीं कर सकती।", cap: "*9 *kilometre lambi|*Atal *Surang,|aur ab *barf|*Lahaul ko|*qaid *nahi kar sakti.", shots: ["w_snow_village@dawn:b", {block: "w_snow_flag@dawn", at: 2}], mood: hope, big: "ATAL SURANG"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Atal Tunnel, 2020, BRO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1621196

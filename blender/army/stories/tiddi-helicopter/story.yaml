@@ -1,0 +1,22 @@
+# Airborne locust control system, 3 Base Repair Depot, Chandigarh, June 2020. Every fact below is in the listed reports.
+name: tiddi-helicopter
+title: "Karodon tiddiyan, aur machine aane mein mahine baaki"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1635472
+- https://www.tribuneindia.com/news/nation/indigenous-airborne-locust-control-system-on-mi-17-helicopter-at-3-brd-chandigarh-106693
+notes: "A UK firm was to change two Mi-17 but could deliver only from September 2020; swarms spread from the last week of May; 3 BRD made its own system: nozzles on both sides, 800 litre tank, about 40 minutes of spray, about 750 hectares a mission; tested by ASTE Bangalore."
+cover: w_plain_locust
+lines:
+- {say: "आसमान काला हो गया,|ये बादल नहीं थे,|ये करोड़ों टिड्डियाँ थीं,|और नीचे|किसान का खेत।", cap: "*Aasmaan *kaala ho gaya,|ye *baadal *nahi the,|ye *karodon *tiddiyan thin,|aur neeche|*kisaan ka *khet.", shots: ["w_plain_locust", {block: "w_plain_village@dusty", at: 2}], mood: danger, big: "TIDDI DAL"}
+- {say: "तो इन टिड्डियों को|कैसे रोका जाता?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To in *tiddiyon ko|*kaise *roka jaata?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_locust:b", {block: "w_plain_choppers@dusty", at: 2}, {block: "w_plain_locust", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "May 2020,|टिड्डी दल|एक राज्य से|दूसरे राज्य में|फैलता जा रहा था।", cap: "*May *2020,|*tiddi *dal|*ek *rajya se|*doosre rajya mein|*phailta jaa raha tha.", shots: ["w_desert_locust", {block: "w_desert_locust:b", at: 2}], mood: dark, big: "MAY 2020"}
+- {say: "दवा छिड़कने वाली machine|England से आनी थी,|पर Corona की वजह से|वो September से पहले|नहीं मिलती।", cap: "Dawa *chhidakne waali machine|*England se aani thi,|par *Corona ki wajah se|wo *September se *pehle|*nahi milti.", shots: ["w_sea_control", {block: "w_sea_cargo@dusty", at: 2}], mood: danger, big: "SEPTEMBER"}
+- {say: "तब Chandigarh में|वायुसेना की workshop से|एक जवाब आया,|हम ख़ुद बनाएँगे।", cap: "Tab *Chandigarh mein|*Vayusena ki *workshop se|ek *jawab aaya,|*hum *khud *banaayenge.", shots: ["w_sea_engine", {block: "w_plain_brief@dusty", at: 2}], mood: drive, big: "KHUD BANAAYENGE"}
+- {say: "उन्होंने एक|Mi सत्रह helicopter लिया,|अंदर रखी|आठ सौ litre की tank,|और दोनों तरफ़|लगाए फुहारे।", cap: "Unhone ek|*Mi *17 *helicopter liya,|andar rakhi|*800 *litre ki *tank,|aur *dono *taraf|lagaaye *phuhaare.", shots: ["w_sea_engine:b", {block: "w_plain_scramble@dawn", at: 2}], mood: drive, big: "800 LITRE"}
+- {say: "Test pilot|उसे लेकर उड़े,|पहले ज़मीन पर जाँच,|फिर हवा में।", cap: "*Test *pilot|use lekar *ude,|pehle *zameen par *jaanch,|phir *hawa mein.", shots: ["w_plain_choppers", {block: "w_hills_cockpit@dusty", at: 2}], mood: drive, big: "TEST PILOT"}
+- {say: "एक उड़ान में|क़रीब चालीस मिनट छिड़काव,|और साढ़े सात सौ hectare|ज़मीन cover।", cap: "*Ek *udaan mein|kareeb *40 *minute chhidkaav,|aur *750 *hectare|zameen *cover.", shots: ["w_plain_locust@dawn", {block: "w_plain_locust@dawn:b", at: 2}], mood: hope, big: "750 HECTARE"}
+- {say: "जो चीज़|बाहर से महीनों बाद आती,|वो अपने ही|हाथों से|तैयार हो गई।", cap: "Jo cheez|*bahar se *mahinon *baad aati,|wo *apne *hi|*haathon se|*taiyaar ho gayi.", shots: ["w_plain_village@dawn", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "APNE HAATHON SE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Mi-17 spray system, June 2020, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1635472

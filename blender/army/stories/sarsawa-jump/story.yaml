@@ -1,0 +1,22 @@
+# Parachute camp, Air Force Station Sarsawa, March 2020. Every fact below is in the listed reports.
+name: sarsawa-jump
+title: "Pati patni ne ek saath hawai jahaaz se chhalaang lagayi"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1607412
+- https://aviation-defence-universe.com/women-to-the-fore-as-air-force-station-sarsawa-conducts-para-jumping-adventure-course
+notes: "12 to 20 March 2020; 42 trainees; four instructors from the Para Training School, Agra; 455 safe jumps in four days; six women officers; on 16 March Squadron Leaders V Aishwarya and K Prabhakar, first married couple of the station to jump."
+cover: w_plain_paradrop
+lines:
+- {say: "एक पति,|एक पत्नी,|और दोनों को|उड़ते जहाज़ से|कूदना था।", cap: "Ek *pati,|ek *patni,|aur *dono ko|*udte *jahaaz se|*koodna tha.", shots: ["w_plain_paradrop", {block: "w_plain_flight@dawn", at: 2}], mood: danger, big: "PATI PATNI"}
+- {say: "तो इस छलाँग के लिए|तैयारी कैसे हुई?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To is *chhalaang ke liye|*taiyaari *kaise hui?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_plain_paradrop@dusty", {block: "w_plain_brief@dusty", at: 2}, {block: "w_plain_paradrop:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "March 2020,|UP का Sarsawa,|वायुसेना का station,|और आसमान में|रंग बिरंगे parachute।", cap: "*March *2020,|UP ka *Sarsawa,|*Vayusena ka station,|aur aasmaan mein|*rang *birange *parachute.", shots: ["w_plain_paradrop@dawn", {block: "w_plain_heliland@dawn", at: 2}], mood: still, big: "SARSAWA"}
+- {say: "ये paratrooper नहीं थे,|ये वो लोग थे|जो रोज़|दूसरे काम करते हैं।", cap: "Ye *paratrooper *nahi the,|ye wo log the|jo *roz|*doosre *kaam karte hain.", shots: ["w_plain_people", {block: "w_sea_engine", at: 2}], mood: still, big: "PARATROOPER NAHI"}
+- {say: "Agra से चार उस्ताद आए,|बयालीस लोगों की|class लगी,|दौड़, कूद, गिरना,|फिर से उठना।", cap: "*Agra se *4 *ustaad aaye,|*42 *logon ki|*class lagi,|*daud, *kood, *girna,|phir se *uthna.", shots: ["w_plain_brief", {block: "w_plain_march", at: 2}], mood: drive, big: "42 LOG"}
+- {say: "फिर आया सोलह March,|जहाज़ का दरवाज़ा खुला,|नीचे ज़मीन|खिलौने जैसी थी।", cap: "Phir aaya *16 *March,|jahaaz ka *darwaza *khula,|neeche *zameen|*khilaune jaisi thi.", shots: ["w_plain_flight", {block: "w_plain_flight@dusty:b", at: 2}], mood: danger, big: "DARWAZA KHULA"}
+- {say: "Squadron leader Aishwarya,|और squadron leader Prabhakar,|दोनों ने|छलाँग लगा दी।", cap: "*Squadron *leader *Aishwarya,|aur *squadron *leader *Prabhakar,|*dono ne|*chhalaang laga di.", shots: ["w_plain_paradrop:b", {block: "w_plain_paradrop@dusty:b", at: 2}], mood: drive, big: "CHHALAANG"}
+- {say: "और वो बन गए|इस station से कूदने वाली|पहली पति पत्नी की|जोड़ी।", cap: "Aur wo ban gaye|is station se *koodne waali|*pehli *pati *patni ki|*jodi.", shots: ["w_plain_salute", {block: "w_plain_salute:b", at: 2}], mood: hope, big: "PEHLI JODI"}
+- {say: "चार दिन में|चार सौ पचपन छलाँगें,|छह महिला officer,|और हर एक|सुरक्षित नीचे उतरा।", cap: "*4 *din mein|*455 *chhalaangein,|*6 *mahila *officer,|aur *har *ek|*surakshit neeche utra.", shots: ["w_plain_paradrop@dawn:b", {block: "w_plain_flag@dawn", at: 2}], mood: hope, big: "455 CHHALAANG"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_plain_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Sarsawa, March 2020, Indian Air Force / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1607412

@@ -1,0 +1,22 @@
+# Maiden sea voyage of aircraft carrier Vikrant, 4 to 8 August 2021. Every fact below is in the listed reports.
+name: vikrant-pehla
+title: "262 metre ka jahaaz, aur wo pehli baar samudra mein"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1743815
+- https://www.theweek.in/news/india/2021/08/08/made-in-india-aircraft-carrier-vikrant-returns-from-maiden-sea-voyage.html
+notes: "262 m long, 62 m wide, 59 m high; 14 decks; more than 2,300 compartments for about 1,700 people; more than 76 percent indigenous; built at Cochin Shipyard; out on 4 August 2021, back on 8 August; commissioned 2 September 2022."
+cover: w_sea_newcarrier
+lines:
+- {say: "दो football मैदान|से भी लंबा जहाज़,|और इसे|भारत ने|ख़ुद बनाया था।", cap: "*2 *football *maidan|se bhi *lamba *jahaaz,|aur ise|*Bharat ne|*khud *banaaya tha.", shots: ["w_sea_newcarrier", {block: "w_sea_newcarrier:c", at: 2}], mood: danger, big: "262 METRE"}
+- {say: "तो क्या ये जहाज़|समुद्र में चल पाया?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To kya ye *jahaaz|samudra mein *chal *paaya?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_newcarrier@rain", {block: "w_sea_lookout@dusty", at: 2}, {block: "w_sea_newcarrier:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "चार August 2021,|Kochi का समुद्र,|और पहली बार|Vikrant|अपने दम पर निकला।", cap: "*4 *August *2021,|*Kochi ka samudra,|aur *pehli *baar|*Vikrant|*apne *dam par nikla.", shots: ["w_sea_newcarrier@dawn", {block: "w_sea_ship@dawn", at: 2}], mood: dark, big: "VIKRANT"}
+- {say: "ये जहाज़ नहीं,|एक तैरता हुआ शहर है,|चौदह मंज़िलें,|और दो हज़ार तीन सौ|से ज़्यादा कमरे।", cap: "Ye jahaaz *nahi,|ek *tairta hua *sheher hai,|*14 *manzilein,|aur *2300|se zyada *kamre.", shots: ["w_sea_newcarrier:b", {block: "w_sea_salute", at: 2}], mood: still, big: "14 MANZILEIN"}
+- {say: "यहाँ|क़रीब सत्रह सौ लोग रहेंगे,|और इसकी छत से|लड़ाकू जहाज़|उड़ेंगे।", cap: "Yahan|kareeb *1700 *log rahenge,|aur iski *chhat se|*ladaaku *jahaaz|*udenge.", shots: ["w_sea_skijump", {block: "w_sea_carrier", at: 2}], mood: drive, big: "1700 LOG"}
+- {say: "पर उससे पहले|हर machine की परीक्षा थी,|engine,|बिजली,|सब कुछ।", cap: "Par usse pehle|*har *machine ki *pareeksha thi,|*engine,|*bijli,|*sab *kuchh.", shots: ["w_sea_engine", {block: "w_sea_engine:b", at: 3}], mood: danger, big: "PAREEKSHA"}
+- {say: "पाँच दिन|समुद्र में|उसे परखा गया,|और हर जाँच|ठीक निकली।", cap: "*5 *din|*samudra mein|use *parkha gaya,|aur *har *jaanch|*theek nikli.", shots: ["w_sea_control", {block: "w_sea_newcarrier@dusty:b", at: 2}], mood: drive, big: "5 DIN"}
+- {say: "आठ August को|वो घर लौटा,|और ऐसे जहाज़|बनाने वाले|कुछ ही देश हैं।", cap: "*8 *August ko|wo *ghar lauta,|aur aise *jahaaz|banaane waale|*kuchh *hi *desh hain.", shots: ["w_sea_newcarrier@dawn:b", {block: "w_sea_shipheli@dawn", at: 2}], mood: hope, big: "KUCHH HI DESH"}
+- {say: "अगले साल वो|नौसेना में शामिल हुआ,|और नाम रहा वही,|INS Vikrant।", cap: "Agle saal wo|*Nausena mein *shaamil hua,|aur *naam raha *wahi,|INS *Vikrant.", shots: ["w_sea_carrier@dawn:c", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "INS VIKRANT"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Vikrant, August 2021, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1743815

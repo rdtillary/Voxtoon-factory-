@@ -1,0 +1,22 @@
+# Rohtang Pass opened early in the lockdown, 25 April 2020. Every fact below is in the listed reports.
+name: rohtang-kisaan
+title: "Desh band tha, aur 150 kisaan barf ke us paar jaana chahte the"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1618258
+- https://theprint.in/india/rohtang-pass-opens-3-weeks-earlier-than-usual-heres-why-it-is-important/409051
+notes: "Rohtang 13,500 ft; opened 25 April 2020, more than three weeks early (18 May the year before); machines from Manali and Khoksar; avalanches at Rahala Fall, Beas Nallah, Rani Nallah; first convoy with essentials and about 150 farmers."
+cover: w_snow_plough
+lines:
+- {say: "पूरा देश बंद था,|और पहाड़ के इस पार|डेढ़ सौ किसान|अपने खेतों तक|नहीं जा सकते थे।", cap: "Poora *desh *band tha,|aur pahaad ke is paar|*150 *kisaan|apne *kheton tak|*nahi jaa sakte the.", shots: ["w_hills_people@dusty", {block: "w_snow_flag", at: 2}], mood: danger, big: "DESH BAND"}
+- {say: "तो बर्फ़ की दीवार|इतनी जल्दी कैसे कटी?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To *barf ki *deewar|itni *jaldi *kaise kati?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_snow_snowcars@dawn", {block: "w_snow_plough@dusty", at: 2}, {block: "w_hills_people@dusty:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "April 2020,|lockdown का महीना,|और सामने|रोहतांग,|तेरह हज़ार पाँच सौ foot।", cap: "*April *2020,|*lockdown ka mahina,|aur saamne|*Rohtang,|*13,500 *foot.", shots: ["w_snow_choppers@dawn", {block: "w_snow_village", at: 2}], mood: dark, big: "ROHTANG"}
+- {say: "नवंबर से May तक|ये रास्ता|बर्फ़ के नीचे रहता है,|और लाहौल|देश से कट जाता है।", cap: "*November se *May tak|ye raasta|*barf ke *neeche rehta hai,|aur *Lahaul|desh se *kat jaata hai.", shots: ["w_snow_village@dusty", {block: "w_snow_snowcars", at: 2}], mood: still, big: "6 MAHINE"}
+- {say: "पर खेत May का|इंतज़ार नहीं करते,|और वहाँ दवाई|और राशन भी चाहिए था।", cap: "Par *khet May ka|*intezaar *nahi karte,|aur wahan *dawai|aur *raashan bhi chahiye tha.", shots: ["w_hills_village", {block: "w_hills_langar@dawn", at: 2}], mood: danger, big: "KHET"}
+- {say: "तो BRO ने|दोनों तरफ़ से काटना शुरू किया,|एक team मनाली से,|एक Khoksar से।", cap: "To *BRO ne|*dono *taraf se kaatna shuru kiya,|ek team *Manali se,|ek *Khoksar se.", shots: ["w_snow_plough", {block: "w_snow_plough:b", at: 3}], mood: drive, big: "DONO TARAF"}
+- {say: "ऊपर से|बर्फ़ के तूफ़ान,|और बार बार|avalanche,|काम फिर भी|दिन रात चला।", cap: "*Upar se|*barf ke *toofan,|aur *baar *baar|*avalanche,|kaam phir bhi|*din *raat chala.", shots: ["w_snow_digout@storm", {block: "w_snow_plough@storm", at: 2}], mood: danger, big: "AVALANCHE"}
+- {say: "पच्चीस April,|पिछले साल से|तीन हफ़्ते पहले,|रोहतांग खुल गया।", cap: "*25 *April,|pichhle saal se|*3 *hafte *pehle,|*Rohtang *khul gaya.", shots: ["w_snow_convoy@dawn", {block: "w_snow_convoy", at: 2}], mood: hope, big: "3 HAFTE PEHLE"}
+- {say: "और पहले क़ाफ़िले में|डेढ़ सौ किसान|अपने घर लौटे,|बीज बोने के लिए।", cap: "Aur *pehle *kaafile mein|*150 *kisaan|apne *ghar laute,|*beej *bone ke liye.", shots: ["w_hills_convoy@dawn", {block: "w_hills_people@dawn:b", at: 2}], mood: hope, big: "BEEJ BONE"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_snow_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: Rohtang, April 2020, BRO / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1618258

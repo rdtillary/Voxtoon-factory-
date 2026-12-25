@@ -1,0 +1,23 @@
+# INS Airavat, Singapore to Visakhapatnam, 10 May 2021. Every fact below is in the listed reports.
+name: airavat-3898
+title: "Ek jungi jahaaz, aur us par 3898 cylinder"
+voice: {name: Achird, tags: "", one: true, models: [gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts, gemini-3.1-flash-tts-preview]}   # one take for the whole reel, scenes follow the voice
+tempo: 1.08
+sources:
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1717452
+- https://pib.gov.in/PressReleasePage.aspx?PRID=1717476
+- https://ca.finance.yahoo.com/news/covid-19-ins-airavat-carrying-090535283.html
+notes: "Operation Samudra Setu II; left Singapore 5 May 2021, reached Visakhapatnam 10 May with eight cryogenic oxygen tanks and 3,898 cylinders; one of nine ships; Trikand and Kolkata came the same day with oxygen from Qatar and Kuwait."
+cover: w_sea_ship
+lines:
+- {say: "एक जंगी जहाज़,|पर उस पर|न बम,|न missile,|सिर्फ़ oxygen।", cap: "Ek *jungi *jahaaz,|par us par|*na *bam,|*na *missile,|*sirf *oxygen.", shots: ["w_sea_ship@rain", {block: "w_sea_lookout@rain", at: 2}], mood: danger, big: "SIRF OXYGEN"}
+- {say: "तो ये cylinder|कहाँ से आए?|आओ, 3D animation की|मदद से समझते हैं|कि आख़िर क्या हुआ।", cap: "To ye *cylinder|*kahan se aaye?|Aao, *3D *animation ki|madad se samajhte hain|ki aakhir *kya *hua.", shots: ["w_sea_ship@dusty:b", {block: "w_sea_cargo@dawn", at: 2}, {block: "w_sea_ship@rain:b", at: 3}], mood: danger, big: "KAISE?"}
+- {say: "May 2021,|देश के अस्पतालों में|oxygen ख़त्म हो रही थी,|और हर घंटा|भारी था।", cap: "*May *2021,|desh ke *aspataalon mein|*oxygen *khatm ho rahi thi,|aur *har *ghanta|*bhaari tha.", shots: ["w_plain_hospital", {block: "w_hills_ward", at: 2}], mood: dark, big: "MAY 2021"}
+- {say: "नौसेना ने|नौ जहाज़|एक साथ निकाल दिए,|पूरब में भी,|पश्चिम में भी।", cap: "*Nausena ne|*9 *jahaaz|*ek *saath nikaal diye,|*poorab mein bhi,|*pashchim mein bhi.", shots: ["w_sea_control", {block: "w_sea_ship@dawn", at: 2}], mood: drive, big: "9 JAHAAZ"}
+- {say: "ऐरावत पहुँचा|Singapore,|और पाँच May को|वहाँ से भरकर|निकल पड़ा।", cap: "*Airavat pahuncha|*Singapore,|aur *5 *May ko|wahan se *bharkar|*nikal pada.", shots: ["w_sea_cargo", {block: "w_sea_ship@night", at: 2}], mood: drive, big: "SINGAPORE"}
+- {say: "उसके अंदर थे|oxygen के आठ बड़े tank,|और पूरे|तीन हज़ार आठ सौ अट्ठानवे|cylinder।", cap: "Uske andar the|oxygen ke *8 *bade *tank,|aur poore|*3898|*cylinder.", shots: ["w_sea_shipheli", {block: "w_sea_engine", at: 2}], mood: drive, big: "3898 CYLINDER"}
+- {say: "पाँच दिन|बिना रुके,|खुले समुद्र में,|एक ही सोच के साथ,|जल्दी।", cap: "*5 *din|*bina *ruke,|*khule *samudra mein,|ek hi *soch ke saath,|*jaldi.", shots: ["w_sea_lookout", {block: "w_sea_flight@dawn", at: 2}], mood: danger, big: "5 DIN"}
+- {say: "दस May,|ऐरावत Vizag पहुँचा,|और उसी दिन|दो और जहाज़|oxygen लेकर आए।", cap: "*10 *May,|*Airavat *Vizag pahuncha,|aur *usi din|*2 *aur *jahaaz|*oxygen lekar aaye.", shots: ["w_sea_ship@dawn:b", {block: "w_hills_convoy@dawn", at: 2}], mood: hope, big: "10 MAY"}
+- {say: "जंग कोई भी हो,|नौसेना का काम|एक ही है,|अपने लोगों को बचाना।", cap: "*Jung *koi bhi ho,|*Nausena ka *kaam|*ek hi hai,|*apne *logon ko *bachana.", shots: ["w_sea_salute@dawn", {block: "w_sea_flag@dawn", at: 2}], mood: hope, big: "EK HI KAAM"}
+- {say: "तुम भी officer|बनना चाहते हो?|Comment करो OFFICER,|और मैं तुम्हें|link भेज दूँगा।", cap: "Tum bhi *officer|banna chahte ho?|Comment karo *OFFICER,|aur main tumhe|link bhej dunga.", shots: ["w_sea_flag"], mood: call}
+photo: {file: photo.jpg, credit: "Asli photo: INS Airavat, May 2021, Indian Navy / PIB"}   # https://www.pib.gov.in/PressReleasePage.aspx?PRID=1717452
