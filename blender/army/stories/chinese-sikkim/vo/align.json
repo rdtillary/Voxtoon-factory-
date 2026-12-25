@@ -1,0 +1,373 @@
+{
+ "sec": 48.029666666666664,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Ek taraf sarhad par",
+   "say": "एक तरफ़ सरहद पर",
+   "a": 0.06,
+   "b": 1.092,
+   "ok": 0.92
+  },
+  {
+   "line": 1,
+   "cap": "*China se *tanatani,",
+   "say": "China से तनातनी,",
+   "a": 1.192,
+   "b": 2.152,
+   "ok": 0.91
+  },
+  {
+   "line": 1,
+   "cap": "aur doosri taraf",
+   "say": "और दूसरी तरफ़",
+   "a": 2.392,
+   "b": 3.132,
+   "ok": 1.0
+  },
+  {
+   "line": 1,
+   "cap": "*Indian *Army ne bachayi",
+   "say": "Indian Army ने बचाई",
+   "a": 3.252,
+   "b": 4.372,
+   "ok": 0.94
+  },
+  {
+   "line": 1,
+   "cap": "*3 *Chinese logon ki jaan.",
+   "say": "तीन Chinese लोगों की जान।",
+   "a": 4.492,
+   "b": 5.812,
+   "ok": 0.95
+  },
+  {
+   "line": 2,
+   "cap": "To *Indian Army ne",
+   "say": "तो Indian Army ने",
+   "a": 6.172,
+   "b": 7.052,
+   "ok": 0.93
+  },
+  {
+   "line": 2,
+   "cap": "unke saath *kya kiya?",
+   "say": "उनके साथ क्या किया?",
+   "a": 7.132,
+   "b": 7.984,
+   "ok": 0.87
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 8.244,
+   "b": 9.324,
+   "ok": 0.89
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 9.384,
+   "b": 10.284,
+   "ok": 1.0
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 10.344,
+   "b": 11.224,
+   "ok": 0.71
+  },
+  {
+   "line": 3,
+   "cap": "*3 *September *2020,",
+   "say": "तीन September 2020,",
+   "a": 11.804,
+   "b": 13.204,
+   "ok": 0.82
+  },
+  {
+   "line": 3,
+   "cap": "*North *Sikkim,",
+   "say": "North Sikkim,",
+   "a": 13.484,
+   "b": 14.024,
+   "ok": 0.69
+  },
+  {
+   "line": 3,
+   "cap": "*17500 *feet,",
+   "say": "साढ़े सत्रह हज़ार feet,",
+   "a": 14.384,
+   "b": 15.544,
+   "ok": 0.96
+  },
+  {
+   "line": 3,
+   "cap": "2 aadmi aur 1 aurat",
+   "say": "दो आदमी और एक औरत",
+   "a": 15.804,
+   "b": 16.904,
+   "ok": 0.93
+  },
+  {
+   "line": 3,
+   "cap": "apni *car mein *raasta *bhatak gaye.",
+   "say": "अपनी car में रास्ता भटक गए।",
+   "a": 17.044,
+   "b": 18.384,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "Wahan *temperature",
+   "say": "वहाँ temperature",
+   "a": 18.784,
+   "b": 19.464,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "*zero se *neeche tha,",
+   "say": "zero से नीचे था,",
+   "a": 19.544,
+   "b": 20.344,
+   "ok": 0.99
+  },
+  {
+   "line": 4,
+   "cap": "aur itni *oonchai par",
+   "say": "और इतनी ऊँचाई पर",
+   "a": 20.544,
+   "b": 21.384,
+   "ok": 0.9
+  },
+  {
+   "line": 4,
+   "cap": "*saans lena bhi",
+   "say": "साँस लेना भी",
+   "a": 21.464,
+   "b": 22.084,
+   "ok": 0.9
+  },
+  {
+   "line": 4,
+   "cap": "*mushkil hota hai.",
+   "say": "मुश्किल होता है।",
+   "a": 22.144,
+   "b": 22.804,
+   "ok": 1.0
+  },
+  {
+   "line": 5,
+   "cap": "Unhi mahinon mein",
+   "say": "उन्हीं महीनों में",
+   "a": 23.304,
+   "b": 24.024,
+   "ok": 1.0
+  },
+  {
+   "line": 5,
+   "cap": "*Ladakh mein",
+   "say": "Ladakh में",
+   "a": 24.104,
+   "b": 24.604,
+   "ok": 0.85
+  },
+  {
+   "line": 5,
+   "cap": "dono deshon ki *senaayein",
+   "say": "दोनों देशों की सेनाएँ",
+   "a": 24.704,
+   "b": 25.764,
+   "ok": 0.95
+  },
+  {
+   "line": 5,
+   "cap": "*aamne *saamne khadi thin.",
+   "say": "आमने सामने खड़ी थीं।",
+   "a": 25.924,
+   "b": 26.864,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "Par jawanon ne",
+   "say": "पर जवानों ने",
+   "a": 27.204,
+   "b": 27.904,
+   "ok": 0.99
+  },
+  {
+   "line": 6,
+   "cap": "ye *nahi *poocha",
+   "say": "ये नहीं पूछा",
+   "a": 28.024,
+   "b": 28.604,
+   "ok": 0.89
+  },
+  {
+   "line": 6,
+   "cap": "ki wo *kis *desh ke hain,",
+   "say": "कि वो किस देश के हैं,",
+   "a": 28.684,
+   "b": 29.604,
+   "ok": 0.83
+  },
+  {
+   "line": 6,
+   "cap": "wo *seedhe",
+   "say": "वो सीधे",
+   "a": 29.884,
+   "b": 30.304,
+   "ok": 0.82
+  },
+  {
+   "line": 6,
+   "cap": "*madad lekar pahunch gaye.",
+   "say": "मदद लेकर पहुँच गए।",
+   "a": 30.404,
+   "b": 31.344,
+   "ok": 0.93
+  },
+  {
+   "line": 7,
+   "cap": "Sabse pehle *oxygen di,",
+   "say": "सबसे पहले oxygen दी,",
+   "a": 31.764,
+   "b": 32.924,
+   "ok": 0.95
+  },
+  {
+   "line": 7,
+   "cap": "phir *khaana khilaya,",
+   "say": "फिर खाना खिलाया,",
+   "a": 33.104,
+   "b": 33.924,
+   "ok": 0.99
+  },
+  {
+   "line": 7,
+   "cap": "aur *thand se bachne ke liye",
+   "say": "और ठंड से बचने के लिए",
+   "a": 34.064,
+   "b": 35.104,
+   "ok": 0.94
+  },
+  {
+   "line": 7,
+   "cap": "*garam *kapde diye.",
+   "say": "गरम कपड़े दिए।",
+   "a": 35.164,
+   "b": 35.884,
+   "ok": 0.91
+  },
+  {
+   "line": 8,
+   "cap": "Phir unki *car dekhi,",
+   "say": "फिर उनकी car देखी,",
+   "a": 36.264,
+   "b": 37.164,
+   "ok": 0.97
+  },
+  {
+   "line": 8,
+   "cap": "*sahi *raasta samjhaya,",
+   "say": "सही रास्ता समझाया,",
+   "a": 37.364,
+   "b": 38.344,
+   "ok": 0.99
+  },
+  {
+   "line": 8,
+   "cap": "aur wo teeno",
+   "say": "और वो तीनों",
+   "a": 38.524,
+   "b": 39.024,
+   "ok": 0.88
+  },
+  {
+   "line": 8,
+   "cap": "*shukriya keh kar",
+   "say": "शुक्रिया कहकर",
+   "a": 39.084,
+   "b": 39.804,
+   "ok": 0.89
+  },
+  {
+   "line": 8,
+   "cap": "apne *ghar laut gaye.",
+   "say": "अपने घर लौट गए।",
+   "a": 39.884,
+   "b": 40.644,
+   "ok": 0.86
+  },
+  {
+   "line": 9,
+   "cap": "Kyunki *bhartiya *sena ke liye",
+   "say": "क्योंकि भारतीय सेना के लिए",
+   "a": 41.024,
+   "b": 42.284,
+   "ok": 0.9
+  },
+  {
+   "line": 9,
+   "cap": "*insaniyat",
+   "say": "इंसानियत",
+   "a": 42.344,
+   "b": 42.804,
+   "ok": 0.92
+  },
+  {
+   "line": 9,
+   "cap": "*sabse *pehle hai.",
+   "say": "सबसे पहले है।",
+   "a": 42.904,
+   "b": 43.544,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 43.924,
+   "b": 44.544,
+   "ok": 0.91
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 44.604,
+   "b": 45.244,
+   "ok": 1.0
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 45.564,
+   "b": 46.524,
+   "ok": 0.93
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 46.704,
+   "b": 47.224,
+   "ok": 0.99
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 47.284,
+   "b": 47.944,
+   "ok": 0.93
+  }
+ ]
+}

@@ -1,0 +1,381 @@
+{
+ "sec": 46.01766666666666,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "*Raat ka *andhera,",
+   "say": "रात का अँधेरा,",
+   "a": 0.1,
+   "b": 0.94,
+   "ok": 0.74
+  },
+  {
+   "line": 1,
+   "cap": "ufanti hui *nadi,",
+   "say": "उफनती हुई नदी,",
+   "a": 1.182,
+   "b": 1.962,
+   "ok": 0.74
+  },
+  {
+   "line": 1,
+   "cap": "beech mein phansa *ek *aadmi,",
+   "say": "बीच में फँसा एक आदमी,",
+   "a": 2.244,
+   "b": 3.304,
+   "ok": 0.77
+  },
+  {
+   "line": 1,
+   "cap": "aur use dhoondhne gaya *helicopter",
+   "say": "और उसे ढूँढने गया helicopter",
+   "a": 3.566,
+   "b": 4.946,
+   "ok": 0.66
+  },
+  {
+   "line": 1,
+   "cap": "*khaali laut aaya.",
+   "say": "ख़ाली लौट आया।",
+   "a": 5.006,
+   "b": 5.626,
+   "ok": 0.68
+  },
+  {
+   "line": 2,
+   "cap": "To us *andhere mein",
+   "say": "तो उस अँधेरे में",
+   "a": 6.046,
+   "b": 6.686,
+   "ok": 0.78
+  },
+  {
+   "line": 2,
+   "cap": "wo aadmi *kaise mila?",
+   "say": "वो आदमी कैसे मिला?",
+   "a": 6.726,
+   "b": 7.586,
+   "ok": 0.82
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 7.978,
+   "b": 9.01,
+   "ok": 0.68
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 9.07,
+   "b": 9.85,
+   "ok": 0.71
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 9.87,
+   "b": 10.59,
+   "ok": 0.72
+  },
+  {
+   "line": 3,
+   "cap": "*27 *September *2021,",
+   "say": "सत्ताईस September 2021,",
+   "a": 11.31,
+   "b": 12.71,
+   "ok": 0.38
+  },
+  {
+   "line": 3,
+   "cap": "*Andhra *Pradesh mein",
+   "say": "Andhra Pradesh में",
+   "a": 13.092,
+   "b": 13.752,
+   "ok": 0.73
+  },
+  {
+   "line": 3,
+   "cap": "*cyclone *Gulab ke baad",
+   "say": "cyclone Gulab के बाद",
+   "a": 13.832,
+   "b": 14.732,
+   "ok": 0.76
+  },
+  {
+   "line": 3,
+   "cap": "*nadiyan bhar chuki thin.",
+   "say": "नदियाँ भर चुकी थीं।",
+   "a": 14.792,
+   "b": 15.652,
+   "ok": 0.67
+  },
+  {
+   "line": 4,
+   "cap": "Ek *aadmi",
+   "say": "एक आदमी",
+   "a": 16.212,
+   "b": 16.632,
+   "ok": 0.81
+  },
+  {
+   "line": 4,
+   "cap": "nadi ke *beechobeech",
+   "say": "नदी के बीचोबीच",
+   "a": 16.712,
+   "b": 17.512,
+   "ok": 0.74
+  },
+  {
+   "line": 4,
+   "cap": "*phans gaya,",
+   "say": "फँस गया,",
+   "a": 17.572,
+   "b": 17.892,
+   "ok": 0.58
+  },
+  {
+   "line": 4,
+   "cap": "aur charon taraf",
+   "say": "और चारों तरफ़",
+   "a": 18.134,
+   "b": 18.734,
+   "ok": 0.79
+  },
+  {
+   "line": 4,
+   "cap": "*paani *badh raha tha.",
+   "say": "पानी बढ़ रहा था।",
+   "a": 18.774,
+   "b": 19.514,
+   "ok": 0.79
+  },
+  {
+   "line": 5,
+   "cap": "*Navy ka *pehla helicopter",
+   "say": "Navy का पहला helicopter",
+   "a": 20.154,
+   "b": 21.274,
+   "ok": 0.77
+  },
+  {
+   "line": 5,
+   "cap": "pahunch to gaya,",
+   "say": "पहुँच तो गया,",
+   "a": 21.354,
+   "b": 21.914,
+   "ok": 0.7
+  },
+  {
+   "line": 5,
+   "cap": "par tez *baarish",
+   "say": "पर तेज़ बारिश",
+   "a": 22.126,
+   "b": 22.846,
+   "ok": 0.76
+  },
+  {
+   "line": 5,
+   "cap": "aur *andhere mein",
+   "say": "और अँधेरे में",
+   "a": 22.926,
+   "b": 23.426,
+   "ok": 0.76
+  },
+  {
+   "line": 5,
+   "cap": "wo aadmi *dikha *hi *nahi.",
+   "say": "वो आदमी दिखा ही नहीं।",
+   "a": 23.466,
+   "b": 24.386,
+   "ok": 0.75
+  },
+  {
+   "line": 6,
+   "cap": "Par Navy ne *haar *nahi *maani,",
+   "say": "पर Navy ने हार नहीं मानी,",
+   "a": 24.886,
+   "b": 26.106,
+   "ok": 0.79
+  },
+  {
+   "line": 6,
+   "cap": "raat ke *11 baje",
+   "say": "रात के ग्यारह बजे",
+   "a": 26.388,
+   "b": 27.248,
+   "ok": 0.67
+  },
+  {
+   "line": 6,
+   "cap": "ek *aur helicopter bheja,",
+   "say": "एक और helicopter भेजा,",
+   "a": 27.44,
+   "b": 28.46,
+   "ok": 0.74
+  },
+  {
+   "line": 6,
+   "cap": "*Seaking,",
+   "say": "Seaking,",
+   "a": 28.752,
+   "b": 29.092,
+   "ok": 0.83
+  },
+  {
+   "line": 6,
+   "cap": "jo *andhere mein *dekh sakta hai.",
+   "say": "जो अँधेरे में देख सकता है।",
+   "a": 29.332,
+   "b": 30.472,
+   "ok": 0.77
+  },
+  {
+   "line": 7,
+   "cap": "*Night *vision *goggles se",
+   "say": "Night vision goggles से",
+   "a": 31.072,
+   "b": 31.952,
+   "ok": 0.67
+  },
+  {
+   "line": 7,
+   "cap": "pilots ne",
+   "say": "pilots ने",
+   "a": 32.032,
+   "b": 32.432,
+   "ok": 0.77
+  },
+  {
+   "line": 7,
+   "cap": "*poori *nadi chhaan maari,",
+   "say": "पूरी नदी छान मारी,",
+   "a": 32.492,
+   "b": 33.432,
+   "ok": 0.81
+  },
+  {
+   "line": 7,
+   "cap": "aur aakhir",
+   "say": "और आख़िर",
+   "a": 33.664,
+   "b": 34.004,
+   "ok": 0.78
+  },
+  {
+   "line": 7,
+   "cap": "wo aadmi *mil *gaya.",
+   "say": "वो आदमी मिल गया।",
+   "a": 34.044,
+   "b": 34.764,
+   "ok": 0.79
+  },
+  {
+   "line": 8,
+   "cap": "Helicopter nadi ke",
+   "say": "Helicopter नदी के",
+   "a": 35.304,
+   "b": 36.084,
+   "ok": 0.74
+  },
+  {
+   "line": 8,
+   "cap": "*bahut *qareeb aaya,",
+   "say": "बहुत क़रीब आया,",
+   "a": 36.164,
+   "b": 36.824,
+   "ok": 0.73
+  },
+  {
+   "line": 8,
+   "cap": "use *upar kheencha gaya,",
+   "say": "उसे ऊपर खींचा गया,",
+   "a": 37.066,
+   "b": 37.986,
+   "ok": 0.77
+  },
+  {
+   "line": 8,
+   "cap": "aur *andar hi",
+   "say": "और अंदर ही",
+   "a": 38.288,
+   "b": 38.748,
+   "ok": 0.8
+  },
+  {
+   "line": 8,
+   "cap": "*first *aid di gayi.",
+   "say": "first aid दी गई।",
+   "a": 38.828,
+   "b": 39.508,
+   "ok": 0.63
+  },
+  {
+   "line": 9,
+   "cap": "Usi raat",
+   "say": "उसी रात",
+   "a": 39.95,
+   "b": 40.33,
+   "ok": 0.77
+  },
+  {
+   "line": 9,
+   "cap": "wo *hospital pahunch gaya,",
+   "say": "वो hospital पहुँच गया,",
+   "a": 40.39,
+   "b": 41.27,
+   "ok": 0.74
+  },
+  {
+   "line": 9,
+   "cap": "*zinda.",
+   "say": "ज़िंदा।",
+   "a": 41.55,
+   "b": 41.81,
+   "ok": 0.69
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 42.242,
+   "b": 42.822,
+   "ok": 0.66
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 42.862,
+   "b": 43.422,
+   "ok": 0.82
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 43.722,
+   "b": 44.622,
+   "ok": 0.71
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 44.802,
+   "b": 45.262,
+   "ok": 0.64
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 45.302,
+   "b": 45.922,
+   "ok": 0.66
+  }
+ ]
+}

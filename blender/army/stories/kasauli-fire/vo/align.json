@@ -1,0 +1,373 @@
+{
+ "sec": 50.38,
+ "phrases": [
+  {
+   "line": 1,
+   "cap": "Jungle mein bhayankar *aag,",
+   "say": "जंगल में भयंकर आग,",
+   "a": 0.14,
+   "b": 1.26,
+   "ok": 0.93
+  },
+  {
+   "line": 1,
+   "cap": "aur use *bujhaane ke liye",
+   "say": "और उसे बुझाने के लिए",
+   "a": 1.502,
+   "b": 2.522,
+   "ok": 0.98
+  },
+  {
+   "line": 1,
+   "cap": "ek *helicopter,",
+   "say": "एक helicopter,",
+   "a": 2.642,
+   "b": 3.342,
+   "ok": 0.87
+  },
+  {
+   "line": 1,
+   "cap": "jo *jheel se",
+   "say": "जो झील से",
+   "a": 3.604,
+   "b": 4.184,
+   "ok": 0.97
+  },
+  {
+   "line": 1,
+   "cap": "*baalti bhar kar *paani la raha hai.",
+   "say": "बाल्टी भरकर पानी ला रहा है।",
+   "a": 4.264,
+   "b": 5.644,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "To itni badi *aag",
+   "say": "तो इतनी बड़ी आग",
+   "a": 6.004,
+   "b": 6.864,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "*aasmaan se *kaise bujhi?",
+   "say": "आसमान से कैसे बुझी?",
+   "a": 7.024,
+   "b": 8.044,
+   "ok": 0.98
+  },
+  {
+   "line": 2,
+   "cap": "Aao, *3D *animation ki",
+   "say": "आओ, 3D animation की",
+   "a": 8.464,
+   "b": 9.584,
+   "ok": 0.93
+  },
+  {
+   "line": 2,
+   "cap": "madad se samajhte hain",
+   "say": "मदद से समझते हैं",
+   "a": 9.664,
+   "b": 10.564,
+   "ok": 0.99
+  },
+  {
+   "line": 2,
+   "cap": "ki aakhir *kya *hua.",
+   "say": "कि आख़िर क्या हुआ।",
+   "a": 10.604,
+   "b": 11.384,
+   "ok": 0.99
+  },
+  {
+   "line": 3,
+   "cap": "*26 *May *2026,",
+   "say": "छब्बीस May 2026,",
+   "a": 11.816,
+   "b": 13.236,
+   "ok": 0.88
+  },
+  {
+   "line": 3,
+   "cap": "Himachal ka *Kasauli,",
+   "say": "Himachal का Kasauli,",
+   "a": 13.468,
+   "b": 14.468,
+   "ok": 0.98
+  },
+  {
+   "line": 3,
+   "cap": "jahan *10 *hectare jungle",
+   "say": "जहाँ दस hectare जंगल",
+   "a": 14.73,
+   "b": 15.87,
+   "ok": 0.94
+  },
+  {
+   "line": 3,
+   "cap": "aag ki *lapton mein tha.",
+   "say": "आग की लपटों में था।",
+   "a": 16.03,
+   "b": 16.81,
+   "ok": 0.98
+  },
+  {
+   "line": 4,
+   "cap": "Aag *badhti ja rahi thi,",
+   "say": "आग बढ़ती जा रही थी,",
+   "a": 17.31,
+   "b": 18.27,
+   "ok": 0.97
+  },
+  {
+   "line": 4,
+   "cap": "aur saamne the",
+   "say": "और सामने थे",
+   "a": 18.512,
+   "b": 19.112,
+   "ok": 1.0
+  },
+  {
+   "line": 4,
+   "cap": "logon ke *ghar,",
+   "say": "लोगों के घर,",
+   "a": 19.192,
+   "b": 19.772,
+   "ok": 0.8
+  },
+  {
+   "line": 4,
+   "cap": "aur *sena ke thikaane.",
+   "say": "और सेना के ठिकाने।",
+   "a": 20.004,
+   "b": 20.944,
+   "ok": 0.62
+  },
+  {
+   "line": 5,
+   "cap": "*Air *Force ne pehle",
+   "say": "Air Force ने पहले",
+   "a": 21.426,
+   "b": 22.186,
+   "ok": 0.51
+  },
+  {
+   "line": 5,
+   "cap": "ek chhota *Cheetah helicopter bheja,",
+   "say": "एक छोटा Cheetah helicopter भेजा,",
+   "a": 22.306,
+   "b": 23.786,
+   "ok": 0.54
+  },
+  {
+   "line": 5,
+   "cap": "jisne *upar se",
+   "say": "जिसने ऊपर से",
+   "a": 24.038,
+   "b": 24.738,
+   "ok": 0.61
+  },
+  {
+   "line": 5,
+   "cap": "poori aag ka",
+   "say": "पूरी आग का",
+   "a": 24.818,
+   "b": 25.298,
+   "ok": 0.51
+  },
+  {
+   "line": 5,
+   "cap": "*jaayza liya.",
+   "say": "जायज़ा लिया।",
+   "a": 25.378,
+   "b": 25.878,
+   "ok": 0.59
+  },
+  {
+   "line": 6,
+   "cap": "Phir aaye *Mi-17,",
+   "say": "फिर आए Mi-17,",
+   "a": 26.31,
+   "b": 27.33,
+   "ok": 0.41
+  },
+  {
+   "line": 6,
+   "cap": "jinke neeche *latki thi",
+   "say": "जिनके नीचे लटकी थी",
+   "a": 27.712,
+   "b": 28.692,
+   "ok": 0.56
+  },
+  {
+   "line": 6,
+   "cap": "*Bambi *Bucket,",
+   "say": "Bambi Bucket,",
+   "a": 28.752,
+   "b": 29.312,
+   "ok": 0.53
+  },
+  {
+   "line": 6,
+   "cap": "yaani ek *badi si *baalti",
+   "say": "यानी एक बड़ी सी बाल्टी",
+   "a": 29.574,
+   "b": 30.694,
+   "ok": 0.6
+  },
+  {
+   "line": 6,
+   "cap": "jo *jheel se paani bharti hai.",
+   "say": "जो झील से पानी भरती है।",
+   "a": 30.876,
+   "b": 32.056,
+   "ok": 0.62
+  },
+  {
+   "line": 7,
+   "cap": "*Chandigarh ki *Sukhna *Lake se",
+   "say": "Chandigarh की Sukhna Lake से",
+   "a": 32.488,
+   "b": 33.688,
+   "ok": 0.53
+  },
+  {
+   "line": 7,
+   "cap": "har *chakkar mein",
+   "say": "हर चक्कर में",
+   "a": 33.768,
+   "b": 34.328,
+   "ok": 0.62
+  },
+  {
+   "line": 7,
+   "cap": "*2000 *litre se zyada paani,",
+   "say": "दो हज़ार litre से ज़्यादा पानी,",
+   "a": 34.408,
+   "b": 35.768,
+   "ok": 0.57
+  },
+  {
+   "line": 7,
+   "cap": "aur *seedhe",
+   "say": "और सीधे",
+   "a": 36.0,
+   "b": 36.4,
+   "ok": 0.57
+  },
+  {
+   "line": 7,
+   "cap": "*aag ke *upar.",
+   "say": "आग के ऊपर।",
+   "a": 36.52,
+   "b": 37.0,
+   "ok": 0.49
+  },
+  {
+   "line": 8,
+   "cap": "*Raat hui to bhi *nahi *ruke,",
+   "say": "रात हुई तो भी नहीं रुके,",
+   "a": 37.482,
+   "b": 38.562,
+   "ok": 0.53
+  },
+  {
+   "line": 8,
+   "cap": "*night *vision *goggles pehen kar",
+   "say": "night vision goggles पहनकर",
+   "a": 38.834,
+   "b": 40.074,
+   "ok": 0.49
+  },
+  {
+   "line": 8,
+   "cap": "*pehli *baar",
+   "say": "पहली बार",
+   "a": 40.154,
+   "b": 40.554,
+   "ok": 0.63
+  },
+  {
+   "line": 8,
+   "cap": "Air Force ne *andhere mein",
+   "say": "Air Force ने अँधेरे में",
+   "a": 40.634,
+   "b": 41.514,
+   "ok": 0.55
+  },
+  {
+   "line": 8,
+   "cap": "ye kaam kiya.",
+   "say": "ये काम किया।",
+   "a": 41.574,
+   "b": 42.094,
+   "ok": 0.57
+  },
+  {
+   "line": 9,
+   "cap": "*93000 *litre paani gira kar",
+   "say": "तिरानवे हज़ार litre पानी गिराकर",
+   "a": 42.526,
+   "b": 44.106,
+   "ok": 0.56
+  },
+  {
+   "line": 9,
+   "cap": "aag ko *roka gaya,",
+   "say": "आग को रोका गया,",
+   "a": 44.226,
+   "b": 44.886,
+   "ok": 0.55
+  },
+  {
+   "line": 9,
+   "cap": "aur *Kasauli *bach gaya.",
+   "say": "और Kasauli बच गया।",
+   "a": 45.118,
+   "b": 46.018,
+   "ok": 0.54
+  },
+  {
+   "line": 10,
+   "cap": "Tum bhi *officer",
+   "say": "तुम भी officer",
+   "a": 46.418,
+   "b": 47.038,
+   "ok": 0.45
+  },
+  {
+   "line": 10,
+   "cap": "banna chahte ho?",
+   "say": "बनना चाहते हो?",
+   "a": 47.098,
+   "b": 47.718,
+   "ok": 0.64
+  },
+  {
+   "line": 10,
+   "cap": "Comment karo *OFFICER,",
+   "say": "Comment करो OFFICER,",
+   "a": 47.938,
+   "b": 48.858,
+   "ok": 0.46
+  },
+  {
+   "line": 10,
+   "cap": "aur main tumhe",
+   "say": "और मैं तुम्हें",
+   "a": 49.058,
+   "b": 49.578,
+   "ok": 0.53
+  },
+  {
+   "line": 10,
+   "cap": "link bhej dunga.",
+   "say": "link भेज दूँगा।",
+   "a": 49.638,
+   "b": 50.278,
+   "ok": 0.41
+  }
+ ]
+}

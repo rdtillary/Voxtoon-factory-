@@ -5,7 +5,7 @@ m.ASK.update({
  'chinese-sikkim':('तो Indian Army ने|उनके साथ क्या किया?','To *Indian Army ne|unke saath *kya kiya?',['w_rock_lostcar:c','w_rock_march@dawn 2']),
  'kurgiak-mother':('तो उस गाँव तक|मदद कैसे पहुँची?','To us *gaon tak|madad *kaise pahunchi?',['w_snow_village','w_snow_choppers 2']),
  'kasauli-fire':('तो इतनी बड़ी आग|आसमान से कैसे बुझी?','To itni badi *aag|*aasmaan se *kaise bujhi?',['w_hills_bambi:b','w_hills_wildfire:b 2']),
- 'chatergala-snow':('तो इतनी बर्फ़ में|रास्ता कैसे खुला?','To itni *baraf mein|*raasta *kaise khula?',['w_snow_stranded@storm','w_snow_plough:b 2']),
+ 'chatergala-snow':('तो इतनी बर्फ़ में|रास्ता कैसे खुला?','To itni *baraf mein|*raasta *kaise khula?',['w_snow_stranded@storm','w_snow_snowcars:c 2']),
  'suvarnamukhi-night':('तो उस अँधेरे में|वो आदमी कैसे मिला?','To us *andhere mein|wo aadmi *kaise mila?',['w_flood_flood@night','w_flood_choppers@night 2']),
  'sindhu-sadhana':('तो इस जहाज़ को|किसने बचाया?','To is *jahaaz ko|*kisne bachaya?',['w_sea_drift@rain:c','w_sea_ship@rain 2']),
  'azini-pirates':('तो Navy ने|उन्हें कैसे छुड़ाया?','To *Navy ne|unhe *kaise chhudaya?',['w_sea_hijack@dawn:c','w_sea_ship@dawn 2']),
