@@ -11,7 +11,11 @@ def get(u,tries=4):
         except Exception as e:print(e)
     print('gave up',u[:120])
 def api(**k):
-    r=get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',prop='imageinfo',iiprop='url|size|extmetadata',iiurlwidth=1920,iiextmetadatafilter='LicenseShortName|Artist|Credit|DateTimeOriginal|ImageDescription',**k)));return list(json.loads(r).get('query',{}).get('pages',{}).values()) if r else []
+    for _ in range(5): # the search answers 'too busy' now and then: ask again
+        r=get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',prop='imageinfo',iiprop='url|size|extmetadata',iiurlwidth=1920,iiextmetadatafilter='LicenseShortName|Artist|Credit|DateTimeOriginal|ImageDescription',**k)));j=json.loads(r) if r else {}
+        if r and 'error' not in j:break
+        print('again',str(j)[:120]);time.sleep(25)
+    return list(j.get('query',{}).get('pages',{}).values())
 def line(p,key=''):
     i=p['imageinfo'][0];m=i.get('extmetadata',{});c=lambda k,n:re.sub(r'<[^>]+>|\s+',' ',m.get(k,{}).get('value','')).strip()[:n]
     return f"{key}|{p['title'][5:]}|{i['width']}x{i['height']}|{c('LicenseShortName',40)}|{c('Artist',60)}|{c('Credit',90)}|{c('DateTimeOriginal',20)}|{c('ImageDescription',260)}"

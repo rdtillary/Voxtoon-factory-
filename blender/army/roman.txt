@@ -758,3 +758,17 @@ visor वाइज़र
 30 तीस
 29 उनतीस
 21 इक्कीस
+command कमांड
+diamond डायमंड
+eastern ईस्टर्न
+kabul काबुल
+launcher लॉन्चर
+new न्यू
+planes प्लेन्स
+rocket रॉकेट
+shillong शिलॉन्ग
+stall स्टॉल
+taliban तालिबान
+tezpur तेज़पुर
+tower टावर
+130 वन-थर्टी
