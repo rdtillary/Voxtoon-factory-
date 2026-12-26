@@ -44,7 +44,7 @@ jobs:
               print(f"{(y.get('trpilot_title') or y.get('title') or n).strip()}\t{n}")
           EOF
           done_n=0
-          while IFS=$'\t' read -r id title; do
+          while IFS=$'\t' read -r id title <&3; do
             r=$(awk -F'\t' -v t="$title" '$1==t {print $2; exit}' /tmp/map.tsv)
             [ -z "$r" ] && { echo "::warning::no reel for '$title'"; continue; }
             if [ -n "${{ inputs.only }}" ] && ! echo ",${{ inputs.only }}," | grep -q ",$r,"; then continue; fi
@@ -52,7 +52,7 @@ jobs:
             rel=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --jq "[.[] | select(.tag_name | startswith(\"$r-20\"))] | sort_by(.created_at) | last | .tag_name")
             [ -z "$rel" ] || [ "$rel" = null ] && { echo "::warning::no release for $r"; echo "::endgroup::"; continue; }
             mkdir -p "dl/$r" && gh release download "$rel" -R "${{ github.repository }}" -D "dl/$r" -p "*.mp4" -p "caption.txt" --clobber
-            set +e; python tools/redub.py "$r" "work/$r" "dl/$r/$r.mp4" "dl/$r/new.mp4"; code=$?; set -e
+            set +e; python tools/redub.py "$r" "work/$r" "dl/$r/$r.mp4" "dl/$r/new.mp4" < /dev/null; code=$?; set -e
             if [ $code -eq 75 ]; then echo "voice quota used up: the rest waits for the next run"; echo "::endgroup::"; break; fi
             [ $code -ne 0 ] && { echo "::warning::$r not redubbed (exit $code)"; echo "::endgroup::"; continue; }
             [ -f "dl/$r/new.mp4" ] || { echo "::endgroup::"; continue; }
@@ -62,5 +62,5 @@ jobs:
             if [ "$st" = queued ]; then curl -fsS -X DELETE "$TRPILOT_URL/api/reels/$id" > /dev/null && echo "old copy $id deleted"
             elif [ -n "$nid" ]; then echo "old copy went out meanwhile ($st): removing the new one"; curl -fsS -X DELETE "$TRPILOT_URL/api/reels/$nid" > /dev/null; fi
             done_n=$((done_n+1)); echo "::endgroup::"; sleep 20
-          done < /tmp/todo.tsv
+          done 3< /tmp/todo.tsv   # fd 3: the tools below must not eat the list from stdin
           echo "redubbed $done_n reels"
