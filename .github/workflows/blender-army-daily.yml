@@ -1,8 +1,8 @@
 name: Daily 3D story
 run-name: "Daily 3D story: ${{ inputs.job || github.event_name }}"
 # Making: one true story of the Indian Defence Forces: voice (Achird) -> 3D scenes -> finished reel in a release.
-# Posting: at 6:00 AM India the oldest finished reel goes through TR pilot's story queue to the main Instagram profile (tools/story_post.mjs). No input needed for either.
-# GitHub's timer is often hours late or skips a run. So the job "clock" keeps the time itself: it sleeps, starts the posting at 5:30 AM and again at 7:00
+# Posting: at 1:00 PM India (rd, 26 Dec 2026; before that 6:00 AM) the oldest finished reel goes through TR pilot's story queue to the main Instagram profile (tools/story_post.mjs). No input needed for either.
+# GitHub's timer is often hours late or skips a run. So the job "clock" keeps the time itself: it sleeps, starts the posting at 12:00 noon and again at 1:45 PM
 # (the second finds that today's reel is up and stops), and before it ends it starts the next clock. The timers below are the safety net: each one starts the clock again if it ever stopped.
 # Everything lives on the branch below; the timer only works from the repository's main branch.
 # By hand: push blender/army/FACTORY with STORY=<name> UPLOAD=yes|no, or press "Run workflow".
@@ -10,20 +10,20 @@ on:
   schedule:
     - cron: "40 18 * * *"      # 12:10 AM India
     - cron: "40 8 * * *"       # 2:10 PM India, after the free voice limit resets (only fills up the waiting reels)
-    - cron: "7 23 * * *"       # 4:37 AM, posting from here on
-    - cron: "37 23 * * *"      # 5:07
-    - cron: "7 0 * * *"        # 5:37
-    - cron: "37 0 * * *"       # 6:07
-    - cron: "17 1 * * *"       # 6:47
-    - cron: "17 2 * * *"       # 7:47
-    - cron: "47 4 * * *"       # 10:17
+    - cron: "37 5 * * *"       # 11:07 AM, posting from here on (before noon it only wakes the clock)
+    - cron: "7 6 * * *"        # 11:37
+    - cron: "37 6 * * *"       # 12:07 PM
+    - cron: "7 7 * * *"        # 12:37
+    - cron: "47 7 * * *"       # 1:17
+    - cron: "47 8 * * *"       # 2:17
+    - cron: "17 11 * * *"      # 4:47
   workflow_dispatch:
     inputs:
       story: {description: "Story folder (empty = next one)", default: ""}
-      upload: {description: "Queue it for the 6 AM post (yes/no)", default: "yes"}
+      upload: {description: "Queue it for the 1 PM post (yes/no)", default: "yes"}
       job: {description: "make a reel, or post the next one", default: "make", type: choice, options: [make, post, clock]}
       dry: {description: "Posting: only show what would be posted (yes/no)", default: "yes"}
-      now: {description: "Posting: straight away instead of at 6 AM (yes/no)", default: "no"}
+      now: {description: "Posting: straight away instead of at 1 PM (yes/no)", default: "no"}
   push:
     branches: ["claude/project-thread-3g8wwc"]
     paths: ["blender/army/FACTORY"]
@@ -130,7 +130,7 @@ jobs:
           git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
           git add covers; git commit -qm "Cover: $NAME" || true; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done; echo "SHA=$(git rev-parse HEAD)" >> $GITHUB_ENV
           TAG="army-$NAME-$(date -u +%Y%m%d-%H%M)"; echo "TAG=$TAG" >> $GITHUB_ENV; gh release create "$TAG" /tmp/reel/$NAME.mp4 /tmp/reel/cover.jpg /tmp/reel/caption.txt --title "3D story: $NAME" --notes-file /tmp/reel/caption.txt --target "$(git rev-parse HEAD)" || true
-      - name: Queue it for the 6 AM post
+      - name: Queue it for the 1 PM post
         if: needs.prep.outputs.upload != 'no'
         run: |
           cd blender/army; git checkout -q -- .; git pull -q --rebase; python factory.py done $NAME "$TAG"; git add factory.json; git diff --cached --quiet || git commit -qm "Reel ready: $NAME"; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
@@ -149,9 +149,9 @@ jobs:
         run: |
           start() { for i in 1 2 3 4 5; do gh api -X POST "repos/${{ github.repository }}/actions/workflows/blender-army-daily.yml/dispatches" -f ref=main "$@" && return; sleep 30; done; }
           trap 'start -f "inputs[job]=clock"' EXIT
-          left=$(( ( $(TZ=Asia/Kolkata date -d "05:30" +%s) - $(date +%s) + 86400 ) % 86400 )); echo "$((left/60)) minutes to 5:30 AM India"
-          if [ $left -gt 14400 ]; then n=$((left-14400)); [ $n -gt 18000 ] && n=18000; sleep $n; exit 0; fi
-          sleep $left; start -f "inputs[job]=post" -f "inputs[dry]=no"; start -f "inputs[job]=make"; sleep 5400; start -f "inputs[job]=post" -f "inputs[dry]=no"
+          left=$(( ( $(TZ=Asia/Kolkata date -d "12:00" +%s) - $(date +%s) + 86400 ) % 86400 )); echo "$((left/60)) minutes to noon India"
+          if [ $left -gt 10800 ]; then n=$((left-10800)); [ $n -gt 18000 ] && n=18000; sleep $n; exit 0; fi
+          sleep $left; start -f "inputs[job]=post" -f "inputs[dry]=no"; start -f "inputs[job]=make"; sleep 6300; start -f "inputs[job]=post" -f "inputs[dry]=no"
   wake-clock:
     if: github.event_name == 'schedule' || github.event_name == 'push'
     runs-on: ubuntu-24.04
@@ -174,6 +174,7 @@ jobs:
       - name: Post
         run: |
           pip install -q pyyaml; today=$(TZ=Asia/Kolkata date +%F); if [ "$DRY" = 0 ] && [[ "$today" < "$START" ]]; then echo "starts on $START"; exit 0; fi
+          if [ "$DRY" = 0 ] && [ "${{ inputs.now }}" != yes ] && h=$(TZ=Asia/Kolkata date +%-H) && { [ $h -lt 11 ] || [ $h -ge 14 ]; }; then echo "the story goes out between 1 and 2 PM India, never at another hour (other reels have those)"; exit 0; fi
           cd blender/army; n=$(python factory.py next); [ -n "$n" ] || { echo "nothing to post now"; [ "$(python factory.py state)" = empty ] && exit 1 || exit 0; }
           tag=$(python -c "import json;print(json.load(open('factory.json')).get('release',{}).get('$n',''))"); [ -n "$tag" ] || tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[]|select(.tag_name|startswith(\"army-$n-20\"))]|sort_by(.created_at)|last|.tag_name // empty"); [ -n "$tag" ] || { echo "$n has no release"; exit 1; }
           echo "today: $n from $tag"; mkdir -p /tmp/r; gh release download "$tag" -R "$GITHUB_REPOSITORY" -D /tmp/r --clobber; link=$(awk -v n="$n" '$1==n{print $2}' covers/links.txt); [ -z "$link" ] || { curl -sf --retry 4 -o /tmp/r/l.mp4 "$link" && mv /tmp/r/l.mp4 /tmp/r/$n.mp4 && echo "newer file from links.txt"; } || true; [ $(stat -c%s /tmp/r/$n.mp4) -lt 95000000 ] || { ../../tools/apt.sh ffmpeg; ffmpeg -v error -y -i /tmp/r/$n.mp4 -c:v libx264 -preset medium -b:v 11M -maxrate 13M -bufsize 20M -c:a copy /tmp/r/s.mp4 && mv /tmp/r/s.mp4 /tmp/r/$n.mp4; }      # TR pilot storage takes 100 MB at most

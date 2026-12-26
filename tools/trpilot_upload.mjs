@@ -2,7 +2,7 @@
 //   1. POST /api/storage/sign  -> upload target   2. upload the MP4 there   3. POST /api/reels (lands in the Trial Pool)
 // usage: node tools/trpilot_upload.mjs <mp4> "<title>" [--dry-run]
 // env: TRPILOT_URL (default https://trpilot.vercel.app), TRPILOT_PASSWORD (only if TR pilot's password lock is on),
-//      TRPILOT_DEST=main (3D stories: nothing is sent, they are posted to Instagram directly at 6 AM), TRPILOT_CAPTION (path of a text file), TRPILOT_COVER (public picture address)
+//      TRPILOT_DEST=main (3D stories: nothing is sent, they are posted to Instagram by tools/story_post.mjs at 1 PM), TRPILOT_CAPTION (path of a text file), TRPILOT_COVER (public picture address)
 //      TRPILOT_BUCKET (optional Series Bucket id; empty = General Trial Pool)
 import fs from "node:fs";
 import path from "node:path";

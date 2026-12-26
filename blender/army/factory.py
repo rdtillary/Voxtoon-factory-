@@ -1,5 +1,5 @@
 """The daily story factory: small steps used by .github/workflows/blender-army-daily.yml
-python factory.py pick            -> name of the next story, or nothing when enough finished reels already wait for their 6 AM post (STORY=name forces one, KEEP = how many may wait)
+python factory.py pick            -> name of the next story, or nothing when enough finished reels already wait for their 1 PM post (STORY=name forces one, KEEP = how many may wait)
 python factory.py voice NAME ASR  -> records the narration in one take, times it and plans the shots; a take that does not match the script is thrown away
 python factory.py frames NAME DIR -> joins rendered frames into stories/NAME/shots, copies the frame before for the odd missing one
 python factory.py cover NAME OUT  -> OUT/cover.jpg from the scene named in "cover:"

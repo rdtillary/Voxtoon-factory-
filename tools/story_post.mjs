@@ -1,13 +1,16 @@
 // Posts today's finished 3D story to the main Instagram profile through TrialReel Pilot, at the time in POST_AT (India).
 // The reel waits in its GitHub release, goes into TR pilot's "main" story queue shortly before, and is published from there on the minute,
-// so TR pilot's own timer is not needed. If publishing fails, the reel stays in that queue and TR pilot's 07:00 story slot is the second chance.
+// so TR pilot's own timer is not needed. If publishing fails, the reel stays in that queue and TR pilot's 14:00 story slot is the second chance.
 // After that it goes to YouTube Shorts too (rd, 25 Dec 2026).
 // Safe to run again at any time: a reel that is already in TR pilot is found by its title and never sent twice.
 // usage: node tools/story_post.mjs <story name> <folder with NAME.mp4, caption.txt> <title> <cover address>   -> last line: POSTED <instagram address>
-// env: TRPILOT_URL, TRPILOT_PASSWORD (only if the password lock is on), POST_AT (default 06:00), DRY=1 (nothing is sent)
+// env: TRPILOT_URL, TRPILOT_PASSWORD (only if the password lock is on), POST_AT (default 13:00), DRY=1 (nothing is sent)
 import fs from "node:fs";
 const [name, dir, title, cover] = process.argv.slice(2), BASE = (process.env.TRPILOT_URL || "https://trpilot.vercel.app").replace(/\/$/, ""), dry = process.env.DRY === "1";
 const sleep = (s) => new Promise((r) => setTimeout(r, s * 1000));
+const [h, m] = (process.env.POST_AT || "13:00").split(":").map(Number), day = 86400000, ist = 19800000;
+const at = Math.floor((Date.now() + ist) / day) * day - ist + (h * 60 + m) * 60000, early = (at - Date.now()) / 1000 - 30 * 60;
+if (!dry && early > 0 && early < 4 * 3600) { console.log("waiting", Math.round(early / 60), "minutes, the reel goes into TR pilot half an hour before", process.env.POST_AT || "13:00"); await sleep(early); }
 let cookie = "";
 const call = async (p, body, method) => {
   const r = await fetch(BASE + p, { method: method || (body ? "POST" : "GET"), headers: { "Content-Type": "application/json", ...(cookie ? { cookie } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(280000) });
@@ -38,9 +41,8 @@ if (!reel) {
 }
 if (dry) { console.log("already in TR pilot:", reel.status); process.exit(0); }
 
-const [h, m] = (process.env.POST_AT || "06:00").split(":").map(Number), day = 86400000, ist = 19800000;
-const at = Math.floor((Date.now() + ist) / day) * day - ist + (h * 60 + m) * 60000, left = (at - Date.now()) / 1000;
-if (left > 0 && left < 4 * 3600) { console.log("waiting", Math.round(left / 60), "minutes for", process.env.POST_AT || "06:00"); await sleep(left); }
+const left = (at - Date.now()) / 1000;
+if (left > 0 && left < 4 * 3600) { console.log("waiting", Math.round(left / 60), "minutes for", process.env.POST_AT || "13:00"); await sleep(left); }
 const live = (r) => r?.status === "published_to_id", busy = (r) => r?.status === "publishing_to_id";
 for (let k = 1; k <= 4; k++) {
   reel = await find(); if (live(reel)) break;
