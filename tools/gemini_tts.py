@@ -102,6 +102,8 @@ if __name__ == "__main__":
     for ln in lines:
         if only and ln["id"] not in only:
             continue
+        if os.environ.get("SKIP_DONE") and os.path.exists(os.path.join(out, ln["id"] + ".wav")):
+            continue
         print(f"{ln['id']} ({ln.get('voice', 'Sadaltager')}) ...", flush=True)
         pcm = trim(synth(ln, model, ks, state))
         write(os.path.join(out, ln["id"] + ".wav"), pcm)
