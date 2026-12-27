@@ -1,0 +1,57 @@
+name: Lalit daily 11 AM
+run-name: "Lalit daily: ${{ inputs.job || github.event_name }}"
+# Posts the day's "Lalit ki SSB" episode to the main Instagram page at 11:00 AM India through TR Pilot.
+# Episodes, captions and dates live on the branch below (lalit/schedule.json, lalit/reels/). Nothing here needs touching day to day.
+# GitHub's timer is often late, so the job "clock" keeps the time itself: it sleeps until 10:20 AM India, starts the post,
+# and before it ends starts the next clock. The timers below only restart the clock if it ever stopped, and post as a fallback.
+on:
+  schedule:
+    - cron: "50 4 * * *"     # 10:20 AM India
+    - cron: "15 5 * * *"     # 10:45
+    - cron: "40 5 * * *"     # 11:10
+    - cron: "10 18 * * *"    # 11:40 PM, only wakes the clock
+  workflow_dispatch:
+    inputs:
+      job: {description: "post (today's episode) or clock", default: "post", type: choice, options: [post, clock]}
+      now: {description: "post at once instead of 11:00 (yes/no)", default: "no"}
+      dry: {description: "only show what would be posted (yes/no)", default: "no"}
+concurrency: {group: "${{ inputs.job == 'clock' && 'lalit-clock' || 'lalit-post' }}", cancel-in-progress: false}
+env:
+  BRANCH: claude/project-thread-lnb5nw
+permissions:
+  contents: write
+  actions: write
+jobs:
+  post:
+    if: ${{ (github.event_name == 'schedule' && github.event.schedule != '10 18 * * *') || (github.event_name == 'workflow_dispatch' && inputs.job == 'post') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env: {GH_TOKEN: "${{ github.token }}", TRPILOT_URL: "${{ vars.TRPILOT_URL }}", TRPILOT_PASSWORD: "${{ secrets.TRPILOT_PASSWORD }}", NOW: "${{ inputs.now }}", DRY: "${{ inputs.dry == 'yes' && '1' || '0' }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ env.BRANCH }}"}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: bash lalit/run.sh
+  clock:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.job == 'clock' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - name: Wait and start the posting
+        run: |
+          start() { for i in 1 2 3 4 5; do gh api -X POST "repos/${{ github.repository }}/actions/workflows/lalit-daily.yml/dispatches" -f ref=main "$@" && return; sleep 30; done; }
+          trap 'start -f "inputs[job]=clock"' EXIT
+          left=$(( ( $(TZ=Asia/Kolkata date -d "10:20" +%s) - $(date +%s) + 86400 ) % 86400 )); echo "$((left/60)) minutes to 10:20 AM India"
+          if [ $left -gt 10800 ]; then n=$((left-10800)); [ $n -gt 18000 ] && n=18000; sleep $n; exit 0; fi
+          sleep $left; start -f "inputs[job]=post" -f "inputs[now]=no"; sleep 600
+  wake-clock:
+    if: ${{ github.event_name == 'schedule' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - run: |
+          n=$(for s in queued in_progress pending waiting; do gh api "repos/${{ github.repository }}/actions/workflows/lalit-daily.yml/runs?status=$s&event=workflow_dispatch&per_page=50" --jq '.workflow_runs[]|select(.display_title|contains("clock"))|.id'; done | wc -l)
+          [ "$n" -gt 0 ] && echo "the clock is running" || gh api -X POST "repos/${{ github.repository }}/actions/workflows/lalit-daily.yml/dispatches" -f ref=main -f "inputs[job]=clock"
