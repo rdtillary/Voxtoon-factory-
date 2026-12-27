@@ -4,7 +4,8 @@
 # lalit/posted.txt: one line per posted day "YYYY-MM-DD <instagram address>". Safe to run many times a day.
 set -u
 today=$(TZ=Asia/Kolkata date +%F); h=$(TZ=Asia/Kolkata date +%-H)
-grep -q "^$today " lalit/posted.txt 2>/dev/null && { echo "today's Lalit reel is already up"; exit 0; }
+[ "${DRY:-0}" = 1 ] || ! grep -q "^$today " lalit/posted.txt 2>/dev/null || { echo "today's Lalit reel is already up"; exit 0; }
+: # 2>/dev/null && { echo "today's Lalit reel is already up"; exit 0; }
 [ "${NOW:-no}" = yes ] || { [ $h -ge 10 ] && [ $h -lt 12 ]; } || { echo "Lalit posts between 10 AM and noon India only (now $h h)"; exit 0; }
 mkdir -p /tmp/l
 python3 - "$today" <<'PY' || { echo "no Lalit episode for $today"; exit 0; }
