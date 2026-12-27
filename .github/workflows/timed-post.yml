@@ -1,0 +1,35 @@
+name: Timed post
+# Push timed_posts/<name>/post.json (with the mp4, cover.jpg and caption.txt next to it) on a claude/** branch: the reel goes to the main Instagram page at its time, once.
+# One job may last 6 hours, so the first one checks everything and sleeps until 3 hours before; the second one posts.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["timed_posts/**/post.json"]
+permissions:
+  contents: read
+env: {TRPILOT_URL: "${{ vars.TRPILOT_URL }}", TRPILOT_PASSWORD: "${{ secrets.TRPILOT_PASSWORD }}"}
+jobs:
+  wait:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    outputs: {dir: "${{ steps.f.outputs.dir }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - id: f
+        run: |
+          d=$(git diff --name-only HEAD~1 HEAD -- timed_posts | grep post.json$ | head -1 | xargs dirname); echo "dir=$d" >> $GITHUB_OUTPUT
+          DRY=1 node timed_posts/post.mjs "$d" x
+          left=$(( $(date -d "$(jq -r .at $d/post.json)" +%s) - $(date +%s) - 10800 )); [ $left -gt 20400 ] && { echo "more than 8.5 hours ahead"; exit 1; }
+          echo "sleeping $((left/60)) minutes"; [ $left -le 0 ] || sleep $left
+  post:
+    needs: wait
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node timed_posts/post.mjs "${{ needs.wait.outputs.dir }}" "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/${{ needs.wait.outputs.dir }}/cover.jpg"
