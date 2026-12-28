@@ -183,6 +183,7 @@ jobs:
               for i in 1 2 3 4 5; do git fetch -q origin $BRANCH && git reset -q --hard origin/$BRANCH && (cd blender/army && python factory.py other galti) && { git diff --quiet || { git commit -qam "Today: a galtiyan reel instead of a story" && git push -q origin HEAD:$BRANCH; }; } && break; sleep 6; done; exit 0
             fi
             [ "$rc" = 10 ] || exit "$rc"
+            if ! [[ "$today" < "2026-12-29" || "$today" > "2027-01-02" ]]; then echo "29 December to 2 January: only the galtiyan series, no story (rd, 28 Dec 2026)"; exit 1; fi
           fi
           cd blender/army; n=$(python factory.py next); [ -n "$n" ] || { echo "nothing to post now"; [ "$(python factory.py state)" = empty ] && exit 1 || exit 0; }
           tag=$(python -c "import json;print(json.load(open('factory.json')).get('release',{}).get('$n',''))"); [ -n "$tag" ] || tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[]|select(.tag_name|startswith(\"army-$n-20\"))]|sort_by(.created_at)|last|.tag_name // empty"); [ -n "$tag" ] || { echo "$n has no release"; exit 1; }
