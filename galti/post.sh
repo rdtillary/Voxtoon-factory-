@@ -16,7 +16,7 @@ IFS=$'\t' read -r name title <<< "$pick"
 mkdir -p /tmp/galti; cp "$W/galti/reels/$name.mp4" /tmp/galti/; cp "$W/galti/reels/$name.txt" /tmp/galti/caption.txt
 cover="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git -C "$W" rev-parse HEAD)/galti/reels/$name.jpg"
 echo "galti: today is $name"
-node tools/story_post.mjs "$name" /tmp/galti "$title" "$cover" | tee /tmp/galti.log; ok=${PIPESTATUS[0]}
+YOUTUBE=off node tools/story_post.mjs "$name" /tmp/galti "$title" "$cover" | tee /tmp/galti.log; ok=${PIPESTATUS[0]}
 [ "${DRY:-0}" = 1 ] && exit "$ok"
 [ "$ok" = 0 ] || exit 1
 url=$(grep '^POSTED ' /tmp/galti.log | cut -d' ' -f2)
