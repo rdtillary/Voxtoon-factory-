@@ -17,7 +17,7 @@ jobs:
       - run: pip install -q pyyaml numpy
       - env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
-          TAKES: "2"
+          TAKES: "1"
           SKIP_DONE: "1"
         run: |
           # take 1 of every reel first, so a quota stop still leaves one full set; every reel is saved as soon as it is voiced
