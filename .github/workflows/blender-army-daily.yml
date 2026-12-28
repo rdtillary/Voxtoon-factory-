@@ -175,6 +175,15 @@ jobs:
         run: |
           pip install -q pyyaml; today=$(TZ=Asia/Kolkata date +%F); if [ "$DRY" = 0 ] && [[ "$today" < "$START" ]]; then echo "starts on $START"; exit 0; fi
           if [ "$DRY" = 0 ] && [ "${{ inputs.now }}" != yes ] && h=$(TZ=Asia/Kolkata date +%-H) && { [ $h -lt 11 ] || [ $h -ge 14 ]; }; then echo "the story goes out between 1 and 2 PM India, never at another hour (other reels have those)"; exit 0; fi
+          # Every second day this place belongs to the "5 galtiyan" series (rd, 28 Dec 2026), kept on its own branch. 10 = a story day or no such reel waiting; any trouble reading the branch = story day.
+          if [ "${{ inputs.now }}" != yes ] && [ "$(cd blender/army && python factory.py state)" != posted ]; then
+            rc=10; if git fetch -q --depth 1 origin claude/project-thread-jukkgn && git show FETCH_HEAD:galti/post.sh > /tmp/galti.sh && [ -s /tmp/galti.sh ]; then rc=0; bash /tmp/galti.sh || rc=$?; else echo "galti: branch not readable, story day"; fi
+            if [ "$rc" = 0 ] && [ "$DRY" = 0 ]; then      # factory.json remembers the day, so no story follows and the "did not post" alert stays quiet
+              git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
+              for i in 1 2 3 4 5; do git fetch -q origin $BRANCH && git reset -q --hard origin/$BRANCH && (cd blender/army && python factory.py other galti) && { git diff --quiet || { git commit -qam "Today: a galtiyan reel instead of a story" && git push -q origin HEAD:$BRANCH; }; } && break; sleep 6; done; exit 0
+            fi
+            [ "$rc" = 10 ] || exit "$rc"
+          fi
           cd blender/army; n=$(python factory.py next); [ -n "$n" ] || { echo "nothing to post now"; [ "$(python factory.py state)" = empty ] && exit 1 || exit 0; }
           tag=$(python -c "import json;print(json.load(open('factory.json')).get('release',{}).get('$n',''))"); [ -n "$tag" ] || tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "[.[]|select(.tag_name|startswith(\"army-$n-20\"))]|sort_by(.created_at)|last|.tag_name // empty"); [ -n "$tag" ] || { echo "$n has no release"; exit 1; }
           echo "today: $n from $tag"; mkdir -p /tmp/r; gh release download "$tag" -R "$GITHUB_REPOSITORY" -D /tmp/r --clobber; link=$(awk -v n="$n" '$1==n{print $2}' covers/links.txt); [ -z "$link" ] || { curl -sf --retry 4 -o /tmp/r/l.mp4 "$link" && mv /tmp/r/l.mp4 /tmp/r/$n.mp4 && echo "newer file from links.txt"; } || true; [ $(stat -c%s /tmp/r/$n.mp4) -lt 95000000 ] || { ../../tools/apt.sh ffmpeg; ffmpeg -v error -y -i /tmp/r/$n.mp4 -c:v libx264 -preset medium -b:v 11M -maxrate 13M -bufsize 20M -c:a copy /tmp/r/s.mp4 && mv /tmp/r/s.mp4 /tmp/r/$n.mp4; }      # TR pilot storage takes 100 MB at most

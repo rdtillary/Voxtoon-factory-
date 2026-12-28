@@ -8,6 +8,7 @@ python factory.py done NAME TAG   -> remembers that the story is made, and the r
 python factory.py next            -> name of the reel to post now: the oldest finished one that is not on Instagram yet (nothing when none, or when one was posted today)
 python factory.py try NAME        -> counts one more attempt to make it; post_fail NAME = one more failed post (three put it behind the others)
 python factory.py state           -> 'posted' when today's reel is up, 'empty' when no finished reel is left
+python factory.py other SERIES     -> today's place went to another series (factory.json "other"), so no story is posted today
 python factory.py posted NAME URL -> remembers that the reel is on Instagram, so it is never posted twice"""
 import sys,os,json,yaml,subprocess,glob,re,time
 H=os.path.dirname(os.path.abspath(__file__));os.chdir(H);cmd=sys.argv[1];name=sys.argv[2] if len(sys.argv)>2 else '';d=f'stories/{name}';py=sys.executable
@@ -83,8 +84,9 @@ elif cmd=='done':
     if len(sys.argv)>3 and sys.argv[3]:STATE.setdefault('release',{})[name]=sys.argv[3]
     json.dump(STATE,open('factory.json','w'),indent=1)
 elif cmd=='next':
-    if any(v['date']==today for v in STATE['posted'].values()):print('one reel is already posted today',file=sys.stderr)
+    if any(v['date']==today for v in STATE['posted'].values()) or today in STATE.get('other',{}):print('one reel is already posted today',file=sys.stderr)
     elif wait:print(wait[0])
 elif cmd in('try','post_fail'):k={'try':'tries','post_fail':'post_fails'}[cmd];STATE.setdefault(k,{})[name]=n_(k,name)+1;json.dump(STATE,open('factory.json','w'),indent=1)      # counts attempts
-elif cmd=='state':print('posted' if any(v['date']==today for v in STATE['posted'].values()) else 'waiting' if wait else 'empty')
+elif cmd=='state':print('posted' if any(v['date']==today for v in STATE['posted'].values()) or today in STATE.get('other',{}) else 'waiting' if wait else 'empty')
+elif cmd=='other':STATE.setdefault('other',{})[today]=name;json.dump(STATE,open('factory.json','w'),indent=1)
 elif cmd=='posted':STATE['posted'][name]={'date':today,'url':sys.argv[3]};json.dump(STATE,open('factory.json','w'),indent=1)
