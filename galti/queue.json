@@ -1,0 +1,16 @@
+{
+ "start": "2026-12-29",
+ "every_days": 2,
+ "reels": [
+  {"name": "galti-jawab", "title": "SSB interview ke 5 galat jawab"},
+  {"name": "galti-body", "title": "SSB body language ki 5 galtiyan"},
+  {"name": "galti-trap", "title": "IO ke 5 trap sawaal"},
+  {"name": "galti-gd", "title": "SSB GD ki 5 galtiyan"},
+  {"name": "galti-exit", "title": "SSB interview khatam hote hi 5 galtiyan"},
+  {"name": "galti-ppdt", "title": "PPDT ki 5 galtiyan"},
+  {"name": "galti-waiting", "title": "SSB waiting room ki 5 galtiyan"},
+  {"name": "galti-piq", "title": "PIQ form ki 5 galtiyan"},
+  {"name": "galti-lecturette", "title": "Lecturette ki 5 galtiyan"},
+  {"name": "galti-conference", "title": "SSB conference ki 5 galtiyan"}
+ ]
+}
