@@ -222,7 +222,7 @@ jobs:
             gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true
           done
       - name: Start the next reels now (GitHub often skips the hourly timer)
-        if: needs.prep.outputs.reels != '[]' && needs.prep.outputs.reels != ''
+        if: github.ref == 'refs/heads/main' && needs.prep.outputs.reels != '[]' && needs.prep.outputs.reels != ''   # a run on another branch never starts the automatic factory
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/reel.yml/dispatches" -f ref=main -f "inputs[reels]=auto-chain" || true
