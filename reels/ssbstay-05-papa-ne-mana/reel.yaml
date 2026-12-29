@@ -1,0 +1,1209 @@
+title: Papa ne mana kar diya (SSB Stay)
+manual: true
+type: story
+voice: Achird
+tempo: 1.1
+hold: 1.4
+paid: 0.4
+whoosh: own
+cover:
+  frame: 48
+  top: PAPA NE CALL LETTER RAKH DIYA
+  big: NAHI JAANA|SSB!
+  sub: Phir almari se jo nikla...
+caption: 'Papa ne call letter mez par rakh diya: "Nahi jaana SSB." Phir almari se ek purana lifafa nikla... 💔
+
+
+  Kabhi kabhi papa mana nahi karte. Wo bas darte hain.
+
+
+  Kharche ka hisaab aise banao: train sleeper, ghar ka dabba, aur rukne ke liye @ssbstay.in, SSB candidates ke liye bahut affordable dormitory, Jalandhar, Prayagraj aur Bhopal mein.
+
+
+  Ye reel apne papa ko bhejo ❤️ Taiyari ke liye comment karo PRO 📩
+
+
+  (Kahani aur characters kaalpanik hain)
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #indianarmy #ssbstay #ssbarena #paidpartnership'
+texts:
+  story:
+    drill: AI INTERVIEW
+    srt: Papa ne kaise support kiya?
+    typed: 'Sir, unhone kaha: tu ja'
+    papers:
+      his:
+        title: HISAAB
+        lines:
+        - 'Train: sleeper class'
+        - 'Khaana: ghar ka dabba'
+        - 'Rukna: SSB Stay'
+        - Affordable dormitory
+        head: '#1f49c0'
+        px: 100
+      old:
+        title: CALL LETTER
+        old: 1
+        head: '#7a4a1c'
+        ink: '#4a2a10'
+        lines:
+        - SSB INTERVIEW
+        - 'Saal: 2001'
+        - 'Naam: Suresh Kumar'
+        - 'Reporting: 8:00 AM'
+        nopen: 1
+        px: 104
+    end2: PRO
+    end3: Link seedha DM mein
+    tagB: SSB
+    stages:
+      end:
+        set: study
+        phone: true
+        rig:
+          key:
+          - 0.4
+          - 3.0
+          - 3.6
+          - 0.6
+          - 1.0
+          - 0.3
+          - 40
+          r1:
+          - -2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#ffd08a'
+          r2:
+          - 2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#a8f0e4'
+          fill:
+          - 0.6
+          - 1.8
+          - 2.0
+          - 2.0
+        who:
+          arv:
+            at:
+            - 0.62
+            - -0.2
+            ry: 0
+            f: confident
+            h: lap
+            g: lens
+            sit: 1
+      'no':
+        set: home
+        who:
+          papa5:
+            at:
+            - -0.36
+            - -0.15
+            ry: 14
+            f: angry
+            h: read
+            hold: letter
+          arv:
+            at:
+            - 0.55
+            - -0.35
+            ry: -26
+            f: sad
+            h: clasp
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.0
+          - 0
+          - 1.05
+          - 0
+          - 34
+          r1:
+          - 1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.4
+          - 2.4
+        light: in
+        sky: night
+      table:
+        set: home
+        who:
+          papa5:
+            at:
+            - -0.36
+            - -0.15
+            ry: 14
+            f: stern
+            h: folded
+          arv:
+            at:
+            - 0.55
+            - -0.35
+            ry: -26
+            f: sad
+            h: idle
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.0
+          - 0
+          - 1.05
+          - 0
+          - 34
+          r1:
+          - 1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.4
+          - 2.4
+        light: in
+        sky: night
+        cut: 1
+        props:
+          letter: 1
+      write:
+        set: home
+        who:
+          arv:
+            at:
+            - 0.0
+            - 0.1
+            ry: 0
+            f: resolve
+            h: scribble
+            sit: 1
+            g: down
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.1
+          - 0
+          - 1.05
+          - 0.1
+          - 34
+          r1:
+          - 1.7
+          - 2.7
+          - -1.7999999999999998
+          - 0
+          - 1.2
+          - 0.1
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.7999999999999998
+          - 0
+          - 1.2
+          - 0.1
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.5
+          - 2.4
+        light: dim
+        sky: night
+        props:
+          hisab: 1
+      his:
+        set: desk
+        who: {}
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.0
+          - 0
+          - 1.05
+          - 0
+          - 40
+          r1:
+          - 1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.4
+          - 2.4
+        light: in
+        paper: his
+      dorm:
+        set: dorm
+        who:
+          arv:
+            at:
+            - -0.78
+            - 1.32
+            ry: 34
+            f: happy
+            h: thumb
+            sit: 1
+            y: 0.06
+            pack: 0
+          b2:
+            at:
+            - 0.85
+            - -0.42
+            ry: -40
+            f: happy
+            h: wave
+            sit: 1
+            y: 0.06
+          harp:
+            at:
+            - -0.85
+            - -2.2
+            ry: 40
+            f: happy
+            h: tea
+            hold: cup
+            sit: 1
+            y: 0.06
+          b3:
+            at:
+            - 0.85
+            - 1.3
+            ry: -40
+            f: calm
+            h: read
+            hold: copy
+            sit: 1
+            y: 0.06
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 4.2
+          - 0
+          - 1.05
+          - 1.2
+          - 36
+          r1:
+          - 1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.5999999999999996
+          - 2.4
+        light: in
+        sky: night
+      tea:
+        set: home
+        who:
+          papa5:
+            at:
+            - 0.0
+            - 0.05
+            ry: 0
+            f: calm
+            h: read
+            hold: list
+            sit: 1
+            g: down
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.0
+          - 0
+          - 1.05
+          - 0
+          - 34
+          r1:
+          - 1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.4
+          - 2.4
+        light: dawn
+        sky: dawn
+        props:
+          tea: 1
+          hisab: 0
+      alm:
+        set: home
+        who:
+          papa5:
+            at:
+            - 0.75
+            - -0.75
+            ry: 150
+            f: sad
+            h: give
+        rig:
+          key:
+          - 1.5
+          - 2.9
+          - 2.1
+          - 0.9
+          - 1.05
+          - -0.9
+          - 34
+          r1:
+          - 2.6
+          - 2.7
+          - -2.8
+          - 0.9
+          - 1.2
+          - -0.9
+          - 24
+          - '#ffb46a'
+          r2:
+          - -0.7999999999999999
+          - 2.7
+          - -2.8
+          - 0.9
+          - 1.2
+          - -0.9
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0.9
+          - 2.0
+          - 1.5
+          - 2.4
+        light: dawn
+        sky: dawn
+        props:
+          alm:
+          - 0
+          - 1
+          - alm
+          - 26
+          tea: 1
+      env:
+        set: home
+        who:
+          papa5:
+            at:
+            - 0.1
+            - -0.1
+            ry: 0
+            f: moved
+            h: read
+            hold: old
+            g: down
+        rig:
+          key:
+          - 0.7
+          - 2.9
+          - 3.0
+          - 0.1
+          - 1.05
+          - 0
+          - 34
+          r1:
+          - 1.8
+          - 2.7
+          - -1.9
+          - 0.1
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.5999999999999999
+          - 2.7
+          - -1.9
+          - 0.1
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0.1
+          - 2.0
+          - 2.4
+          - 2.4
+        light: dawn
+        sky: dawn
+        props:
+          tea: 1
+      old:
+        set: desk
+        who: {}
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.0
+          - 0
+          - 1.05
+          - 0
+          - 38
+          r1:
+          - 1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.4
+          - 2.4
+        light: in
+        paper: old
+      two:
+        set: home
+        who:
+          papa5:
+            at:
+            - -0.32
+            - -0.1
+            ry: 22
+            f: tears
+            h: read
+            hold: old
+          arv:
+            at:
+            - 0.46
+            - -0.15
+            ry: -30
+            f: startled
+            h: idle
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.0
+          - 0
+          - 1.05
+          - 0
+          - 34
+          r1:
+          - 1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.4
+          - 2.4
+        light: dawn
+        sky: dawn
+        cut: 1
+        props:
+          tea: 1
+      go:
+        set: home
+        who:
+          papa5:
+            at:
+            - -0.3
+            - -0.1
+            ry: 26
+            f: moved
+            h: shoulderL
+          arv:
+            at:
+            - 0.34
+            - -0.12
+            ry: -24
+            f: tears
+            h: heart
+            pack: '#e0602c'
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.0
+          - 0
+          - 1.05
+          - 0
+          - 34
+          r1:
+          - 1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.4
+          - 2.4
+        light: dawn
+        sky: dawn
+        cut: 1
+      out:
+        set: gate
+        who:
+          arv:
+            at:
+            - 0.12
+            - 0.4
+            ry: 0
+            f: resolve
+            h: carry
+            hold: case
+            pack: '#e0602c'
+            from:
+            - 0.5
+            - 2.6
+            walk: 60
+        rig:
+          key:
+          - 0.7
+          - 2.9
+          - 3.5
+          - 0.1
+          - 1.05
+          - 0.5
+          - 44
+          r1:
+          - 1.8
+          - 2.7
+          - -1.4
+          - 0.1
+          - 1.2
+          - 0.5
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.5999999999999999
+          - 2.7
+          - -1.4
+          - 0.1
+          - 1.2
+          - 0.5
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0.1
+          - 2.0
+          - 2.9
+          - 2.4
+        light: dawn
+        sky: dawn
+        props:
+          open: 1
+          report: 1
+    shots:
+      cs_end:
+      - end
+      - - - 0.68
+          - 1.13
+          - 1.6
+        - - 0.62
+          - 1.05
+          - 0.5
+        - 41
+      - - - 0.65
+          - 1.11
+          - 1.5
+        - - 0.62
+          - 1.045
+          - 0.5
+        - 41
+      cs_no:
+      - 'no'
+      - - - -0.145
+          - 1.323
+          - 1.953
+        - - -0.2
+          - 1.25
+          - -0.15
+        - 45
+      - - - -0.001
+          - 1.311
+          - 1.595
+        - - -0.2
+          - 1.25
+          - -0.15
+        - 45
+      cs_noc:
+      - 'no'
+      - - - -0.18
+          - 1.42
+          - 1.22
+        - - -0.36
+          - 1.42
+          - -0.15
+        - 45
+      - - - -0.11
+          - 1.42
+          - 0.976
+        - - -0.36
+          - 1.42
+          - -0.15
+        - 45
+      cs_arvc:
+      - table
+      - - - -0.026
+          - 1.349
+          - 1.19
+        - - 0.55
+          - 1.32
+          - -0.35
+        - 45
+      - - - 0.183
+          - 1.344
+          - 0.973
+        - - 0.55
+          - 1.32
+          - -0.35
+        - 45
+      cs_table:
+      - table
+      - - - 0.052
+          - 1.82
+          - 3.405
+        - - 0.08
+          - 1.08
+          - 0.2
+        - 45
+      - - - 0.29
+          - 1.698
+          - 2.868
+        - - 0.08
+          - 1.08
+          - 0.2
+        - 45
+      cs_write:
+      - write
+      - - - -0.333
+          - 1.479
+          - 2.428
+        - - 0
+          - 1.0
+          - 0.2
+        - 45
+      - - - -0.115
+          - 1.4
+          - 2.077
+        - - 0
+          - 1.0
+          - 0.2
+        - 45
+      cs_his:
+      - his
+      - - - -0.023
+          - 2.681
+          - 1.298
+        - - 0
+          - 0.02
+          - 0
+        - 45
+      - - - 0.019
+          - 2.241
+          - 1.083
+        - - 0
+          - 0.02
+          - 0
+        - 45
+      cs_dorm:
+      - dorm
+      - - - -0.913
+          - 1.501
+          - 4.5
+        - - -0.42
+          - 1.15
+          - 1.2
+        - 45
+      - - - -0.59
+          - 1.443
+          - 3.981
+        - - -0.42
+          - 1.15
+          - 1.2
+        - 45
+      cs_sign:
+      - dorm
+      - - - 0.12
+          - 1.75
+          - 1.2
+        - - 0
+          - 1.8
+          - -4.5
+        - 44
+      - - - 0.0
+          - 1.85
+          - 0.15
+        - - 0
+          - 1.9
+          - -4.5
+        - 44
+      cs_tea:
+      - tea
+      - - - 0.058
+          - 1.37
+          - 2.308
+        - - 0.0
+          - 1.02
+          - 0.1
+        - 45
+      - - - 0.209
+          - 1.312
+          - 1.933
+        - - 0.0
+          - 1.02
+          - 0.1
+        - 45
+      cs_alm:
+      - alm
+      - - - 0.311
+          - 1.459
+          - 2.432
+        - - 1.05
+          - 1.22
+          - -0.9
+        - 45
+      - - - 0.678
+          - 1.419
+          - 1.925
+        - - 1.05
+          - 1.22
+          - -0.9
+        - 45
+      cs_env:
+      - env
+      - - - -0.101
+          - 1.313
+          - 1.662
+        - - 0.1
+          - 1.22
+          - -0.1
+        - 45
+      - - - 0.061
+          - 1.298
+          - 1.38
+        - - 0.1
+          - 1.22
+          - -0.1
+        - 45
+      cs_old:
+      - old
+      - - - -0.023
+          - 2.778
+          - 1.345
+        - - 0
+          - 0.02
+          - 0
+        - 45
+      - - - 0.018
+          - 2.144
+          - 1.036
+        - - 0
+          - 0.02
+          - 0
+        - 45
+      cs_papac:
+      - two
+      - - - -0.135
+          - 1.42
+          - 1.307
+        - - -0.32
+          - 1.42
+          - -0.1
+        - 45
+      - - - -0.079
+          - 1.42
+          - 0.989
+        - - -0.32
+          - 1.42
+          - -0.1
+        - 45
+      cs_two:
+      - two
+      - - - -0.056
+          - 1.351
+          - 2.77
+        - - 0.07
+          - 1.25
+          - -0.12
+        - 45
+      - - - 0.175
+          - 1.334
+          - 2.293
+        - - 0.07
+          - 1.25
+          - -0.12
+        - 45
+      cs_go: &id001
+      - go
+      - - - -0.104
+          - 1.349
+          - 2.735
+        - - 0.02
+          - 1.25
+          - -0.1
+        - 45
+      - - - 0.117
+          - 1.328
+          - 2.127
+        - - 0.02
+          - 1.25
+          - -0.1
+        - 45
+      cs_out:
+      - out
+      - - - 0.214
+          - 1.576
+          - 4.54
+        - - 0.1
+          - 1.5
+          - 0.2
+        - 45
+      - - - 0.51
+          - 1.563
+          - 3.801
+        - - 0.1
+          - 1.5
+          - 0.2
+        - 45
+      cs_outc:
+      - out
+      - - - -0.22
+          - 1.17
+          - 2.677
+        - - 0.12
+          - 1.13
+          - 0.4
+        - 45
+      - - - 0.003
+          - 1.164
+          - 2.318
+        - - 0.12
+          - 1.13
+          - 0.4
+        - 45
+      cs_go2: *id001
+    capY:
+      cs_end: 1770
+      cs_sign: 1560
+      cs_dsign: 1560
+      cs_his: 1700
+      cs_old: 1700
+      cs_papac: 1520
+    cast:
+      arv:
+        seed: 40
+        top: tee
+        body: '#2f6fc0'
+        bodyD: '#1c4682'
+        trim: '#ffc83a'
+        print: NCC
+        printC: '#ffe08a'
+        cuff: '#2f6fc0'
+        hairStyle: side
+        hair: '#2a1d1a'
+        res: 1900
+      b2:
+        seed: 24
+        top: sweater
+        body: '#7a4fb8'
+        bodyD: '#4e2f80'
+        cuff: '#7a4fb8'
+        hairStyle: side
+        hair: '#4a2c1c'
+        hairD: '#2c180e'
+        wide: 1.1
+        res: 1300
+      b3:
+        seed: 26
+        top: tee
+        body: '#2f6fc0'
+        bodyD: '#1c4682'
+        stripes: '#f3f0ea'
+        trim: '#1c4682'
+        cuff: '#2f6fc0'
+        hairStyle: quiff
+        hair: '#1c1614'
+        res: 1300
+      harp:
+        seed: 30
+        top: sweater
+        body: '#c8562f'
+        bodyD: '#8a3416'
+        cuff: '#c8562f'
+        hairStyle: side
+        hat: turban
+        hatC: '#f0a02c'
+        beard: '#1f1512'
+        wide: 1.1
+        res: 1700
+      papa5:
+        seed: 38
+        top: sweater
+        body: '#8a2f3a'
+        bodyD: '#571a24'
+        shirt: '#fbf3df'
+        cuff: '#8a2f3a'
+        hairStyle: side
+        hair: '#a8a4a2'
+        hairD: '#7a7674'
+        brow: '#5a5654'
+        moustache: '#8a8684'
+        glasses: '#2a2226'
+        wide: 1.12
+        res: 2100
+lines:
+- say: इतनी दूर? इतना खर्चा? नहीं जाना SSB।
+  who: papa5
+  voice: Algenib
+  shot:
+  - cs_no@0
+  - cs_noc@0.6944
+  mood: tense
+  face:
+    papa5: doubt@0.0, unimpressed@0.3034, angry@0.6944
+    arv: nervous@0.0, sad@0.6944
+  hands:
+    papa5: read@0.0, wag@0.6944
+  gaze:
+    papa5: no@0.0, lens@0.6944
+  sfx: low_boom@0.6944:-3
+  cap: Itni door?@0.0 | Itna *kharcha?@0.3034 | *NAHI *JAANA SSB@0.6944
+  gap: 0.35
+  maxgap: 0.2
+- say: पापा ने call letter, मेज़ पर रख दिया। आरव ने बहस नहीं की। रात भर बैठकर, एक कागज़ पे पूरा हिसाब लिखा।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_table@0
+  - cs_arvc@0.3202
+  - cs_write@0.5301
+  mood: sad
+  face:
+    arv: sad@0.0, resolve@0.4252
+  sfx: paper_slap@0.1601:-6, pen_scratch@0.6241:-9, pen_scratch@0.859:-9, air@0.4933:-9
+  cap: Papa ne *call *letter mez par rakh diya@0.0 | Aarav ne *behas nahi ki@0.3202 | Raat bhar baithkar ek kaagaz pe poora *HISAAB likha@0.5301
+  gap: 0.3
+  maxgap: 0.2
+- say: Train, sleeper class। खाना, घर का डिब्बा। और रुकना? SSB Stay। SSB candidates के लिए dormitory, बहुत ही affordable दाम में।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_his@0
+  - cs_sign@0.4706
+  - cs_dorm@0.6881
+  mood: hope
+  cue: his1@0.0, his2@0.2119, his3@0.4387, his4@0.4706
+  sfx: pen_scratch@0.0424:-9, pen_scratch@0.2477:-9, sparkle@0.5012:-13, air@-0.0275:-9, air@0.4431:-9
+  cap: Train, *sleeper class@0.0 | Khaana, ghar ka *dabba@0.2119 | Aur *rukna?@0.3908 | *SSB *STAY@0.4706 | SSB candidates ke liye *dormitory@0.5725 | bahut hi *AFFORDABLE daam mein@0.8037
+  gap: 0.35
+  maxgap: 0.2
+- say: सुबह वो कागज़, पापा की चाय के पास रखा था। पापा ने पढ़ा। और बिना कुछ बोले, अलमारी खोली।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_tea@0
+  - cs_alm@0.638
+  mood: sad
+  face:
+    papa5: calm@0.0, startled@0.4859, sad@0.5619
+  cue: alm@0.7647
+  sfx: birds@0.0:-22, thunk@0.7466:-14, air@-0.0423:-9, air@0.5957:-9
+  cap: Subah wo kaagaz papa ki *chai ke paas rakha tha@0.0 | Papa ne *padha@0.4859 | aur bina kuch bole *almari kholi@0.638
+  gap: 0.4
+  maxgap: 0.2
+- say: अंदर से, एक पुराना लिफ़ाफ़ा निकला। उसमें भी, एक call letter था। पच्चीस साल पुराना। पापा का अपना।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_env@0
+  - cs_old@0.381
+  - cs_papac@0.89
+  mood: sad
+  face:
+    papa5: sad@0.0, tears@0.6711
+  cue: old1@0.381, old2@0.5841, old3@0.7368, old4@0.8462
+  sfx: paper_flutter@0.1143:-8, low_boom@0.89:-4, air@-0.0284:-9, air@0.3526:-9, air@0.8616:-9
+  cap: Andar se ek *purana lifafa nikla@0.0 | Usmein bhi ek *CALL *LETTER tha@0.381 | *25 *SAAL purana@0.6711 | !*PAPA *KA *APNA@0.89
+  gap: 0.7
+  maxgap: 0.4
+- say: मेरे पास उस दिन, किराए के पैसे नहीं थे।
+  who: papa5
+  voice: Algenib
+  shot:
+  - cs_papac@0
+  - cs_two@0.715
+  mood: sad
+  face:
+    papa5: tears@0.0
+    arv: startled@0.0, tears@0.715
+  gaze:
+    papa5: down@0.0, lens@0.525
+  cap: Mere paas us din@0.0 | *kiraaye ke paise nahi the@0.525
+  gap: 0.8
+  maxgap: 0.4
+- say: तू जा बेटा। इस बार, हम दोनों की तरफ़ से।
+  who: papa5
+  voice: Algenib
+  shot:
+  - cs_go@0
+  mood: hope
+  face:
+    papa5: moved@0.0, warm@0.3584
+    arv: tears@0.0, moved@0.5844
+  sfx: heartbeat@0.0:-10, sparkle@0.5844:-11
+  cap: '*TU *JA beta@0.0 | Is baar@0.3584 | *hum *dono ki taraf se@0.5844'
+  gap: 0.6
+  maxgap: 0.4
+- say: कभी कभी, पापा मना नहीं करते। वो बस डरते हैं, कि जो उनके साथ हुआ, वो तुम्हारे साथ ना हो।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_out@0
+  - cs_outc@0.5168
+  mood: hope
+  face:
+    arv: resolve@0.0, confident@0.5168
+  sfx: birds@0.0:-20, air@-0.0438:-9
+  cap: Kabhi kabhi papa *mana nahi karte@0.0 | Wo bas *darte hain@0.3197 | ki jo unke saath hua@0.5168 | wo *tumhare saath na ho@0.7752
+  gap: 0.4
+  maxgap: 0.2
+- say: ये reel, अपने पापा को भेजो। और तैयारी शुरू करनी है, तो comment करो PRO, SSB Arena का link, DM में।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_go2@0
+  - cs_end@0.2907
+  mood: hope
+  face:
+    papa5: warm@0.0
+    arv: happy@0.0
+  cue: app1@0.2907, end@0.5217
+  sfx: air@-0.0373:-9, air@0.2534:-9
+  cap: Ye reel apne *PAPA ko bhejo@0.0 | Aur *taiyari shuru karni hai@0.2907 | to comment karo *PRO@0.5217 | SSB Arena ka link *DM mein@0.7193
+  maxgap: 0.2
+  gap: 0.25

@@ -1,0 +1,723 @@
+title: SSB bag check list (SSB Stay)
+manual: true
+type: story
+voice: Achird
+tempo: 1.1
+hold: 1.4
+paid: 0.4
+whoosh: own
+cover:
+  frame: 270
+  top: SAVE KAR LO
+  big: SSB BAG|7 CHEEZEIN
+  sub: Ek bhi chhooti toh problem
+caption: 'SSB bag check: 7 cheezein 📌 Save kar lo, aur us dost ko bhejo jiska SSB aane wala hai.
+
+
+  1️⃣ Call letter, print nikaalkar
+
+  2️⃣ Saare original certificates + photocopy
+
+  3️⃣ Passport size photos, thodi zyada
+
+  4️⃣ Formal kapde + polish kiye joote
+
+  5️⃣ GTO: sports kit + sports shoes
+
+  6️⃣ PIQ ki details ek kaagaz par
+
+  7️⃣ 2 pen, ek taala, roz ki dawai
+
+
+  ⚠️ Final list hamesha tumhare call letter wali hai.
+
+
+  SSB se ek raat pehle ruko: @ssbstay.in, SSB candidates ke liye bahut affordable dormitory, Jalandhar, Prayagraj aur Bhopal mein.
+
+
+  Dimaag ki taiyari? Comment karo PRO 📩
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #indianarmy #ssbstay #ssbarena #paidpartnership'
+texts:
+  story:
+    drill: AI INTERVIEW
+    srt: Apne baare mein batao
+    typed: Sir, mera naam Arjun...
+    papers:
+      cl:
+        title: CALL LETTER
+        lines:
+        - Reporting date
+        - Documents ki list
+        - Photos kitni
+        - Kya saath laana hai
+        stamp: 2 BAAR PADHO
+        good: 1
+        stampY: 0.86
+        nopen: 1
+    end2: PRO
+    end3: Link seedha DM mein
+    tagB: SSB
+    stages:
+      end:
+        set: study
+        phone: true
+        rig:
+          key:
+          - 0.4
+          - 3.0
+          - 3.6
+          - 0.6
+          - 1.0
+          - 0.3
+          - 40
+          r1:
+          - -2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#ffd08a'
+          r2:
+          - 2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#a8f0e4'
+          fill:
+          - 0.6
+          - 1.8
+          - 2.0
+          - 2.0
+        who:
+          arj:
+            at:
+            - 0.62
+            - -0.2
+            ry: 0
+            f: confident
+            h: lap
+            g: lens
+            sit: 1
+      gate:
+        set: gate
+        who:
+          arj:
+            at:
+            - 0.1
+            - 0.9
+            ry: 0
+            f: confident
+            h: carry
+            hold: case
+            pack: '#2f6fc0'
+            g: lens
+          f1:
+            at:
+            - -0.75
+            - -0.6
+            ry: 14
+            f: calm
+            h: read
+            hold: file
+          f2:
+            at:
+            - 0.85
+            - -0.7
+            ry: -16
+            f: calm
+            h: read
+            hold: file
+          offr:
+            at:
+            - -1.35
+            - -1.5
+            ry: 25
+            f: stern
+            h: write
+            hold:
+            - file
+            - 0
+            - 0
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.8
+          - 0
+          - 1.05
+          - 0.8
+          - 44
+          r1:
+          - 1.7
+          - 2.7
+          - -1.0999999999999999
+          - 0
+          - 1.2
+          - 0.8
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.0999999999999999
+          - 0
+          - 1.2
+          - 0.8
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.2
+          - 2.4
+        light: dawn
+        sky: dawn
+        props:
+          open: 1
+          report: 1
+      bag:
+        set: bag
+        who: {}
+        rig:
+          key:
+          - 0.6
+          - 3.4
+          - 1.6
+          - 0
+          - 0
+          - 0.1
+          - 27
+          r1:
+          - -2.2
+          - 2.4
+          - -1.0
+          - 0
+          - 0
+          - 0
+          - 10
+          - '#ffd08a'
+          r2:
+          - 2.2
+          - 2.4
+          - -1.0
+          - 0
+          - 0
+          - 0
+          - 10
+          - '#bcd8ff'
+          fill:
+          - 0
+          - 2.4
+          - 1.4
+          - 1.6
+        light: in
+      dorm:
+        set: dorm
+        who:
+          arj:
+            at:
+            - -0.78
+            - 1.32
+            ry: 30
+            f: resolve
+            h: read
+            hold: roll
+            sit: 1
+            y: 0.06
+          b2:
+            at:
+            - 0.85
+            - -0.42
+            ry: -40
+            f: calm
+            h: tea
+            hold: cup
+            sit: 1
+            y: 0.06
+          b3:
+            at:
+            - -0.85
+            - -2.2
+            ry: 40
+            f: calm
+            h: lap
+            sit: 1
+            y: 0.06
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 4.2
+          - 0
+          - 1.05
+          - 1.2
+          - 36
+          r1:
+          - 1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.5999999999999996
+          - 2.4
+        light: in
+        sky: night
+      cl:
+        set: desk
+        who: {}
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.0
+          - 0
+          - 1.05
+          - 0
+          - 40
+          r1:
+          - 1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.4
+          - 2.4
+        light: in
+        paper: cl
+    shots:
+      cs_end:
+      - end
+      - - - 0.68
+          - 1.13
+          - 1.6
+        - - 0.62
+          - 1.05
+          - 0.5
+        - 41
+      - - - 0.65
+          - 1.11
+          - 1.5
+        - - 0.62
+          - 1.045
+          - 0.5
+        - 41
+      cs_gate:
+      - gate
+      - - - 0.264
+          - 1.636
+          - 5.405
+        - - 0.05
+          - 1.55
+          - 0.5
+        - 45
+      - - - 0.543
+          - 1.616
+          - 4.248
+        - - 0.05
+          - 1.55
+          - 0.5
+        - 45
+      cs_face:
+      - gate
+      - - - -0.124
+          - 1.35
+          - 2.605
+        - - 0.1
+          - 1.32
+          - 0.9
+        - 45
+      - - - 0.043
+          - 1.343
+          - 2.196
+        - - 0.1
+          - 1.32
+          - 0.9
+        - 45
+      cs_bag:
+      - bag
+      - - - 0.12
+          - 3.6
+          - 2.4
+        - - 0.03
+          - 0.0
+          - 0.12
+        - 45
+      - - - 0.05
+          - 3.5
+          - 2.25
+        - - 0.04
+          - 0.0
+          - 0.14
+        - 45
+      cs_b12:
+      - bag
+      - - - -0.22000000000000003
+          - 1.75
+          - 0.58
+        - - -0.27
+          - 0.05
+          - -0.26
+        - 45
+      - - - -0.27
+          - 1.65
+          - 0.48
+        - - -0.27
+          - 0.05
+          - -0.26
+        - 45
+      cs_b3:
+      - bag
+      - - - 0.6100000000000001
+          - 1.2
+          - 0.5
+        - - 0.56
+          - 0.05
+          - -0.33999999999999997
+        - 45
+      - - - 0.56
+          - 1.0999999999999999
+          - 0.4
+        - - 0.56
+          - 0.05
+          - -0.33999999999999997
+        - 45
+      cs_b4:
+      - bag
+      - - - -0.49000000000000005
+          - 1.25
+          - 1.26
+        - - -0.54
+          - 0.05
+          - 0.42000000000000004
+        - 45
+      - - - -0.54
+          - 1.15
+          - 1.1600000000000001
+        - - -0.54
+          - 0.05
+          - 0.42000000000000004
+        - 45
+      cs_b5:
+      - bag
+      - - - 0.13
+          - 1.1
+          - 1.28
+        - - 0.08
+          - 0.05
+          - 0.44
+        - 45
+      - - - 0.08
+          - 1.0
+          - 1.18
+        - - 0.08
+          - 0.05
+          - 0.44
+        - 45
+      cs_b6:
+      - bag
+      - - - 0.65
+          - 1.1
+          - 1.06
+        - - 0.6
+          - 0.05
+          - 0.22
+        - 45
+      - - - 0.6
+          - 1.0
+          - 0.96
+        - - 0.6
+          - 0.05
+          - 0.22
+        - 45
+      cs_b7:
+      - bag
+      - - - 0.67
+          - 1.3
+          - 1.46
+        - - 0.62
+          - 0.05
+          - 0.62
+        - 45
+      - - - 0.62
+          - 1.2
+          - 1.3599999999999999
+        - - 0.62
+          - 0.05
+          - 0.62
+        - 45
+      cs_dorm:
+      - dorm
+      - - - -0.856
+          - 1.43
+          - 4.37
+        - - -0.5
+          - 1.1
+          - 1.25
+        - 45
+      - - - -0.569
+          - 1.376
+          - 3.871
+        - - -0.5
+          - 1.1
+          - 1.25
+        - 45
+      cs_sign:
+      - dorm
+      - - - 0.12
+          - 1.75
+          - 1.2
+        - - 0
+          - 1.8
+          - -4.5
+        - 44
+      - - - 0.0
+          - 1.85
+          - 0.15
+        - - 0
+          - 1.9
+          - -4.5
+        - 44
+      cs_cl:
+      - cl
+      - - - -0.023
+          - 2.681
+          - 1.298
+        - - 0
+          - 0.02
+          - 0
+        - 45
+      - - - 0.019
+          - 2.241
+          - 1.083
+        - - 0
+          - 0.02
+          - 0
+        - 45
+    capY:
+      cs_end: 1770
+      cs_sign: 1560
+      cs_dsign: 1560
+      cs_cl: 1700
+      cs_bag: 1500
+      cs_b12: 1450
+      cs_b3: 1450
+      cs_b4: 1450
+      cs_b5: 1450
+      cs_b6: 1450
+      cs_b7: 1450
+    cast:
+      arj:
+        seed: 42
+        top: jacket
+        body: '#d8432f'
+        bodyD: '#962818'
+        trim: '#7a1e10'
+        inner: '#fff6e0'
+        cuff: '#d8432f'
+        hairStyle: quiff
+        hair: '#2a1d1a'
+        res: 1900
+      b2:
+        seed: 24
+        top: sweater
+        body: '#7a4fb8'
+        bodyD: '#4e2f80'
+        cuff: '#7a4fb8'
+        hairStyle: side
+        hair: '#4a2c1c'
+        hairD: '#2c180e'
+        wide: 1.1
+        res: 1300
+      b3:
+        seed: 26
+        top: tee
+        body: '#2f6fc0'
+        bodyD: '#1c4682'
+        stripes: '#f3f0ea'
+        trim: '#1c4682'
+        cuff: '#2f6fc0'
+        hairStyle: quiff
+        hair: '#1c1614'
+        res: 1300
+      f1:
+        seed: 62
+        body: '#c8e2b4'
+        bodyD: '#92b478'
+        shirt: '#e2f2d4'
+        cuff: '#c8e2b4'
+        tie: '#24482c'
+        tieD: '#122a18'
+        res: 1300
+        hairStyle: side
+        glasses: '#2a2226'
+        bib: '9'
+      f2:
+        seed: 64
+        body: '#f8dc9c'
+        bodyD: '#cca458'
+        shirt: '#ffefc8'
+        cuff: '#f8dc9c'
+        tie: '#7a4a12'
+        tieD: '#4c2c08'
+        res: 1300
+        hairStyle: quiff
+        bib: '21'
+      offr:
+        seed: 34
+        top: uniform
+        body: '#c9a766'
+        bodyD: '#9a7a3e'
+        badge: SSB
+        cuff: '#c9a766'
+        hairStyle: side
+        hat: beret
+        hatC: '#1c2c5a'
+        moustache: '#4a4448'
+        wide: 1.14
+        scale: 1.05
+        res: 1900
+lines:
+- say: SSB की reporting चल रही है। और तुम्हें याद आया, एक original document, घर पर है।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_gate@0
+  - cs_face@0.3298
+  mood: tense
+  face:
+    arj: confident@0.0, startled@0.3298, panic@0.5679
+  sfx: birds@0.0:-20, low_boom@0.5679:-4
+  cap: SSB ki *reporting chal rahi hai@0.0 | aur tumhe yaad aaya@0.3298 | ek *ORIGINAL document *ghar *par hai@0.5679
+  gap: 0.35
+  maxgap: 0.2
+- say: ये reel अभी save कर लो। SSB bag की, पूरी list।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_bag@0
+  mood: calm
+  sfx: ding@0.211:-9, air@-0.0659:-9
+  cap: Ye reel abhi *SAVE kar lo@0.0 | SSB bag ki *poori *list@0.422
+  gap: 0.25
+  maxgap: 0.2
+- say: एक, call letter, print निकालकर। दो, सारे original certificates, और उनकी photocopy।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_b12@0
+  mood: calm
+  cue: i1@0.0889, i2@0.5111
+  sfx: thunk@0.2169:-5, thunk@0.6578:-5
+  cap: '!1@0.0 | *CALL *LETTER, print nikaalkar@0.0889 | !2@0.4089 | Saare *ORIGINAL certificates, aur unki *photocopy@0.5111'
+  gap: 0.2
+  maxgap: 0.2
+- say: तीन, passport size photos, जितनी call letter में लिखी हैं, उससे थोड़ी ज़्यादा। चार, formal कपड़े, और polish किए हुए जूते।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_b3@0
+  - cs_b4@0.623
+  mood: calm
+  cue: i3@0.0632, i4@0.6861
+  sfx: thunk@0.1482:-5, thunk@0.7803:-5
+  cap: '!3@0.0 | *Passport *size photos@0.0632 | jitni call letter mein likhi hain, usse *thodi *zyada@0.2756 | !4@0.623 | *FORMAL kapde, aur polish kiye hue *joote@0.6861'
+  gap: 0.2
+  maxgap: 0.2
+- say: पाँच, GTO के लिए, sports kit और sports shoes। छह, PIQ की details, एक कागज़ पर। Marks, dates, family की जानकारी।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_b5@0
+  - cs_b6@0.3764
+  mood: calm
+  cue: i5@0.0764, i6@0.4336
+  sfx: thunk@0.1964:-5, thunk@0.5351:-5
+  cap: '!5@0.0 | GTO ke liye *sports *kit aur *sports *shoes@0.0764 | !6@0.3764 | *PIQ ki details ek kaagaz par@0.4336 | *Marks, *dates, *family ki jaankari@0.6873'
+  gap: 0.2
+  maxgap: 0.2
+- say: सात, दो pen, एक ताला, और रोज़ की दवाई।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_b7@0
+  - cs_bag@0.798
+  mood: hope
+  cue: i7@0.192
+  sfx: thunk@0.4344:-5, sparkle@1.0:-10
+  cap: '!7@0.0 | Do *pen, ek *taala, aur roz ki *dawai@0.192'
+  gap: 0.3
+  maxgap: 0.2
+- say: ये check, एक बार घर पर करो, और दोबारा, SSB से एक रात पहले। जैसे, SSB Stay की dormitory में। SSB candidates के लिए, बहुत ही affordable, Jalandhar, Prayagraj और Bhopal में।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_bag@0
+  - cs_dorm@0.1662
+  - cs_sign@0.4626
+  mood: hope
+  face:
+    arj: resolve@0.0, confident@0.3831
+  sfx: sparkle@0.4824:-13, air@0.1459:-9
+  cap: Ye check ek baar *ghar *par karo@0.0 | aur dobara, SSB se *ek *raat *pehle@0.1662 | Jaise *SSB *STAY ki dormitory mein@0.3831 | SSB candidates ke liye, bahut hi *AFFORDABLE@0.5818 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.8027
+  gap: 0.35
+  maxgap: 0.2
+- say: और हाँ, final list, हमेशा तुम्हारे call letter वाली है। उसे दो बार पढ़ो।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_cl@0
+  mood: calm
+  cue: cl1@0.0, cl2@0.0831, cl3@0.1385, cl4@0.4461, clS@0.7538
+  sfx: paper_flutter@0.0:-8, stamp@0.7538:-4, air@-0.0513:-9
+  cap: Aur haan,@0.0 | final list hamesha tumhare *CALL *LETTER wali hai@0.1385 | Use *DO *BAAR padho@0.7538
+  gap: 0.35
+  maxgap: 0.2
+- say: Bag तो pack हो गया। दिमाग की तैयारी? Comment करो PRO, SSB Arena का link, DM में भेज दूँगा।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_bag@0
+  - cs_end@0.2351
+  mood: calm
+  cue: app1@0.2351, end@0.4378
+  sfx: ding@0.1176:-9, air@-0.0405:-9, air@0.1946:-9
+  cap: Bag to *pack ho gaya@0.0 | *Dimaag ki taiyari?@0.2351 | Comment karo *PRO@0.4378 | SSB Arena ka link *DM mein bhej dunga@0.6
+  maxgap: 0.2
+  gap: 0.25

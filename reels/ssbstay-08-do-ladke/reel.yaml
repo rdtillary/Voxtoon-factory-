@@ -1,0 +1,1143 @@
+title: Ek train, do ladke, ek raat (SSB Stay)
+manual: true
+type: story
+voice: Achird
+tempo: 1.1
+hold: 1.4
+paid: 0.4
+whoosh: own
+cover:
+  frame: 225
+  top: EK TRAIN, EK SSB
+  big: EK RAAT NE|SAB BADLA
+  sub: Platform vs dormitory
+caption: 'Ek hi train. Ek hi SSB. Ek raat ne sab badal diya. 🚆
+
+
+  Neend se koi recommend nahi hota. Par bina neend ke tum wo dikha hi nahi paoge jo tum ho.
+
+
+  Us dost ko tag karo jo bolta hai "platform pe so jaunga" 😅
+
+
+  SSB se pehle ruko: @ssbstay.in, SSB candidates ke liye bahut affordable dormitory, Jalandhar, Prayagraj aur Bhopal mein.
+
+
+  OIR ki practice ke liye comment karo OIR 📩 (Characters kaalpanik hain)
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #indianarmy #ssbstay #ssbarena #paidpartnership'
+texts:
+  story:
+    boardHi: प्रयागराज जं.
+    board: PRAYAGRAJ JN
+    waitA: SSB DAY 1
+    waitB: SCREENING
+    drill: OIR TEST
+    drill2: PPDT DRILL
+    srt: 2, 6, 12, 20, ?
+    typed: '30'
+    end2: OIR
+    end3: Link seedha DM mein
+    tagB: SSB
+    stages:
+      end:
+        set: study
+        phone: true
+        rig:
+          key:
+          - 0.4
+          - 3.0
+          - 3.6
+          - 0.6
+          - 1.0
+          - 0.3
+          - 40
+          r1:
+          - -2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#ffd08a'
+          r2:
+          - 2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#a8f0e4'
+          fill:
+          - 0.6
+          - 1.8
+          - 2.0
+          - 2.0
+        who:
+          do:
+            at:
+            - 0.62
+            - -0.2
+            ry: 0
+            f: confident
+            h: lap
+            g: lens
+            sit: 1
+      stn:
+        set: station
+        who:
+          ek:
+            at:
+            - -0.42
+            - 1.0
+            ry: 10
+            f: confident
+            h: carry
+            hold: case
+            pack: '#7a1e10'
+            from:
+            - -0.9
+            - -1.0
+            walk: 36
+          do:
+            at:
+            - 0.42
+            - 1.0
+            ry: -10
+            f: confident
+            h: idle
+            pack: '#143c5e'
+            from:
+            - -0.3
+            - -1.1
+            walk: 36
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 4.0
+          - 0
+          - 1.05
+          - 1.0
+          - 42
+          r1:
+          - 1.7
+          - 2.7
+          - -0.8999999999999999
+          - 0
+          - 1.2
+          - 1.0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -0.8999999999999999
+          - 0
+          - 1.2
+          - 1.0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.4
+          - 2.4
+        light: dusk
+      say:
+        set: station
+        who:
+          ek:
+            at:
+            - -0.3
+            - 1.0
+            ry: 12
+            f: knowing
+            h: open
+            pack: '#7a1e10'
+            g: lens
+          do:
+            at:
+            - 0.5
+            - 0.8
+            ry: -28
+            f: doubt
+            h: folded
+            pack: '#143c5e'
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 4.0
+          - 0
+          - 1.05
+          - 1.0
+          - 42
+          r1:
+          - 1.7
+          - 2.7
+          - -0.8999999999999999
+          - 0
+          - 1.2
+          - 1.0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -0.8999999999999999
+          - 0
+          - 1.2
+          - 1.0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.4
+          - 2.4
+        light: dusk
+        cut: 1
+      stay:
+        set: stay
+        who:
+          do:
+            at:
+            - 0.0
+            - 0.7
+            ry: 12
+            f: happy
+            h: wave
+            pack: '#143c5e'
+            from:
+            - -1.3
+            - 1.6
+            walk: 46
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.8
+          - 0
+          - 1.05
+          - 0.8
+          - 42
+          r1:
+          - 1.7
+          - 2.7
+          - -1.0999999999999999
+          - 0
+          - 1.2
+          - 0.8
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.0999999999999999
+          - 0
+          - 1.2
+          - 0.8
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.2
+          - 2.4
+        light: night
+        sky: night
+      n11:
+        set: split
+        who:
+          ek:
+            at:
+            - -0.72
+            - -0.36
+            ry: 6
+            f: tired
+            h: rub
+            sit: 1
+            y: 0.02
+          do:
+            at:
+            - 0.42
+            - -0.38
+            ry: 0
+            f: sleep
+            h: idle
+            y: 0.42
+            rz: -90
+        rig:
+          key:
+          - 0.2
+          - 3.3
+          - 3.4
+          - 0
+          - 1.0
+          - -0.3
+          - 30
+          r1:
+          - 2.0
+          - 3.0
+          - 0.8
+          - 0.8
+          - 1.0
+          - -0.4
+          - 10
+          - '#ffcf94'
+          r2:
+          - -2.0
+          - 3.0
+          - 0.8
+          - -0.8
+          - 1.0
+          - -0.4
+          - 24
+          - '#9fb8ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.6
+          - 2.4
+        light: dim
+        sky: night
+        props:
+          clock: 11:00 PM
+          pillow: 1
+          cover: 1
+      m5:
+        set: split
+        who:
+          ek:
+            at:
+            - -0.72
+            - 0.15
+            ry: 6
+            f: tired
+            h: hips
+            pack: '#7a1e10'
+          do:
+            at:
+            - 0.72
+            - 0.25
+            ry: -6
+            f: resolve
+            h: read
+            hold: file
+        rig:
+          key:
+          - 0.2
+          - 3.3
+          - 3.4
+          - 0
+          - 1.0
+          - -0.3
+          - 30
+          r1:
+          - 2.0
+          - 3.0
+          - 0.8
+          - 0.8
+          - 1.0
+          - -0.4
+          - 10
+          - '#ffcf94'
+          r2:
+          - -2.0
+          - 3.0
+          - 0.8
+          - -0.8
+          - 1.0
+          - -0.4
+          - 24
+          - '#9fb8ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.6
+          - 2.4
+        light: dawn
+        sky: dawn
+        props:
+          clock: 5:00 AM
+          pillow: 1
+      oir:
+        set: hall
+        duel: true
+        rig:
+          key:
+          - 0.7
+          - 3.5
+          - 4.6
+          - 0
+          - 1.1
+          - 1.3
+          - 46
+          r1:
+          - -2.4
+          - 3.0
+          - 0.2
+          - -0.3
+          - 1.2
+          - 1.3
+          - 26
+          - '#ffcf94'
+          r2:
+          - 2.4
+          - 3.0
+          - 0.2
+          - 0.3
+          - 1.2
+          - 1.3
+          - 26
+          - '#bcd8ff'
+          fill:
+          - 0
+          - 2.2
+          - 3.2
+          - 2.6
+        who:
+          ekF:
+            at:
+            - -0.42
+            - 1.12
+            ry: 3
+            f: sleepy
+            h: chin
+            bib: 1
+            sit: 1
+          doF:
+            at:
+            - 0.42
+            - 1.12
+            ry: -3
+            f: resolve
+            h: scribble
+            bib: 1
+            sit: 1
+            g: down
+      ppdt:
+        set: hall
+        duel: true
+        rig:
+          key:
+          - 0.7
+          - 3.5
+          - 4.6
+          - 0
+          - 1.1
+          - 1.3
+          - 46
+          r1:
+          - -2.4
+          - 3.0
+          - 0.2
+          - -0.3
+          - 1.2
+          - 1.3
+          - 26
+          - '#ffcf94'
+          r2:
+          - 2.4
+          - 3.0
+          - 0.2
+          - 0.3
+          - 1.2
+          - 1.3
+          - 26
+          - '#bcd8ff'
+          fill:
+          - 0
+          - 2.2
+          - 3.2
+          - 2.6
+        who:
+          ekF:
+            at:
+            - -0.42
+            - 1.12
+            ry: 3
+            f: startled
+            h: head
+            bib: 1
+            sit: 1
+          doF:
+            at:
+            - 0.42
+            - 1.12
+            ry: -3
+            f: resolve
+            h: scribble
+            bib: 1
+            sit: 1
+            g: down
+        cut: 1
+      blank:
+        set: hall
+        duel: true
+        rig:
+          key:
+          - 0.7
+          - 3.5
+          - 4.6
+          - 0
+          - 1.1
+          - 1.3
+          - 46
+          r1:
+          - -2.4
+          - 3.0
+          - 0.2
+          - -0.3
+          - 1.2
+          - 1.3
+          - 26
+          - '#ffcf94'
+          r2:
+          - 2.4
+          - 3.0
+          - 0.2
+          - 0.3
+          - 1.2
+          - 1.3
+          - 26
+          - '#bcd8ff'
+          fill:
+          - 0
+          - 2.2
+          - 3.2
+          - 2.6
+        who:
+          ekF:
+            at:
+            - -0.42
+            - 1.12
+            ry: 3
+            f: doubtself
+            h: head
+            bib: 1
+            sit: 1
+          doF:
+            at:
+            - 0.42
+            - 1.12
+            ry: -3
+            f: resolve
+            h: scribble
+            bib: 1
+            sit: 1
+            g: down
+        cut: 1
+      lastn:
+        set: split
+        who:
+          ek:
+            at:
+            - -0.72
+            - -0.36
+            ry: 6
+            f: sleepy
+            h: clasp
+            sit: 1
+            y: 0.02
+          do:
+            at:
+            - 0.72
+            - 0.25
+            ry: -6
+            f: confident
+            h: folded
+        rig:
+          key:
+          - 0.2
+          - 3.3
+          - 3.4
+          - 0
+          - 1.0
+          - -0.3
+          - 30
+          r1:
+          - 2.0
+          - 3.0
+          - 0.8
+          - 0.8
+          - 1.0
+          - -0.4
+          - 10
+          - '#ffcf94'
+          r2:
+          - -2.0
+          - 3.0
+          - 0.8
+          - -0.8
+          - 1.0
+          - -0.4
+          - 24
+          - '#9fb8ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.6
+          - 2.4
+        light: in
+        sky: dawn
+        props:
+          clock: SSB DAY 1
+          pillow: 1
+    shots:
+      cs_end:
+      - end
+      - - - 0.68
+          - 1.13
+          - 1.6
+        - - 0.62
+          - 1.05
+          - 0.5
+        - 41
+      - - - 0.65
+          - 1.11
+          - 1.5
+        - - 0.62
+          - 1.045
+          - 0.5
+        - 41
+      cs_stn:
+      - stn
+      - - - 0.25
+          - 1.6
+          - 4.6
+        - - 0.05
+          - 1.68
+          - -0.3
+        - 58
+      - - - 0.05
+          - 1.5
+          - 3.7
+        - - 0.02
+          - 1.5
+          - 0.2
+        - 56
+      cs_two:
+      - say
+      - - - -0.058
+          - 1.31
+          - 4.103
+        - - 0.08
+          - 1.2
+          - 0.95
+        - 45
+      - - - 0.195
+          - 1.292
+          - 3.582
+        - - 0.08
+          - 1.2
+          - 0.95
+        - 45
+      cs_say:
+      - say
+      - - - -0.2
+          - 1.349
+          - 2.641
+        - - -0.3
+          - 1.32
+          - 1.0
+        - 45
+      - - - -0.097
+          - 1.344
+          - 2.358
+        - - -0.3
+          - 1.32
+          - 1.0
+        - 45
+      cs_stay:
+      - stay
+      - - - 0.224
+          - 1.81
+          - 5.526
+        - - 0
+          - 1.72
+          - 0.4
+        - 45
+      - - - 0.559
+          - 1.795
+          - 4.647
+        - - 0
+          - 1.72
+          - 0.4
+        - 45
+      cs_sign:
+      - stay
+      - - - 0.7
+          - 1.35
+          - 5.6
+        - - 0.05
+          - 2.0
+          - -2.0
+        - 48
+      - - - 0.2
+          - 1.4
+          - 4.4
+        - - 0.0
+          - 2.05
+          - -2.0
+        - 47
+      cs_n11:
+      - n11
+      - - - -0.08
+          - 1.959
+          - 4.256
+        - - 0
+          - 1.72
+          - -0.3
+        - 45
+      - - - 0.072
+          - 1.936
+          - 3.822
+        - - 0
+          - 1.72
+          - -0.3
+        - 45
+      cs_n11l:
+      - n11
+      - - - -0.665
+          - 1.147
+          - 1.739
+        - - -0.72
+          - 1.0
+          - -0.36
+        - 45
+      - - - -0.522
+          - 1.123
+          - 1.382
+        - - -0.72
+          - 1.0
+          - -0.36
+        - 45
+      cs_n11r:
+      - n11
+      - - - 1.118
+          - 1.455
+          - 2.034
+        - - 1.35
+          - 0.85
+          - -0.38
+        - 45
+      - - - 1.332
+          - 1.355
+          - 1.645
+        - - 1.35
+          - 0.85
+          - -0.38
+        - 45
+      cs_m5:
+      - m5
+      - - - -0.08
+          - 1.959
+          - 4.656
+        - - 0
+          - 1.72
+          - 0.1
+        - 45
+      - - - 0.072
+          - 1.936
+          - 4.222
+        - - 0
+          - 1.72
+          - 0.1
+        - 45
+      cs_m5l:
+      - m5
+      - - - -0.665
+          - 1.293
+          - 2.253
+        - - -0.72
+          - 1.22
+          - 0.15
+        - 45
+      - - - -0.521
+          - 1.281
+          - 1.895
+        - - -0.72
+          - 1.22
+          - 0.15
+        - 45
+      cs_m5r:
+      - m5
+      - - - 0.502
+          - 1.293
+          - 2.34
+        - - 0.74
+          - 1.22
+          - 0.25
+        - 45
+      - - - 0.694
+          - 1.281
+          - 2.006
+        - - 0.74
+          - 1.22
+          - 0.25
+        - 45
+      cs_oir:
+      - oir
+      - - - 0.1
+          - 1.5
+          - 4.25
+        - - 0
+          - 1.5
+          - 1.1
+        - 52
+      - - - 0.02
+          - 1.46
+          - 3.85
+        - - 0
+          - 1.52
+          - 1.1
+        - 52
+      cs_oirl:
+      - oir
+      - - - -0.28
+          - 1.42
+          - 2.95
+        - - -0.36
+          - 1.3
+          - 1.1
+        - 46
+      - - - -0.3
+          - 1.4
+          - 2.65
+        - - -0.35
+          - 1.32
+          - 1.1
+        - 45
+      cs_ppdt:
+      - ppdt
+      - - - -0.2
+          - 1.4
+          - 3.3
+        - - -0.2
+          - 1.35
+          - 1.1
+        - 47
+      - - - -0.25
+          - 1.4
+          - 3.0
+        - - -0.24
+          - 1.35
+          - 1.1
+        - 47
+      cs_blank:
+      - blank
+      - - - -0.28
+          - 1.42
+          - 2.8
+        - - -0.36
+          - 1.32
+          - 1.1
+        - 44
+      - - - -0.3
+          - 1.4
+          - 2.5
+        - - -0.36
+          - 1.34
+          - 1.1
+        - 43
+      cs_last:
+      - lastn
+      - - - -0.08
+          - 1.959
+          - 4.556
+        - - 0
+          - 1.72
+          - 0
+        - 45
+      - - - 0.072
+          - 1.936
+          - 4.122
+        - - 0
+          - 1.72
+          - 0
+        - 45
+      cs_lastr:
+      - lastn
+      - - - 0.482
+          - 1.293
+          - 2.34
+        - - 0.72
+          - 1.22
+          - 0.25
+        - 45
+      - - - 0.674
+          - 1.281
+          - 2.006
+        - - 0.72
+          - 1.22
+          - 0.25
+        - 45
+      cs_bye:
+      - say
+      - - - 0.108
+          - 1.31
+          - 4.106
+        - - 0.08
+          - 1.2
+          - 0.95
+        - 45
+      - - - 0.333
+          - 1.292
+          - 3.573
+        - - 0.08
+          - 1.2
+          - 0.95
+        - 45
+    capY:
+      cs_end: 1770
+      cs_sign: 1480
+      cs_dsign: 1560
+      cs_stay: 1480
+      cs_n11: 1500
+      cs_m5: 1500
+      cs_last: 1500
+      cs_oir: 1430
+    cast:
+      do:
+        seed: 52
+        top: jacket
+        body: '#2f7fb4'
+        bodyD: '#1b4f7a'
+        trim: '#143c5e'
+        inner: '#fff6e0'
+        cuff: '#2f7fb4'
+        hairStyle: side
+        hair: '#33211b'
+        res: 1900
+      doF:
+        seed: 52
+        body: '#9ccdf0'
+        bodyD: '#649ccc'
+        shirt: '#c8e4f8'
+        cuff: '#9ccdf0'
+        tie: '#1b4f7a'
+        tieD: '#0f2f4a'
+        res: 1900
+        hairStyle: side
+        hair: '#33211b'
+        bib: '12'
+      ek:
+        seed: 50
+        top: jacket
+        body: '#d8432f'
+        bodyD: '#962818'
+        trim: '#7a1e10'
+        inner: '#fff6e0'
+        cuff: '#d8432f'
+        hairStyle: spike
+        hair: '#2a1f1c'
+        hairD: '#120c0a'
+        res: 1900
+      ekF:
+        seed: 50
+        body: '#f0b0a4'
+        bodyD: '#c87a6c'
+        shirt: '#fad4cc'
+        cuff: '#f0b0a4'
+        tie: '#7a1e10'
+        tieD: '#4e1008'
+        res: 1900
+        hairStyle: spike
+        hair: '#2a1f1c'
+        hairD: '#120c0a'
+        bib: '11'
+lines:
+- say: एक ही train। एक ही SSB। दो लड़के। और एक रात ने, सब बदल दिया।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_stn@0
+  - cs_two@0.4042
+  mood: tense
+  face:
+    ek: confident@0.0
+    do: confident@0.0
+  gaze:
+    ek: lens@0.0
+    do: lens@0.0
+  sfx: train_horn@0.0:-14, low_boom@0.5708:-5
+  cap: Ek hi *TRAIN@0.0 | Ek hi *SSB@0.1667 | *DO ladke@0.4042 | Aur *EK *RAAT ne sab badal diya@0.5708
+  over:
+  - kind: tag
+    t: PEHLA
+    x: 250
+    y: 1080
+    bg: '#962818'
+    from: 0.4042
+    to: 0.9785
+  - kind: tag
+    t: DOOSRA
+    x: 830
+    y: 1080
+    bg: '#1b4f7a'
+    from: 0.4375
+    to: 0.9785
+  gap: 0.3
+  maxgap: 0.2
+- say: शाम सात बजे, दोनों station पर उतरे। पहला बोला,
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_stn@0
+  - cs_say@0.7553
+  mood: calm
+  face:
+    ek: knowing@0.0
+  sfx: clock_tick@0.0:-8, clock_tock@0.1976:-8, air@-0.0706:-9
+  cap: Shaam *7 baje@0.0 | dono *station par utre@0.3953 | *Pehla bola@0.7553
+  over:
+  - kind: chip
+    t: 7:00 PM
+    y: 360
+    from: 0.0
+    to: 0.7553
+  gap: 0.15
+  maxgap: 0.2
+- say: Room का क्या है, platform पे सो जाऊँगा।
+  who: ek
+  voice: Puck
+  shot:
+  - cs_say@0
+  mood: calm
+  face:
+    ek: leer@0.0, laugh@0.7702
+  hands:
+    ek: open@0.0, hips@0.4255
+  gaze:
+    ek: lens@0.0
+  cap: Room ka kya hai@0.0 | *PLATFORM pe so jaunga@0.4255
+  gap: 0.3
+  maxgap: 0.2
+- say: दूसरा, सीधा SSB Stay पहुँचा। SSB candidates के लिए dormitory, बहुत ही affordable दाम में, Jalandhar, Prayagraj और Bhopal में।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_stay@0
+  - cs_sign@0.2902
+  mood: hope
+  face:
+    do: happy@0.0
+  sfx: sparkle@0.2902:-12, air@-0.0279:-9
+  cap: '*Doosra seedha *SSB *STAY pahuncha@0.0 | SSB candidates ke liye *dormitory@0.2902 | bahut hi *AFFORDABLE daam mein@0.533 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.7228'
+  gap: 0.35
+  maxgap: 0.2
+- say: रात ग्यारह बजे। पहला, bag को तकिया बनाकर जाग रहा है। दूसरा, सो चुका है।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_n11@0
+  - cs_n11l@0.196
+  - cs_n11r@0.708
+  mood: calm
+  sfx: low_boom@0.0:-9, air@-0.04:-9
+  cap: Raat *11 baje@0.0 | Pehla *bag ko takiya banakar *JAAG raha hai@0.196 | Doosra *SO chuka hai@0.708
+  over:
+  - kind: chip
+    t: 11:00 PM
+    y: 360
+    from: 0.196
+    to: 1.0
+  gap: 0.35
+  maxgap: 0.2
+- say: सुबह पाँच बजे। पहले की पीठ अकड़ी हुई है। दूसरा, तैयार होकर file check कर रहा है।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_m5@0
+  - cs_m5l@0.1985
+  - cs_m5r@0.5492
+  mood: hope
+  face:
+    ek: tired@0.0
+    do: resolve@0.0, confident@0.7746
+  sfx: birds@0.0:-18, ding@0.5492:-12, air@-0.0462:-9
+  cap: Subah *5 baje@0.0 | Pehle ki *peeth akdi hui hai@0.1985 | Doosra *TAIYAR hokar file check kar raha hai@0.5492
+  over:
+  - kind: chip
+    t: 5:00 AM
+    y: 360
+    from: 0.1985
+    to: 1.0
+  gap: 0.35
+  maxgap: 0.2
+- say: अब OIR। पहले की आँखें, बंद हो रही हैं। एक ही सवाल, तीन बार पढ़ रहा है। फिर PPDT। Picture आई, और गई। उसे याद ही नहीं, कि picture में कितने लोग थे।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_oir@0
+  - cs_oirl@0.1468
+  - cs_ppdt@0.5383
+  - cs_blank@0.7957
+  mood: tense
+  face:
+    ekF: tired@0.0, sleepy@0.1468, sleep@0.2566, startled@0.3298, doubt@0.3923, sleepy@0.4966, startled@0.6404, panic@0.7277, doubtself@0.7957
+  hands:
+    ekF: chin@0.0, scribble@0.3298, head@0.7277
+  sfx: low_boom@0.7277:-5, heartbeat@0.7957:-8, air@-0.0213:-9
+  cap: Ab *OIR@0.0 | Pehle ki *aankhein band ho rahi hain@0.1468 | Ek hi sawaal *TEEN *BAAR padh raha hai@0.3298 | Phir *PPDT@0.5383 | Picture *aayi@0.6404 | aur *gayi@0.7277 | Use yaad hi nahi ki picture mein *kitne *log the@0.7957
+  over:
+  - kind: chip
+    t: PPDT
+    y: 360
+    from: 0.5383
+    to: 0.6404
+  - kind: ring
+    n: 30
+    x: 860
+    y: 900
+    from: 0.6404
+    to: 0.7277
+  gap: 0.35
+  maxgap: 0.2
+- say: तैयारी, दोनों की बराबर थी। बस एक का दिमाग जाग रहा था, दूसरे का सो रहा था।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_last@0
+  mood: calm
+  face:
+    ek: sleepy@0.0
+    do: confident@0.0
+  sfx: air@-0.0455:-9
+  cap: Taiyari dono ki *BARABAR thi@0.0 | Bas ek ka *dimaag jaag raha tha@0.3864 | doosre ka *SO raha tha@0.7773
+  gap: 0.35
+  maxgap: 0.2
+- say: नींद से, कोई recommend नहीं होता। पर बिना नींद के, तुम वो दिखा ही नहीं पाओगे, जो तुम हो।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_oirl@0
+  - cs_lastr@0.6776
+  mood: hope
+  face:
+    ekF: sad@0.0
+    do: resolve@0.0, confident@0.898
+  sfx: sparkle@0.898:-11, air@-0.0408:-9, air@0.6368:-9
+  cap: '*Neend se koi recommend nahi hota@0.0 | Par *bina *neend ke@0.4327 | tum wo dikha hi nahi paoge@0.6776 | jo *TUM *HO@0.898'
+  gap: 0.4
+  maxgap: 0.2
+- say: SSB से पहले वाली रात, तुम क्या करोगे? Comment में बताओ। और OIR की practice करनी है, तो लिखो OIR, SSB Arena का link, DM में भेज दूँगा।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_bye@0
+  - cs_end@0.3865
+  mood: calm
+  face:
+    ek: nervous@0.0
+    do: knowing@0.0
+  cue: app1@0.3465, end@0.5957
+  sfx: ding@0.5957:-9, air@-0.027:-9, air@0.3595:-9
+  cap: SSB se pehle wali raat *tum kya karoge?@0.0 | *Comment mein batao@0.2865 | Aur OIR ki practice karni hai to likho *OIR@0.3865 | SSB Arena ka link *DM mein bhej dunga@0.7351
+  maxgap: 0.2
+  gap: 0.25

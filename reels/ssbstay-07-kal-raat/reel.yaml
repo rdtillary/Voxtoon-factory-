@@ -1,0 +1,1215 @@
+title: 'IO: Kal raat kahan ruke the? (SSB Stay)'
+manual: true
+type: story
+voice: Achird
+tempo: 1.1
+hold: 1.4
+paid: 0.4
+whoosh: own
+cover:
+  frame: 27
+  top: IO KA SABSE AASAAN SAWAAL
+  big: KAL RAAT|KAHAN RUKE?
+  sub: Aur candidate phans gaya
+caption: 'IO ka sabse aasaan sawaal: "Kal raat kahan ruke the?" Aur candidate phans gaya. 😶
+
+
+  Sawaal rukne ki jagah ka tha hi nahi. IO dekh rahe the ki tum anjaan logon se ghulte milte ho ya nahi.
+
+
+  Apne hostel ya room ke 3 logon ke naam aur sheher likho. Bina soche 👇
+
+
+  SSB se ek raat pehle, naye doston ke saath: @ssbstay.in, SSB candidates ke liye bahut affordable dormitory, Jalandhar, Prayagraj aur Bhopal mein.
+
+
+  AI IO interview ke liye comment karo PRO 📩 (Kahani aur characters kaalpanik hain)
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #indianarmy #ssbstay #ssbarena #paidpartnership'
+texts:
+  story:
+    drill: AI INTERVIEW
+    srt: Kal raat kahan ruke the?
+    typed: Sir, SSB Stay mein
+    piqLines:
+    - 'Naam: Sameer'
+    - 'Shehar: Kanpur'
+    - 'Hobby: Reading'
+    - 'Attempt: 1st'
+    end2: PRO
+    end3: Link seedha DM mein
+    tagB: SSB
+    stages:
+      io:
+        set: office
+        who:
+          io2:
+            at:
+            - 0
+            - -0.55
+            ry: 0
+            f: ask
+            h: desk
+            sit: 1
+          sam:
+            at:
+            - 0
+            - 1.78
+            ry: 180
+            f: nervous
+            h: lap
+            sit: 1
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 2.6
+          - 0
+          - 1.05
+          - -0.4
+          - 34
+          r1:
+          - 1.7
+          - 2.7
+          - -2.3
+          - 0
+          - 1.2
+          - -0.4
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -2.3
+          - 0
+          - 1.2
+          - -0.4
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.0
+          - 2.4
+        light: in
+        cut: 1
+      hr:
+        set: office
+        who:
+          sam:
+            at:
+            - 0
+            - 1.78
+            ry: 180
+            f: nervous
+            h: clasp
+            sit: 1
+        rig:
+          key:
+          - -0.6
+          - 2.9
+          - -1.2
+          - 0
+          - 1.05
+          - 1.8
+          - 34
+          r1:
+          - -1.7
+          - 2.7
+          - 3.7
+          - 0
+          - 1.2
+          - 1.8
+          - 24
+          - '#ffb46a'
+          r2:
+          - 1.7
+          - 2.7
+          - 3.7
+          - 0
+          - 1.2
+          - 1.8
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - -0.5999999999999999
+          - 2.4
+        light: in
+        cut: 1
+      nk:
+        set: office
+        who:
+          nik:
+            at:
+            - 0
+            - 1.78
+            ry: 180
+            f: confident
+            h: lap
+            sit: 1
+        rig:
+          key:
+          - -0.6
+          - 2.9
+          - -1.2
+          - 0
+          - 1.05
+          - 1.8
+          - 34
+          r1:
+          - -1.7
+          - 2.7
+          - 3.7
+          - 0
+          - 1.2
+          - 1.8
+          - 24
+          - '#ffb46a'
+          r2:
+          - 1.7
+          - 2.7
+          - 3.7
+          - 0
+          - 1.2
+          - 1.8
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - -0.5999999999999999
+          - 2.4
+        light: in
+        cut: 1
+      io9:
+        set: office
+        who:
+          io2:
+            at:
+            - 0
+            - -0.55
+            ry: 0
+            f: knowing
+            h: desk
+            sit: 1
+          nik:
+            at:
+            - 0
+            - 1.78
+            ry: 180
+            f: confident
+            h: lap
+            sit: 1
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 2.6
+          - 0
+          - 1.05
+          - -0.4
+          - 34
+          r1:
+          - 1.7
+          - 2.7
+          - -2.3
+          - 0
+          - 1.2
+          - -0.4
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -2.3
+          - 0
+          - 1.2
+          - -0.4
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.0
+          - 2.4
+        light: in
+        cut: 1
+      end:
+        set: study
+        phone: true
+        rig:
+          key:
+          - 0.4
+          - 3.0
+          - 3.6
+          - 0.6
+          - 1.0
+          - 0.3
+          - 40
+          r1:
+          - -2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#ffd08a'
+          r2:
+          - 2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#a8f0e4'
+          fill:
+          - 0.6
+          - 1.8
+          - 2.0
+          - 2.0
+        who:
+          nik:
+            at:
+            - 0.62
+            - -0.2
+            ry: 0
+            f: confident
+            h: lap
+            g: lens
+            sit: 1
+      ear:
+        set: dorm
+        who:
+          samC:
+            at:
+            - -0.78
+            - 1.32
+            ry: 26
+            f: calm
+            h: read
+            hold: copy
+            sit: 1
+            y: 0.06
+            g: down
+          harp:
+            at:
+            - 0.8
+            - 1.3
+            ry: -30
+            f: laugh
+            h: tea
+            hold: cup
+            sit: 1
+            y: 0.06
+          nikC:
+            at:
+            - 0.8
+            - -0.42
+            ry: -34
+            f: laugh
+            h: both
+            sit: 1
+            y: 0.06
+          b2:
+            at:
+            - -0.8
+            - -0.45
+            ry: 36
+            f: happy
+            h: clap
+            sit: 1
+            y: 0.06
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 4.2
+          - 0
+          - 1.05
+          - 1.2
+          - 36
+          r1:
+          - 1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.5999999999999996
+          - 2.4
+        light: in
+        sky: night
+      chai:
+        set: dorm
+        who:
+          nikC:
+            at:
+            - -0.72
+            - 1.4
+            ry: 36
+            f: laugh
+            h: tea
+            hold: cup
+            sit: 1
+            y: 0.06
+          harp:
+            at:
+            - 0.05
+            - 0.75
+            ry: 0
+            f: happy
+            h: give
+            hold: cup
+          b3:
+            at:
+            - 0.78
+            - 1.35
+            ry: -38
+            f: happy
+            h: lap
+            sit: 1
+            y: 0.06
+          b2:
+            at:
+            - 0.8
+            - -0.42
+            ry: -38
+            f: laugh
+            h: tea
+            hold: cup
+            sit: 1
+            y: 0.06
+          b1:
+            at:
+            - -0.8
+            - -0.42
+            ry: 38
+            f: happy
+            h: clap
+            sit: 1
+            y: 0.06
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 4.0
+          - 0
+          - 1.05
+          - 1.0
+          - 36
+          r1:
+          - 1.7
+          - 2.7
+          - -0.8999999999999999
+          - 0
+          - 1.2
+          - 1.0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -0.8999999999999999
+          - 0
+          - 1.2
+          - 1.0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.4
+          - 2.4
+        light: in
+        sky: night
+      plat:
+        set: ground
+        who:
+          manF:
+            at:
+            - 0
+            - -0.1
+            ry: 0
+            f: happy
+            h: folded
+          f1:
+            at:
+            - -0.7
+            - -0.3
+            ry: 10
+            f: happy
+            h: fists
+          f2:
+            at:
+            - 0.7
+            - -0.3
+            ry: -10
+            f: laugh
+            h: thumb
+          f3:
+            at:
+            - -0.4
+            - -1.0
+            ry: 6
+            f: confident
+            h: folded
+          gto:
+            at:
+            - 0.45
+            - -1.05
+            ry: -6
+            f: confident
+            h: hips
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.0
+          - 0
+          - 1.05
+          - 0
+          - 46
+          r1:
+          - 1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.4
+          - 2.4
+        light: day
+        sky: day
+    shots:
+      cs_io:
+      - io
+      - - - 0.1
+          - 1.243
+          - 1.135
+        - - 0
+          - 1.1
+          - -0.5
+        - 45
+      - - - 0.202
+          - 1.22
+          - 0.853
+        - - 0
+          - 1.1
+          - -0.5
+        - 45
+      cs_iom:
+      - io
+      - - - -0.632
+          - 1.354
+          - 1.733
+        - - 0
+          - 1.12
+          - -0.4
+        - 45
+      - - - -0.37
+          - 1.315
+          - 1.42
+        - - 0
+          - 1.12
+          - -0.4
+        - 45
+      cs_ots:
+      - io
+      - - - 1.228
+          - 1.758
+          - 3.545
+        - - -0.05
+          - 1.08
+          - 0.3
+        - 45
+      - - - 1.249
+          - 1.646
+          - 2.905
+        - - -0.05
+          - 1.08
+          - 0.3
+        - 45
+      cs_hr:
+      - hr
+      - - - -0.1
+          - 1.166
+          - 0.141
+        - - 0
+          - 1.08
+          - 1.78
+        - 45
+      - - - -0.203
+          - 1.152
+          - 0.424
+        - - 0
+          - 1.08
+          - 1.78
+        - 45
+      cs_hrc:
+      - hr
+      - - - 0.185
+          - 1.214
+          - 0.54
+        - - 0
+          - 1.17
+          - 1.78
+        - 45
+      - - - 0.059
+          - 1.204
+          - 0.816
+        - - 0
+          - 1.17
+          - 1.78
+        - 45
+      cs_hrm:
+      - hr
+      - - - -0.535
+          - 1.291
+          - -0.447
+        - - 0
+          - 1.05
+          - 1.78
+        - 45
+      - - - -0.607
+          - 1.251
+          - -0.033
+        - - 0
+          - 1.05
+          - 1.78
+        - 45
+      cs_end:
+      - end
+      - - - 0.68
+          - 1.13
+          - 1.6
+        - - 0.62
+          - 1.05
+          - 0.5
+        - 41
+      - - - 0.65
+          - 1.11
+          - 1.5
+        - - 0.62
+          - 1.045
+          - 0.5
+        - 41
+      cs_nk:
+      - nk
+      - - - -0.1
+          - 1.166
+          - 0.141
+        - - 0
+          - 1.08
+          - 1.78
+        - 45
+      - - - -0.203
+          - 1.152
+          - 0.424
+        - - 0
+          - 1.08
+          - 1.78
+        - 45
+      cs_nkm:
+      - nk
+      - - - 0.31
+          - 1.197
+          - -0.297
+        - - 0
+          - 1.05
+          - 1.78
+        - 45
+      - - - 0.107
+          - 1.173
+          - 0.03
+        - - 0
+          - 1.05
+          - 1.78
+        - 45
+      cs_io9:
+      - io9
+      - - - 0.1
+          - 1.243
+          - 1.135
+        - - 0
+          - 1.1
+          - -0.5
+        - 45
+      - - - 0.202
+          - 1.22
+          - 0.853
+        - - 0
+          - 1.1
+          - -0.5
+        - 45
+      cs_ear:
+      - ear
+      - - - -0.443
+          - 1.172
+          - 3.249
+        - - -0.7
+          - 1.0
+          - 1.3
+        - 45
+      - - - -0.345
+          - 1.144
+          - 2.903
+        - - -0.7
+          - 1.0
+          - 1.3
+        - 45
+      cs_earw:
+      - ear
+      - - - -0.205
+          - 1.909
+          - 5.886
+        - - 0
+          - 1.25
+          - 1.2
+        - 45
+      - - - 0.171
+          - 1.8
+          - 5.112
+        - - 0
+          - 1.25
+          - 1.2
+        - 45
+      cs_sign:
+      - ear
+      - - - 0.12
+          - 1.75
+          - 1.2
+        - - 0
+          - 1.8
+          - -4.5
+        - 44
+      - - - 0.0
+          - 1.85
+          - 0.15
+        - - 0
+          - 1.9
+          - -4.5
+        - 44
+      cs_chai:
+      - chai
+      - - - -0.429
+          - 1.195
+          - 1.809
+        - - -0.72
+          - 1.0
+          - -0.4
+        - 45
+      - - - -0.317
+          - 1.163
+          - 1.416
+        - - -0.72
+          - 1.0
+          - -0.4
+        - 45
+      cs_chaih:
+      - chai
+      - - - -0.173
+          - 1.353
+          - 2.708
+        - - 0.05
+          - 1.25
+          - 0.75
+        - 45
+      - - - 0.007
+          - 1.336
+          - 2.395
+        - - 0.05
+          - 1.25
+          - 0.75
+        - 45
+      cs_chain:
+      - chai
+      - - - -0.307
+          - 1.138
+          - 3.279
+        - - -0.7
+          - 1.0
+          - 1.35
+        - 45
+      - - - -0.233
+          - 1.115
+          - 2.926
+        - - -0.7
+          - 1.0
+          - 1.35
+        - 45
+      cs_chai3:
+      - chai
+      - - - 0.265
+          - 1.167
+          - 3.35
+        - - 0.72
+          - 1.02
+          - 1.3
+        - 45
+      - - - 0.491
+          - 1.143
+          - 3.038
+        - - 0.72
+          - 1.02
+          - 1.3
+        - 45
+      cs_plat:
+      - plat
+      - - - 0.034
+          - 1.507
+          - 3.542
+        - - 0
+          - 1.3
+          - -0.4
+        - 45
+      - - - 0.315
+          - 1.472
+          - 2.876
+        - - 0
+          - 1.3
+          - -0.4
+        - 45
+      cs_chai2:
+      - chai
+      - - - -0.437
+          - 1.891
+          - 5.539
+        - - 0
+          - 1.25
+          - 1.0
+        - 45
+      - - - -0.033
+          - 1.785
+          - 4.807
+        - - 0
+          - 1.25
+          - 1.0
+        - 45
+    capY:
+      cs_end: 1770
+      cs_sign: 1560
+      cs_dsign: 1560
+    cast:
+      b1:
+        seed: 22
+        top: tee
+        body: '#ffb52e'
+        bodyD: '#c98414'
+        trim: '#c98414'
+        cuff: '#ffb52e'
+        hairStyle: spike
+        glasses: '#2a2226'
+        wide: 0.94
+        res: 1500
+      b2:
+        seed: 24
+        top: sweater
+        body: '#7a4fb8'
+        bodyD: '#4e2f80'
+        cuff: '#7a4fb8'
+        hairStyle: side
+        hair: '#4a2c1c'
+        hairD: '#2c180e'
+        wide: 1.1
+        res: 1300
+      b3:
+        seed: 26
+        top: tee
+        body: '#2f6fc0'
+        bodyD: '#1c4682'
+        stripes: '#f3f0ea'
+        trim: '#1c4682'
+        cuff: '#2f6fc0'
+        hairStyle: quiff
+        hair: '#1c1614'
+        res: 1300
+      f1:
+        seed: 62
+        body: '#c8e2b4'
+        bodyD: '#92b478'
+        shirt: '#e2f2d4'
+        cuff: '#c8e2b4'
+        tie: '#24482c'
+        tieD: '#122a18'
+        res: 1300
+        hairStyle: side
+        glasses: '#2a2226'
+        bib: '9'
+      f2:
+        seed: 64
+        body: '#f8dc9c'
+        bodyD: '#cca458'
+        shirt: '#ffefc8'
+        cuff: '#f8dc9c'
+        tie: '#7a4a12'
+        tieD: '#4c2c08'
+        res: 1300
+        hairStyle: quiff
+        bib: '21'
+      f3:
+        seed: 66
+        body: '#cbbcf0'
+        bodyD: '#9884c8'
+        shirt: '#e4daf9'
+        cuff: '#cbbcf0'
+        tie: '#3a2560'
+        tieD: '#22123e'
+        res: 1300
+        hairStyle: spike
+        bib: '7'
+      gto:
+        seed: 32
+        top: uniform
+        body: '#6f7f4a'
+        bodyD: '#48552c'
+        badge: GTO
+        cuff: '#6f7f4a'
+        hairStyle: side
+        hat: beret
+        hatC: '#5a1f2a'
+        moustache: '#17121a'
+        wide: 1.15
+        scale: 1.05
+        res: 1700
+      harp:
+        seed: 30
+        top: sweater
+        body: '#c8562f'
+        bodyD: '#8a3416'
+        cuff: '#c8562f'
+        hairStyle: side
+        hat: turban
+        hatC: '#f0a02c'
+        beard: '#1f1512'
+        wide: 1.1
+        res: 1700
+      io2:
+        seed: 5
+        suit: true
+        body: '#3f4a3a'
+        bodyD: '#232b20'
+        lapel: '#2f3a2c'
+        tie: '#e0a03a'
+        tieD: '#a86f18'
+        hairStyle: side
+        hair: '#2d2522'
+        hairD: '#15100e'
+        moustache: '#1f1815'
+        wide: 1.14
+        res: 2100
+      manF:
+        seed: 16
+        body: '#a8dcb8'
+        bodyD: '#6cac80'
+        shirt: '#ccf0d6'
+        cuff: '#a8dcb8'
+        tie: '#2f6b46'
+        tieD: '#1a4029'
+        res: 1900
+        hairStyle: side
+        bib: '5'
+      nik:
+        seed: 48
+        body: '#b6e0c0'
+        bodyD: '#7ab48a'
+        shirt: '#d8f2de'
+        cuff: '#b6e0c0'
+        tie: '#24482c'
+        tieD: '#122a18'
+        res: 1900
+        hairStyle: side
+        hair: '#3a2418'
+        hairD: '#1f120c'
+      nikC:
+        seed: 48
+        top: sweater
+        body: '#3f8f6a'
+        bodyD: '#235f44'
+        cuff: '#3f8f6a'
+        hairStyle: side
+        hair: '#3a2418'
+        hairD: '#1f120c'
+        res: 1500
+      sam:
+        seed: 46
+        body: '#f3e6c8'
+        bodyD: '#c8b48a'
+        shirt: '#fff6e0'
+        cuff: '#f3e6c8'
+        tie: '#7a1f2a'
+        tieD: '#4e0f18'
+        res: 1900
+        hairStyle: spike
+        hair: '#2a1f1c'
+        glasses: '#2a2226'
+      samC:
+        seed: 46
+        top: tee
+        body: '#e0a02c'
+        bodyD: '#a87010'
+        trim: '#a87010'
+        cuff: '#e0a02c'
+        hairStyle: spike
+        hair: '#2a1f1c'
+        glasses: '#2a2226'
+        phones: '#e0243a'
+        res: 1900
+lines:
+- say: कल रात, कहाँ रुके थे?
+  who: io2
+  voice: Charon
+  shot:
+  - cs_io@0
+  mood: calm
+  face:
+    io2: ask@0.0
+  hands:
+    io2: desk@0.0, ask@0.4
+  gaze:
+    io2: lens@0.0
+  sfx: low_boom@0.0:-9
+  cap: Kal raat *KAHAN ruke the?@0.0
+  gap: 0.25
+  maxgap: 0.2
+- say: IO ने सबसे आसान सवाल पूछा। और candidate फँस गया।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_iom@0
+  - cs_hr@0.6667
+  mood: tense
+  face:
+    io2: knowing@0.0
+    sam: confident@0.0, nervous@0.8334
+  hands:
+    io2: chin@0.0
+    sam: lap@0.0
+  gaze:
+    io2: lens@0.0
+    sam: lens@0.0
+  sfx: low_boom@0.7667:-7
+  cap: IO ne sabse *AASAAN sawaal poocha@0.0 | aur candidate *PHANS gaya@0.6667
+  gap: 0.3
+  maxgap: 0.2
+- say: Sir, SSB Stay में। SSB candidates की dormitory है, बहुत affordable।
+  who: sam
+  voice: Zubenelgenubi
+  shot:
+  - cs_hr@0
+  - cs_sign@0.1832
+  - cs_hr@0.8416
+  mood: calm
+  face:
+    sam: confident@0.0
+  hands:
+    sam: both@0.0
+  gaze:
+    sam: lens@0.0
+  sfx: sparkle@0.2198:-14, air@0.1301:-9, air@0.7885:-9
+  cap: Sir, *SSB *STAY mein@0.0 | SSB candidates ki *dormitory hai, bahut *AFFORDABLE@0.3664
+  gap: 0.3
+  maxgap: 0.2
+- say: अच्छा। साथ में कितने लोग थे?
+  who: io2
+  voice: Charon
+  shot:
+  - cs_io@0
+  mood: calm
+  face:
+    io2: ask@0.0
+  hands:
+    io2: scribble@0.0
+  gaze:
+    io2: down@0.0, lens@0.1565
+  cap: Achha@0.0 | Saath mein *kitne log the?@0.313
+  gap: 0.25
+  maxgap: 0.2
+- say: Sir, पाँच।
+  who: sam
+  voice: Zubenelgenubi
+  shot:
+  - cs_hr@0
+  mood: calm
+  face:
+    sam: confident@0.0
+  hands:
+    sam: one@0.0
+  gaze:
+    sam: lens@0.0
+  cap: Sir, *paanch@0.0
+  gap: 0.25
+  maxgap: 0.2
+- say: बढ़िया। किन्हीं तीन के नाम बताओ, और वो कहाँ से आए हैं।
+  who: io2
+  voice: Charon
+  shot:
+  - cs_io@0
+  - cs_iom@0.1852
+  mood: tense
+  face:
+    io2: knowing@0.0, doubt@0.1852
+  hands:
+    io2: desk@0.0, one@0.1852
+  gaze:
+    io2: lens@0.0
+  sfx: clock_tick@1.037:-7, clock_tock@1.1667:-7, clock_tick@1.2963:-6, heartbeat@1.3704:-7
+  cap: Badhiya@0.0 | Kinhi *TEEN ke *naam batao@0.1852 | aur wo *kahan *se aaye hain@0.6148
+  gap: 1.4
+  maxgap: 0.2
+- say: Sir... मैं earphones लगाकर, revision कर रहा था।
+  who: sam
+  voice: Zubenelgenubi
+  shot:
+  - cs_hrc@0
+  - cs_ear@0.2379
+  mood: sad
+  face:
+    sam: panic@0.0, crushed@0.2379
+  hands:
+    sam: clasp@0.0
+  gaze:
+    sam: away@0.0, down@0.2379
+  sfx: air@0.1862:-9
+  cap: Sir...@0.0 | main *earphones lagakar revision kar raha tha@0.2379
+  gap: 0.35
+  maxgap: 0.5
+- say: पाँच लोग, पूरी एक रात, और एक भी नाम नहीं?
+  who: io2
+  voice: Charon
+  shot:
+  - cs_iom@0
+  - cs_io@0.6485
+  mood: tense
+  face:
+    io2: letdown@0.0, cold@0.6485
+  hands:
+    io2: folded@0.0
+  gaze:
+    io2: lens@0.0
+  sfx: low_boom@0.6485:-4, air@-0.0606:-9
+  cap: '*Paanch log@0.0 | poori *ek *raat@0.2909 | aur *EK *BHI *NAAM nahi?@0.6485'
+  gap: 0.5
+  maxgap: 0.35
+- say: सवाल, रुकने की जगह का था ही नहीं। IO देख रहे थे, कि तुम अनजान लोगों से, घुलते मिलते हो या नहीं। क्योंकि कल को तुम्हें, पूरी platoon के साथ रहना है।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_ots@0
+  - cs_earw@0.3554
+  - cs_plat@0.7056
+  mood: hope
+  face:
+    io2: stern@0.0
+  sfx: air@0.3297:-9, air@0.6799:-9
+  cap: Sawaal rukne ki jagah ka *tha *hi *nahi@0.0 | IO dekh rahe the@0.2575 | ki tum *anjaan *logon se ghulte milte ho ya nahi@0.3554 | kyunki kal ko tumhe poori *PLATOON ke saath rehna hai@0.7056
+  gap: 0.3
+  maxgap: 0.2
+- say: वहीं रुका, दूसरा candidate बोला,
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_nkm@0
+  mood: hope
+  face:
+    nik: confident@0.0
+  sfx: air@-0.1017:-9
+  cap: Wahin ruka *doosra candidate bola@0.0
+  gap: 0.15
+  maxgap: 0.2
+- say: Sir, रोहित Patna से है, तीसरा attempt। इमरान Kozhikode से, football खेलता है। और हरप्रीत ने, हम सबको चाय पिलाई।
+  who: nik
+  voice: Umbriel
+  shot:
+  - cs_nk@0
+  - cs_chai3@0.1069
+  - cs_chai@0.3563
+  - cs_chaih@0.6969
+  mood: happy
+  face:
+    nik: happy@0.0
+    harp: happy@0.0, laugh@0.6969
+  hands:
+    nik: both@0.0
+  gaze:
+    nik: lens@0.0
+  sfx: ding@0.1069:-12, ding@0.3563:-12, ding@0.6969:-12, air@0.0756:-9
+  cap: Sir, *ROHIT Patna se hai, teesra attempt@0.0 | *IMRAN Kozhikode se, football khelta hai@0.3563 | Aur *HARPREET ne hum sabko *chai pilayi@0.6969
+  over:
+  - kind: tag
+    t: ROHIT
+    y: 1080
+    from: 0.1069
+    to: 0.3492
+  - kind: tag
+    t: IMRAN
+    y: 1080
+    from: 0.3563
+    to: 0.6901
+  - kind: tag
+    t: HARPREET
+    y: 1080
+    from: 0.6969
+    to: 1.0
+  gap: 0.3
+  maxgap: 0.2
+- say: IO मुस्कुरा दिए। SSB से एक रात पहले, किताब बंद करो। पाँच लोगों से बात करो।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_io9@0
+  - cs_chai2@0.3018
+  mood: hope
+  face:
+    io2: warm@0.0, happy@0.1509
+  hands:
+    io2: thumb@0.0
+  gaze:
+    io2: lens@0.0
+  sfx: sparkle@0.0:-10, air@-0.0359:-9, air@0.2659:-9
+  cap: IO *muskura diye@0.0 | SSB se ek raat pehle *kitaab *band karo@0.3018 | *5 *LOGON se baat karo@0.8012
+  gap: 0.35
+  maxgap: 0.2
+- say: तुम्हारा AI IO interview, SSB Arena पे तैयार है। Comment करो PRO, link DM में।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_end@0
+  mood: calm
+  cue: app1@0.0, end@0.6621
+  sfx: air@-0.0414:-9
+  cap: Tumhara *AI *IO interview SSB Arena pe taiyar hai@0.0 | Comment karo *PRO@0.6621 | link *DM mein@0.84
+  maxgap: 0.2
+  gap: 0.25

@@ -1,0 +1,849 @@
+title: 'IO: Papa kya karte hain? (SSB Stay)'
+manual: true
+type: story
+voice: Achird
+tempo: 1.1
+hold: 1.4
+paid: 0.4
+whoosh: own
+cover:
+  frame: 42
+  top: IO KA SAWAAL
+  big: PAPA KYA|KARTE HAIN?
+  sub: Aur usne jhooth bol diya
+caption: 'IO ne pucha: "Papa kya karte hain?" Aur usne jhooth bol diya. 💔
+
+
+  PIQ mein papa ka jo kaam hai, wahi likho. IO kaam nahi, sachchai dekhte hain.
+
+
+  SSB se pehle rukna hai? @ssbstay.in: SSB candidates ke liye bahut affordable dormitory, Jalandhar, Prayagraj aur Bhopal mein.
+
+
+  Interview ki practice chahiye? Comment karo PRO, link DM mein 📩
+
+
+  Apne papa ko tag karo jinki wajah se tum yahan tak pahunche ho ❤️
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #indianarmy #ssbstay #ssbarena #paidpartnership'
+texts:
+  story:
+    drill: AI INTERVIEW
+    srt: Papa kya karte hain?
+    typed: Sir, auto chalate hain
+    papers:
+      piq:
+        title: PIQ
+        lines:
+        - 'Naam: Ravi'
+        - 'Pita ka kaam:'
+        - Auto driver
+        - 'Attempt: 1st'
+        head: '#0f766e'
+        stamp: SACH
+        good: 1
+        stampY: 0.82
+    end2: PRO
+    end3: Link seedha DM mein
+    tagB: SSB
+    stages:
+      io:
+        set: office
+        who:
+          io:
+            at:
+            - 0
+            - -0.55
+            ry: 0
+            f: ask
+            h: desk
+            sit: 1
+          ravi:
+            at:
+            - 0
+            - 1.78
+            ry: 180
+            f: nervous
+            h: lap
+            sit: 1
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 2.6
+          - 0
+          - 1.05
+          - -0.4
+          - 34
+          r1:
+          - 1.7
+          - 2.7
+          - -2.3
+          - 0
+          - 1.2
+          - -0.4
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -2.3
+          - 0
+          - 1.2
+          - -0.4
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.0
+          - 2.4
+        light: in
+        cut: 1
+      hr:
+        set: office
+        who:
+          ravi:
+            at:
+            - 0
+            - 1.78
+            ry: 180
+            f: nervous
+            h: clasp
+            sit: 1
+        rig:
+          key:
+          - -0.6
+          - 2.9
+          - -1.2
+          - 0
+          - 1.05
+          - 1.8
+          - 34
+          r1:
+          - -1.7
+          - 2.7
+          - 3.7
+          - 0
+          - 1.2
+          - 1.8
+          - 24
+          - '#ffb46a'
+          r2:
+          - 1.7
+          - 2.7
+          - 3.7
+          - 0
+          - 1.2
+          - 1.8
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - -0.5999999999999999
+          - 2.4
+        light: in
+        cut: 1
+      end:
+        set: study
+        phone: true
+        rig:
+          key:
+          - 0.4
+          - 3.0
+          - 3.6
+          - 0.6
+          - 1.0
+          - 0.3
+          - 40
+          r1:
+          - -2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#ffd08a'
+          r2:
+          - 2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#a8f0e4'
+          fill:
+          - 0.6
+          - 1.8
+          - 2.0
+          - 2.0
+        who:
+          ravi:
+            at:
+            - 0.62
+            - -0.2
+            ry: 0
+            f: confident
+            h: lap
+            g: lens
+            sit: 1
+      stay:
+        set: stay
+        who:
+          papaA:
+            at:
+            - -0.42
+            - 1.0
+            ry: 14
+            f: warm
+            h: carry
+            from:
+            - -1.7
+            - 1.5
+            walk: 46
+            hold:
+            - case
+            - 0
+            - 0
+          raviC:
+            at:
+            - 0.42
+            - 0.9
+            ry: -12
+            f: happy
+            h: idle
+            from:
+            - -0.8
+            - 1.6
+            walk: 46
+            pack: '#e0602c'
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.9
+          - 0
+          - 1.05
+          - 0.9
+          - 40
+          r1:
+          - 1.7
+          - 2.7
+          - -0.9999999999999999
+          - 0
+          - 1.2
+          - 0.9
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -0.9999999999999999
+          - 0
+          - 1.2
+          - 0.9
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.3
+          - 2.4
+        light: night
+        sky: night
+      bye:
+        set: stay
+        who:
+          papaA:
+            at:
+            - -0.3
+            - 0.2
+            ry: 38
+            f: warm
+            h: shoulderL
+          raviC:
+            at:
+            - 0.36
+            - 0.15
+            ry: -30
+            f: moved
+            h: idle
+            pack: '#e0602c'
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.2
+          - 0
+          - 1.05
+          - 0.2
+          - 40
+          r1:
+          - 1.7
+          - 2.7
+          - -1.7
+          - 0
+          - 1.2
+          - 0.2
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.7
+          - 0
+          - 1.2
+          - 0.2
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.6
+          - 2.4
+        light: night
+        sky: night
+        cut: 1
+      sleep:
+        set: dorm
+        who:
+          raviC:
+            at:
+            - 1.02
+            - 1.3
+            ry: 0
+            f: sleep
+            h: idle
+            y: 0.42
+            rz: -90
+        rig:
+          key:
+          - 2.0
+          - 2.9
+          - 4.3
+          - 1.4
+          - 1.05
+          - 1.3
+          - 36
+          r1:
+          - 3.0999999999999996
+          - 2.7
+          - -0.5999999999999999
+          - 1.4
+          - 1.2
+          - 1.3
+          - 24
+          - '#ffb46a'
+          r2:
+          - -0.30000000000000004
+          - 2.7
+          - -0.5999999999999999
+          - 1.4
+          - 1.2
+          - 1.3
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 1.4
+          - 2.0
+          - 3.7
+          - 2.4
+        light: dim
+        sky: night
+        dark: 1
+        props:
+          covers:
+          - 4
+      piq:
+        set: desk
+        who: {}
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.0
+          - 0
+          - 1.05
+          - 0
+          - 40
+          r1:
+          - 1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.4
+          - 2.4
+        light: in
+        paper: piq
+    shots:
+      cs_io:
+      - io
+      - - - 0.1
+          - 1.243
+          - 1.135
+        - - 0
+          - 1.1
+          - -0.5
+        - 45
+      - - - 0.202
+          - 1.22
+          - 0.853
+        - - 0
+          - 1.1
+          - -0.5
+        - 45
+      cs_iom:
+      - io
+      - - - -0.632
+          - 1.354
+          - 1.733
+        - - 0
+          - 1.12
+          - -0.4
+        - 45
+      - - - -0.37
+          - 1.315
+          - 1.42
+        - - 0
+          - 1.12
+          - -0.4
+        - 45
+      cs_ots:
+      - io
+      - - - 1.228
+          - 1.758
+          - 3.545
+        - - -0.05
+          - 1.08
+          - 0.3
+        - 45
+      - - - 1.249
+          - 1.646
+          - 2.905
+        - - -0.05
+          - 1.08
+          - 0.3
+        - 45
+      cs_hr:
+      - hr
+      - - - -0.1
+          - 1.166
+          - 0.141
+        - - 0
+          - 1.08
+          - 1.78
+        - 45
+      - - - -0.203
+          - 1.152
+          - 0.424
+        - - 0
+          - 1.08
+          - 1.78
+        - 45
+      cs_hrc:
+      - hr
+      - - - 0.185
+          - 1.214
+          - 0.54
+        - - 0
+          - 1.17
+          - 1.78
+        - 45
+      - - - 0.059
+          - 1.204
+          - 0.816
+        - - 0
+          - 1.17
+          - 1.78
+        - 45
+      cs_hrm:
+      - hr
+      - - - -0.535
+          - 1.291
+          - -0.447
+        - - 0
+          - 1.05
+          - 1.78
+        - 45
+      - - - -0.607
+          - 1.251
+          - -0.033
+        - - 0
+          - 1.05
+          - 1.78
+        - 45
+      cs_end:
+      - end
+      - - - 0.68
+          - 1.13
+          - 1.6
+        - - 0.62
+          - 1.05
+          - 0.5
+        - 41
+      - - - 0.65
+          - 1.11
+          - 1.5
+        - - 0.62
+          - 1.045
+          - 0.5
+        - 41
+      cs_stay:
+      - stay
+      - - - 0.347
+          - 1.849
+          - 6.267
+        - - 0
+          - 1.75
+          - 0.6
+        - 45
+      - - - 0.659
+          - 1.828
+          - 5.012
+        - - 0
+          - 1.75
+          - 0.6
+        - 45
+      cs_bye:
+      - bye
+      - - - -0.283
+          - 1.296
+          - 2.944
+        - - 0.03
+          - 1.2
+          - 0.2
+        - 45
+      - - - -0.03
+          - 1.281
+          - 2.505
+        - - 0.03
+          - 1.2
+          - 0.2
+        - 45
+      cs_sleep:
+      - sleep
+      - - - 2.209
+          - 1.745
+          - 3.892
+        - - 2.05
+          - 0.8
+          - 1.3
+        - 45
+      - - - 2.37
+          - 1.589
+          - 3.444
+        - - 2.05
+          - 0.8
+          - 1.3
+        - 45
+      cs_piq:
+      - piq
+      - - - -0.023
+          - 2.681
+          - 1.298
+        - - 0
+          - 0.02
+          - 0.0
+        - 45
+      - - - 0.019
+          - 2.241
+          - 1.083
+        - - 0
+          - 0.02
+          - 0.0
+        - 45
+      cs_stay2:
+      - bye
+      - - - 0.7
+          - 1.35
+          - 5.6
+        - - 0.05
+          - 2.0
+          - -2.0
+        - 48
+      - - - 0.2
+          - 1.4
+          - 4.4
+        - - 0.0
+          - 2.05
+          - -2.0
+        - 47
+    capY:
+      cs_end: 1770
+      cs_sign: 1560
+      cs_dsign: 1560
+      cs_stay: 1480
+      cs_stay2: 1480
+      cs_piq: 1700
+    cast:
+      io:
+        seed: 1
+        suit: true
+        body: '#26376a'
+        bodyD: '#172247'
+        lapel: '#1c2a55'
+        tie: '#c5283a'
+        tieD: '#8f1626'
+        hairStyle: side
+        hair: '#8d8a8c'
+        hairD: '#5f5c62'
+        brow: '#3b3438'
+        moustache: '#4a4448'
+        glasses: '#2a2226'
+        wide: 1.12
+        res: 2100
+      papaA:
+        seed: 21
+        top: openshirt
+        body: '#d8b56a'
+        bodyD: '#a5823c'
+        trim: '#e6c987'
+        inner: '#fffdf6'
+        cuff: '#d8b56a'
+        hairStyle: side
+        hair: '#8a8684'
+        hairD: '#5f5b5a'
+        brow: '#4a4644'
+        moustache: '#6a6462'
+        stubble: true
+        wide: 1.08
+        res: 1900
+      ravi:
+        seed: 4
+        body: '#8fc4f0'
+        bodyD: '#5a93cc'
+        shirt: '#bfe0fa'
+        cuff: '#8fc4f0'
+        tie: '#22336b'
+        tieD: '#141f48'
+        res: 1900
+        hairStyle: quiff
+      raviC:
+        seed: 4
+        top: jacket
+        body: '#2f8f9a'
+        bodyD: '#1c626b'
+        trim: '#17505a'
+        inner: '#fffaf0'
+        cuff: '#2f8f9a'
+        hairStyle: quiff
+        res: 1900
+lines:
+- say: पापा क्या करते हैं?
+  who: io
+  voice: Charon
+  shot:
+  - cs_io@0
+  mood: calm
+  face:
+    io: ask@0.0, stern@0.6
+  hands:
+    io: desk@0.0, ask@0.3
+  gaze:
+    io: lens@0.0
+  sfx: low_boom@0.0:-9
+  cap: '*PAPA kya karte hain?@0.0'
+  gap: 0.25
+  maxgap: 0.2
+- say: एक सीधा सवाल। और candidate ने झूठ बोल दिया।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_hrc@0
+  mood: tense
+  face:
+    ravi: startled@0.0, nervous@0.2555, doubtself@0.6555
+  gaze:
+    ravi: lens@0.0, away@0.5981
+  sfx: heartbeat@0.0852:-9, heartbeat@0.6555:-8
+  cap: Ek seedha sawaal@0.0 | aur candidate ne *JHOOTH bol diya@0.4258
+  maxgap: 0.2
+  gap: 0.25
+- say: Sir... transport का business है।
+  who: ravi
+  voice: Puck
+  shot:
+  - cs_hr@0
+  mood: calm
+  face:
+    ravi: nervous@0.0
+  hands:
+    ravi: both@0.0
+  gaze:
+    ravi: away@0.0, lens@0.6
+  cap: Sir... *transport ka business hai@0.0
+  gap: 0.3
+  maxgap: 0.2
+- say: अच्छा? कितनी गाड़ियाँ हैं?
+  who: io
+  voice: Charon
+  shot:
+  - cs_iom@0
+  mood: calm
+  face:
+    io: doubt@0.0
+  hands:
+    io: chin@0.0
+  gaze:
+    io: lens@0.0
+  cap: Achha?@0.0 | *Kitni gaadiyan hain?@0.3522
+  gap: 0.3
+  maxgap: 0.2
+- say: Sir... एक।
+  who: ravi
+  voice: Puck
+  shot:
+  - cs_hrc@0
+  mood: calm
+  face:
+    ravi: doubtself@0.0
+  hands:
+    ravi: clasp@0.0
+  gaze:
+    ravi: down@0.0, lens@0.5
+  cap: Sir... *ek@0.0
+  gap: 0.3
+  maxgap: 0.2
+- say: कौनसी?
+  who: io
+  voice: Charon
+  shot:
+  - cs_io@0
+  mood: calm
+  face:
+    io: cold@0.0
+  hands:
+    io: desk@0.0
+  gaze:
+    io: lens@0.0
+  sfx: clock_tick@1.35:-8, clock_tock@1.75:-8, heartbeat@1.95:-7
+  cap: '*KAUNSI?@0.0'
+  gap: 1.1
+  maxgap: 0.2
+- say: Sir... auto।
+  who: ravi
+  voice: Puck
+  shot:
+  - cs_hrc@0
+  mood: sad
+  face:
+    ravi: panic@0.0, crushed@0.3353
+  gaze:
+    ravi: lens@0.0, down@0.4024
+  sfx: low_boom@0.6706:-5
+  cap: Sir...@0.0 | *AUTO@0.6706
+  gap: 0.55
+  maxgap: 0.6
+- say: और सबसे चुभने वाली बात? वही पापा, पिछली रात, उसका bag उठाकर, उसे SSB Stay तक छोड़ने आए थे। SSB candidates के लिए dormitory, बहुत ही affordable दाम में, ताकि बेटा, SSB से पहले चैन से सो सके।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_ots@0
+  - cs_stay@0.1089
+  - cs_bye@0.3692
+  - cs_stay2@0.504
+  - cs_sleep@0.7828
+  mood: hope
+  face:
+    io: letdown@0.0
+  sfx: birds@0.1089:-24, air@0.0904:-9, air@0.7643:-9
+  cap: Aur sabse chubhne wali baat?@0.0 | Wahi papa, pichhli raat@0.1089 | uska *BAG uthakar use *SSB *STAY tak chhodne aaye the@0.2345 | SSB candidates ke liye *dormitory@0.504 | bahut hi *AFFORDABLE daam mein@0.6517 | taaki beta SSB se pehle *chain *se so sake@0.7828
+  gap: 0.4
+  maxgap: 0.2
+- say: Auto चलाने में, शर्म कैसी?
+  who: io
+  voice: Charon
+  shot:
+  - cs_iom@0
+  mood: calm
+  face:
+    io: warm@0.0
+  hands:
+    io: both@0.0
+  gaze:
+    io: lens@0.0
+  sfx: air@-0.1154:-9
+  cap: Auto chalane mein *sharam kaisi?@0.0
+  gap: 0.4
+  maxgap: 0.2
+- say: Sir, शर्म नहीं थी। डर था, कि आप मुझे छोटा समझेंगे।
+  who: ravi
+  voice: Puck
+  shot:
+  - cs_hr@0
+  - cs_hrc@0.4513
+  mood: sad
+  face:
+    ravi: sad@0.0, tears@0.4513
+  hands:
+    ravi: clasp@0.0, heart@0.4513
+  gaze:
+    ravi: down@0.0, lens@0.2256
+  cap: Sir, sharam nahi thi@0.0 | *DARR tha, ki aap mujhe *chhota samjhenge@0.4513
+  gap: 0.5
+  maxgap: 0.35
+- say: पापा का काम, तुम्हें छोटा नहीं करता। झूठ करता है।
+  who: io
+  voice: Charon
+  shot:
+  - cs_io@0
+  mood: hope
+  face:
+    io: resolve@0.0, stern@0.7286
+  hands:
+    io: one@0.0, desk@0.9186
+  gaze:
+    io: lens@0.0
+  sfx: low_boom@0.7286:-4
+  cap: Papa ka kaam tumhe chhota nahi karta@0.0 | *JHOOTH karta hai@0.7286
+  gap: 0.5
+  maxgap: 0.4
+- say: PIQ में पापा का जो काम है, वही लिखो। और सिर उठाकर बोलो।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_piq@0
+  - cs_hrm@0.6733
+  mood: hope
+  face:
+    ravi: resolve@0.0, confident@0.6733
+  hands:
+    ravi: lap@0.0
+  gaze:
+    ravi: lens@0.0
+  cue: piq1@-0.14, piq2@0.0, piq3@0.3267, piq4@0.508, piqS@0.6113
+  sfx: pen_scratch@0.28:-8, stamp@0.6113:-4, air@-0.0667:-9, air@0.6066:-9
+  cap: PIQ mein papa ka jo kaam hai@0.0 | *WAHI likho@0.4667 | Aur *sir *uthakar bolo@0.6733
+  gap: 0.3
+  maxgap: 0.2
+- say: SSB Arena का AI IO, तुम्हारी PIQ पढ़कर, ऐसे ही cross question करता है। Comment करो PRO, link DM में भेज दूँगा।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_end@0
+  mood: calm
+  cue: app1@0.0, end@0.6844
+  sfx: air@-0.0312:-9
+  cap: SSB Arena ka *AI *IO@0.0 | tumhari PIQ padhkar aise hi *cross *question karta hai@0.2813 | Comment karo *PRO@0.6844 | link *DM mein bhej dunga@0.8344
+  maxgap: 0.2
+  gap: 0.25

@@ -1,0 +1,1143 @@
+title: 'Ye picture dekho: live PPDT (SSB Stay)'
+manual: true
+type: story
+voice: Achird
+tempo: 1.1
+hold: 1.4
+paid: 0.4
+whoosh: own
+cover:
+  frame: 30
+  top: LIVE PPDT TEST
+  big: KYA DIKHA|TUMHE?
+  sub: Sirf 30 second
+caption: 'Tumne kya dekha? Ek line mein likho 👇 (saath mein PPDT likho, practice link DM mein)
+
+
+  PPDT ka sabse common mistake: hero koi aur ban jaata hai. Tumhari story mein problem TUMHARA hero solve karta hai.
+
+
+  SSB se ek raat pehle rukne ki jagah mat dhoondna: @ssbstay.in, SSB candidates ke liye bahut affordable dormitory, Jalandhar, Prayagraj aur Bhopal mein.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #indianarmy #ssbstay #ssbarena #paidpartnership'
+texts:
+  story:
+    drill: PPDT DRILL
+    drill2: PPDT DRILL
+    srt: Picture dekho. Story likho. Hero kaun hai?
+    typed: Arjun ne madad ki...
+    end2: PPDT
+    end3: Link seedha DM mein
+    tagB: SSB
+    stages:
+      end:
+        set: study
+        phone: true
+        rig:
+          key:
+          - 0.4
+          - 3.0
+          - 3.6
+          - 0.6
+          - 1.0
+          - 0.3
+          - 40
+          r1:
+          - -2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#ffd08a'
+          r2:
+          - 2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#a8f0e4'
+          fill:
+          - 0.6
+          - 1.8
+          - 2.0
+          - 2.0
+        who:
+          arj:
+            at:
+            - 0.62
+            - -0.2
+            ry: 0
+            f: confident
+            h: lap
+            g: lens
+            sit: 1
+      pic:
+        set: gate
+        who:
+          arj:
+            at:
+            - 0.38
+            - 0.35
+            ry: -28
+            f: calm
+            h: carry
+            hold: case
+            pack: '#8a8a8a'
+          dada:
+            at:
+            - -0.42
+            - 0.2
+            ry: 28
+            f: calm
+            h: clasp
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.3
+          - 0
+          - 1.05
+          - 0.3
+          - 40
+          r1:
+          - 1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.6999999999999997
+          - 2.4
+        light: night
+        sky: night
+        grey: 1
+        blur: 15
+        props:
+          open: 0
+          bus: 1
+      picq:
+        set: gate
+        who:
+          arj:
+            at:
+            - 0.38
+            - 0.35
+            ry: -28
+            f: calm
+            h: carry
+            hold: case
+            pack: '#8a8a8a'
+          dada:
+            at:
+            - -0.42
+            - 0.2
+            ry: 28
+            f: calm
+            h: clasp
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.3
+          - 0
+          - 1.05
+          - 0.3
+          - 40
+          r1:
+          - 1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.6999999999999997
+          - 2.4
+        light: night
+        sky: night
+        grey: 1
+        blur: 9
+        cut: 1
+        props:
+          open: 0
+          bus: 1
+      s1:
+        set: gate
+        who:
+          arj:
+            at:
+            - 0.4
+            - 0.35
+            ry: -26
+            f: doubtself
+            h: head
+            pack: '#2f6fc0'
+          dada:
+            at:
+            - -0.42
+            - 0.2
+            ry: 28
+            f: warm
+            h: open
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.3
+          - 0
+          - 1.05
+          - 0.3
+          - 42
+          r1:
+          - 1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.6999999999999997
+          - 2.4
+        light: night
+        sky: night
+        props:
+          open: 0
+          bus: 1
+      s1b:
+        set: gate
+        who:
+          arj:
+            at:
+            - 0.4
+            - 0.35
+            ry: -26
+            f: happy
+            h: clap
+            pack: '#2f6fc0'
+          dada:
+            at:
+            - -0.42
+            - 0.2
+            ry: 10
+            f: heroic
+            h: power
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.3
+          - 0
+          - 1.05
+          - 0.3
+          - 42
+          r1:
+          - 1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.6999999999999997
+          - 2.4
+        light: night
+        sky: night
+        props:
+          open: 0
+          bus: 1
+        cut: 1
+      s2:
+        set: gate
+        who:
+          arj:
+            at:
+            - 0.45
+            - 0.4
+            ry: -10
+            f: resolve
+            h: carry
+            hold: case
+            pack: '#2f6fc0'
+            from:
+            - 1.5
+            - 2.2
+            walk: 40
+          dada:
+            at:
+            - -0.42
+            - 0.1
+            ry: 10
+            f: sad
+            h: clasp
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.3
+          - 0
+          - 1.05
+          - 0.3
+          - 42
+          r1:
+          - 1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.6999999999999997
+          - 2.4
+        light: night
+        sky: night
+        props:
+          open: 0
+          bus: 1
+      s2b:
+        set: gate
+        who:
+          arj:
+            at:
+            - 0.35
+            - 0.35
+            ry: -26
+            f: resolve
+            h: phone
+            hold: phone
+            pack: '#2f6fc0'
+          dada:
+            at:
+            - -0.42
+            - 0.2
+            ry: 28
+            f: relief
+            h: clasp
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.3
+          - 0
+          - 1.05
+          - 0.3
+          - 42
+          r1:
+          - 1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.6999999999999997
+          - 2.4
+        light: night
+        sky: night
+        props:
+          open: 0
+          bus: 1
+        cut: 1
+      s2c:
+        set: gate
+        who:
+          arj:
+            at:
+            - 0.45
+            - 0.5
+            ry: -34
+            f: happy
+            h: wave
+            pack: '#2f6fc0'
+          dada:
+            at:
+            - -0.5
+            - 0.35
+            ry: 0
+            f: happy
+            h: wave
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.3
+          - 0
+          - 1.05
+          - 0.3
+          - 42
+          r1:
+          - 1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.5999999999999999
+          - 0
+          - 1.2
+          - 0.3
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.6999999999999997
+          - 2.4
+        light: night
+        sky: night
+        props:
+          open: 0
+          bus: 1
+          auto: -1.75
+        cut: 1
+      prep:
+        set: dorm
+        who:
+          arj:
+            at:
+            - -0.78
+            - 1.32
+            ry: 30
+            f: resolve
+            h: scribble
+            holdL:
+            - copy
+            - 0.02
+            - 0.02
+            sit: 1
+            y: 0.06
+            g: down
+          b2:
+            at:
+            - 0.85
+            - -0.42
+            ry: -40
+            f: calm
+            h: read
+            hold: copy
+            sit: 1
+            y: 0.06
+          b3:
+            at:
+            - -0.85
+            - -2.2
+            ry: 40
+            f: calm
+            h: lap
+            sit: 1
+            y: 0.06
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 4.2
+          - 0
+          - 1.05
+          - 1.2
+          - 36
+          r1:
+          - 1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.5999999999999996
+          - 2.4
+        light: in
+        sky: night
+      lost:
+        set: stay
+        who:
+          b4:
+            at:
+            - 0.1
+            - 1.3
+            ry: 10
+            f: tired
+            h: carry
+            hold: case
+            pack: '#7a4fb8'
+            from:
+            - -1.6
+            - 1.7
+            walk: 60
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 4.2
+          - 0
+          - 1.05
+          - 1.2
+          - 40
+          r1:
+          - 1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.5999999999999996
+          - 2.4
+        light: night
+        sky: night
+      in:
+        set: dorm
+        who:
+          arj:
+            at:
+            - -0.78
+            - 1.32
+            ry: 34
+            f: happy
+            h: tea
+            hold: cup
+            sit: 1
+            y: 0.06
+          b2:
+            at:
+            - 0.85
+            - -0.42
+            ry: -40
+            f: happy
+            h: wave
+            sit: 1
+            y: 0.06
+          harp:
+            at:
+            - 0.85
+            - 1.3
+            ry: -40
+            f: laugh
+            h: tea
+            hold: cup
+            sit: 1
+            y: 0.06
+          b3:
+            at:
+            - -0.85
+            - -2.2
+            ry: 40
+            f: happy
+            h: lap
+            sit: 1
+            y: 0.06
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 4.2
+          - 0
+          - 1.05
+          - 1.2
+          - 36
+          r1:
+          - 1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.5999999999999996
+          - 2.4
+        light: in
+        sky: night
+    shots:
+      cs_end:
+      - end
+      - - - 0.68
+          - 1.13
+          - 1.6
+        - - 0.62
+          - 1.05
+          - 0.5
+        - 41
+      - - - 0.65
+          - 1.11
+          - 1.5
+        - - 0.62
+          - 1.045
+          - 0.5
+        - 41
+      cs_pic:
+      - pic
+      - - - -0.04
+          - 1.585
+          - 3.852
+        - - 0
+          - 1.45
+          - 0.0
+        - 45
+      - - - 0.038
+          - 1.577
+          - 3.627
+        - - 0
+          - 1.45
+          - 0.0
+        - 45
+      cs_picq:
+      - picq
+      - - - -0.058
+          - 1.466
+          - 3.424
+        - - 0
+          - 1.35
+          - 0.1
+        - 45
+      - - - 0.051
+          - 1.453
+          - 3.048
+        - - 0
+          - 1.35
+          - 0.1
+        - 45
+      cs_s1:
+      - s1
+      - - - 0.081
+          - 1.308
+          - 3.339
+        - - 0
+          - 1.2
+          - 0.25
+        - 45
+      - - - 0.292
+          - 1.29
+          - 2.813
+        - - 0
+          - 1.2
+          - 0.25
+        - 45
+      cs_s1b:
+      - s1b
+      - - - -0.447
+          - 1.306
+          - 3.241
+        - - 0
+          - 1.2
+          - 0.25
+        - 45
+      - - - -0.154
+          - 1.288
+          - 2.77
+        - - 0
+          - 1.2
+          - 0.25
+        - 45
+      cs_s1u:
+      - s1b
+      - - - -0.32
+          - 1.223
+          - 1.841
+        - - -0.42
+          - 1.28
+          - 0.2
+        - 45
+      - - - -0.217
+          - 1.232
+          - 1.557
+        - - -0.42
+          - 1.28
+          - 0.2
+        - 45
+      cs_s2:
+      - s2
+      - - - 0.136
+          - 1.422
+          - 3.584
+        - - 0.05
+          - 1.25
+          - 0.3
+        - 45
+      - - - 0.36
+          - 1.394
+          - 3.025
+        - - 0.05
+          - 1.25
+          - 0.3
+        - 45
+      cs_s2b:
+      - s2b
+      - - - -0.342
+          - 1.306
+          - 3.285
+        - - 0
+          - 1.2
+          - 0.28
+        - 45
+      - - - -0.066
+          - 1.288
+          - 2.804
+        - - 0
+          - 1.2
+          - 0.28
+        - 45
+      cs_s2c:
+      - s2c
+      - - - -0.154
+          - 1.475
+          - 4.737
+        - - -0.12
+          - 1.2
+          - 0.8
+        - 45
+      - - - 0.138
+          - 1.43
+          - 4.077
+        - - -0.12
+          - 1.2
+          - 0.8
+        - 45
+      cs_prep:
+      - prep
+      - - - -0.487
+          - 1.297
+          - 3.695
+        - - -0.55
+          - 1.0
+          - 1.28
+        - 45
+      - - - -0.322
+          - 1.248
+          - 3.284
+        - - -0.55
+          - 1.0
+          - 1.28
+        - 45
+      cs_lost:
+      - lost
+      - - - 0.339
+          - 1.715
+          - 5.725
+        - - 0.05
+          - 1.55
+          - 1.0
+        - 45
+      - - - 0.634
+          - 1.688
+          - 4.909
+        - - 0.05
+          - 1.55
+          - 1.0
+        - 45
+      cs_in:
+      - in
+      - - - -0.21
+          - 1.928
+          - 6.016
+        - - 0
+          - 1.25
+          - 1.2
+        - 45
+      - - - 0.176
+          - 1.816
+          - 5.221
+        - - 0
+          - 1.25
+          - 1.2
+        - 45
+      cs_sign:
+      - in
+      - - - 0.12
+          - 1.75
+          - 1.2
+        - - 0
+          - 1.8
+          - -4.5
+        - 44
+      - - - 0.0
+          - 1.85
+          - 0.15
+        - - 0
+          - 1.9
+          - -4.5
+        - 44
+      cs_last1:
+      - s1
+      - - - 0.189
+          - 1.308
+          - 3.334
+        - - 0
+          - 1.2
+          - 0.25
+        - 45
+      - - - 0.381
+          - 1.29
+          - 2.801
+        - - 0
+          - 1.2
+          - 0.25
+        - 45
+      cs_last2:
+      - s2b
+      - - - -0.342
+          - 1.306
+          - 3.285
+        - - 0
+          - 1.2
+          - 0.28
+        - 45
+      - - - -0.066
+          - 1.288
+          - 2.804
+        - - 0
+          - 1.2
+          - 0.28
+        - 45
+    capY:
+      cs_end: 1770
+      cs_sign: 1560
+      cs_dsign: 1560
+      cs_lost: 1480
+      cs_pic: 1560
+      cs_picq: 1500
+    cast:
+      arj:
+        seed: 42
+        top: jacket
+        body: '#d8432f'
+        bodyD: '#962818'
+        trim: '#7a1e10'
+        inner: '#fff6e0'
+        cuff: '#d8432f'
+        hairStyle: quiff
+        hair: '#2a1d1a'
+        res: 1900
+      b2:
+        seed: 24
+        top: sweater
+        body: '#7a4fb8'
+        bodyD: '#4e2f80'
+        cuff: '#7a4fb8'
+        hairStyle: side
+        hair: '#4a2c1c'
+        hairD: '#2c180e'
+        wide: 1.1
+        res: 1300
+      b3:
+        seed: 26
+        top: tee
+        body: '#2f6fc0'
+        bodyD: '#1c4682'
+        stripes: '#f3f0ea'
+        trim: '#1c4682'
+        cuff: '#2f6fc0'
+        hairStyle: quiff
+        hair: '#1c1614'
+        res: 1300
+      b4:
+        seed: 28
+        top: openshirt
+        body: '#e0607a'
+        bodyD: '#a83a54'
+        trim: '#f59ab0'
+        cuff: '#e0607a'
+        hairStyle: side
+        stubble: true
+        wide: 1.05
+        res: 1300
+      dada:
+        seed: 44
+        top: sweater
+        body: '#e6dcc6'
+        bodyD: '#b5a78a'
+        shirt: '#ffffff'
+        cuff: '#e6dcc6'
+        hairStyle: bald
+        hair: '#efece8'
+        hairD: '#c8c4c0'
+        brow: '#b8b4b0'
+        moustache: '#e6e2de'
+        glasses: '#2a2226'
+        wide: 1.04
+        scale: 0.95
+        res: 1900
+      harp:
+        seed: 30
+        top: sweater
+        body: '#c8562f'
+        bodyD: '#8a3416'
+        cuff: '#c8562f'
+        hairStyle: side
+        hat: turban
+        hatC: '#f0a02c'
+        beard: '#1f1512'
+        wide: 1.1
+        res: 1700
+lines:
+- say: इस picture को, ध्यान से देखो। असली SSB में, सिर्फ तीस second मिलते हैं।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_pic@0
+  mood: tense
+  sfx: clock_tick@1.0126:-7, clock_tock@1.0882:-7, clock_tick@1.1639:-7, clock_tock@1.2395:-7, clock_tick@1.3151:-7, clock_tock@1.3907:-7, clock_tick@1.4663:-7, clock_tock@1.542:-7
+  cap: Is *PICTURE ko dhyaan se dekho@0.0 | Asli SSB mein@0.4487 | sirf *30 *SECOND milte hain@0.6958
+  over:
+  - kind: ring
+    from: 0.2692
+    to: 1.5798
+    n: 30
+    y: 440
+    long: 1
+  gap: 2.4
+  maxgap: 0.2
+- say: Time up। क्या हो रहा है यहाँ?
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_picq@0
+  mood: tense
+  sfx: ding@0.0:-6, low_boom@0.0:-6
+  cap: '!*TIME *UP@0.0 | Kya ho raha hai *yahan?@0.3077'
+  gap: 0.4
+  maxgap: 0.2
+- say: ज़्यादातर लोग लिखते हैं, लड़का, रास्ता भटक गया। एक uncle ने, उसकी मदद की। और वो खुश हो गया।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_s1@0
+  - cs_s1b@0.8212
+  mood: calm
+  face:
+    dada: warm@0.0, heroic@0.8212
+    arj: doubtself@0.0, happy@0.8212
+  sfx: air@-0.0335:-9
+  cap: Zyadatar log likhte hain@0.0 | ladka *raasta bhatak gaya@0.2547 | Ek *uncle ne uski madad ki@0.5464 | aur wo *khush ho gaya@0.8212
+  over:
+  - kind: chip
+    t: STORY 1
+    y: 350
+    from: 0.0
+    to: 1.0
+  gap: 0.35
+  maxgap: 0.2
+- say: गलती पकड़ी? Hero तो, uncle बन गए।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_s1u@0
+  mood: shock
+  face:
+    dada: heroic@0.0
+  sfx: thunk@0.0:-10, stamp@0.3727:-4
+  cap: '*GALTI pakdi?@0.0 | Hero to *UNCLE ban gaye@0.3727'
+  over:
+  - kind: stamp
+    t: HERO?
+    y: 420
+    from: 0.3727
+    to: 1.0
+    long: 0
+  gap: 0.4
+  maxgap: 0.2
+- say: अब यही picture, दूसरी story। अर्जुन, SSB के लिए शहर पहुँचा। Gate के पास, एक बुज़ुर्ग की आखिरी bus छूट गई थी। अर्जुन ने, उनके घर call किया, auto करवाया, और फिर अपनी dormitory पहुँचकर, अगले दिन की तैयारी की।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_picq@0
+  - cs_s2@0.144
+  - cs_s2b@0.564
+  - cs_s2c@0.6977
+  - cs_prep@0.7629
+  mood: hope
+  face:
+    dada: sad@0.0, relief@0.564, happy@0.6977
+  sfx: ding@0.564:-11, ding@0.6977:-11, pen_scratch@0.8577:-9, air@0.1269:-9, air@0.7458:-9
+  cap: Ab yahi picture, *DOOSRI story@0.0 | *Arjun SSB ke liye sheher pahuncha@0.144 | Gate ke paas ek buzurg ki *aakhri *bus chhoot gayi thi@0.3103 | Arjun ne unke ghar *call kiya@0.564 | *auto karwaya@0.6977 | aur phir apni dormitory pahunchkar agle din ki *taiyari ki@0.7629
+  over:
+  - kind: chip
+    t: STORY 2
+    y: 350
+    line: '#34d399'
+    from: 0.072
+    to: 0.7629
+  gap: 0.35
+  maxgap: 0.2
+- say: वैसे ये scene, सच में होता है। SSB से एक रात पहले, कोई न कोई bag उठाए, रुकने की जगह ढूँढ रहा होता है। तुम मत ढूँढना। SSB Stay है ना, SSB candidates के लिए, affordable dormitory, Jalandhar, Prayagraj और Bhopal में।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_lost@0
+  - cs_sign@0.5532
+  - cs_in@0.7603
+  mood: hope
+  face:
+    b4: tired@0.0
+  sfx: sparkle@0.5532:-12, air@-0.0161:-9, air@0.5371:-9
+  cap: Waise ye scene *sach *mein hota hai@0.0 | SSB se ek raat pehle@0.1548 | koi na koi bag uthaye *rukne *ki *jagah dhoond raha hota hai@0.2839 | *Tum mat dhoondna@0.4935 | *SSB *STAY hai na@0.5532 | SSB candidates ke liye *AFFORDABLE dormitory@0.6355 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.8435
+  gap: 0.35
+  maxgap: 0.2
+- say: Picture वही है। फर्क बस इतना है, एक में, लड़के को मदद मिली, दूसरे में, लड़के ने मदद की।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_picq@0
+  - cs_last1@0.3707
+  - cs_last2@0.6917
+  mood: hope
+  face:
+    arj: doubtself@0.0, resolve@0.6917
+    dada: warm@0.0, relief@0.6917
+  sfx: stamp@0.3707:-6, stamp@0.7534:-4, sparkle@0.7842:-10, air@-0.0382:-9, air@0.3325:-9
+  cap: Picture *wahi hai@0.0 | Farak bas itna hai@0.1567 | ek mein ladke ko madad *MILI@0.3707 | doosre mein ladke ne madad *KI@0.6917
+  over:
+  - kind: stamp
+    t: MADAD MILI
+    c: '#e0243a'
+    y: 420
+    px: 84
+    from: 0.3707
+    to: 0.6917
+  - kind: stamp
+    t: MADAD KI
+    c: '#0f9d6a'
+    y: 420
+    px: 96
+    from: 0.7534
+    to: 1.0
+    long: 1
+  gap: 0.35
+  maxgap: 0.2
+- say: तुम्हारी story क्या थी? एक line में comment करो, और साथ में लिखो PPDT। SSB Arena पे practice का link, DM में भेज दूँगा।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_picq@0
+  - cs_end@0.3377
+  mood: calm
+  cue: app1@0.2515, app2@0.2687, end@0.4864
+  sfx: ding@0.4617:-9, air@0.3018:-9
+  cap: '*Tumhari story kya thi?@0.0 | Ek line mein *comment karo@0.1653 | aur saath mein likho *PPDT@0.3377 | SSB Arena pe practice ka link *DM mein bhej dunga@0.5856'
+  maxgap: 0.2
+  gap: 0.25

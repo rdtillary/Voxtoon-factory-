@@ -125,7 +125,7 @@ R["ssbstay-10-chauthi-baar"] = [
  (IO, "तीन बार, क्यों नहीं हुआ?", "Teen baar *KYUN* nahi hua?", {"gap": .4}),
  ("vikram", "Sir, मैं आपको वो सुनाता था, जो आप सुनना चाहते थे।| Group में सुनता कम था, बोलता ज़्यादा।| इस साल, मैंने उसी पे काम किया।", "Sir, main aapko wo sunata tha jo *AAP* sunna chahte the| Group mein *sunta kam* tha, bolta zyada| Is saal maine *usi pe* kaam kiya", {"gap": .4}),
  (N, "पाँचवाँ दिन।| सब line में खड़े हैं।| दिल की धड़कन, कानों में सुनाई दे रही है।", "*Paanchwa* din| Sab *line* mein khade hain| Dil ki *dhadkan* kaanon mein sunai de rahi hai", {"gap": .5}),
- ("officer", "Chest number...| चौदह।", "Chest number...| !*14*", {"gap": .9, "maxgap": .9}),
+ ("officer", "Chest number...| उन्नीस।", "Chest number...| !*19*", {"gap": .9, "maxgap": .9}),
  (N, "विक्रम, हिला नहीं।| बगल वाले ने धक्का दिया।", "Vikram *hila nahi*| Bagal wale ne *dhakka* diya", {"gap": .2}),
  ("dost", "भाई,| तेरा number है!", "Bhai,| *TERA NUMBER* hai!", {"gap": .5}),
  (N, "तीन बार हारने वाला, वही लड़का था।| बस इस बार,| वो खुद बनकर गया था।", "*3 baar* haarne wala *wahi* ladka tha| Bas is baar| wo *KHUD BANKAR* gaya tha", {"gap": .4}),

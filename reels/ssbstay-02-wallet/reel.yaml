@@ -1,0 +1,963 @@
+title: 'Wallet gayab, kal SSB hai: SRT (SSB Stay)'
+manual: true
+type: story
+voice: Achird
+tempo: 1.1
+hold: 1.4
+paid: 0.4
+whoosh: own
+cover:
+  frame: 27
+  top: KAL SUBAH SSB HAI
+  big: WALLET|GAYAB!
+  sub: Tum kya karoge? 30 second
+caption: 'Shaam ke 7 baje. SSB wale sheher ke station par utre. Jeb mein haath daala... wallet gayab. ⏱️
+
+
+  30 second. Tum kya karte? Apna answer likho 👇 (saath mein SRT likho, practice link DM mein)
+
+
+  ✅ Achha SRT answer = problem nahi, SOLUTION.
+
+
+  Rukne ki jagah pehle se pata ho toh aadhi tension khatam: @ssbstay.in, SSB candidates ke liye bahut affordable dormitory, Jalandhar, Prayagraj aur Bhopal mein.
+
+
+  #ssb #ssbinterview #nda #cds #afcat #defenceaspirants #ssbpreparation #indianarmy #ssbstay #ssbarena #paidpartnership'
+texts:
+  story:
+    boardHi: भोपाल जं.
+    board: BHOPAL JN
+    srt: Station par utre. Wallet gayab. Kal subah SSB hai. Usne...
+    typed: Report ki, card block...
+    hall1: SRT
+    papers:
+      weak:
+        title: JAWAB 1
+        lines:
+        - Wallet gayab,
+        - ghabra gaya,
+        - papa ko call kiya.
+        stamp: ADHOORA
+        head: '#8a1f34'
+        stampY: 0.8
+        px: 118
+      strong:
+        title: JAWAB 2
+        lines:
+        - - Police mein report
+          - ok
+        - - Card block
+          - ok
+        - - UPI se auto
+          - ok
+        - - Time par dormitory
+          - ok
+        head: '#0f766e'
+        px: 104
+    end2: SRT
+    end3: Link seedha DM mein
+    tagB: SSB
+    stages:
+      end:
+        set: study
+        phone: true
+        rig:
+          key:
+          - 0.4
+          - 3.0
+          - 3.6
+          - 0.6
+          - 1.0
+          - 0.3
+          - 40
+          r1:
+          - -2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#ffd08a'
+          r2:
+          - 2.2
+          - 2.9
+          - -0.9
+          - 0.5
+          - 1.2
+          - 0
+          - 22
+          - '#a8f0e4'
+          fill:
+          - 0.6
+          - 1.8
+          - 2.0
+          - 2.0
+        who:
+          dev:
+            at:
+            - 0.62
+            - -0.2
+            ry: 0
+            f: confident
+            h: lap
+            g: lens
+            sit: 1
+      stn:
+        set: station
+        who:
+          dev:
+            at:
+            - 0.05
+            - 1.2
+            ry: 0
+            f: startled
+            h: surrender
+            g: lens
+            pack: '#2f6fc0'
+          b2:
+            at:
+            - -1.05
+            - -0.35
+            ry: 30
+            f: calm
+            h: carry
+            hold: case
+          tte:
+            at:
+            - 1.25
+            - -0.5
+            ry: -30
+            f: stern
+            h: write
+        rig:
+          key:
+          - 0.65
+          - 2.9
+          - 4.1
+          - 0.05
+          - 1.05
+          - 1.1
+          - 40
+          r1:
+          - 1.75
+          - 2.7
+          - -0.7999999999999998
+          - 0.05
+          - 1.2
+          - 1.1
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.65
+          - 2.7
+          - -0.7999999999999998
+          - 0.05
+          - 1.2
+          - 1.1
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0.05
+          - 2.0
+          - 3.5
+          - 2.4
+        light: dusk
+      hall:
+        set: hall
+        rig:
+          key:
+          - 0.6
+          - 3.9
+          - 4.6
+          - 0
+          - 1.2
+          - 1.0
+          - 54
+          r1:
+          - -3
+          - 3.8
+          - -3
+          - 0
+          - 1.0
+          - 0
+          - 40
+          - '#ffcf94'
+          r2:
+          - 3
+          - 3.8
+          - -6
+          - 0
+          - 1.0
+          - -4
+          - 40
+          - '#bcd8ff'
+          fill:
+          - 0
+          - 3.4
+          - -5
+          - 9
+        who: {}
+      think:
+        set: station
+        who:
+          dev:
+            at:
+            - 0.05
+            - 1.2
+            ry: 0
+            f: doubt
+            h: chin
+            g: lens
+            pack: '#2f6fc0'
+        rig:
+          key:
+          - 0.65
+          - 2.9
+          - 4.1
+          - 0.05
+          - 1.05
+          - 1.1
+          - 40
+          r1:
+          - 1.75
+          - 2.7
+          - -0.7999999999999998
+          - 0.05
+          - 1.2
+          - 1.1
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.65
+          - 2.7
+          - -0.7999999999999998
+          - 0.05
+          - 1.2
+          - 1.1
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0.05
+          - 2.0
+          - 3.5
+          - 2.4
+        light: dusk
+      weak:
+        set: desk
+        who: {}
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.0
+          - 0
+          - 1.05
+          - 0
+          - 40
+          r1:
+          - 1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.4
+          - 2.4
+        light: in
+        paper: weak
+      strong:
+        set: desk
+        who: {}
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.0
+          - 0
+          - 1.05
+          - 0
+          - 40
+          r1:
+          - 1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -1.9
+          - 0
+          - 1.2
+          - 0
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 2.4
+          - 2.4
+        light: in
+        paper: strong
+      call:
+        set: station
+        who:
+          dev:
+            at:
+            - 0.05
+            - 1.2
+            ry: 0
+            f: panic
+            h: phone
+            g: lens
+            pack: '#2f6fc0'
+            hold: phone
+        rig:
+          key:
+          - 0.65
+          - 2.9
+          - 4.1
+          - 0.05
+          - 1.05
+          - 1.1
+          - 40
+          r1:
+          - 1.75
+          - 2.7
+          - -0.7999999999999998
+          - 0.05
+          - 1.2
+          - 1.1
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.65
+          - 2.7
+          - -0.7999999999999998
+          - 0.05
+          - 1.2
+          - 1.1
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0.05
+          - 2.0
+          - 3.5
+          - 2.4
+        light: dusk
+      rpf:
+        set: station
+        who:
+          dev:
+            at:
+            - 0.42
+            - 0.9
+            ry: -28
+            f: resolve
+            h: both
+            pack: '#2f6fc0'
+          rpf1:
+            at:
+            - -0.4
+            - 0.8
+            ry: 30
+            f: calm
+            h: write
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 3.9
+          - 0
+          - 1.05
+          - 0.9
+          - 40
+          r1:
+          - 1.7
+          - 2.7
+          - -0.9999999999999999
+          - 0
+          - 1.2
+          - 0.9
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -0.9999999999999999
+          - 0
+          - 1.2
+          - 0.9
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.3
+          - 2.4
+        light: dusk
+      auto:
+        set: stay
+        who:
+          dev:
+            at:
+            - -0.15
+            - 1.0
+            ry: 20
+            f: relief
+            h: wave
+            pack: '#2f6fc0'
+        rig:
+          key:
+          - 1.0
+          - 2.9
+          - 3.8
+          - 0.4
+          - 1.05
+          - 0.8
+          - 42
+          r1:
+          - 2.1
+          - 2.7
+          - -1.0999999999999999
+          - 0.4
+          - 1.2
+          - 0.8
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.2999999999999998
+          - 2.7
+          - -1.0999999999999999
+          - 0.4
+          - 1.2
+          - 0.8
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0.4
+          - 2.0
+          - 3.2
+          - 2.4
+        light: night
+        sky: night
+      dorm:
+        set: dorm
+        who:
+          dev:
+            at:
+            - -0.78
+            - 1.32
+            ry: 34
+            f: relief
+            h: thumb
+            sit: 1
+            y: 0.06
+          b2:
+            at:
+            - 0.85
+            - -0.42
+            ry: -40
+            f: happy
+            h: wave
+            sit: 1
+            y: 0.06
+          b3:
+            at:
+            - -0.85
+            - -2.2
+            ry: 40
+            f: calm
+            h: read
+            hold: copy
+            sit: 1
+            y: 0.06
+        rig:
+          key:
+          - 0.6
+          - 2.9
+          - 4.2
+          - 0
+          - 1.05
+          - 1.2
+          - 36
+          r1:
+          - 1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.7
+          - 2.7
+          - -0.7
+          - 0
+          - 1.2
+          - 1.2
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0
+          - 2.0
+          - 3.5999999999999996
+          - 2.4
+        light: in
+        sky: night
+      two:
+        set: station
+        who:
+          dev:
+            at:
+            - 0.05
+            - 1.2
+            ry: 0
+            f: confident
+            h: folded
+            g: lens
+            pack: '#2f6fc0'
+        rig:
+          key:
+          - 0.65
+          - 2.9
+          - 4.1
+          - 0.05
+          - 1.05
+          - 1.1
+          - 40
+          r1:
+          - 1.75
+          - 2.7
+          - -0.7999999999999998
+          - 0.05
+          - 1.2
+          - 1.1
+          - 24
+          - '#ffb46a'
+          r2:
+          - -1.65
+          - 2.7
+          - -0.7999999999999998
+          - 0.05
+          - 1.2
+          - 1.1
+          - 22
+          - '#9fc4ff'
+          fill:
+          - 0.05
+          - 2.0
+          - 3.5
+          - 2.4
+        light: dusk
+    shots:
+      cs_end:
+      - end
+      - - - 0.68
+          - 1.13
+          - 1.6
+        - - 0.62
+          - 1.05
+          - 0.5
+        - 41
+      - - - 0.65
+          - 1.11
+          - 1.5
+        - - 0.62
+          - 1.045
+          - 0.5
+        - 41
+      cs_wide:
+      - stn
+      - - - 0.3
+          - 1.5
+          - 4.9
+        - - 0.08
+          - 1.7
+          - -0.3
+        - 56
+      - - - 0.12
+          - 1.4
+          - 3.5
+        - - 0.06
+          - 1.52
+          - 0.2
+        - 54
+      cs_face:
+      - stn
+      - - - 0.153
+          - 1.299
+          - 2.886
+        - - 0.05
+          - 1.24
+          - 1.2
+        - 45
+      - - - 0.246
+          - 1.286
+          - 2.512
+        - - 0.05
+          - 1.24
+          - 1.2
+        - 45
+      cs_hall:
+      - hall
+      - - - 1.1
+          - 3.1
+          - 2.6
+        - - 0
+          - 1.5
+          - -6
+        - 62
+      - - - 0.5
+          - 2.6
+          - 0.6
+        - - 0
+          - 1.75
+          - -7
+        - 60
+      cs_clock:
+      - hall
+      - - - 0.2
+          - 2.5
+          - -4.2
+        - - 0
+          - 2.3
+          - -11.8
+        - 40
+      - - - 0
+          - 2.6
+          - -5.9
+        - - 0
+          - 2.35
+          - -11.8
+        - 40
+      cs_think:
+      - think
+      - - - -0.389
+          - 1.214
+          - 3.566
+        - - 0.05
+          - 1.13
+          - 1.2
+        - 45
+      - - - -0.124
+          - 1.193
+          - 3.007
+        - - 0.05
+          - 1.13
+          - 1.2
+        - 45
+      cs_weak: &id001
+      - weak
+      - - - -0.023
+          - 2.681
+          - 1.298
+        - - 0
+          - 0.02
+          - 0
+        - 45
+      - - - 0.019
+          - 2.241
+          - 1.083
+        - - 0
+          - 0.02
+          - 0
+        - 45
+      cs_call:
+      - call
+      - - - 0.208
+          - 1.297
+          - 2.836
+        - - 0.05
+          - 1.24
+          - 1.2
+        - 45
+      - - - 0.3
+          - 1.288
+          - 2.549
+        - - 0.05
+          - 1.24
+          - 1.2
+        - 45
+      cs_strong:
+      - strong
+      - - - -0.023
+          - 2.681
+          - 1.298
+        - - 0
+          - 0.02
+          - 0
+        - 45
+      - - - 0.019
+          - 2.241
+          - 1.083
+        - - 0
+          - 0.02
+          - 0
+        - 45
+      cs_rpf:
+      - rpf
+      - - - -0.026
+          - 1.358
+          - 3.872
+        - - 0
+          - 1.2
+          - 0.85
+        - 45
+      - - - 0.198
+          - 1.332
+          - 3.365
+        - - 0
+          - 1.2
+          - 0.85
+        - 45
+      cs_auto:
+      - auto
+      - - - 0.655
+          - 1.724
+          - 5.587
+        - - 0.35
+          - 1.55
+          - 0.6
+        - 45
+      - - - 0.967
+          - 1.696
+          - 4.726
+        - - 0.35
+          - 1.55
+          - 0.6
+        - 45
+      cs_dorm:
+      - dorm
+      - - - -0.913
+          - 1.501
+          - 4.5
+        - - -0.42
+          - 1.15
+          - 1.2
+        - 45
+      - - - -0.59
+          - 1.443
+          - 3.981
+        - - -0.42
+          - 1.15
+          - 1.2
+        - 45
+      cs_sign:
+      - dorm
+      - - - 0.12
+          - 1.75
+          - 1.2
+        - - 0
+          - 1.8
+          - -4.5
+        - 44
+      - - - 0.0
+          - 1.85
+          - 0.15
+        - - 0
+          - 1.9
+          - -4.5
+        - 44
+      cs_two:
+      - two
+      - - - -0.29
+          - 1.21
+          - 3.476
+        - - 0.05
+          - 1.13
+          - 1.2
+        - 45
+      - - - -0.067
+          - 1.197
+          - 3.118
+        - - 0.05
+          - 1.13
+          - 1.2
+        - 45
+      cs_weak2: *id001
+    capY:
+      cs_end: 1770
+      cs_sign: 1560
+      cs_dsign: 1560
+      cs_auto: 1480
+      cs_weak: 1700
+      cs_strong: 1700
+      cs_weak2: 1700
+      cs_hall: 1440
+      cs_clock: 1590
+    cast:
+      b2:
+        seed: 24
+        top: sweater
+        body: '#7a4fb8'
+        bodyD: '#4e2f80'
+        cuff: '#7a4fb8'
+        hairStyle: side
+        hair: '#4a2c1c'
+        hairD: '#2c180e'
+        wide: 1.1
+        res: 1300
+      b3:
+        seed: 26
+        top: tee
+        body: '#2f6fc0'
+        bodyD: '#1c4682'
+        stripes: '#f3f0ea'
+        trim: '#1c4682'
+        cuff: '#2f6fc0'
+        hairStyle: quiff
+        hair: '#1c1614'
+        res: 1300
+      dev:
+        seed: 12
+        top: jacket
+        body: '#e0602c'
+        bodyD: '#a53f16'
+        trim: '#8a3210'
+        inner: '#fff3da'
+        cuff: '#e0602c'
+        hairStyle: spike
+        hair: '#2a1f1c'
+        hairD: '#120c0a'
+        res: 2100
+lines:
+- say: Wallet गायब! कल सुबह SSB है। और तुम, एक अनजान शहर के station पर खड़े हो। क्या करोगे?
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_face@0
+  - cs_wide@0.1387
+  - cs_face@0.8742
+  mood: tense
+  face:
+    dev: startled@0.0, panic@0.0555, nervous@0.4258, scared@0.8742
+  hands:
+    dev: surrender@0.0, head@0.1387, both@0.8742
+  sfx: low_boom@0.0:-3, murmur_m1@0.0:-22, heartbeat@0.8742:-8
+  cap: '!*WALLET GAYAB!@0.0 | Kal subah *SSB hai@0.1387 | aur tum ek anjaan sheher ke *station par khade ho@0.4258 | *Kya *karoge?@0.8742'
+  gap: 0.3
+  maxgap: 0.2
+- say: ये एक SRT है। असली SSB में, ऐसी साठ situations आती हैं, तीस minute में। यानी हर एक पे, सिर्फ तीस second।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_hall@0
+  - cs_clock@0.8344
+  mood: tense
+  cue: sixty@0.4406, thirty@0.5969, count@0.8344
+  sfx: thunk@0.4406:-7, thunk@0.5969:-7, low_boom@0.8344:-5, air@-0.0312:-9
+  cap: Ye ek *SRT hai@0.0 | Asli SSB mein aisi *60 situations aati hain@0.2062 | *30 *MINUTE mein@0.5969 | Yaani har ek pe@0.7156 | !Sirf *30 *SECOND@0.8344
+  gap: 0.3
+  maxgap: 0.2
+- say: सोचो, time शुरू।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_think@0
+  mood: tense
+  sfx: clock_tick@1.0312:-7, clock_tock@1.2188:-7, clock_tick@1.4062:-7, clock_tock@1.5938:-7, clock_tick@1.7812:-7, clock_tock@1.9688:-7, clock_tick@2.1562:-7, clock_tock@2.3438:-7, ding@2.5:-8, air@-0.125:-9
+  cap: Socho...@0.0 | *TIME shuru@0.425
+  over:
+  - kind: ring
+    x: 880
+    y: 420
+    from: 0.5975
+    to: 2.5
+    n: 30
+    long: 1
+  gap: 2.6
+  maxgap: 0.2
+- say: ज़्यादातर लोग लिखते हैं, घबरा गया, और पापा को call किया। बस। Problem, वहीं की वहीं।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_weak@0
+  - cs_call@0.5053
+  - cs_weak2@0.7208
+  mood: tense
+  cue: weak1@0.058, weak2@0.2899, weak3@0.4623, weakS@0.8054
+  sfx: pen_scratch@0.087:-9, pen_scratch@0.2899:-9, stamp@0.8054:-4, air@-0.0403:-9, air@0.465:-9, air@0.6805:-9
+  cap: Zyadatar log likhte hain@0.0 | *ghabra *gaya, aur papa ko call kiya@0.2899 | Bas.@0.7208 | Problem *wahin *ki *wahin@0.8054
+  gap: 0.35
+  maxgap: 0.2
+- say: अब दूसरा जवाब देखो। Railway police में report की। Bank को call करके, card block करवाया। UPI से auto लिया, और time पर, अपनी dormitory पहुँच गया।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_strong@0
+  - cs_rpf@0.148
+  - cs_strong@0.3309
+  - cs_auto@0.6291
+  - cs_strong@0.8293
+  mood: hope
+  cue: strong1@0.276, strong2@0.4108, strong3@0.6132, strong4@0.8537
+  sfx: ding@0.148:-12, pen_scratch@0.3842:-9, ding@0.5973:-12, ding@0.9024:-9, air@-0.0269:-9, air@0.1211:-9, air@0.304:-9, air@0.6022:-9, air@0.8024:-9
+  cap: Ab *DOOSRA jawab dekho@0.0 | Railway police mein *report ki@0.148 | Bank ko call karke *card *block karwaya@0.3309 | *UPI se auto liya@0.5973 | aur *time *par apni dormitory pahunch gaya@0.7561
+  gap: 0.35
+  maxgap: 0.2
+- say: और ये आखिरी line, तभी लिख पाओगे, जब रुकने की जगह पहले से पता हो। जैसे, SSB Stay। SSB candidates के लिए dormitory, बहुत ही affordable दाम में, Jalandhar, Prayagraj और Bhopal में।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_dorm@0
+  - cs_sign@0.3702
+  mood: hope
+  face:
+    dev: relief@0.0, happy@0.3702
+  sfx: sparkle@0.3702:-12, air@-0.0182:-9
+  cap: Aur ye aakhri line tabhi likh paoge@0.0 | jab *rukne *ki *jagah pehle se pata ho@0.2079 | Jaise *SSB *STAY@0.3702 | SSB candidates ke liye *dormitory@0.5015 | bahut hi *AFFORDABLE daam mein@0.6766 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.8061
+  gap: 0.35
+  maxgap: 0.2
+- say: फर्क समझे? पहले ने, problem बताई। दूसरे ने, solve की।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_weak@0
+  - cs_strong@0.618
+  - cs_two@0.8472
+  mood: hope
+  face:
+    dev: knowing@0.0
+  hands:
+    dev: one@0.0
+  sfx: stamp@0.3804:-6, ding@0.7326:-8, air@0.162:-9, air@0.558:-9, air@0.7872:-9
+  cap: Farak samjhe?@0.0 | Pehle ne problem *BATAYI@0.222 | Doosre ne *SOLVE ki@0.618
+  gap: 0.35
+  maxgap: 0.2
+- say: तुम क्या लिखते? अपना answer comment करो, और साथ में लिखो SRT। SSB Arena पे, timer वाली practice का link, DM में भेज दूँगा।
+  who: narrator
+  voice: Achird
+  shot:
+  - cs_two@0
+  - cs_end@0.2894
+  mood: calm
+  face:
+    dev: confident@0.0
+  hands:
+    dev: point@0.0
+  cue: app1@0.214, end@0.4161
+  sfx: ding@0.398:-9, air@0.2592:-9
+  cap: '*TUM kya likhte?@0.0 | Apna answer *comment karo@0.1387 | aur saath mein likho *SRT@0.2894 | SSB Arena pe *timer *wali practice ka link@0.4704 | *DM mein bhej dunga@0.8593'
+  maxgap: 0.2
+  gap: 0.25
