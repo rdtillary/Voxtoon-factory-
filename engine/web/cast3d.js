@@ -12,7 +12,7 @@ const D2R = Math.PI / 180;
 // bi/bo inner/outer brow lift, br extra lift of the right brow, bf furrow, lu upper lid (0 wide, .3 normal, 1 shut), ll lower lid,
 // sl lid slant (+ sad, - angry), sm smile(-frown), mw mouth width, pr lips pressed, sk smirk, mo resting mouth opening,
 // hy/hp/hr head yaw/pitch/roll (deg, + pitch = down), ln lean forward (deg), gx/gy gaze (deg), sh shoulders up, sw sweat, te teeth clenched
-export const ZERO = { bi: 0, bo: 0, br: 0, bf: 0, lu: 0.27, ll: 0.12, sl: 0, sm: 0, mw: 0, pr: 0, sk: 0, mo: 0, te: 0, hy: 0, hp: 0, hr: 0, ln: 0, gx: 0, gy: 0, sh: 0, sw: 0 };
+export const ZERO = { bi: 0, bo: 0, br: 0, bf: 0, lu: 0.27, ll: 0.12, sl: 0, sm: 0, mw: 0, pr: 0, sk: 0, mo: 0, te: 0, hy: 0, hp: 0, hr: 0, ln: 0, gx: 0, gy: 0, sh: 0, sw: 0, tr: 0 };
 const X = (o) => ({ ...ZERO, ...o });
 export const FACES = {
   neutral: X({}),
@@ -31,6 +31,14 @@ export const FACES = {
   panic: X({ bi: 1.0, bo: 0.15, bf: 0.65, lu: 0.03, ll: 0.18, sl: 0.5, sm: -0.45, mw: 0.55, mo: 0.08, te: 0.6, hp: 2, hr: -4, sh: 0.8, sw: 1 }),
   crushed: X({ bi: 0.8, bo: -0.5, bf: 0.35, lu: 0.55, ll: 0.12, sl: 0.6, sm: -0.6, pr: 0.35, hp: 17, gy: -10, ln: 7, sh: -0.4, sw: 0.7 }),
   relief: X({ bi: 0.5, bo: 0.1, lu: 0.4, ll: 0.35, sm: 0.65, mw: 0.35, hp: -3 }),
+  // collab reels
+  sleep: X({ lu: 1, sm: 0.25, hp: 4 }),
+  sleepy: X({ bi: 0.4, bo: -0.3, lu: 0.74, ll: 0.3, sl: 0.35, sm: -0.25, mo: 0.03, hp: 12, hr: 6 }),
+  tired: X({ bi: 0.55, bo: -0.35, bf: 0.2, lu: 0.52, ll: 0.4, sl: 0.4, sm: -0.4, hp: 6, hr: -4 }),
+  sad: X({ bi: 0.8, bo: -0.4, bf: 0.2, lu: 0.42, ll: 0.1, sl: 0.5, sm: -0.5, hp: 11, gy: -8, sh: -0.3 }),
+  tears: X({ bi: 0.9, bo: -0.35, bf: 0.25, lu: 0.4, ll: 0.3, sl: 0.5, sm: -0.45, mw: 0.1, hp: 5, tr: 1 }),
+  moved: X({ bi: 0.75, bo: 0.0, lu: 0.4, ll: 0.35, sl: 0.3, sm: 0.4, hp: 2, tr: 0.9 }),
+  warm: X({ bi: 0.35, bo: 0.15, lu: 0.36, ll: 0.3, sm: 0.5, mw: 0.1, hp: 2 }),
   // story reels
   leer: X({ bi: -0.35, bo: 0.3, br: 0.7, lu: 0.4, ll: 0.4, sm: 0.7, sk: 0.7, mw: 0.35, hr: -6, hp: 5, ln: 7 }),
   laugh: X({ bi: 0.1, bo: 0.4, lu: 0.55, ll: 0.6, sm: 1, mw: 0.6, mo: 0.55, hp: -7, ln: -3 }),

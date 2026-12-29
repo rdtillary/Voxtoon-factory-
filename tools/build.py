@@ -114,7 +114,7 @@ def is_pro(y):
     return all(str(x).startswith("iop_") for x in shots)
 
 
-STORY = ("trn_", "psy_", "stn_", "hall_", "std_", "duel_")
+STORY = ("trn_", "psy_", "stn_", "hall_", "std_", "duel_", "cs_")
 STORY_CAP_Y = {"trn_siddh": 1420, "trn_rd": 1420, "hall_rd": 1420, "trn_hero": 1560, "psy_sheet": 1640, "trn_phone": 1640, "hall_clock": 1590, "hall_wide": 1440, "std_both": 400, "std_aarav": 1500, "std_kabir": 1500, "std_phone": 1790, "duel_wide": 1650, "duel_low": 1650, "duel_scr": 1650, "duel_aarav": 1500, "duel_kabir": 1330, "duel_copies": 1600, "duel_copya": 1720, "duel_copyb": 1720}
 
 
@@ -136,21 +136,23 @@ def marks(spec, d, default=0.0, sep=","):
 
 def pro_plan(y, lines):
     """tracks of the pro room: faces, hands, gaze, prop cues, extra sounds, captions"""
-    tr, cues, snd, caps = {}, [], [], []
+    tr, cues, snd, caps, snd_o = {}, [], [], [], []
     for l, d in zip(y["lines"], lines):
         for key, name in (("face", "face"), ("hands", "hand"), ("gaze", "gaze")):
             for who, spec in (l.get(key) or {}).items():
-                tr.setdefault(name + who.capitalize(), []).extend(marks(spec, d))
+                tr.setdefault(name + str(who)[0].upper() + str(who)[1:], []).extend(marks(spec, d))
         cues += marks(l["cue"], d) if l.get("cue") else []
         for f, n in marks(re.sub(r"@([\d.-]+):(-?\d+)", r":\2@\1", l["sfx"]), d) if l.get("sfx") else []:
             n, _, db = n.partition(":"); snd.append([f, n, float(db or -8)])
         parts = marks(l["cap"], d, sep="|") if l.get("cap") else []
         for i, (f, txt) in enumerate(parts):
-            caps.append({"a": f, "b": parts[i + 1][0] if i + 1 < len(parts) else d["b"] + min(6, max(2, d["b2"] - d["b"])), "t": txt.lstrip("!").strip(), "big": txt.startswith("!"), **({"y": 1500} if str(d["shot"]) in ("iop_phone", "iop_board") else {})})  # these two shots need the middle of the frame for their own text
+            caps.append({"a": f, "b": parts[i + 1][0] if i + 1 < len(parts) else d["b"] + min(6, max(2, d["b2"] - d["b"])), "t": txt.lstrip("!").strip(), "big": txt.startswith("!"), **({"y": 1500} if str(d["shot"]) in ("iop_phone", "iop_board") else {})})
+        for o in l.get("over") or []:  # overlays on the picture: ring / chip / tag / stamp, from / to = moments of the line
+            a, b = (round(d["a"] + float(o.get(k, v)) * (d["b"] - d["a"])) for k, v in (("from", 0), ("to", 1))); snd_o.append({**{k: v for k, v in o.items() if k not in ("from", "to")}, "a": a, "b": min(b, d["b2"] + 1) if not o.get("long") else b})  # these two shots need the middle of the frame for their own text
     for k in tr:
         tr[k].sort(key=lambda x: x[0])
         if not is_story(y): tr[k][0][0] = min(0, tr[k][0][0])
-    return {"tracks": tr, "cues": cues, "sfx": snd, "caps": caps}
+    return {"tracks": tr, "cues": cues, "sfx": snd, "caps": caps, "over": snd_o}
 
 
 def mouth(wav, lines, total):
@@ -257,7 +259,13 @@ def cmd_story(y, rd, wd):
         if story:  # captions keep clear of the text inside these shots
             for c in P["caps"]:
                 sh = next((b["shot"] for b in reversed(P["beats"]) if b["a"] <= c["a"] + 3), "")
-                if sh in STORY_CAP_Y: c["y"] = STORY_CAP_Y[sh]
+                cy = {**STORY_CAP_Y, **((y.get("texts") or {}).get("story") or {}).get("capY", {})}
+                if sh in cy: c["y"] = cy[sh]
+            if any(str(b["shot"]).startswith("cs_") for b in P["beats"]):
+                P["capY"] = cy
+                for c in P["caps"]: c.pop("y", None)
+            if y.get("whoosh"): P["whoosh"] = y["whoosh"]
+            if y.get("paid"): P["paid"] = round(P["total"] * float(y["paid"]))
         P["pro"] = True; P["story"] = story; P["mouth"] = mouth(os.path.join(wd, "vo.wav"), P["lines"], P["total"])
     json.dump(P, open(os.path.join(wd, "plan.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(os.path.join(web, "plan.js"), "w", encoding="utf-8").write(
@@ -267,7 +275,7 @@ def cmd_story(y, rd, wd):
     imports = """// VOXTOON REEL FACTORY story: engine head + factory_body.js + tail, built by tools/build.py
 import { clamp, lin, smooth, smoother, back, lerp, add3, camKeys, kick, blinkAt, idle, q, catmull } from "./motion.js";
 import { LIPS } from "./lips.js";
-import { PLAN } from "./plan.js";
+import { PLAN, TEXTS } from "./plan.js";
 import { GD_OTHERS, TRAVEL, HERO_TRAVEL, ASSESSOR, CAND_BASE, withBib, IO, GTO, PRESIDENT, PSYCH, TECHO, MOTHER, FATHER } from "./ssb_cast.js";
 import { GD, GD_SEATS, DESKS, SCREEN, ENDSCR, ASSESSOR_AT, BOARD, TICKET_AT, IODOOR, IO_AT, HERO_AT, IODESK, PIQ_AT, GTO_C, GTO_OFF, GTO_SPOTS, OBST, CONFDOOR, BOARD_SEATS, CONF_HERO, HOME_MOM, HOME_DAD, HOME_HERO, PODIUM, STAGE_Y } from "./sets_ssb.js";
 import { EXTRAS } from "./cast9.js";

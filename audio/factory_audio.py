@@ -125,6 +125,7 @@ def sfx(N, P):
     pro = bool(P.get("pro"))
     # whooshes on every shot change (long when the drone changes place)
     for i in range(1, len(beats)):
+        if P.get("whoosh") == "own": break  # the reel places its own soft "air" cues
         if beats[i]["shot"] == beats[i - 1]["shot"]: continue
         far = station(beats[i]["shot"]) != station(beats[i - 1]["shot"])
         Pl("whoosh_long" if far else "whoosh_short", beats[i]["a"] - (12 if pro else 6), -8 if far else -18 if pro else -11)  # pro room: soft, the camera moves in the pauses

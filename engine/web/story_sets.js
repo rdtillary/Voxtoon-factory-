@@ -9,7 +9,8 @@
 import { RoundedBoxGeometry } from "./node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "./node_modules/three/examples/jsm/utils/BufferGeometryUtils.js";
 import { makeActor2D } from "./cast2d.js";
-export const SETX = { train: 400, psych: 500, station: 600, hall: 700, study: 800 };
+import { CSETX, buildCollab } from "./collab_sets.js";
+export const SETX = { train: 400, psych: 500, station: 600, hall: 700, study: 800, ...CSETX };
 export const PHONE_AT = [1.08, 1.2, 4.35], SHEET_AT = [0, 1.0, 0.34], CLOCK_AT = [0, 2.75, -11.7];
 
 // ---------- the cast (all original characters; change colours, hair or clothes here or with texts: story: { cast: { siddh: {...} } }) ----------
@@ -181,7 +182,7 @@ export const buildStorySets = (H) => {
     mesh(new THREE.PlaneGeometry(0.24, 0.31), new THREE.MeshBasicMaterial({ map: DU.kab.t }), 0.42, 0.7485, 1.6, { par, ink: false }).rotation.x = -Math.PI / 2;
     // hanging LED screen
     DU.scr = live(1400, 860, (g, W, Hh, s) => { const up = s.mode === "up"; g.fillStyle = up ? (s.fl ? "#ff2f3a" : "#8e0f1c") : "#0a0d18"; g.fillRect(0, 0, W, Hh); g.textAlign = "center"; g.textBaseline = "middle"; if (up) { g.fillStyle = "#fff"; g.font = `900 330px ${F}`; g.fillText("TIME", W / 2, 260); g.fillText("UP!", W / 2, 610); return; }
-      if (s.mode === "wait") { g.fillStyle = "#ffc83a"; g.font = `900 180px ${F}`; g.fillText("WAT", W / 2, 250); g.fillStyle = "#fff"; fit(g, "WORD 1 / 60", W - 200, 190, F); g.fillText("WORD 1 / 60", W / 2, 560); return; }
+      if (s.mode === "wait") { g.fillStyle = "#ffc83a"; g.font = `900 180px ${F}`; fit(g, TX.waitA || "WAT", W - 200, 220, F); g.fillText(TX.waitA || "WAT", W / 2, 250); g.fillStyle = "#fff"; fit(g, TX.waitB || "WORD 1 / 60", W - 200, 190, F); g.fillText(TX.waitB || "WORD 1 / 60", W / 2, 560); return; }
       const c = s.sec <= 5 ? "#ff3b3b" : "#ffc83a", k = s.k; g.save(); g.translate(W * 0.335, Hh / 2); g.scale(k, k); g.fillStyle = "#fff"; fit(g, TX.word, W * 0.56, 330, F); g.fillText(TX.word, 0, 16); g.restore(); const x = W * 0.8, y = Hh / 2, r = 205; g.lineWidth = 52; g.strokeStyle = "#1c2336"; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.strokeStyle = c; g.lineCap = "round"; g.beginPath(); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + 6.283 * Math.max(0.001, s.sec / 15)); g.stroke(); g.fillStyle = c; g.font = `900 210px ${F}`; g.fillText(String(Math.ceil(s.sec)), x, y + 14); });
     mesh(new RoundedBoxGeometry(1.34, 0.85, 0.06, 3, 0.025), dark, 0, 2.12, 0.62, { par, cast: true }); mesh(new THREE.PlaneGeometry(1.26, 0.774), new THREE.MeshBasicMaterial({ map: DU.scr.t }), 0, 2.12, 0.652, { par }); for (const x of [-0.5, 0.5]) mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.7, 8), steel, x, 3.38, 0.62, { par });
     // thought bubble beside Aarav: a line that is never good enough
@@ -211,6 +212,8 @@ export const buildStorySets = (H) => {
     const lab = (x, a, b, c) => { box(x - 0.31, x + 0.31, 0.47, 0.69, 0.63, 0.645, dark, { r: 0.012 }); plane(0.6, 0.2, new THREE.MeshBasicMaterial({ map: tex(900, 300, (g, W, Hh) => { g.fillStyle = c; g.fillRect(0, 0, W, Hh); g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; fit(g, b, W - 60, 230, F); g.fillText(b, W / 2, Hh / 2 + 12); }) }), x, 0.58, 0.648); }; lab(-0.62, TX.nameA, TX.tagA, "#7a5fd0"); lab(0.62, TX.nameB, TX.tagB, "#0f766e");
     SY.bake(); }
 
+  const CO = buildCollab({ THREE, RoundedBoxGeometry, makeSet, std, lit, tex, live, fit, rng, noise, woodT, TX, steel, dark, brass, white, F, FH, NOINK });
+
   // ---------- cast ----------
   const A = {}, actor = (id) => { if (A[id]) return A[id]; const S = { ...BASE, ...CAST[id], ...((U.cast || {})[id] || {}) }, a = makeActor2D(THREE, S, env, H); a.S = S; a.root.rotation.order = "YXZ"; a.root.scale.setScalar(S.scale || 1); scene.add(a.root); for (const d of a.decals) d.layers.set(NOINK); return (A[id] = a); };
   // the crowd in the hall: four drawings, sixty chairs
@@ -220,16 +223,17 @@ export const buildStorySets = (H) => {
   const spot = (c, sh) => { const s = new THREE.SpotLight(c, 1, 14, 0.8, 0.9, 1.6); scene.add(s, s.target); if (sh) { s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -0.0012; s.shadow.normalBias = 0.03; s.shadow.radius = 5; s.shadow.camera.near = 0.3; s.shadow.camera.far = 12; } return s; };
   const key = spot("#ffe3bf", true), r1 = spot("#cfe4ff"), r2 = spot("#ffc88a"), fill = new THREE.PointLight("#ffe0c0", 1, 9, 1.4); scene.add(fill);
   const aim = (l, o, X) => { l.position.set(o[0] + X, o[1], o[2]); l.target.position.set(o[3] + X, o[4], o[5]); l.intensity = o[6]; if (o[7]) l.color.set(o[7]); };
-  const SETSG = { train: TR.G, psych: PS.G, station: ST.G, hall: HL.G, study: SY.G };
+  const SETSG = { train: TR.G, psych: PS.G, station: ST.G, hall: HL.G, study: SY.G, ...CO.groups };
 
   const update = (w) => { const X = SETX[w.set]; for (const k in SETSG) SETSG[k].visible = k === w.set;
     aim(key, w.rig.key, X); aim(r1, w.rig.r1, X); aim(r2, w.rig.r2, X); fill.position.set(w.rig.fill[0] + X, w.rig.fill[1], w.rig.fill[2]); fill.intensity = w.rig.fill[3];
     if (w.set === "train") { for (const f of fans) f.rotation.y = w.t * 14; burst.visible = !!w.burst; if (w.burst) { burst.scale.setScalar(w.burst); burst.rotation.z = w.t * 0.5; } } if (w.app) { app.set(JSON.stringify(w.app), w.app); const P = w.set === "study" ? [0.62, 0.93, 0.5] : PHONE_AT, par = SETSG[w.set]; if (phone.parent !== par) par.add(phone); phone.position.set(...P); phone.rotation.y = w.set === "study" ? 0 : -0.98; phone.scale.setScalar(w.set === "study" ? 1.12 : 1); } phone.visible = !!w.app; if (w.set === "train") landT.offset.x = (w.t * 0.13) % 1; else landT.offset.x = 0.18;
+    if (CSETX[w.set]) CO.update(w);
     if (w.set === "psych") sheet.set(JSON.stringify([w.stamp, w.write]), w.stamp, w.write);
     if (w.set === "study") { DU.wall.set(String(w.study.sec), w.study); calT.set(String(w.study.n), w.study); }
     { const d = w.set === "hall" ? w.duel : null; DU.desks.visible = !!d && !d.copies; DU.copies.visible = !!d && !!d.copies; DU.bubM.visible = !!d && !d.copies && d.bub.k > 0.02; if (d && !d.copies) { DU.scr.set(JSON.stringify(d.scr), d.scr); DU.kab.set(String(d.ink), d); if (d.bub.k > 0.02) { DU.bub.set(JSON.stringify([d.bub.n, d.bub.x]), d.bub); DU.bubM.scale.setScalar(d.bub.k); } } if (d && d.copies) { DU.sA.set(JSON.stringify(d.a), d.a); DU.sB.set(JSON.stringify(d.b), d.b); } }
     if (w.set === "hall") { crowd(w.crowd); clock.set(JSON.stringify(w.clock), w.clock); const c = H.camera.position; for (const [i, m] of crowdM.entries()) { m.visible = !w.duel || Math.abs(m.position.x) > 1 || m.position.z < -5;  m.rotation.y = Math.atan2(c.x - X - m.position.x, c.z - m.position.z); m.position.y = 1.0 + 0.006 * Math.sin(w.t * 5 + i * 1.7); m.rotation.z = 0.012 * Math.sin(w.t * 3 + i); } }
     for (const id in A) if (!w.actors[id]) A[id].root.visible = false;
-    for (const id in w.actors) { const q = w.actors[id], a = actor(id), s = a.S.scale || 1; a.root.visible = true; a.root.position.set(q.at[0] + X, (a.S.stand || 0) * s + (q.y || 0), q.at[1]); a.root.rotation.set(0, q.ry || 0, q.rz || 0); a.pose(q.p, H.camera.position); } };
+    for (const id in w.actors) { const q = w.actors[id], a = actor(id), s = a.S.scale || 1; a.root.visible = true; a.root.position.set(q.at[0] + X, (q.p.sit ? 0 : a.S.stand || 0) * s + (q.y || 0), q.at[1]); a.root.rotation.set(0, q.ry || 0, q.rz || 0); a.pose(q.p, H.camera.position); } };
   return { update, key };
 };
