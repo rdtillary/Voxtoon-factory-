@@ -26,7 +26,7 @@ lines:
 - say: पाँचवाँ दिन। सब line में खड़े हैं। दिल की धड़कन, कानों में सुनाई दे रही है।
   who: narrator
   voice: Achird
-- say: Chest number... चौदह।
+- say: Chest number... उन्नीस।
   who: officer
   voice: Orus
 - say: विक्रम, हिला नहीं। बगल वाले ने धक्का दिया।
