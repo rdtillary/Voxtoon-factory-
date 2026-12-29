@@ -2,7 +2,7 @@ title: 'IO: Kal raat kahan ruke the? (SSB Stay)'
 manual: true
 type: story
 voice: Achird
-tempo: 1.1
+tempo: 1.17
 hold: 1.4
 paid: 0.4
 whoosh: own
@@ -1009,19 +1009,19 @@ lines:
   voice: Achird
   shot:
   - cs_iom@0
-  - cs_hr@0.6667
+  - cs_hr@0.6717
   mood: tense
   face:
     io2: knowing@0.0
-    sam: confident@0.0, nervous@0.8334
+    sam: confident@0.0, nervous@0.8358
   hands:
     io2: chin@0.0
     sam: lap@0.0
   gaze:
     io2: lens@0.0
     sam: lens@0.0
-  sfx: low_boom@0.7667:-7
-  cap: IO ne sabse *AASAAN sawaal poocha@0.0 | aur candidate *PHANS gaya@0.6667
+  sfx: low_boom@0.7702:-7
+  cap: IO ne sabse *AASAAN sawaal poocha@0.0 | aur candidate *PHANS gaya@0.6717
   gap: 0.3
   maxgap: 0.2
 - say: Sir, SSB Stay में। SSB candidates की dormitory है, बहुत affordable।
@@ -1029,8 +1029,8 @@ lines:
   voice: Zubenelgenubi
   shot:
   - cs_hr@0
-  - cs_sign@0.1832
-  - cs_hr@0.8416
+  - cs_sign@0.185
+  - cs_hr@0.8425
   mood: calm
   face:
     sam: confident@0.0
@@ -1038,8 +1038,8 @@ lines:
     sam: both@0.0
   gaze:
     sam: lens@0.0
-  sfx: sparkle@0.2198:-14, air@0.1301:-9, air@0.7885:-9
-  cap: Sir, *SSB *STAY mein@0.0 | SSB candidates ki *dormitory hai, bahut *AFFORDABLE@0.3664
+  sfx: sparkle@0.2221:-14, air@0.1289:-9, air@0.7864:-9
+  cap: Sir, *SSB *STAY mein@0.0 | SSB candidates ki *dormitory hai, bahut *AFFORDABLE@0.3701
   gap: 0.3
   maxgap: 0.2
 - say: अच्छा। साथ में कितने लोग थे?
@@ -1053,8 +1053,8 @@ lines:
   hands:
     io2: scribble@0.0
   gaze:
-    io2: down@0.0, lens@0.1565
-  cap: Achha@0.0 | Saath mein *kitne log the?@0.313
+    io2: down@0.0, lens@0.1535
+  cap: Achha@0.0 | Saath mein *kitne log the?@0.307
   gap: 0.25
   maxgap: 0.2
 - say: Sir, पाँच।
@@ -1077,16 +1077,16 @@ lines:
   voice: Charon
   shot:
   - cs_io@0
-  - cs_iom@0.1852
+  - cs_iom@0.1948
   mood: tense
   face:
-    io2: knowing@0.0, doubt@0.1852
+    io2: knowing@0.0, doubt@0.1948
   hands:
-    io2: desk@0.0, one@0.1852
+    io2: desk@0.0, one@0.1948
   gaze:
     io2: lens@0.0
-  sfx: clock_tick@1.037:-7, clock_tock@1.1667:-7, clock_tick@1.2963:-6, heartbeat@1.3704:-7
-  cap: Badhiya@0.0 | Kinhi *TEEN ke *naam batao@0.1852 | aur wo *kahan *se aaye hain@0.6148
+  sfx: clock_tick@1.039:-7, clock_tock@1.1753:-7, clock_tick@1.3116:-6, heartbeat@1.3896:-7
+  cap: Badhiya@0.0 | Kinhi *TEEN ke *naam batao@0.1948 | aur wo *kahan *se aaye hain@0.6156
   gap: 1.4
   maxgap: 0.2
 - say: Sir... मैं earphones लगाकर, revision कर रहा था।
@@ -1094,16 +1094,16 @@ lines:
   voice: Zubenelgenubi
   shot:
   - cs_hrc@0
-  - cs_ear@0.2379
+  - cs_ear@0.2389
   mood: sad
   face:
-    sam: panic@0.0, crushed@0.2379
+    sam: panic@0.0, crushed@0.2389
   hands:
     sam: clasp@0.0
   gaze:
-    sam: away@0.0, down@0.2379
-  sfx: air@0.1862:-9
-  cap: Sir...@0.0 | main *earphones lagakar revision kar raha tha@0.2379
+    sam: away@0.0, down@0.2389
+  sfx: air@0.1833:-9
+  cap: Sir...@0.0 | main *earphones lagakar revision kar raha tha@0.2389
   gap: 0.35
   maxgap: 0.5
 - say: पाँच लोग, पूरी एक रात, और एक भी नाम नहीं?
@@ -1111,16 +1111,16 @@ lines:
   voice: Charon
   shot:
   - cs_iom@0
-  - cs_io@0.6485
+  - cs_io@0.6516
   mood: tense
   face:
-    io2: letdown@0.0, cold@0.6485
+    io2: letdown@0.0, cold@0.6516
   hands:
     io2: folded@0.0
   gaze:
     io2: lens@0.0
-  sfx: low_boom@0.6485:-4, air@-0.0606:-9
-  cap: '*Paanch log@0.0 | poori *ek *raat@0.2909 | aur *EK *BHI *NAAM nahi?@0.6485'
+  sfx: low_boom@0.6516:-4, air@-0.0645:-9
+  cap: '*Paanch log@0.0 | poori *ek *raat@0.2903 | aur *EK *BHI *NAAM nahi?@0.6516'
   gap: 0.5
   maxgap: 0.35
 - say: सवाल, रुकने की जगह का था ही नहीं। IO देख रहे थे, कि तुम अनजान लोगों से, घुलते मिलते हो या नहीं। क्योंकि कल को तुम्हें, पूरी platoon के साथ रहना है।
@@ -1128,13 +1128,13 @@ lines:
   voice: Achird
   shot:
   - cs_ots@0
-  - cs_earw@0.3554
-  - cs_plat@0.7056
+  - cs_earw@0.3589
+  - cs_plat@0.7068
   mood: hope
   face:
     io2: stern@0.0
-  sfx: air@0.3297:-9, air@0.6799:-9
-  cap: Sawaal rukne ki jagah ka *tha *hi *nahi@0.0 | IO dekh rahe the@0.2575 | ki tum *anjaan *logon se ghulte milte ho ya nahi@0.3554 | kyunki kal ko tumhe poori *PLATOON ke saath rehna hai@0.7056
+  sfx: air@0.3315:-9, air@0.6794:-9
+  cap: Sawaal rukne ki jagah ka *tha *hi *nahi@0.0 | IO dekh rahe the@0.2575 | ki tum *anjaan *logon se ghulte milte ho ya nahi@0.3589 | kyunki kal ko tumhe poori *PLATOON ke saath rehna hai@0.7068
   gap: 0.3
   maxgap: 0.2
 - say: वहीं रुका, दूसरा candidate बोला,
@@ -1145,7 +1145,7 @@ lines:
   mood: hope
   face:
     nik: confident@0.0
-  sfx: air@-0.1017:-9
+  sfx: air@-0.1091:-9
   cap: Wahin ruka *doosra candidate bola@0.0
   gap: 0.15
   maxgap: 0.2
@@ -1154,34 +1154,34 @@ lines:
   voice: Umbriel
   shot:
   - cs_nk@0
-  - cs_chai3@0.1069
-  - cs_chai@0.3563
-  - cs_chaih@0.6969
+  - cs_chai3@0.1074
+  - cs_chai@0.358
+  - cs_chaih@0.6961
   mood: happy
   face:
     nik: happy@0.0
-    harp: happy@0.0, laugh@0.6969
+    harp: happy@0.0, laugh@0.6961
   hands:
     nik: both@0.0
   gaze:
     nik: lens@0.0
-  sfx: ding@0.1069:-12, ding@0.3563:-12, ding@0.6969:-12, air@0.0756:-9
-  cap: Sir, *ROHIT Patna se hai, teesra attempt@0.0 | *IMRAN Kozhikode se, football khelta hai@0.3563 | Aur *HARPREET ne hum sabko *chai pilayi@0.6969
+  sfx: ding@0.1074:-12, ding@0.358:-12, ding@0.6961:-12, air@0.0742:-9
+  cap: Sir, *ROHIT Patna se hai, teesra attempt@0.0 | *IMRAN Kozhikode se, football khelta hai@0.358 | Aur *HARPREET ne hum sabko *chai pilayi@0.6961
   over:
   - kind: tag
     t: ROHIT
     y: 1080
-    from: 0.1069
-    to: 0.3492
+    from: 0.1074
+    to: 0.3508
   - kind: tag
     t: IMRAN
     y: 1080
-    from: 0.3563
-    to: 0.6901
+    from: 0.358
+    to: 0.6893
   - kind: tag
     t: HARPREET
     y: 1080
-    from: 0.6969
+    from: 0.6961
     to: 1.0
   gap: 0.3
   maxgap: 0.2
@@ -1190,16 +1190,16 @@ lines:
   voice: Achird
   shot:
   - cs_io9@0
-  - cs_chai2@0.3018
+  - cs_chai2@0.3
   mood: hope
   face:
-    io2: warm@0.0, happy@0.1509
+    io2: warm@0.0, happy@0.15
   hands:
     io2: thumb@0.0
   gaze:
     io2: lens@0.0
-  sfx: sparkle@0.0:-10, air@-0.0359:-9, air@0.2659:-9
-  cap: IO *muskura diye@0.0 | SSB se ek raat pehle *kitaab *band karo@0.3018 | *5 *LOGON se baat karo@0.8012
+  sfx: sparkle@0.0:-10, air@-0.0385:-9, air@0.2615:-9
+  cap: IO *muskura diye@0.0 | SSB se ek raat pehle *kitaab *band karo@0.3 | *5 *LOGON se baat karo@0.8
   gap: 0.35
   maxgap: 0.2
 - say: तुम्हारा AI IO interview, SSB Arena पे तैयार है। Comment करो PRO, link DM में।
@@ -1208,8 +1208,8 @@ lines:
   shot:
   - cs_end@0
   mood: calm
-  cue: app1@0.0, end@0.6621
-  sfx: air@-0.0414:-9
-  cap: Tumhara *AI *IO interview SSB Arena pe taiyar hai@0.0 | Comment karo *PRO@0.6621 | link *DM mein@0.84
+  cue: app1@0.0, end@0.6618
+  sfx: air@-0.0441:-9
+  cap: Tumhara *AI *IO interview SSB Arena pe taiyar hai@0.0 | Comment karo *PRO@0.6618 | link *DM mein@0.8382
   maxgap: 0.2
   gap: 0.25

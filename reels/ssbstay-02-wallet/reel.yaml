@@ -2,7 +2,7 @@ title: 'Wallet gayab, kal SSB hai: SRT (SSB Stay)'
 manual: true
 type: story
 voice: Achird
-tempo: 1.1
+tempo: 1.17
 hold: 1.4
 paid: 0.4
 whoosh: own
@@ -847,15 +847,15 @@ lines:
   voice: Achird
   shot:
   - cs_face@0
-  - cs_wide@0.1387
-  - cs_face@0.8742
+  - cs_wide@0.1406
+  - cs_face@0.8777
   mood: tense
   face:
-    dev: startled@0.0, panic@0.0555, nervous@0.4258, scared@0.8742
+    dev: startled@0.0, panic@0.0562, nervous@0.4286, scared@0.8777
   hands:
-    dev: surrender@0.0, head@0.1387, both@0.8742
-  sfx: low_boom@0.0:-3, murmur_m1@0.0:-22, heartbeat@0.8742:-8
-  cap: '!*WALLET GAYAB!@0.0 | Kal subah *SSB hai@0.1387 | aur tum ek anjaan sheher ke *station par khade ho@0.4258 | *Kya *karoge?@0.8742'
+    dev: surrender@0.0, head@0.1406, both@0.8777
+  sfx: low_boom@0.0:-3, murmur_m1@0.0:-22, heartbeat@0.8777:-8
+  cap: '!*WALLET GAYAB!@0.0 | Kal subah *SSB hai@0.1406 | aur tum ek anjaan sheher ke *station par khade ho@0.4286 | *Kya *karoge?@0.8777'
   gap: 0.3
   maxgap: 0.2
 - say: ये एक SRT है। असली SSB में, ऐसी साठ situations आती हैं, तीस minute में। यानी हर एक पे, सिर्फ तीस second।
@@ -863,11 +863,11 @@ lines:
   voice: Achird
   shot:
   - cs_hall@0
-  - cs_clock@0.8344
+  - cs_clock@0.8367
   mood: tense
-  cue: sixty@0.4406, thirty@0.5969, count@0.8344
-  sfx: thunk@0.4406:-7, thunk@0.5969:-7, low_boom@0.8344:-5, air@-0.0312:-9
-  cap: Ye ek *SRT hai@0.0 | Asli SSB mein aisi *60 situations aati hain@0.2062 | *30 *MINUTE mein@0.5969 | Yaani har ek pe@0.7156 | !Sirf *30 *SECOND@0.8344
+  cue: sixty@0.4427, thirty@0.6, count@0.8367
+  sfx: thunk@0.4427:-7, thunk@0.6:-7, low_boom@0.8367:-5, air@-0.0333:-9
+  cap: Ye ek *SRT hai@0.0 | Asli SSB mein aisi *60 situations aati hain@0.2067 | *30 *MINUTE mein@0.6 | Yaani har ek pe@0.7167 | !Sirf *30 *SECOND@0.8367
   gap: 0.3
   maxgap: 0.2
 - say: सोचो, time शुरू।
@@ -876,14 +876,14 @@ lines:
   shot:
   - cs_think@0
   mood: tense
-  sfx: clock_tick@1.0312:-7, clock_tock@1.2188:-7, clock_tick@1.4062:-7, clock_tock@1.5938:-7, clock_tick@1.7812:-7, clock_tock@1.9688:-7, clock_tick@2.1562:-7, clock_tock@2.3438:-7, ding@2.5:-8, air@-0.125:-9
-  cap: Socho...@0.0 | *TIME shuru@0.425
+  sfx: clock_tick@1.0333:-7, clock_tock@1.2333:-7, clock_tick@1.4333:-7, clock_tock@1.6333:-7, clock_tick@1.8333:-7, clock_tock@2.0333:-7, clock_tick@2.2333:-7, clock_tock@2.4333:-7, ding@2.6:-8, air@-0.1333:-9
+  cap: Socho...@0.0 | *TIME shuru@0.4267
   over:
   - kind: ring
     x: 880
     y: 420
-    from: 0.5975
-    to: 2.5
+    from: 0.5987
+    to: 2.6
     n: 30
     long: 1
   gap: 2.6
@@ -893,12 +893,12 @@ lines:
   voice: Achird
   shot:
   - cs_weak@0
-  - cs_call@0.5053
-  - cs_weak2@0.7208
+  - cs_call@0.5057
+  - cs_weak2@0.72
   mood: tense
-  cue: weak1@0.058, weak2@0.2899, weak3@0.4623, weakS@0.8054
-  sfx: pen_scratch@0.087:-9, pen_scratch@0.2899:-9, stamp@0.8054:-4, air@-0.0403:-9, air@0.465:-9, air@0.6805:-9
-  cap: Zyadatar log likhte hain@0.0 | *ghabra *gaya, aur papa ko call kiya@0.2899 | Bas.@0.7208 | Problem *wahin *ki *wahin@0.8054
+  cue: weak1@0.0583, weak2@0.2914, weak3@0.4628, weakS@0.8057
+  sfx: pen_scratch@0.0874:-9, pen_scratch@0.2914:-9, stamp@0.8057:-4, air@-0.0429:-9, air@0.4628:-9, air@0.6771:-9
+  cap: Zyadatar log likhte hain@0.0 | *ghabra *gaya, aur papa ko call kiya@0.2914 | Bas.@0.72 | Problem *wahin *ki *wahin@0.8057
   gap: 0.35
   maxgap: 0.2
 - say: अब दूसरा जवाब देखो। Railway police में report की। Bank को call करके, card block करवाया। UPI से auto लिया, और time पर, अपनी dormitory पहुँच गया।
@@ -906,14 +906,14 @@ lines:
   voice: Achird
   shot:
   - cs_strong@0
-  - cs_rpf@0.148
-  - cs_strong@0.3309
-  - cs_auto@0.6291
-  - cs_strong@0.8293
+  - cs_rpf@0.1514
+  - cs_strong@0.3343
+  - cs_auto@0.6309
+  - cs_strong@0.828
   mood: hope
-  cue: strong1@0.276, strong2@0.4108, strong3@0.6132, strong4@0.8537
-  sfx: ding@0.148:-12, pen_scratch@0.3842:-9, ding@0.5973:-12, ding@0.9024:-9, air@-0.0269:-9, air@0.1211:-9, air@0.304:-9, air@0.6022:-9, air@0.8024:-9
-  cap: Ab *DOOSRA jawab dekho@0.0 | Railway police mein *report ki@0.148 | Bank ko call karke *card *block karwaya@0.3309 | *UPI se auto liya@0.5973 | aur *time *par apni dormitory pahunch gaya@0.7561
+  cue: strong1@0.2794, strong2@0.414, strong3@0.6154, strong4@0.8526
+  sfx: ding@0.1514:-12, pen_scratch@0.3874:-9, ding@0.6:-12, ding@0.9017:-9, air@-0.0286:-9, air@0.1228:-9, air@0.3057:-9, air@0.6023:-9, air@0.7994:-9
+  cap: Ab *DOOSRA jawab dekho@0.0 | Railway police mein *report ki@0.1514 | Bank ko call karke *card *block karwaya@0.3343 | *UPI se auto liya@0.6 | aur *time *par apni dormitory pahunch gaya@0.7543
   gap: 0.35
   maxgap: 0.2
 - say: और ये आखिरी line, तभी लिख पाओगे, जब रुकने की जगह पहले से पता हो। जैसे, SSB Stay। SSB candidates के लिए dormitory, बहुत ही affordable दाम में, Jalandhar, Prayagraj और Bhopal में।
@@ -921,12 +921,12 @@ lines:
   voice: Achird
   shot:
   - cs_dorm@0
-  - cs_sign@0.3702
+  - cs_sign@0.3709
   mood: hope
   face:
-    dev: relief@0.0, happy@0.3702
-  sfx: sparkle@0.3702:-12, air@-0.0182:-9
-  cap: Aur ye aakhri line tabhi likh paoge@0.0 | jab *rukne *ki *jagah pehle se pata ho@0.2079 | Jaise *SSB *STAY@0.3702 | SSB candidates ke liye *dormitory@0.5015 | bahut hi *AFFORDABLE daam mein@0.6766 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.8061
+    dev: relief@0.0, happy@0.3709
+  sfx: sparkle@0.3709:-12, air@-0.0194:-9
+  cap: Aur ye aakhri line tabhi likh paoge@0.0 | jab *rukne *ki *jagah pehle se pata ho@0.2097 | Jaise *SSB *STAY@0.3709 | SSB candidates ke liye *dormitory@0.5029 | bahut hi *AFFORDABLE daam mein@0.6796 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.8078
   gap: 0.35
   maxgap: 0.2
 - say: फर्क समझे? पहले ने, problem बताई। दूसरे ने, solve की।
@@ -934,15 +934,15 @@ lines:
   voice: Achird
   shot:
   - cs_weak@0
-  - cs_strong@0.618
-  - cs_two@0.8472
+  - cs_strong@0.6191
+  - cs_two@0.8476
   mood: hope
   face:
     dev: knowing@0.0
   hands:
     dev: one@0.0
-  sfx: stamp@0.3804:-6, ding@0.7326:-8, air@0.162:-9, air@0.558:-9, air@0.7872:-9
-  cap: Farak samjhe?@0.0 | Pehle ne problem *BATAYI@0.222 | Doosre ne *SOLVE ki@0.618
+  sfx: stamp@0.3855:-6, ding@0.7334:-8, air@0.166:-9, air@0.5553:-9, air@0.7838:-9
+  cap: Farak samjhe?@0.0 | Pehle ne problem *BATAYI@0.2298 | Doosre ne *SOLVE ki@0.6191
   gap: 0.35
   maxgap: 0.2
 - say: तुम क्या लिखते? अपना answer comment करो, और साथ में लिखो SRT। SSB Arena पे, timer वाली practice का link, DM में भेज दूँगा।
@@ -950,14 +950,14 @@ lines:
   voice: Achird
   shot:
   - cs_two@0
-  - cs_end@0.2894
+  - cs_end@0.2871
   mood: calm
   face:
     dev: confident@0.0
   hands:
     dev: point@0.0
-  cue: app1@0.214, end@0.4161
-  sfx: ding@0.398:-9, air@0.2592:-9
-  cap: '*TUM kya likhte?@0.0 | Apna answer *comment karo@0.1387 | aur saath mein likho *SRT@0.2894 | SSB Arena pe *timer *wali practice ka link@0.4704 | *DM mein bhej dunga@0.8593'
+  cue: app1@0.2129, end@0.4158
+  sfx: ding@0.3974:-9, air@0.2548:-9
+  cap: '*TUM kya likhte?@0.0 | Apna answer *comment karo@0.1387 | aur saath mein likho *SRT@0.2871 | SSB Arena pe *timer *wali practice ka link@0.471 | *DM mein bhej dunga@0.8613'
   maxgap: 0.2
   gap: 0.25

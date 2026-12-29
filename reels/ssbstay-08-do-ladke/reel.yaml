@@ -2,7 +2,7 @@ title: Ek train, do ladke, ek raat (SSB Stay)
 manual: true
 type: story
 voice: Achird
-tempo: 1.1
+tempo: 1.17
 hold: 1.4
 paid: 0.4
 whoosh: own
@@ -957,7 +957,7 @@ lines:
   voice: Achird
   shot:
   - cs_stn@0
-  - cs_two@0.4042
+  - cs_two@0.4059
   mood: tense
   face:
     ek: confident@0.0
@@ -965,23 +965,23 @@ lines:
   gaze:
     ek: lens@0.0
     do: lens@0.0
-  sfx: train_horn@0.0:-14, low_boom@0.5708:-5
-  cap: Ek hi *TRAIN@0.0 | Ek hi *SSB@0.1667 | *DO ladke@0.4042 | Aur *EK *RAAT ne sab badal diya@0.5708
+  sfx: train_horn@0.0:-14, low_boom@0.5735:-5
+  cap: Ek hi *TRAIN@0.0 | Ek hi *SSB@0.1676 | *DO ladke@0.4059 | Aur *EK *RAAT ne sab badal diya@0.5735
   over:
   - kind: tag
     t: PEHLA
     x: 250
     y: 1080
     bg: '#962818'
-    from: 0.4042
-    to: 0.9785
+    from: 0.4059
+    to: 0.9787
   - kind: tag
     t: DOOSRA
     x: 830
     y: 1080
     bg: '#1b4f7a'
-    from: 0.4375
-    to: 0.9785
+    from: 0.4394
+    to: 0.9787
   gap: 0.3
   maxgap: 0.2
 - say: शाम सात बजे, दोनों station पर उतरे। पहला बोला,
@@ -989,18 +989,18 @@ lines:
   voice: Achird
   shot:
   - cs_stn@0
-  - cs_say@0.7553
+  - cs_say@0.7575
   mood: calm
   face:
     ek: knowing@0.0
-  sfx: clock_tick@0.0:-8, clock_tock@0.1976:-8, air@-0.0706:-9
-  cap: Shaam *7 baje@0.0 | dono *station par utre@0.3953 | *Pehla bola@0.7553
+  sfx: clock_tick@0.0:-8, clock_tock@0.1988:-8, air@-0.075:-9
+  cap: Shaam *7 baje@0.0 | dono *station par utre@0.3975 | *Pehla bola@0.7575
   over:
   - kind: chip
     t: 7:00 PM
     y: 360
     from: 0.0
-    to: 0.7553
+    to: 0.7575
   gap: 0.15
   maxgap: 0.2
 - say: Room का क्या है, platform पे सो जाऊँगा।
@@ -1010,12 +1010,12 @@ lines:
   - cs_say@0
   mood: calm
   face:
-    ek: leer@0.0, laugh@0.7702
+    ek: leer@0.0, laugh@0.7708
   hands:
-    ek: open@0.0, hips@0.4255
+    ek: open@0.0, hips@0.4269
   gaze:
     ek: lens@0.0
-  cap: Room ka kya hai@0.0 | *PLATFORM pe so jaunga@0.4255
+  cap: Room ka kya hai@0.0 | *PLATFORM pe so jaunga@0.4269
   gap: 0.3
   maxgap: 0.2
 - say: दूसरा, सीधा SSB Stay पहुँचा। SSB candidates के लिए dormitory, बहुत ही affordable दाम में, Jalandhar, Prayagraj और Bhopal में।
@@ -1023,12 +1023,12 @@ lines:
   voice: Achird
   shot:
   - cs_stay@0
-  - cs_sign@0.2902
+  - cs_sign@0.2866
   mood: hope
   face:
     do: happy@0.0
-  sfx: sparkle@0.2902:-12, air@-0.0279:-9
-  cap: '*Doosra seedha *SSB *STAY pahuncha@0.0 | SSB candidates ke liye *dormitory@0.2902 | bahut hi *AFFORDABLE daam mein@0.533 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.7228'
+  sfx: sparkle@0.2866:-12, air@-0.0299:-9
+  cap: '*Doosra seedha *SSB *STAY pahuncha@0.0 | SSB candidates ke liye *dormitory@0.2866 | bahut hi *AFFORDABLE daam mein@0.5343 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.7254'
   gap: 0.35
   maxgap: 0.2
 - say: रात ग्यारह बजे। पहला, bag को तकिया बनाकर जाग रहा है। दूसरा, सो चुका है।
@@ -1036,16 +1036,16 @@ lines:
   voice: Achird
   shot:
   - cs_n11@0
-  - cs_n11l@0.196
-  - cs_n11r@0.708
+  - cs_n11l@0.1957
+  - cs_n11r@0.7064
   mood: calm
-  sfx: low_boom@0.0:-9, air@-0.04:-9
-  cap: Raat *11 baje@0.0 | Pehla *bag ko takiya banakar *JAAG raha hai@0.196 | Doosra *SO chuka hai@0.708
+  sfx: low_boom@0.0:-9, air@-0.0426:-9
+  cap: Raat *11 baje@0.0 | Pehla *bag ko takiya banakar *JAAG raha hai@0.1957 | Doosra *SO chuka hai@0.7064
   over:
   - kind: chip
     t: 11:00 PM
     y: 360
-    from: 0.196
+    from: 0.1957
     to: 1.0
   gap: 0.35
   maxgap: 0.2
@@ -1054,19 +1054,19 @@ lines:
   voice: Achird
   shot:
   - cs_m5@0
-  - cs_m5l@0.1985
-  - cs_m5r@0.5492
+  - cs_m5l@0.1918
+  - cs_m5r@0.5459
   mood: hope
   face:
     ek: tired@0.0
-    do: resolve@0.0, confident@0.7746
-  sfx: birds@0.0:-18, ding@0.5492:-12, air@-0.0462:-9
-  cap: Subah *5 baje@0.0 | Pehle ki *peeth akdi hui hai@0.1985 | Doosra *TAIYAR hokar file check kar raha hai@0.5492
+    do: resolve@0.0, confident@0.773
+  sfx: birds@0.0:-18, ding@0.5459:-12, air@-0.0492:-9
+  cap: Subah *5 baje@0.0 | Pehle ki *peeth akdi hui hai@0.1918 | Doosra *TAIYAR hokar file check kar raha hai@0.5459
   over:
   - kind: chip
     t: 5:00 AM
     y: 360
-    from: 0.1985
+    from: 0.1918
     to: 1.0
   gap: 0.35
   maxgap: 0.2
@@ -1075,28 +1075,28 @@ lines:
   voice: Achird
   shot:
   - cs_oir@0
-  - cs_oirl@0.1468
-  - cs_ppdt@0.5383
-  - cs_blank@0.7957
+  - cs_oirl@0.1472
+  - cs_ppdt@0.5411
+  - cs_blank@0.7947
   mood: tense
   face:
-    ekF: tired@0.0, sleepy@0.1468, sleep@0.2566, startled@0.3298, doubt@0.3923, sleepy@0.4966, startled@0.6404, panic@0.7277, doubtself@0.7957
+    ekF: tired@0.0, sleepy@0.1472, sleep@0.2572, startled@0.3306, doubt@0.3937, sleepy@0.499, startled@0.6408, panic@0.7268, doubtself@0.7947
   hands:
-    ekF: chin@0.0, scribble@0.3298, head@0.7277
-  sfx: low_boom@0.7277:-5, heartbeat@0.7957:-8, air@-0.0213:-9
-  cap: Ab *OIR@0.0 | Pehle ki *aankhein band ho rahi hain@0.1468 | Ek hi sawaal *TEEN *BAAR padh raha hai@0.3298 | Phir *PPDT@0.5383 | Picture *aayi@0.6404 | aur *gayi@0.7277 | Use yaad hi nahi ki picture mein *kitne *log the@0.7957
+    ekF: chin@0.0, scribble@0.3306, head@0.7268
+  sfx: low_boom@0.7268:-5, heartbeat@0.7947:-8, air@-0.0226:-9
+  cap: Ab *OIR@0.0 | Pehle ki *aankhein band ho rahi hain@0.1472 | Ek hi sawaal *TEEN *BAAR padh raha hai@0.3306 | Phir *PPDT@0.5411 | Picture *aayi@0.6408 | aur *gayi@0.7268 | Use yaad hi nahi ki picture mein *kitne *log the@0.7947
   over:
   - kind: chip
     t: PPDT
     y: 360
-    from: 0.5383
-    to: 0.6404
+    from: 0.5411
+    to: 0.6408
   - kind: ring
     n: 30
     x: 860
     y: 900
-    from: 0.6404
-    to: 0.7277
+    from: 0.6408
+    to: 0.7268
   gap: 0.35
   maxgap: 0.2
 - say: तैयारी, दोनों की बराबर थी। बस एक का दिमाग जाग रहा था, दूसरे का सो रहा था।
@@ -1108,8 +1108,8 @@ lines:
   face:
     ek: sleepy@0.0
     do: confident@0.0
-  sfx: air@-0.0455:-9
-  cap: Taiyari dono ki *BARABAR thi@0.0 | Bas ek ka *dimaag jaag raha tha@0.3864 | doosre ka *SO raha tha@0.7773
+  sfx: air@-0.048:-9
+  cap: Taiyari dono ki *BARABAR thi@0.0 | Bas ek ka *dimaag jaag raha tha@0.384 | doosre ka *SO raha tha@0.7728
   gap: 0.35
   maxgap: 0.2
 - say: नींद से, कोई recommend नहीं होता। पर बिना नींद के, तुम वो दिखा ही नहीं पाओगे, जो तुम हो।
@@ -1117,13 +1117,13 @@ lines:
   voice: Achird
   shot:
   - cs_oirl@0
-  - cs_lastr@0.6776
+  - cs_lastr@0.6734
   mood: hope
   face:
     ekF: sad@0.0
-    do: resolve@0.0, confident@0.898
-  sfx: sparkle@0.898:-11, air@-0.0408:-9, air@0.6368:-9
-  cap: '*Neend se koi recommend nahi hota@0.0 | Par *bina *neend ke@0.4327 | tum wo dikha hi nahi paoge@0.6776 | jo *TUM *HO@0.898'
+    do: resolve@0.0, confident@0.8892
+  sfx: sparkle@0.8892:-11, air@-0.0432:-9, air@0.6302:-9
+  cap: '*Neend se koi recommend nahi hota@0.0 | Par *bina *neend ke@0.4273 | tum wo dikha hi nahi paoge@0.6734 | jo *TUM *HO@0.8892'
   gap: 0.4
   maxgap: 0.2
 - say: SSB से पहले वाली रात, तुम क्या करोगे? Comment में बताओ। और OIR की practice करनी है, तो लिखो OIR, SSB Arena का link, DM में भेज दूँगा।
@@ -1136,8 +1136,8 @@ lines:
   face:
     ek: nervous@0.0
     do: knowing@0.0
-  cue: app1@0.3465, end@0.5957
-  sfx: ding@0.5957:-9, air@-0.027:-9, air@0.3595:-9
-  cap: SSB se pehle wali raat *tum kya karoge?@0.0 | *Comment mein batao@0.2865 | Aur OIR ki practice karni hai to likho *OIR@0.3865 | SSB Arena ka link *DM mein bhej dunga@0.7351
+  cue: app1@0.3461, end@0.596
+  sfx: ding@0.596:-9, air@-0.0288:-9, air@0.3577:-9
+  cap: SSB se pehle wali raat *tum kya karoge?@0.0 | *Comment mein batao@0.2856 | Aur OIR ki practice karni hai to likho *OIR@0.3865 | SSB Arena ka link *DM mein bhej dunga@0.7356
   maxgap: 0.2
   gap: 0.25

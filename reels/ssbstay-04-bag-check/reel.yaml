@@ -2,7 +2,7 @@ title: SSB bag check list (SSB Stay)
 manual: true
 type: story
 voice: Achird
-tempo: 1.1
+tempo: 1.17
 hold: 1.4
 paid: 0.4
 whoosh: own
@@ -619,12 +619,12 @@ lines:
   voice: Achird
   shot:
   - cs_gate@0
-  - cs_face@0.3298
+  - cs_face@0.3366
   mood: tense
   face:
-    arj: confident@0.0, startled@0.3298, panic@0.5679
-  sfx: birds@0.0:-20, low_boom@0.5679:-4
-  cap: SSB ki *reporting chal rahi hai@0.0 | aur tumhe yaad aaya@0.3298 | ek *ORIGINAL document *ghar *par hai@0.5679
+    arj: confident@0.0, startled@0.3366, panic@0.5756
+  sfx: birds@0.0:-20, low_boom@0.5756:-4
+  cap: SSB ki *reporting chal rahi hai@0.0 | aur tumhe yaad aaya@0.3366 | ek *ORIGINAL document *ghar *par hai@0.5756
   gap: 0.35
   maxgap: 0.2
 - say: ये reel अभी save कर लो। SSB bag की, पूरी list।
@@ -633,8 +633,8 @@ lines:
   shot:
   - cs_bag@0
   mood: calm
-  sfx: ding@0.211:-9, air@-0.0659:-9
-  cap: Ye reel abhi *SAVE kar lo@0.0 | SSB bag ki *poori *list@0.422
+  sfx: ding@0.2128:-9, air@-0.0698:-9
+  cap: Ye reel abhi *SAVE kar lo@0.0 | SSB bag ki *poori *list@0.4256
   gap: 0.25
   maxgap: 0.2
 - say: एक, call letter, print निकालकर। दो, सारे original certificates, और उनकी photocopy।
@@ -643,9 +643,9 @@ lines:
   shot:
   - cs_b12@0
   mood: calm
-  cue: i1@0.0889, i2@0.5111
-  sfx: thunk@0.2169:-5, thunk@0.6578:-5
-  cap: '!1@0.0 | *CALL *LETTER, print nikaalkar@0.0889 | !2@0.4089 | Saare *ORIGINAL certificates, aur unki *photocopy@0.5111'
+  cue: i1@0.0938, i2@0.5063
+  sfx: thunk@0.2194:-5, thunk@0.6544:-5
+  cap: '!1@0.0 | *CALL *LETTER, print nikaalkar@0.0938 | !2@0.4078 | Saare *ORIGINAL certificates, aur unki *photocopy@0.5063'
   gap: 0.2
   maxgap: 0.2
 - say: तीन, passport size photos, जितनी call letter में लिखी हैं, उससे थोड़ी ज़्यादा। चार, formal कपड़े, और polish किए हुए जूते।
@@ -653,11 +653,11 @@ lines:
   voice: Achird
   shot:
   - cs_b3@0
-  - cs_b4@0.623
+  - cs_b4@0.6213
   mood: calm
-  cue: i3@0.0632, i4@0.6861
-  sfx: thunk@0.1482:-5, thunk@0.7803:-5
-  cap: '!3@0.0 | *Passport *size photos@0.0632 | jitni call letter mein likhi hain, usse *thodi *zyada@0.2756 | !4@0.623 | *FORMAL kapde, aur polish kiye hue *joote@0.6861'
+  cue: i3@0.0609, i4@0.6822
+  sfx: thunk@0.1462:-5, thunk@0.7775:-5
+  cap: '!3@0.0 | *Passport *size photos@0.0609 | jitni call letter mein likhi hain, usse *thodi *zyada@0.2741 | !4@0.6213 | *FORMAL kapde, aur polish kiye hue *joote@0.6822'
   gap: 0.2
   maxgap: 0.2
 - say: पाँच, GTO के लिए, sports kit और sports shoes। छह, PIQ की details, एक कागज़ पर। Marks, dates, family की जानकारी।
@@ -665,11 +665,11 @@ lines:
   voice: Achird
   shot:
   - cs_b5@0
-  - cs_b6@0.3764
+  - cs_b6@0.3786
   mood: calm
-  cue: i5@0.0764, i6@0.4336
-  sfx: thunk@0.1964:-5, thunk@0.5351:-5
-  cap: '!5@0.0 | GTO ke liye *sports *kit aur *sports *shoes@0.0764 | !6@0.3764 | *PIQ ki details ek kaagaz par@0.4336 | *Marks, *dates, *family ki jaankari@0.6873'
+  cue: i5@0.0786, i6@0.4369
+  sfx: thunk@0.1986:-5, thunk@0.5383:-5
+  cap: '!5@0.0 | GTO ke liye *sports *kit aur *sports *shoes@0.0786 | !6@0.3786 | *PIQ ki details ek kaagaz par@0.4369 | *Marks, *dates, *family ki jaankari@0.6903'
   gap: 0.2
   maxgap: 0.2
 - say: सात, दो pen, एक ताला, और रोज़ की दवाई।
@@ -677,11 +677,11 @@ lines:
   voice: Achird
   shot:
   - cs_b7@0
-  - cs_bag@0.798
+  - cs_bag@0.7963
   mood: hope
-  cue: i7@0.192
-  sfx: thunk@0.4344:-5, sparkle@1.0:-10
-  cap: '!7@0.0 | Do *pen, ek *taala, aur roz ki *dawai@0.192'
+  cue: i7@0.1851
+  sfx: thunk@0.4296:-5, sparkle@1.0:-10
+  cap: '!7@0.0 | Do *pen, ek *taala, aur roz ki *dawai@0.1851'
   gap: 0.3
   maxgap: 0.2
 - say: ये check, एक बार घर पर करो, और दोबारा, SSB से एक रात पहले। जैसे, SSB Stay की dormitory में। SSB candidates के लिए, बहुत ही affordable, Jalandhar, Prayagraj और Bhopal में।
@@ -689,13 +689,13 @@ lines:
   voice: Achird
   shot:
   - cs_bag@0
-  - cs_dorm@0.1662
-  - cs_sign@0.4626
+  - cs_dorm@0.1656
+  - cs_sign@0.4619
   mood: hope
   face:
-    arj: resolve@0.0, confident@0.3831
-  sfx: sparkle@0.4824:-13, air@0.1459:-9
-  cap: Ye check ek baar *ghar *par karo@0.0 | aur dobara, SSB se *ek *raat *pehle@0.1662 | Jaise *SSB *STAY ki dormitory mein@0.3831 | SSB candidates ke liye, bahut hi *AFFORDABLE@0.5818 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.8027
+    arj: resolve@0.0, confident@0.3828
+  sfx: sparkle@0.4817:-13, air@0.1441:-9
+  cap: Ye check ek baar *ghar *par karo@0.0 | aur dobara, SSB se *ek *raat *pehle@0.1656 | Jaise *SSB *STAY ki dormitory mein@0.3828 | SSB candidates ke liye, bahut hi *AFFORDABLE@0.5806 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.8
   gap: 0.35
   maxgap: 0.2
 - say: और हाँ, final list, हमेशा तुम्हारे call letter वाली है। उसे दो बार पढ़ो।
@@ -704,9 +704,9 @@ lines:
   shot:
   - cs_cl@0
   mood: calm
-  cue: cl1@0.0, cl2@0.0831, cl3@0.1385, cl4@0.4461, clS@0.7538
-  sfx: paper_flutter@0.0:-8, stamp@0.7538:-4, air@-0.0513:-9
-  cap: Aur haan,@0.0 | final list hamesha tumhare *CALL *LETTER wali hai@0.1385 | Use *DO *BAAR padho@0.7538
+  cue: cl1@0.0, cl2@0.0851, cl3@0.1418, cl4@0.4473, clS@0.7527
+  sfx: paper_flutter@0.0:-8, stamp@0.7527:-4, air@-0.0545:-9
+  cap: Aur haan,@0.0 | final list hamesha tumhare *CALL *LETTER wali hai@0.1418 | Use *DO *BAAR padho@0.7527
   gap: 0.35
   maxgap: 0.2
 - say: Bag तो pack हो गया। दिमाग की तैयारी? Comment करो PRO, SSB Arena का link, DM में भेज दूँगा।
@@ -714,10 +714,10 @@ lines:
   voice: Achird
   shot:
   - cs_bag@0
-  - cs_end@0.2351
+  - cs_end@0.2331
   mood: calm
-  cue: app1@0.2351, end@0.4378
-  sfx: ding@0.1176:-9, air@-0.0405:-9, air@0.1946:-9
-  cap: Bag to *pack ho gaya@0.0 | *Dimaag ki taiyari?@0.2351 | Comment karo *PRO@0.4378 | SSB Arena ka link *DM mein bhej dunga@0.6
+  cue: app1@0.2331, end@0.4403
+  sfx: ding@0.1166:-9, air@-0.0432:-9, air@0.1899:-9
+  cap: Bag to *pack ho gaya@0.0 | *Dimaag ki taiyari?@0.2331 | Comment karo *PRO@0.4403 | SSB Arena ka link *DM mein bhej dunga@0.6
   maxgap: 0.2
   gap: 0.25

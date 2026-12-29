@@ -424,7 +424,7 @@ def write(reel):
             if k in o: l[k] = o[k]
         l.setdefault("maxgap", 0.2); l.setdefault("gap", 0.25); lines.append(l)
     top, big, sub, sec = c["cover"]; story = {**c["story"], "end2": c["key"], "end3": "Link seedha DM mein", "tagB": "SSB", "stages": st, "shots": {P + k: v for k, v in c["shots"].items()}, "capY": {P + "end": 1770, P + "sign": 1560, P + "dsign": 1560, **{P + k: 1480 for k, v in c["shots"].items() if c["stages"].get(v[0], {}).get("set") == "stay" and k != "bye"}, **{P + k: 1700 for k, v in c["shots"].items() if c["stages"].get(v[0], {}).get("set") == "desk"}, **{P + k: v for k, v in c.get("capY", {}).items()}}, "cast": {k: CAST[k] for k in sorted(used) if k in CAST}}
-    y = {"title": c["title"], "manual": True, "type": "story", "voice": "Achird", "tempo": c.get("tempo", 1.1), "hold": 1.4, "paid": 0.4, "whoosh": "own", "cover": {"frame": round(sec * 30), "top": top, "big": big, "sub": sub}, "caption": c["caption"].strip() + "\n\n" + TAGS, "texts": {"story": story}, "lines": lines}
+    y = {"title": c["title"], "manual": True, "type": "story", "voice": "Achird", "tempo": c.get("tempo", 1.17), "hold": 1.4, "paid": 0.4, "whoosh": "own", "cover": {"frame": round(sec * 30), "top": top, "big": big, "sub": sub}, "caption": c["caption"].strip() + "\n\n" + TAGS, "texts": {"story": story}, "lines": lines}
     os.makedirs(f"reels/{reel}", exist_ok=True); yaml.safe_dump(y, open(f"reels/{reel}/reel.yaml", "w", encoding="utf-8"), allow_unicode=True, sort_keys=False, width=100000)
     return len(lines)
 if __name__ == "__main__":

@@ -2,7 +2,7 @@ title: Teen baar conference out, chauthi baar... (SSB Stay)
 manual: true
 type: story
 voice: Achird
-tempo: 1.1
+tempo: 1.17
 hold: 1.4
 paid: 0.4
 whoosh: own
@@ -1442,32 +1442,32 @@ lines:
   voice: Achird
   shot:
   - cs_no1@0
-  - cs_no2@0.1763
-  - cs_no3@0.3473
-  - cs_door@0.5184
+  - cs_no2@0.1788
+  - cs_no3@0.3523
+  - cs_door@0.5258
   mood: tense
-  cue: door@0.7689
-  sfx: stamp@0.0:-5, stamp@0.1763:-4, stamp@0.3473:-3, low_boom@0.5184:-4, thunk@0.8151:-14
-  cap: '*3 *BAAR conference out@0.0 | *CHAUTHI baar@0.5184 | wahi *DARWAZA@0.7689'
+  cue: door@0.7732
+  sfx: stamp@0.0:-5, stamp@0.1788:-4, stamp@0.3523:-3, low_boom@0.5258:-4, thunk@0.8186:-14
+  cap: '*3 *BAAR conference out@0.0 | *CHAUTHI baar@0.5258 | wahi *DARWAZA@0.7732'
   over:
   - kind: stamp
     t: '1'
     y: 430
     px: 190
     from: 0.0
-    to: 0.1711
+    to: 0.1735
   - kind: stamp
     t: '2'
     y: 430
     px: 190
-    from: 0.1763
-    to: 0.3421
+    from: 0.1788
+    to: 0.347
   - kind: stamp
     t: '3'
     y: 430
     px: 190
-    from: 0.3473
-    to: 0.5184
+    from: 0.3523
+    to: 0.5258
   gap: 0.4
   maxgap: 0.2
 - say: SSB से एक रात पहले, विक्रम, SSB Stay पहुँचा। SSB candidates के लिए dormitory, बहुत ही affordable, Jalandhar, Prayagraj और Bhopal में।
@@ -1475,13 +1475,13 @@ lines:
   voice: Achird
   shot:
   - cs_stay@0
-  - cs_sign@0.3747
-  - cs_dsign@0.7443
+  - cs_sign@0.3757
+  - cs_dsign@0.7486
   mood: hope
   face:
     vik: confident@0.0
-  sfx: sparkle@0.3747:-13, air@-0.0253:-9, air@0.719:-9
-  cap: SSB se ek raat pehle@0.0 | *Vikram *SSB *STAY pahuncha@0.1848 | SSB candidates ke liye *dormitory@0.3747 | bahut hi *AFFORDABLE@0.6203 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.7443
+  sfx: sparkle@0.3757:-13, air@-0.027:-9, air@0.7216:-9
+  cap: SSB se ek raat pehle@0.0 | *Vikram *SSB *STAY pahuncha@0.1838 | SSB candidates ke liye *dormitory@0.3757 | bahut hi *AFFORDABLE@0.6216 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.7486
   gap: 0.3
   maxgap: 0.2
 - say: भाई, कौनसा attempt?
@@ -1502,14 +1502,14 @@ lines:
   voice: Zubenelgenubi
   shot:
   - cs_bed2@0
-  - cs_bedv@0.2148
+  - cs_bedv@0.2211
   mood: hope
   face:
-    vik: calm@0.0, resolve@0.2148, confident@0.7667
-    dst: startled@0.0, warm@0.5333
+    vik: calm@0.0, resolve@0.2211, confident@0.7645
+    dst: startled@0.0, warm@0.5289
   gaze:
-    vik: no@0.0, lens@0.2148
-  cap: '*CHAUTHA@0.0 | Par is baar@0.2148 | *wapas jaane ke liye nahi aaya@0.5333'
+    vik: no@0.0, lens@0.2211
+  cap: '*CHAUTHA@0.0 | Par is baar@0.2211 | *wapas jaane ke liye nahi aaya@0.5289'
   gap: 0.4
   maxgap: 0.3
 - say: पहले तीन बार, वो answers रटकर गया था। हर बार मन में, एक ही सवाल, board को क्या सुनना है?
@@ -1519,11 +1519,11 @@ lines:
   - cs_rat@0
   mood: tense
   face:
-    vikF: panic@0.0, nervous@0.4941, doubtself@0.7765
+    vikF: panic@0.0, nervous@0.493, doubtself@0.7721
   gaze:
     vikF: lens@0.0
-  sfx: low_boom@0.0:-10, air@-0.0441:-9
-  cap: Pehle teen baar wo answers *RATKAR gaya tha@0.0 | Har baar mann mein ek hi sawaal@0.4941 | *BOARD ko kya *sunna hai?@0.7765
+  sfx: low_boom@0.0:-10, air@-0.0465:-9
+  cap: Pehle teen baar wo answers *RATKAR gaya tha@0.0 | Har baar mann mein ek hi sawaal@0.493 | *BOARD ko kya *sunna hai?@0.7721
   gap: 0.35
   maxgap: 0.2
 - say: इस बार उसने copy में, सिर्फ एक line लिखी। जो हूँ, वही बोलूँगा।
@@ -1532,9 +1532,9 @@ lines:
   shot:
   - cs_copy@0
   mood: hope
-  cue: line1@0.6649, line2@0.8162
-  sfx: pen_scratch@0.6649:-7, pen_scratch@0.8162:-7, air@-0.0541:-9
-  cap: Is baar usne copy mein sirf *EK *LINE likhi@0.0 | *Jo *hoon@0.6649 | *WAHI *BOLUNGA@0.8162
+  cue: line1@0.6635, line2@0.8192
+  sfx: pen_scratch@0.6635:-7, pen_scratch@0.8192:-7, air@-0.0577:-9
+  cap: Is baar usne copy mein sirf *EK *LINE likhi@0.0 | *Jo *hoon@0.6635 | *WAHI *BOLUNGA@0.8192
   gap: 0.4
   maxgap: 0.2
 - say: तीन बार, क्यों नहीं हुआ?
@@ -1549,7 +1549,7 @@ lines:
     io3: desk@0.0
   gaze:
     io3: lens@0.0
-  sfx: low_boom@0.0:-9, air@-0.1579:-9
+  sfx: low_boom@0.0:-9, air@-0.1667:-9
   cap: Teen baar *KYUN nahi hua?@0.0
   gap: 0.4
   maxgap: 0.2
@@ -1558,16 +1558,16 @@ lines:
   voice: Zubenelgenubi
   shot:
   - cs_hr@0
-  - cs_hrm@0.4161
-  - cs_hrc@0.7258
+  - cs_hrm@0.4138
+  - cs_hrc@0.7241
   mood: hope
   face:
-    vikF: calm@0.0, sad@0.4161, resolve@0.7258
+    vikF: calm@0.0, sad@0.4138, resolve@0.7241
   hands:
-    vikF: lap@0.0, both@0.4161, heart@0.7258
+    vikF: lap@0.0, both@0.4138, heart@0.7241
   gaze:
     vikF: lens@0.0
-  cap: Sir, main aapko wo sunata tha jo *AAP sunna chahte the@0.0 | Group mein *sunta *kam tha, bolta zyada@0.4161 | Is saal maine *usi *pe kaam kiya@0.7258
+  cap: Sir, main aapko wo sunata tha jo *AAP sunna chahte the@0.0 | Group mein *sunta *kam tha, bolta zyada@0.4138 | Is saal maine *usi *pe kaam kiya@0.7241
   gap: 0.4
   maxgap: 0.2
 - say: पाँचवाँ दिन। सब line में खड़े हैं। दिल की धड़कन, कानों में सुनाई दे रही है।
@@ -1575,14 +1575,14 @@ lines:
   voice: Achird
   shot:
   - cs_line@0
-  - cs_linec@0.4525
+  - cs_linec@0.4595
   mood: tense
   face:
-    vikF: nervous@0.0, scared@0.6715
+    vikF: nervous@0.0, scared@0.6757
   gaze:
-    vikF: no@0.0, lens@0.4525
-  sfx: heartbeat@0.2034:-7, heartbeat@0.328:-7, heartbeat@0.4525:-6, heartbeat@0.6715:-5, heartbeat@0.8905:-4, air@-0.0509:-9
-  cap: '*Paanchwa din@0.0 | Sab *line mein khade hain@0.2034 | Dil ki *dhadkan kaanon mein sunai de rahi hai@0.4525'
+    vikF: no@0.0, lens@0.4595
+  sfx: heartbeat@0.2108:-7, heartbeat@0.3352:-7, heartbeat@0.4595:-6, heartbeat@0.6757:-5, heartbeat@0.8919:-4, air@-0.0541:-9
+  cap: '*Paanchwa din@0.0 | Sab *line mein khade hain@0.2108 | Dil ki *dhadkan kaanon mein sunai de rahi hai@0.4595'
   gap: 0.5
   maxgap: 0.2
 - say: Chest number... उन्नीस।
@@ -1593,8 +1593,8 @@ lines:
   mood: shock
   face:
     offr: stern@0.0
-  sfx: heartbeat@0.5245:-6, low_boom@0.6556:-2
-  cap: Chest number...@0.0 | !*19@0.6556
+  sfx: heartbeat@0.528:-6, low_boom@0.66:-2
+  cap: Chest number...@0.0 | !*19@0.66
   gap: 0.9
   maxgap: 0.9
 - say: विक्रम, हिला नहीं। बगल वाले ने धक्का दिया।
@@ -1602,14 +1602,14 @@ lines:
   voice: Achird
   shot:
   - cs_hitc@0
-  - cs_hit2@0.5178
+  - cs_hit2@0.513
   mood: sad
   face:
     vikF: startled@0.0
-    dstF: startled@0.0, happy@0.7107
+    dstF: startled@0.0, happy@0.7078
   hands:
-    dstF: idle@0.0, nudge@0.5178
-  cap: Vikram *hila *nahi@0.0 | Bagal wale ne *dhakka diya@0.5178
+    dstF: idle@0.0, nudge@0.513
+  cap: Vikram *hila *nahi@0.0 | Bagal wale ne *dhakka diya@0.513
   gap: 0.2
   maxgap: 0.2
 - say: भाई, तेरा number है!
@@ -1620,11 +1620,11 @@ lines:
   mood: happy
   face:
     dstF: laugh@0.0
-    vikF: startled@0.0, moved@0.5827
+    vikF: startled@0.0, moved@0.5857
   hands:
-    dstF: nudge@0.0, clap@0.6662
-  sfx: sparkle@0.1655:-8
-  cap: Bhai,@0.0 | *TERA *NUMBER hai!@0.1655
+    dstF: nudge@0.0, clap@0.6686
+  sfx: sparkle@0.1714:-8
+  cap: Bhai,@0.0 | *TERA *NUMBER hai!@0.1714
   gap: 0.5
   maxgap: 0.2
 - say: तीन बार हारने वाला, वही लड़का था। बस इस बार, वो खुद बनकर गया था।
@@ -1632,13 +1632,13 @@ lines:
   voice: Achird
   shot:
   - cs_joy@0
-  - cs_joyc@0.5345
+  - cs_joyc@0.5363
   mood: happy
   face:
-    vikF: moved@0.0, tears@0.5345, moved@0.7059
+    vikF: moved@0.0, tears@0.5363, moved@0.7009
   gaze:
-    vikF: no@0.0, lens@0.7059
-  cap: '*3 *baar haarne wala *wahi ladka tha@0.0 | Bas is baar@0.5345 | wo *KHUD *BANKAR gaya tha@0.7059'
+    vikF: no@0.0, lens@0.7009
+  cap: '*3 *baar haarne wala *wahi ladka tha@0.0 | Bas is baar@0.5363 | wo *KHUD *BANKAR gaya tha@0.7009'
   gap: 0.4
   maxgap: 0.2
 - say: तुम्हारा कौनसा attempt है? Comment में लिखो। और इस बार तैयारी अलग करनी है, तो लिखो PRO, SSB Arena का link, DM में।
@@ -1646,14 +1646,14 @@ lines:
   voice: Achird
   shot:
   - cs_joyc@0
-  - cs_end@0.2581
+  - cs_end@0.2606
   mood: hope
   face:
-    vikF: moved@0.0, confident@0.1452
+    vikF: moved@0.0, confident@0.144
   gaze:
     vikF: lens@0.0
-  cue: app1@0.2129, end@0.5155
-  sfx: air@0.2258:-9
-  cap: '*Tumhara kaunsa attempt hai?@0.0 | *Comment mein likho@0.1452 | Aur is baar taiyari *alag karni hai to likho *PRO@0.2581 | SSB Arena ka link *DM mein@0.6871'
+  cue: app1@0.214, end@0.5157
+  sfx: air@0.2263:-9
+  cap: '*Tumhara kaunsa attempt hai?@0.0 | *Comment mein likho@0.144 | Aur is baar taiyari *alag karni hai to likho *PRO@0.2606 | SSB Arena ka link *DM mein@0.6857'
   maxgap: 0.2
   gap: 0.25

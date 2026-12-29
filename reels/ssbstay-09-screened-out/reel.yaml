@@ -2,7 +2,7 @@ title: 'Screened out: papa ne bas itna pucha (SSB Stay)'
 manual: true
 type: story
 voice: Achird
-tempo: 1.1
+tempo: 1.17
 hold: 1.4
 paid: 0.4
 whoosh: own
@@ -1089,14 +1089,14 @@ lines:
   voice: Achird
   shot:
   - cs_row@0
-  - cs_rowc@0.4959
+  - cs_rowc@0.5
   mood: tense
   face:
-    rahF: nervous@0.0, startled@0.4959, crushed@0.8083
+    rahF: nervous@0.0, startled@0.5, crushed@0.8105
   gaze:
-    rahF: no@0.0, lens@0.4959
-  sfx: heartbeat@0.2083:-7, heartbeat@0.3809:-7, heartbeat@0.6209:-6, low_boom@0.8083:-3
-  cap: Pehla din@0.0 | Dopahar mein *RESULT aaya@0.2083 | aur uska *chest *number@0.4959 | *NAHI bola gaya@0.8083
+    rahF: no@0.0, lens@0.5
+  sfx: heartbeat@0.2158:-7, heartbeat@0.3863:-7, heartbeat@0.6242:-6, low_boom@0.8105:-3
+  cap: Pehla din@0.0 | Dopahar mein *RESULT aaya@0.2158 | aur uska *chest *number@0.5 | *NAHI bola gaya@0.8105
   gap: 0.5
   maxgap: 0.35
 - say: राहुल ने bag उठाया, और gate से बाहर निकल गया।
@@ -1105,8 +1105,8 @@ lines:
   shot:
   - cs_out@0
   mood: sad
-  sfx: step@0.0:-10, step@0.2549:-10, step@0.5097:-10, step@0.7058:-10, air@-0.0645:-9
-  cap: Rahul ne *bag uthaya@0.0 | aur gate se *bahar nikal gaya@0.5097
+  sfx: step@0.0:-10, step@0.2557:-10, step@0.5114:-10, step@0.7068:-10, air@-0.0682:-9
+  cap: Rahul ne *bag uthaya@0.0 | aur gate se *bahar nikal gaya@0.5114
   gap: 0.35
   maxgap: 0.2
 - say: उस रात, वो SSB Stay में रुका। SSB candidates के लिए, affordable dormitory। अपने bed पर बैठकर, उसने पापा को phone लगाया।
@@ -1114,10 +1114,10 @@ lines:
   voice: Achird
   shot:
   - cs_sign@0
-  - cs_bed@0.5736
+  - cs_bed@0.5723
   mood: sad
-  sfx: ding@0.8713:-14, air@-0.0326:-9
-  cap: Us raat wo *SSB *STAY mein ruka@0.0 | SSB candidates ke liye *AFFORDABLE dormitory@0.3293 | Apne bed par baithkar usne *PAPA ko phone lagaya@0.6783
+  sfx: ding@0.8705:-14, air@-0.0347:-9
+  cap: Us raat wo *SSB *STAY mein ruka@0.0 | SSB candidates ke liye *AFFORDABLE dormitory@0.3295 | Apne bed par baithkar usne *PAPA ko phone lagaya@0.6763
   gap: 0.45
   maxgap: 0.2
 - say: पापा... नहीं हुआ।
@@ -1127,10 +1127,10 @@ lines:
   - cs_bedc@0
   mood: sad
   face:
-    rah: sad@0.0, tears@0.566
+    rah: sad@0.0, tears@0.564
   gaze:
-    rah: down@0.0, lens@0.566
-  cap: Papa...@0.0 | *nahi *hua@0.566
+    rah: down@0.0, lens@0.564
+  cap: Papa...@0.0 | *nahi *hua@0.564
   gap: 1.0
   maxgap: 0.7
 - say: खाना खाया?
@@ -1141,7 +1141,7 @@ lines:
   mood: sad
   face:
     papa9: warm@0.0
-  sfx: air@-0.1818:-9
+  sfx: air@-0.1936:-9
   cap: '*KHAANA khaya?@0.0'
   gap: 0.7
   maxgap: 0.2
@@ -1150,13 +1150,13 @@ lines:
   voice: Achird
   shot:
   - cs_bedc@0
-  - cs_papa@0.2471
+  - cs_papa@0.243
   mood: hope
   face:
-    rah: startled@0.0, tears@0.1483
+    rah: startled@0.0, tears@0.1458
     papa9: warm@0.0
-  sfx: air@-0.0706:-9, air@0.1765:-9
-  cap: Bas.@0.0 | Koi *taana nahi@0.2471 | Koi *sawaal nahi@0.6282
+  sfx: air@-0.076:-9, air@0.167:-9
+  cap: Bas.@0.0 | Koi *taana nahi@0.243 | Koi *sawaal nahi@0.638
   gap: 0.5
   maxgap: 0.35
 - say: लौटते हुए train में, राहुल ने तीन काम किए। तुम भी करना।
@@ -1167,8 +1167,8 @@ lines:
   mood: hope
   face:
     rah: resolve@0.0
-  sfx: air@-0.0566:-9
-  cap: Lautte hue train mein Rahul ne *3 *KAAM kiye@0.0 | *Tum *bhi karna@0.7811
+  sfx: air@-0.0606:-9
+  cap: Lautte hue train mein Rahul ne *3 *KAAM kiye@0.0 | *Tum *bhi karna@0.7818
   gap: 0.3
   maxgap: 0.2
 - say: पहला, अपनी PPDT story, वैसी की वैसी कागज़ पर लिखी, भूलने से पहले।
@@ -1177,9 +1177,9 @@ lines:
   shot:
   - cs_p1@0
   mood: hope
-  cue: p11@0.0655, p12@0.2873, p13@0.5545, p14@0.8218
-  sfx: pen_scratch@0.0764:-9, pen_scratch@0.4655:-9, air@-0.042:-9
-  cap: '!1@0.0 | Apni *PPDT *STORY waisi ki waisi kaagaz par likhi, *bhoolne *se *pehle@0.1091'
+  cue: p11@0.0645, p12@0.286, p13@0.5537, p14@0.8215
+  sfx: pen_scratch@0.0752:-9, pen_scratch@0.4645:-9, air@-0.0448:-9
+  cap: '!1@0.0 | Apni *PPDT *STORY waisi ki waisi kaagaz par likhi, *bhoolne *se *pehle@0.1075'
   gap: 0.25
   maxgap: 0.2
 - say: दूसरा, खुद से सच बोला। मैंने discussion में, कितनी बार बोला, और किसी की बात, सुनी भी?
@@ -1187,7 +1187,7 @@ lines:
   voice: Achird
   shot:
   - cs_p2@0
-  - cs_trn2@0.7502
+  - cs_trn2@0.7546
   mood: hope
   face:
     rah: doubt@0.0
@@ -1195,9 +1195,9 @@ lines:
     rah: chin@0.0
   gaze:
     rah: lens@0.0
-  cue: p21@0.3677, p22@0.7703, p23@0.9081
-  sfx: pen_scratch@0.3677:-9, pen_scratch@0.7703:-9, air@-0.0387:-9, air@0.7115:-9
-  cap: '!2@0.0 | Khud se *SACH bola@0.1626 | Maine discussion mein kitni baar *bola@0.3677 | aur kisi ki baat *SUNI bhi?@0.7703'
+  cue: p21@0.3667, p22@0.775, p23@0.91
+  sfx: pen_scratch@0.3667:-9, pen_scratch@0.775:-9, air@-0.0417:-9, air@0.7129:-9
+  cap: '!2@0.0 | Khud se *SACH bola@0.1583 | Maine discussion mein kitni baar *bola@0.3667 | aur kisi ki baat *SUNI bhi?@0.775'
   gap: 0.25
   maxgap: 0.2
 - say: तीसरा, उसी हफ्ते, अगली entry की date निकाली।
@@ -1206,9 +1206,9 @@ lines:
   shot:
   - cs_p3@0
   mood: hope
-  cue: p31@0.1361, p32@0.2721, p33@0.5633, p3S@0.8544
-  sfx: pen_scratch@0.1633:-9, stamp@0.8544:-4, air@-0.0698:-9
-  cap: '!3@0.0 | Usi hafte *agli *entry ki *DATE nikaali@0.2721'
+  cue: p31@0.135, p32@0.27, p33@0.562, p3S@0.854
+  sfx: pen_scratch@0.162:-9, stamp@0.854:-4, air@-0.075:-9
+  cap: '!3@0.0 | Usi hafte *agli *entry ki *DATE nikaali@0.27'
   gap: 0.4
   maxgap: 0.2
 - say: छह महीने बाद, वही gate। और इस बार, chest number बोला गया।
@@ -1216,14 +1216,14 @@ lines:
   voice: Achird
   shot:
   - cs_back@0
-  - cs_backc@0.4486
+  - cs_backc@0.45
   mood: happy
   face:
-    rahF: resolve@0.0, startled@0.6617, moved@0.8308
+    rahF: resolve@0.0, startled@0.66, moved@0.83
   hands:
-    rahF: clasp@0.0, fists@0.6617
-  sfx: birds@0.0:-20, sparkle@0.6617:-8, low_boom@0.6617:-6, air@-0.0561:-9
-  cap: '*6 *mahine baad@0.0 | *wahi gate@0.2916 | Aur is baar@0.4486 | chest number *BOLA *GAYA@0.6617'
+    rahF: clasp@0.0, fists@0.66
+  sfx: birds@0.0:-20, sparkle@0.66:-8, low_boom@0.66:-6, air@-0.06:-9
+  cap: '*6 *mahine baad@0.0 | *wahi gate@0.288 | Aur is baar@0.45 | chest number *BOLA *GAYA@0.66'
   gap: 0.5
   maxgap: 0.2
 - say: Screen out होना, reject होना नहीं है। वो एक दिन का result है, तुम्हारा नहीं।
@@ -1231,18 +1231,18 @@ lines:
   voice: Achird
   shot:
   - cs_trn2@0
-  - cs_back2@0.8187
+  - cs_back2@0.816
   mood: hope
   face:
     rahF: happy@0.0
-    rah: resolve@0.0, confident@0.4822
+    rah: resolve@0.0, confident@0.486
   hands:
     rah: scribble@0.0
   gaze:
     rah: lens@0.0
     rahF: lens@0.0
-  sfx: air@-0.0561:-9, air@0.7626:-9
-  cap: Screen out hona *REJECT hona nahi hai@0.0 | Wo *ek *din ka result hai@0.4822 | *TUMHARA nahi@0.8187
+  sfx: air@-0.06:-9, air@0.756:-9
+  cap: Screen out hona *REJECT hona nahi hai@0.0 | Wo *ek *din ka result hai@0.486 | *TUMHARA nahi@0.816
   gap: 0.4
   maxgap: 0.2
 - say: ये reel उसे भेजो, जो अभी अभी वापस आया है। और PPDT की practice, आज से। Comment करो PPDT, SSB Arena का link, DM में।
@@ -1250,10 +1250,10 @@ lines:
   voice: Achird
   shot:
   - cs_papa@0
-  - cs_end@0.3056
+  - cs_end@0.3074
   mood: hope
-  cue: app1@0.3056, app2@0.3589, end@0.5722
-  sfx: air@-0.0278:-9, air@0.2778:-9
-  cap: Ye reel use *bhejo jo abhi abhi *wapas aaya hai@0.0 | Aur PPDT ki practice *aaj *se@0.3056 | Comment karo *PPDT@0.5722 | SSB Arena ka link *DM mein@0.7472
+  cue: app1@0.3074, app2@0.3606, end@0.5734
+  sfx: air@-0.0296:-9, air@0.2778:-9
+  cap: Ye reel use *bhejo jo abhi abhi *wapas aaya hai@0.0 | Aur PPDT ki practice *aaj *se@0.3074 | Comment karo *PPDT@0.5734 | SSB Arena ka link *DM mein@0.7507
   maxgap: 0.2
   gap: 0.25

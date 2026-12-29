@@ -2,7 +2,7 @@ title: 'IO: Papa kya karte hain? (SSB Stay)'
 manual: true
 type: story
 voice: Achird
-tempo: 1.1
+tempo: 1.17
 hold: 1.4
 paid: 0.4
 whoosh: own
@@ -672,11 +672,11 @@ lines:
   - cs_hrc@0
   mood: tense
   face:
-    ravi: startled@0.0, nervous@0.2555, doubtself@0.6555
+    ravi: startled@0.0, nervous@0.2536, doubtself@0.6536
   gaze:
-    ravi: lens@0.0, away@0.5981
-  sfx: heartbeat@0.0852:-9, heartbeat@0.6555:-8
-  cap: Ek seedha sawaal@0.0 | aur candidate ne *JHOOTH bol diya@0.4258
+    ravi: lens@0.0, away@0.5959
+  sfx: heartbeat@0.0845:-9, heartbeat@0.6536:-8
+  cap: Ek seedha sawaal@0.0 | aur candidate ne *JHOOTH bol diya@0.4227
   maxgap: 0.2
   gap: 0.25
 - say: Sir... transport का business है।
@@ -706,7 +706,7 @@ lines:
     io: chin@0.0
   gaze:
     io: lens@0.0
-  cap: Achha?@0.0 | *Kitni gaadiyan hain?@0.3522
+  cap: Achha?@0.0 | *Kitni gaadiyan hain?@0.3349
   gap: 0.3
   maxgap: 0.2
 - say: Sir... एक।
@@ -747,11 +747,11 @@ lines:
   - cs_hrc@0
   mood: sad
   face:
-    ravi: panic@0.0, crushed@0.3353
+    ravi: panic@0.0, crushed@0.3363
   gaze:
-    ravi: lens@0.0, down@0.4024
-  sfx: low_boom@0.6706:-5
-  cap: Sir...@0.0 | *AUTO@0.6706
+    ravi: lens@0.0, down@0.4036
+  sfx: low_boom@0.6727:-5
+  cap: Sir...@0.0 | *AUTO@0.6727
   gap: 0.55
   maxgap: 0.6
 - say: और सबसे चुभने वाली बात? वही पापा, पिछली रात, उसका bag उठाकर, उसे SSB Stay तक छोड़ने आए थे। SSB candidates के लिए dormitory, बहुत ही affordable दाम में, ताकि बेटा, SSB से पहले चैन से सो सके।
@@ -759,15 +759,15 @@ lines:
   voice: Achird
   shot:
   - cs_ots@0
-  - cs_stay@0.1089
-  - cs_bye@0.3692
-  - cs_stay2@0.504
-  - cs_sleep@0.7828
+  - cs_stay@0.1102
+  - cs_bye@0.3689
+  - cs_stay2@0.5036
+  - cs_sleep@0.7849
   mood: hope
   face:
     io: letdown@0.0
-  sfx: birds@0.1089:-24, air@0.0904:-9, air@0.7643:-9
-  cap: Aur sabse chubhne wali baat?@0.0 | Wahi papa, pichhli raat@0.1089 | uska *BAG uthakar use *SSB *STAY tak chhodne aaye the@0.2345 | SSB candidates ke liye *dormitory@0.504 | bahut hi *AFFORDABLE daam mein@0.6517 | taaki beta SSB se pehle *chain *se so sake@0.7828
+  sfx: birds@0.1102:-24, air@0.0905:-9, air@0.7652:-9
+  cap: Aur sabse chubhne wali baat?@0.0 | Wahi papa, pichhli raat@0.1102 | uska *BAG uthakar use *SSB *STAY tak chhodne aaye the@0.2341 | SSB candidates ke liye *dormitory@0.5036 | bahut hi *AFFORDABLE daam mein@0.6531 | taaki beta SSB se pehle *chain *se so sake@0.7849
   gap: 0.4
   maxgap: 0.2
 - say: Auto चलाने में, शर्म कैसी?
@@ -782,7 +782,7 @@ lines:
     io: both@0.0
   gaze:
     io: lens@0.0
-  sfx: air@-0.1154:-9
+  sfx: air@-0.12:-9
   cap: Auto chalane mein *sharam kaisi?@0.0
   gap: 0.4
   maxgap: 0.2
@@ -791,15 +791,15 @@ lines:
   voice: Puck
   shot:
   - cs_hr@0
-  - cs_hrc@0.4513
+  - cs_hrc@0.4472
   mood: sad
   face:
-    ravi: sad@0.0, tears@0.4513
+    ravi: sad@0.0, tears@0.4472
   hands:
-    ravi: clasp@0.0, heart@0.4513
+    ravi: clasp@0.0, heart@0.4472
   gaze:
-    ravi: down@0.0, lens@0.2256
-  cap: Sir, sharam nahi thi@0.0 | *DARR tha, ki aap mujhe *chhota samjhenge@0.4513
+    ravi: down@0.0, lens@0.2236
+  cap: Sir, sharam nahi thi@0.0 | *DARR tha, ki aap mujhe *chhota samjhenge@0.4472
   gap: 0.5
   maxgap: 0.35
 - say: पापा का काम, तुम्हें छोटा नहीं करता। झूठ करता है।
@@ -809,13 +809,13 @@ lines:
   - cs_io@0
   mood: hope
   face:
-    io: resolve@0.0, stern@0.7286
+    io: resolve@0.0, stern@0.7139
   hands:
-    io: one@0.0, desk@0.9186
+    io: one@0.0, desk@0.9142
   gaze:
     io: lens@0.0
-  sfx: low_boom@0.7286:-4
-  cap: Papa ka kaam tumhe chhota nahi karta@0.0 | *JHOOTH karta hai@0.7286
+  sfx: low_boom@0.7139:-4
+  cap: Papa ka kaam tumhe chhota nahi karta@0.0 | *JHOOTH karta hai@0.7139
   gap: 0.5
   maxgap: 0.4
 - say: PIQ में पापा का जो काम है, वही लिखो। और सिर उठाकर बोलो।
@@ -823,17 +823,17 @@ lines:
   voice: Achird
   shot:
   - cs_piq@0
-  - cs_hrm@0.6733
+  - cs_hrm@0.6714
   mood: hope
   face:
-    ravi: resolve@0.0, confident@0.6733
+    ravi: resolve@0.0, confident@0.6714
   hands:
     ravi: lap@0.0
   gaze:
     ravi: lens@0.0
-  cue: piq1@-0.14, piq2@0.0, piq3@0.3267, piq4@0.508, piqS@0.6113
-  sfx: pen_scratch@0.28:-8, stamp@0.6113:-4, air@-0.0667:-9, air@0.6066:-9
-  cap: PIQ mein papa ka jo kaam hai@0.0 | *WAHI likho@0.4667 | Aur *sir *uthakar bolo@0.6733
+  cue: piq1@-0.1393, piq2@0.0, piq3@0.325, piq4@0.5057, piqS@0.6093
+  sfx: pen_scratch@0.2786:-8, stamp@0.6093:-4, air@-0.0714:-9, air@0.6:-9
+  cap: PIQ mein papa ka jo kaam hai@0.0 | *WAHI likho@0.4643 | Aur *sir *uthakar bolo@0.6714
   gap: 0.3
   maxgap: 0.2
 - say: SSB Arena का AI IO, तुम्हारी PIQ पढ़कर, ऐसे ही cross question करता है। Comment करो PRO, link DM में भेज दूँगा।
@@ -842,8 +842,8 @@ lines:
   shot:
   - cs_end@0
   mood: calm
-  cue: app1@0.0, end@0.6844
-  sfx: air@-0.0312:-9
-  cap: SSB Arena ka *AI *IO@0.0 | tumhari PIQ padhkar aise hi *cross *question karta hai@0.2813 | Comment karo *PRO@0.6844 | link *DM mein bhej dunga@0.8344
+  cue: app1@0.0, end@0.6867
+  sfx: air@-0.0333:-9
+  cap: SSB Arena ka *AI *IO@0.0 | tumhari PIQ padhkar aise hi *cross *question karta hai@0.2767 | Comment karo *PRO@0.6867 | link *DM mein bhej dunga@0.8333
   maxgap: 0.2
   gap: 0.25

@@ -2,7 +2,7 @@ title: 'Ye picture dekho: live PPDT (SSB Stay)'
 manual: true
 type: story
 voice: Achird
-tempo: 1.1
+tempo: 1.17
 hold: 1.4
 paid: 0.4
 whoosh: own
@@ -1001,12 +1001,12 @@ lines:
   shot:
   - cs_pic@0
   mood: tense
-  sfx: clock_tick@1.0126:-7, clock_tock@1.0882:-7, clock_tick@1.1639:-7, clock_tock@1.2395:-7, clock_tick@1.3151:-7, clock_tock@1.3907:-7, clock_tick@1.4663:-7, clock_tock@1.542:-7
-  cap: Is *PICTURE ko dhyaan se dekho@0.0 | Asli SSB mein@0.4487 | sirf *30 *SECOND milte hain@0.6958
+  sfx: clock_tick@1.0133:-7, clock_tock@1.0929:-7, clock_tick@1.1726:-7, clock_tock@1.2522:-7, clock_tick@1.3318:-7, clock_tock@1.4115:-7, clock_tick@1.4911:-7, clock_tock@1.5707:-7
+  cap: Is *PICTURE ko dhyaan se dekho@0.0 | Asli SSB mein@0.4513 | sirf *30 *SECOND milte hain@0.6903
   over:
   - kind: ring
-    from: 0.2692
-    to: 1.5798
+    from: 0.2708
+    to: 1.6106
     n: 30
     y: 440
     long: 1
@@ -1019,7 +1019,7 @@ lines:
   - cs_picq@0
   mood: tense
   sfx: ding@0.0:-6, low_boom@0.0:-6
-  cap: '!*TIME *UP@0.0 | Kya ho raha hai *yahan?@0.3077'
+  cap: '!*TIME *UP@0.0 | Kya ho raha hai *yahan?@0.3158'
   gap: 0.4
   maxgap: 0.2
 - say: ज़्यादातर लोग लिखते हैं, लड़का, रास्ता भटक गया। एक uncle ने, उसकी मदद की। और वो खुश हो गया।
@@ -1027,13 +1027,13 @@ lines:
   voice: Achird
   shot:
   - cs_s1@0
-  - cs_s1b@0.8212
+  - cs_s1b@0.8214
   mood: calm
   face:
-    dada: warm@0.0, heroic@0.8212
-    arj: doubtself@0.0, happy@0.8212
-  sfx: air@-0.0335:-9
-  cap: Zyadatar log likhte hain@0.0 | ladka *raasta bhatak gaya@0.2547 | Ek *uncle ne uski madad ki@0.5464 | aur wo *khush ho gaya@0.8212
+    dada: warm@0.0, heroic@0.8214
+    arj: doubtself@0.0, happy@0.8214
+  sfx: air@-0.0357:-9
+  cap: Zyadatar log likhte hain@0.0 | ladka *raasta bhatak gaya@0.2536 | Ek *uncle ne uski madad ki@0.5429 | aur wo *khush ho gaya@0.8214
   over:
   - kind: chip
     t: STORY 1
@@ -1050,13 +1050,13 @@ lines:
   mood: shock
   face:
     dada: heroic@0.0
-  sfx: thunk@0.0:-10, stamp@0.3727:-4
-  cap: '*GALTI pakdi?@0.0 | Hero to *UNCLE ban gaye@0.3727'
+  sfx: thunk@0.0:-10, stamp@0.3774:-4
+  cap: '*GALTI pakdi?@0.0 | Hero to *UNCLE ban gaye@0.3774'
   over:
   - kind: stamp
     t: HERO?
     y: 420
-    from: 0.3727
+    from: 0.3774
     to: 1.0
     long: 0
   gap: 0.4
@@ -1066,22 +1066,22 @@ lines:
   voice: Achird
   shot:
   - cs_picq@0
-  - cs_s2@0.144
-  - cs_s2b@0.564
-  - cs_s2c@0.6977
-  - cs_prep@0.7629
+  - cs_s2@0.1445
+  - cs_s2b@0.5634
+  - cs_s2c@0.6988
+  - cs_prep@0.7628
   mood: hope
   face:
-    dada: sad@0.0, relief@0.564, happy@0.6977
-  sfx: ding@0.564:-11, ding@0.6977:-11, pen_scratch@0.8577:-9, air@0.1269:-9, air@0.7458:-9
-  cap: Ab yahi picture, *DOOSRI story@0.0 | *Arjun SSB ke liye sheher pahuncha@0.144 | Gate ke paas ek buzurg ki *aakhri *bus chhoot gayi thi@0.3103 | Arjun ne unke ghar *call kiya@0.564 | *auto karwaya@0.6977 | aur phir apni dormitory pahunchkar agle din ki *taiyari ki@0.7629
+    dada: sad@0.0, relief@0.5634, happy@0.6988
+  sfx: ding@0.5634:-11, ding@0.6988:-11, pen_scratch@0.8577:-9, air@0.1262:-9, air@0.7445:-9
+  cap: Ab yahi picture, *DOOSRI story@0.0 | *Arjun SSB ke liye sheher pahuncha@0.1445 | Gate ke paas ek buzurg ki *aakhri *bus chhoot gayi thi@0.3091 | Arjun ne unke ghar *call kiya@0.5634 | *auto karwaya@0.6988 | aur phir apni dormitory pahunchkar agle din ki *taiyari ki@0.7628
   over:
   - kind: chip
     t: STORY 2
     y: 350
     line: '#34d399'
-    from: 0.072
-    to: 0.7629
+    from: 0.0722
+    to: 0.7628
   gap: 0.35
   maxgap: 0.2
 - say: वैसे ये scene, सच में होता है। SSB से एक रात पहले, कोई न कोई bag उठाए, रुकने की जगह ढूँढ रहा होता है। तुम मत ढूँढना। SSB Stay है ना, SSB candidates के लिए, affordable dormitory, Jalandhar, Prayagraj और Bhopal में।
@@ -1089,13 +1089,13 @@ lines:
   voice: Achird
   shot:
   - cs_lost@0
-  - cs_sign@0.5532
-  - cs_in@0.7603
+  - cs_sign@0.5537
+  - cs_in@0.7615
   mood: hope
   face:
     b4: tired@0.0
-  sfx: sparkle@0.5532:-12, air@-0.0161:-9, air@0.5371:-9
-  cap: Waise ye scene *sach *mein hota hai@0.0 | SSB se ek raat pehle@0.1548 | koi na koi bag uthaye *rukne *ki *jagah dhoond raha hota hai@0.2839 | *Tum mat dhoondna@0.4935 | *SSB *STAY hai na@0.5532 | SSB candidates ke liye *AFFORDABLE dormitory@0.6355 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.8435
+  sfx: sparkle@0.5537:-12, air@-0.0171:-9, air@0.5366:-9
+  cap: Waise ye scene *sach *mein hota hai@0.0 | SSB se ek raat pehle@0.156 | koi na koi bag uthaye *rukne *ki *jagah dhoond raha hota hai@0.2846 | *Tum mat dhoondna@0.492 | *SSB *STAY hai na@0.5537 | SSB candidates ke liye *AFFORDABLE dormitory@0.636 | *Jalandhar, *Prayagraj aur *Bhopal mein@0.8451
   gap: 0.35
   maxgap: 0.2
 - say: Picture वही है। फर्क बस इतना है, एक में, लड़के को मदद मिली, दूसरे में, लड़के ने मदद की।
@@ -1103,28 +1103,28 @@ lines:
   voice: Achird
   shot:
   - cs_picq@0
-  - cs_last1@0.3707
-  - cs_last2@0.6917
+  - cs_last1@0.3689
+  - cs_last2@0.6932
   mood: hope
   face:
-    arj: doubtself@0.0, resolve@0.6917
-    dada: warm@0.0, relief@0.6917
-  sfx: stamp@0.3707:-6, stamp@0.7534:-4, sparkle@0.7842:-10, air@-0.0382:-9, air@0.3325:-9
-  cap: Picture *wahi hai@0.0 | Farak bas itna hai@0.1567 | ek mein ladke ko madad *MILI@0.3707 | doosre mein ladke ne madad *KI@0.6917
+    arj: doubtself@0.0, resolve@0.6932
+    dada: warm@0.0, relief@0.6932
+  sfx: stamp@0.3689:-6, stamp@0.7546:-4, sparkle@0.7852:-10, air@-0.0405:-9, air@0.3284:-9
+  cap: Picture *wahi hai@0.0 | Farak bas itna hai@0.1581 | ek mein ladke ko madad *MILI@0.3689 | doosre mein ladke ne madad *KI@0.6932
   over:
   - kind: stamp
     t: MADAD MILI
     c: '#e0243a'
     y: 420
     px: 84
-    from: 0.3707
-    to: 0.6917
+    from: 0.3689
+    to: 0.6932
   - kind: stamp
     t: MADAD KI
     c: '#0f9d6a'
     y: 420
     px: 96
-    from: 0.7534
+    from: 0.7546
     to: 1.0
     long: 1
   gap: 0.35
@@ -1134,10 +1134,10 @@ lines:
   voice: Achird
   shot:
   - cs_picq@0
-  - cs_end@0.3377
+  - cs_end@0.3401
   mood: calm
-  cue: app1@0.2515, app2@0.2687, end@0.4864
-  sfx: ding@0.4617:-9, air@0.3018:-9
-  cap: '*Tumhari story kya thi?@0.0 | Ek line mein *comment karo@0.1653 | aur saath mein likho *PPDT@0.3377 | SSB Arena pe practice ka link *DM mein bhej dunga@0.5856'
+  cue: app1@0.2541, app2@0.2713, end@0.4891
+  sfx: ding@0.4643:-9, air@0.3019:-9
+  cap: '*Tumhari story kya thi?@0.0 | Ek line mein *comment karo@0.1682 | aur saath mein likho *PPDT@0.3401 | SSB Arena pe practice ka link *DM mein bhej dunga@0.5885'
   maxgap: 0.2
   gap: 0.25

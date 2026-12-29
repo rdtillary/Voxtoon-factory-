@@ -2,7 +2,7 @@ title: 8 ladke, recommend sirf ek (SSB Stay)
 manual: true
 type: story
 voice: Achird
-tempo: 1.1
+tempo: 1.17
 hold: 1.4
 paid: 0.4
 whoosh: own
@@ -1196,9 +1196,9 @@ lines:
   - cs_room@0
   mood: tense
   face:
-    kab: confident@0.0, laugh@0.6426
-  sfx: low_boom@0.3794:-5
-  cap: Us raat dormitory mein *8 *LADKE the@0.0 | Recommend sirf *EK hua@0.3794 | Aur wo nahi, jis pe sabne *shart lagayi thi@0.6426
+    kab: confident@0.0, laugh@0.6452
+  sfx: low_boom@0.3822:-5
+  cap: Us raat dormitory mein *8 *LADKE the@0.0 | Recommend sirf *EK hua@0.3822 | Aur wo nahi, jis pe sabne *shart lagayi thi@0.6452
   gap: 0.35
   maxgap: 0.2
 - say: SSB से एक रात पहले। SSB Stay, SSB candidates के लिए, affordable dormitory। आठ bed, आठ अनजान लड़के।
@@ -1206,10 +1206,10 @@ lines:
   voice: Achird
   shot:
   - cs_sign@0
-  - cs_room@0.7326
+  - cs_room@0.7342
   mood: hope
-  sfx: sparkle@0.2023:-13
-  cap: SSB se *ek *raat pehle@0.0 | *SSB *STAY@0.2023 | SSB candidates ke liye *AFFORDABLE dormitory@0.3279 | *8 bed@0.7326 | *8 anjaan ladke@0.8407
+  sfx: sparkle@0.205:-13
+  cap: SSB se *ek *raat pehle@0.0 | *SSB *STAY@0.205 | SSB candidates ke liye *AFFORDABLE dormitory@0.328 | *8 bed@0.7342 | *8 anjaan ladke@0.8422
   gap: 0.35
   maxgap: 0.2
 - say: Bed number एक, कबीर। तीन साल की coaching। पूरी रात, सबको ज्ञान दे रहा था।
@@ -1217,18 +1217,18 @@ lines:
   voice: Achird
   shot:
   - cs_kab1@0
-  - cs_kab2@0.3158
+  - cs_kab2@0.314
   mood: calm
   face:
-    kab: confident@0.0, knowing@0.3158
+    kab: confident@0.0, knowing@0.314
   sfx: thunk@0.0:-9
-  cap: Bed number 1, *KABIR@0.0 | *3 *saal ki coaching@0.3158 | Poori raat sabko *gyaan de raha tha@0.5842
+  cap: Bed number 1, *KABIR@0.0 | *3 *saal ki coaching@0.314 | Poori raat sabko *gyaan de raha tha@0.5832
   over:
   - kind: tag
     t: BED 1
     y: 1080
     from: 0.0
-    to: 0.5842
+    to: 0.5832
   gap: 0.15
   maxgap: 0.2
 - say: सुनो, GTO में ना, बस मेरी सुनना।
@@ -1243,7 +1243,7 @@ lines:
     kab: order@0.0
   gaze:
     kab: lens@0.0
-  cap: Suno,@0.0 | GTO mein na, bas *MERI sunna@0.2476
+  cap: Suno,@0.0 | GTO mein na, bas *MERI sunna@0.2441
   gap: 0.35
   maxgap: 0.2
 - say: Bed number पाँच, मनोज। चुपचाप। पर जब बगल वाला लड़का, घबराहट में सो नहीं पा रहा था, तो मनोज उठा।
@@ -1251,19 +1251,19 @@ lines:
   voice: Achird
   shot:
   - cs_man@0
-  - cs_help@0.4085
+  - cs_help@0.4057
   mood: hope
   face:
-    man: calm@0.0, warm@0.8617
+    man: calm@0.0, warm@0.8625
     b1: doubtself@0.0
-  sfx: thunk@0.0:-9, heartbeat@0.5445:-10
-  cap: Bed number 5, *MANOJ@0.0 | Chupchaap@0.2968 | Par jab bagal wala ladka *ghabrahat mein so nahi pa raha tha@0.4085 | to *Manoj utha@0.8617
+  sfx: thunk@0.0:-9, heartbeat@0.5427:-10
+  cap: Bed number 5, *MANOJ@0.0 | Chupchaap@0.2966 | Par jab bagal wala ladka *ghabrahat mein so nahi pa raha tha@0.4057 | to *Manoj utha@0.8625
   over:
   - kind: tag
     t: BED 5
     y: 1080
     from: 0.0
-    to: 0.3862
+    to: 0.3839
   gap: 0.2
   maxgap: 0.2
 - say: चल, तेरी narration practice करते हैं।
@@ -1274,8 +1274,8 @@ lines:
   mood: hope
   face:
     man: warm@0.0
-    b1: doubtself@0.0, relief@0.3252
-  cap: Chal,@0.0 | teri *narration practice karte hain@0.1565
+    b1: doubtself@0.0, relief@0.3418
+  cap: Chal,@0.0 | teri *narration practice karte hain@0.1773
   gap: 0.35
   maxgap: 0.2
 - say: फिर आया GTO। कबीर ने सबको order दिए। किसी ने नहीं सुने। मनोज ने बस इतना पूछा,
@@ -1283,15 +1283,15 @@ lines:
   voice: Achird
   shot:
   - cs_g1@0
-  - cs_g1k@0.214
-  - cs_g1o@0.4741
-  - cs_g2@0.7259
+  - cs_g1k@0.2178
+  - cs_g1o@0.48
+  - cs_g2@0.7289
   mood: tense
   face:
-    kabF: angry@0.0, rage@0.292, startled@0.7259
-    manF: calm@0.0, warm@0.7259
-  sfx: birds@0.0:-22, air@-0.042:-9
-  cap: Phir aaya *GTO@0.0 | Kabir ne sabko *ORDER diye@0.214 | *Kisi *ne nahi sune@0.4741 | Manoj ne bas itna *poocha@0.7259
+    kabF: angry@0.0, rage@0.2965, startled@0.7289
+    manF: calm@0.0, warm@0.7289
+  sfx: birds@0.0:-22, air@-0.0444:-9
+  cap: Phir aaya *GTO@0.0 | Kabir ne sabko *ORDER diye@0.2178 | *Kisi *ne nahi sune@0.48 | Manoj ne bas itna *poocha@0.7289
   gap: 0.2
   maxgap: 0.2
 - say: तेरा idea क्या था? चल, उसी से try करते हैं।
@@ -1301,11 +1301,11 @@ lines:
   - cs_g2@0
   mood: hope
   face:
-    manF: warm@0.0, happy@0.4526
-    kabF: doubt@0.0, relief@0.4526
+    manF: warm@0.0, happy@0.4444
+    kabF: doubt@0.0, relief@0.4444
   hands:
     manF: open@0.0
-  cap: Tera *IDEA kya tha?@0.0 | Chal, usi se *try karte hain@0.4526
+  cap: Tera *IDEA kya tha?@0.0 | Chal, usi se *try karte hain@0.4444
   gap: 0.3
   maxgap: 0.2
 - say: पूरा group, उसके साथ हो गया। पाँचवाँ दिन। एक ही chest number बोला गया। मनोज।
@@ -1313,13 +1313,13 @@ lines:
   voice: Achird
   shot:
   - cs_g3@0
-  - cs_conf@0.3592
-  - cs_confm@0.8653
+  - cs_conf@0.3609
+  - cs_confm@0.8652
   mood: hope
   face:
-    manF: happy@0.0, startled@0.3592, moved@0.9057
-  sfx: heartbeat@0.3592:-7, heartbeat@0.4767:-7, heartbeat@0.6792:-6, low_boom@0.8653:-3, sparkle@0.8922:-9, air@0.3184:-9
-  cap: Poora *GROUP uske saath ho gaya@0.0 | *Paanchwa din@0.3592 | Ek hi *chest *number bola gaya@0.5551 | !*MANOJ@0.8653
+    manF: happy@0.0, startled@0.3609, moved@0.9056
+  sfx: heartbeat@0.3609:-7, heartbeat@0.4809:-7, heartbeat@0.6826:-6, low_boom@0.8652:-3, sparkle@0.8922:-9, air@0.3174:-9
+  cap: Poora *GROUP uske saath ho gaya@0.0 | *Paanchwa din@0.3609 | Ek hi *chest *number bola gaya@0.5609 | !*MANOJ@0.8652
   gap: 0.55
   maxgap: 0.4
 - say: Officer वाली quality, gate के अंदर जाकर on नहीं होती। वो उस रात भी दिख रही थी, जब कोई देख नहीं रहा था।
@@ -1327,13 +1327,13 @@ lines:
   voice: Achird
   shot:
   - cs_last@0
-  - cs_man@0.5356
-  - cs_help@0.7772
+  - cs_man@0.5319
+  - cs_help@0.7702
   mood: hope
   face:
     man: warm@0.0
-  sfx: air@-0.0403:-9
-  cap: Officer wali *quality gate ke andar jaakar *ON nahi hoti@0.0 | Wo *us *raat bhi dikh rahi thi@0.5356 | jab *koi *dekh nahi raha tha@0.7772
+  sfx: air@-0.0426:-9
+  cap: Officer wali *quality gate ke andar jaakar *ON nahi hoti@0.0 | Wo *us *raat bhi dikh rahi thi@0.5319 | jab *koi *dekh nahi raha tha@0.7702
   gap: 0.4
   maxgap: 0.2
 - say: अपनी तैयारी जाँचनी है? Comment करो PRO, SSB Arena का link, DM में भेज दूँगा।
@@ -1342,8 +1342,8 @@ lines:
   shot:
   - cs_end@0
   mood: calm
-  cue: app1@0.0, end@0.2759
-  sfx: air@-0.0438:-9
-  cap: Apni *taiyari jaanchni hai?@0.0 | Comment karo *PRO@0.2759 | SSB Arena ka link *DM mein bhej dunga@0.5168
+  cue: app1@0.0, end@0.2744
+  sfx: air@-0.0465:-9
+  cap: Apni *taiyari jaanchni hai?@0.0 | Comment karo *PRO@0.2744 | SSB Arena ka link *DM mein bhej dunga@0.5163
   maxgap: 0.2
   gap: 0.25
