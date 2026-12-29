@@ -1,0 +1,40 @@
+lines:
+- say: पापा क्या करते हैं?
+  who: io
+  voice: Charon
+- say: एक सीधा सवाल। और candidate ने झूठ बोल दिया।
+  who: narrator
+  voice: Achird
+- say: Sir... transport का business है।
+  who: ravi
+  voice: Puck
+- say: अच्छा? कितनी गाड़ियाँ हैं?
+  who: io
+  voice: Charon
+- say: Sir... एक।
+  who: ravi
+  voice: Puck
+- say: कौनसी?
+  who: io
+  voice: Charon
+- say: Sir... auto।
+  who: ravi
+  voice: Puck
+- say: और सबसे चुभने वाली बात? वही पापा, पिछली रात, उसका bag उठाकर, उसे SSB Stay तक छोड़ने आए थे। SSB candidates के लिए dormitory, बहुत ही affordable दाम में, ताकि बेटा, SSB से पहले चैन से सो सके।
+  who: narrator
+  voice: Achird
+- say: Auto चलाने में, शर्म कैसी?
+  who: io
+  voice: Charon
+- say: Sir, शर्म नहीं थी। डर था, कि आप मुझे छोटा समझेंगे।
+  who: ravi
+  voice: Puck
+- say: पापा का काम, तुम्हें छोटा नहीं करता। झूठ करता है।
+  who: io
+  voice: Charon
+- say: PIQ में पापा का जो काम है, वही लिखो। और सिर उठाकर बोलो।
+  who: narrator
+  voice: Achird
+- say: SSB Arena का AI IO, तुम्हारी PIQ पढ़कर, ऐसे ही cross question करता है। Comment करो PRO, link DM में भेज दूँगा।
+  who: narrator
+  voice: Achird

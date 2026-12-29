@@ -1,0 +1,40 @@
+lines:
+- say: कल रात, कहाँ रुके थे?
+  who: io
+  voice: Charon
+- say: IO ने सबसे आसान सवाल पूछा। और candidate फँस गया।
+  who: narrator
+  voice: Achird
+- say: Sir, SSB Stay में। SSB candidates की dormitory है, बहुत affordable।
+  who: sameer
+  voice: Zubenelgenubi
+- say: अच्छा। साथ में कितने लोग थे?
+  who: io
+  voice: Charon
+- say: Sir, पाँच।
+  who: sameer
+  voice: Zubenelgenubi
+- say: बढ़िया। किन्हीं तीन के नाम बताओ, और वो कहाँ से आए हैं।
+  who: io
+  voice: Charon
+- say: Sir... मैं earphones लगाकर, revision कर रहा था।
+  who: sameer
+  voice: Zubenelgenubi
+- say: पाँच लोग, पूरी एक रात, और एक भी नाम नहीं?
+  who: io
+  voice: Charon
+- say: सवाल, रुकने की जगह का था ही नहीं। IO देख रहे थे, कि तुम अनजान लोगों से, घुलते मिलते हो या नहीं। क्योंकि कल को तुम्हें, पूरी platoon के साथ रहना है।
+  who: narrator
+  voice: Achird
+- say: वहीं रुका, दूसरा candidate बोला,
+  who: narrator
+  voice: Achird
+- say: Sir, रोहित Patna से है, तीसरा attempt। इमरान Kozhikode से, football खेलता है। और हरप्रीत ने, हम सबको चाय पिलाई।
+  who: nikhil
+  voice: Umbriel
+- say: IO मुस्कुरा दिए। SSB से एक रात पहले, किताब बंद करो। पाँच लोगों से बात करो।
+  who: narrator
+  voice: Achird
+- say: तुम्हारा AI IO interview, SSB Arena पे तैयार है। Comment करो PRO, link DM में।
+  who: narrator
+  voice: Achird

@@ -1,0 +1,43 @@
+lines:
+- say: तीन बार, conference out। चौथी बार, वही दरवाज़ा।
+  who: narrator
+  voice: Achird
+- say: SSB से एक रात पहले, विक्रम, SSB Stay पहुँचा। SSB candidates के लिए dormitory, बहुत ही affordable, Jalandhar, Prayagraj और Bhopal में।
+  who: narrator
+  voice: Achird
+- say: भाई, कौनसा attempt?
+  who: dost
+  voice: Puck
+- say: चौथा। पर इस बार, वापस जाने के लिए नहीं आया।
+  who: vikram
+  voice: Zubenelgenubi
+- say: पहले तीन बार, वो answers रटकर गया था। हर बार मन में, एक ही सवाल, board को क्या सुनना है?
+  who: narrator
+  voice: Achird
+- say: इस बार उसने copy में, सिर्फ एक line लिखी। जो हूँ, वही बोलूँगा।
+  who: narrator
+  voice: Achird
+- say: तीन बार, क्यों नहीं हुआ?
+  who: io
+  voice: Charon
+- say: Sir, मैं आपको वो सुनाता था, जो आप सुनना चाहते थे। Group में सुनता कम था, बोलता ज़्यादा। इस साल, मैंने उसी पे काम किया।
+  who: vikram
+  voice: Zubenelgenubi
+- say: पाँचवाँ दिन। सब line में खड़े हैं। दिल की धड़कन, कानों में सुनाई दे रही है।
+  who: narrator
+  voice: Achird
+- say: Chest number... चौदह।
+  who: officer
+  voice: Orus
+- say: विक्रम, हिला नहीं। बगल वाले ने धक्का दिया।
+  who: narrator
+  voice: Achird
+- say: भाई, तेरा number है!
+  who: dost
+  voice: Puck
+- say: तीन बार हारने वाला, वही लड़का था। बस इस बार, वो खुद बनकर गया था।
+  who: narrator
+  voice: Achird
+- say: तुम्हारा कौनसा attempt है? Comment में लिखो। और इस बार तैयारी अलग करनी है, तो लिखो PRO, SSB Arena का link, DM में।
+  who: narrator
+  voice: Achird
