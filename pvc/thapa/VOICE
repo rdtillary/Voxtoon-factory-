@@ -1,1 +1,1 @@
-JOBS="Sadaltager:1:each Sadaltager:2:one"
+JOBS="Sadaltager:3:each:10,18,21 Sadaltager:4:each:18"
