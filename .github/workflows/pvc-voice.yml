@@ -1,0 +1,20 @@
+name: PVC voice
+# Push pvc/NAME/VOICE with JOBS="VOICE:TAKE:one|each[:line,line] ..." to record pvc/NAME/lines.json with acting directions.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["pvc/*/VOICE"]
+permissions: {contents: write}
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
+        run: |
+          git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
+          for f in $(git diff --name-only HEAD~1 HEAD | grep '^pvc/[^/]*/VOICE$'); do d=$(dirname $f); . ./$f; python3 pvc/voice.py $d $JOBS 2>&1 | tee $d/voice.log || true; done
+          git add pvc; git commit -qm "PVC voice takes" || true; for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 3; done
