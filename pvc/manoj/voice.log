@@ -1,5 +1,22 @@
-Achird:1:one full gemini-3.8-flash-tts 2781200
-Achird:2:one full gemini-3.8-flash-tts 2695760
-Sadaltager:1:one full gemini-3.8-flash-tts 2620880
-Algenib:1:one full gemini-3.8-flash-tts 2645840
-Puck:1:one full gemini-3.8-flash-tts 2563760
+Sadaltager:2:one full gemini-3.8-flash-tts 3351440
+Sadaltager:3:each L01 gemini-3.8-flash-tts 119600
+Sadaltager:3:each L02 gemini-3.8-flash-tts 202640
+Sadaltager:3:each L03 gemini-3.8-flash-tts 148400
+Sadaltager:3:each L04 gemini-3.8-flash-tts 183440
+Sadaltager:3:each L05 gemini-3.8-flash-tts 105200
+Sadaltager:3:each L06 gemini-3.8-flash-tts 226160
+gemini-3.8-flash-tts key 1 429 {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 22h41m59s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+Sadaltager:3:each L07 gemini-3.8-flash-tts 205040
+Sadaltager:3:each L08 gemini-3.8-flash-tts 161360
+Sadaltager:3:each L09 gemini-3.8-flash-tts 134480
+Sadaltager:3:each L10 gemini-3.8-flash-tts 170480
+Sadaltager:3:each L11 gemini-3.8-flash-tts 256880
+Sadaltager:3:each L12 gemini-3.8-flash-tts 98000
+gemini-3.8-flash-tts key 2 429 {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 35s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+Sadaltager:3:each L13 gemini-3.8-flash-tts 158960
+Sadaltager:3:each L14 gemini-3.8-flash-tts 173840
+Sadaltager:3:each L15 gemini-3.8-flash-tts 152240
+Sadaltager:3:each L16 gemini-3.8-flash-tts 369680
+Sadaltager:3:each L17 gemini-3.8-flash-tts 268400
+gemini-3.8-flash-tts key 3 429 {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 17s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+Sadaltager:3:each L18 gemini-3.8-flash-tts 237680
