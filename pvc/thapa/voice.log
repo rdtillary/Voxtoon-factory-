@@ -1,0 +1,27 @@
+Sadaltager:1:each L01 gemini-3.8-flash-tts 107120
+Sadaltager:1:each L02 gemini-3.8-flash-tts 179600
+gemini-3.8-flash-tts key 1 429 {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 21h9m or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+Sadaltager:1:each L03 gemini-3.8-flash-tts 278000
+Sadaltager:1:each L04 gemini-3.8-flash-tts 323120
+Sadaltager:1:each L05 gemini-3.8-flash-tts 190160
+Sadaltager:1:each L06 gemini-3.8-flash-tts 158960
+Sadaltager:1:each L07 gemini-3.8-flash-tts 126800
+gemini-3.8-flash-tts key 2 429 {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 41s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+Sadaltager:1:each L08 gemini-3.8-flash-tts 164240
+Sadaltager:1:each L09 gemini-3.8-flash-tts 183440
+Sadaltager:1:each L10 gemini-3.8-flash-tts 280880
+Sadaltager:1:each L11 gemini-3.8-flash-tts 205520
+gemini-3.8-flash-tts key 3 503 {"error":{"message":"gemini-3.8-flash-tts is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.","code":"service_unavailable"}}
+gemini-3.8-flash-tts key 4 503 {"error":{"message":"gemini-3.8-flash-tts is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.","code":"service_unavailable"}}
+Sadaltager:1:each L12 gemini-3.8-flash-tts 207440
+Sadaltager:1:each L13 gemini-3.8-flash-tts 244400
+Sadaltager:1:each L14 gemini-3.8-flash-tts 324560
+Sadaltager:1:each L15 gemini-3.8-flash-tts 156080
+Sadaltager:1:each L16 gemini-3.8-flash-tts 139760
+Sadaltager:1:each L17 gemini-3.8-flash-tts 268880
+gemini-3.8-flash-tts key 5 429 {"error":{"message":"Rate limit exceeded for model gemini-3.8-flash-tts (limit: 3 requests per minute on Free Tier). Please retry in 58s or upgrade your tier at https://aistudio.google.com/rate-limit.","code":"too_many_requests"}}
+Sadaltager:1:each L18 gemini-3.8-flash-tts 134000
+Sadaltager:1:each L19 gemini-3.8-flash-tts 240080
+Sadaltager:1:each L20 gemini-3.8-flash-tts 243920
+Sadaltager:1:each L21 gemini-3.8-flash-tts 274160
+Sadaltager:2:one full gemini-3.8-flash-tts 3399440
