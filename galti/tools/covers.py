@@ -5,14 +5,16 @@ OV=json.load(open('/tmp/g/cover_ov.json')) if os.path.exists('/tmp/g/cover_ov.js
 OUT='/home/user/voxtoon-factory-/galti/reels/'
 TAIL='\n\nSSB ki poori taiyari ke liye comment karo "SSB", link DM mein mil jayega.\nUs dost ko bhejo jiska SSB aane wala hai.\n\n#ssb #ssbinterview #nda #cds #indianarmy #defenceaspirants #ssbarena\n'
 def pick(n,L):
+    io=parse(n)[0].get('set','io') in('io','piq','conf');P_=dict(P)
+    if io:P_.update(shout=5,point=5,argue=6.5,call=6)      # seated, an arm thrown forward hides the chest and looks odd
     S=json.load(open(f'/tmp/g/{n}.tl.json'))['S'];c=[]
     for i,l in enumerate(L):
         sh=[s for s in S if s[2]==i+1 or (i==0 and s[2] is None and s[0]==0)];k=len(sh);b=l['beats']
         if not b or b[0]=='#':continue
         for q,s in enumerate(sh):
             x=b[min(len(b)-1,q*len(b)//k)];nm,_,cam=x.partition('@');cam=cam[:1]
-            if '.' in nm or nm.strip('!^') not in P or cam not in('m','c'):continue
-            c.append((P[nm.strip('!^')]+(1.5 if (l['title'] or '')[:1]=='x' else .5 if l['who']=='c' else 0)+(1 if cam=='m' else 0)+(zlib.crc32((n+str(i)).encode())%100)/60,round(s[0]+(s[1]-s[0])*.62,2),nm+'@'+cam))
+            if '.' in nm or nm.strip('!^') not in P_ or cam not in('m','c'):continue
+            c.append((P_[nm.strip('!^')]+(1.5 if (l['title'] or '')[:1]=='x' else .5 if l['who']=='c' else 0)+(1 if cam=='m' else 0)+(zlib.crc32((n+str(i)).encode())%100)/60,round(s[0]+(s[1]-s[0])*.62,2),nm+'@'+cam))
     return sorted(c,reverse=True)[:3]
 for n in sys.argv[1:]:
     H,L=parse(n);top,big=[x.strip() for x in H['cover'].split('|')];c=pick(n,L);t=OV.get(n) or (c[0][1] if c else 6);print(n,t,c,flush=True)
