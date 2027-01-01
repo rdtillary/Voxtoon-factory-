@@ -1,0 +1,1 @@
+n=$1; ffmpeg -v error -y -i /tmp/g/out/$n.mp4 -vf "fps=1/2,scale=240:-1,tile=11x3" -frames:v 1 /tmp/ck/v_$n.jpg; ffprobe -v error -show_entries stream=codec_name,width,height,duration -of csv /tmp/g/out/$n.mp4; ls -la /tmp/g/out/$n.mp4; tail -4 /tmp/g/$n.log

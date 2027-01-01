@@ -3,16 +3,7 @@ import sys,re,json,subprocess,os,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfiltfilt
 sys.path.insert(0,'/tmp/g');from comp import parse,disp,spec;from vo import who as whos
 name=sys.argv[1];J='/home/user/voxtoon-factory-/voice_jobs/';D=f'{J}galti-{name}/';SR=48000
-al=open('/tmp/v/al.py').read();a=al.index("L=yaml.safe_load")
-exec(al[:a].replace("D='/home","D_='/home").replace("intra_op_num_threads=4","intra_op_num_threads=2").replace("r=net.run(None,{net.get_inputs()[0].name:c[None]})[0][0]","r=emit(c)").replace("greedy=R.argmax(1);inv={v:k for k,v in tok.items()}","inv={v:k for k,v in tok.items()};dm=np.array([1e-9 if (len(inv.get(i,'x'))==1 and not ('\u0900'<=inv[i]<='\u097f' or inv[i]==' ')) and i else 1 for i in range(R.shape[1])]);greedy=(R*dm).argmax(1)"))
-def emit(c):                       # the model hears at most about 30 s, so long takes go in parts cut in the quietest place
-    o=[];i=0;n=len(c)
-    while i<n:
-        if n-i<=9*16000:j=n
-        else:
-            k=np.arange(i+4*16000,i+9*16000,320);e=[np.abs(c[u-1600:u+1600]).mean() for u in k];j=int(k[int(np.argmin(e))])
-        o.append(net.run(None,{net.get_inputs()[0].name:c[None,i:j]})[0][0]);w=round((j-i)/320);q=o[-1];o[-1]=q[:w] if len(q)>=w else np.concatenate([q,np.repeat(q[-1:],w-len(q),0)]);i=j
-    return np.concatenate(o)
+from align2 import run
 CTA='और एस-एस-बी की पूरी तैयारी करनी है, तो अभी कमेंट करो, एस-एस-बी। लिंक मैं तुम्हें भेज दूँगा।'
 H,S=parse(name)
 def hf(x,sr):return sosfiltfilt(butter(4,(4000,min(11000,sr*.46)),'band',fs=sr,output='sos'),x)
@@ -52,6 +43,7 @@ for k,w in enumerate(whos(S)):cps[w]=info[k][1]
 out=[np.zeros(int(.08*SR))];t=.08;res=[]
 for i,(w_,say) in enumerate(L):
     last=i==len(L)-1;s,sr,A,q=seg[i];T=1.07 if last else float(np.clip(16.5/cps[w_],1.0,1.16))
+    lc=len(say)/max(.3,q[-1][2]-q[0][1]);T=T if last or lc*T<23.5 else max(.84,min(T,22.5/lc))
     n=int(.01*sr);e=np.array([np.sqrt((s[k:k+n]**2).mean()) for k in range(0,len(s)-n,n)]);qz=e<.032*np.percentile(e,98);cuts=[];k=0
     while k<len(qz):
         j=k
@@ -63,6 +55,7 @@ for i,(w_,say) in enumerate(L):
         g=s[int(p0*sr):int(c0*sr)].copy();r=min(int(.006*sr),len(g)//2);g[:r]*=np.linspace(0,1,r);g[-r:]*=np.linspace(1,0,r);keep.append(g);p0=c1
     s=np.concatenate(keep);s*=.13/np.sqrt(np.mean(s[np.abs(s)>.01]**2));new=lambda u:(u-A)-sum(min(max(u-A-c0,0),c1-c0) for c0,c1 in cuts)
     sf.write(f'/tmp/g/_s{name}.wav',np.clip(s,-1,1),sr);subprocess.run(f'ffmpeg -v error -y -i /tmp/g/_s{name}.wav -af atempo={T},aresample={SR} /tmp/g/_s2{name}.wav',shell=True,check=True);y,_=sf.read(f'/tmp/g/_s2{name}.wav')
+    fd=int(.06*SR);y=y.copy();y[-fd:]*=np.linspace(1,0,fd)**1.5
     res.append(dict(who=w_,a=round(t,3),b=round(t+len(y)/SR,3),w=[[disp(w),round(t+new(u0)/T,3),round(t+new(u1)/T,3)] for w,u0,u1 in q]))
     nx=L[i+1][0] if not last else 'n';gap=.22 if nx!=w_ else .26;gap=.34 if i==0 else gap;gap=0 if last else gap
     out+=[y,np.zeros(int(gap*SR))];t+=(len(y)+int(gap*SR))/SR;tail=20*np.log10(np.sqrt((hf(y,SR)[-int(.09*SR):]**2).mean())+1e-9)
