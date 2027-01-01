@@ -15,6 +15,7 @@ def spec(n):
     H,L=parse(n);s=dict(name=n,set=H.get('set','io'),lines=L)
     if 'model' in H:s['model']=dict(x.split('=') for x in H['model'].split())
     if 'scr' in H:s['scr']=H['scr']
+    if 'guys' in H:s['guys']=H['guys'].replace(' ','').split(',')
     return s
 def disp(w):
     D={'एस-एस-बी':'SSB','आई-ओ':'I.O.','पी-आई-क्यू':'PIQ','जी-डी':'GD','जी-टी-ओ':'GTO','पी-पी-डी-टी':'PPDT'};m=re.match(r'^(.*?)([।,!?]*)$',w);return D.get(m[1],m[1])+m[2]

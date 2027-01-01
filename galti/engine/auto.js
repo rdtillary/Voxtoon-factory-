@@ -48,7 +48,7 @@ export function make(spec,VO){
  spec.lines.forEach((l,i)=>{const s=l.set||spec.set||'io',D=SET[s];for(const n of D.others||[])cast.add(n);if(D.boss){cast.add(D.boss);voice[D.boss]='i'}const pr=D.partner;if(pr&&pr!==D.boss&&!(pr in voice)){cast.add(pr);voice[pr]='d'}
   if(l.title){titles.push([i+1,0,l.title]);if(l.title[0]=='x'){const w=VO.lines[i].w;let k=w.findIndex(x=>/[!।]$/.test(x[0]));if(k<0||k>7)k=Math.min(3,w.length-1);marks.push([i+1,'w'+k+'+.12'])}}
   for(const b of l.beats||[]){const n=b.replace(/^[a-z]\./,'').split(/[@!^]/)[0];const d=B[n];if(d){d.s&&clips.add(d.s);d.u&&clips.add(d.u)}}});
- cast.delete('hero');
+ (spec.guys||[]).forEach(g=>cast.add(g));cast.delete('hero');
  if(marks.length!=5)console.log('MARKS',spec.name,marks.length);
  const shots=K=>{const out=[],X={};
   const{ss,V,N,clamp,lerp}=K;const nodf=(a=.3)=>u=>.11*Math.sin(clamp((u-a)/.8)*N)+.07*Math.sin(clamp((u-a-.9)/.7)*N);
@@ -75,14 +75,14 @@ export function make(spec,VO){
    if(d.no)o.post=(p,u,t)=>{const q=Math.sin(u*7)*.3*ss(0,.2,u)*(1-ss(1.3,1.7,u));p.look(K.loc(p,Math.sin(q)*2,(st?1.55:1.2),2),.9)};if(d.p&&!(st&&d.u&&!d.nu)){const h=HANDS(st)[d.p];if(h)o.post=h}
    if(d.x)o.post=(p,u,t)=>{const Lk=p.wp('L_Calf'),tg=Lk.clone().add(K.dir(p,.13,-.17,.24));p.ik('R_Thigh','R_Calf','R_Foot',tg,K.dir(p,-.12,1,.55),1);const a=p.wp('R_Foot'),to=p.wp('R_Toe0');p.aim('R_Foot',to.sub(a),K.dir(p,.12,-.42+.38*Math.sin(t*17),1),1);p.up()};
    o.tk=d.tk;return o};
-  const people=(s,hb,hst,bb,ob,pb)=>{const D=SET[s],r={};for(const n of D.others||[]){if(n==D.boss)continue;const pt=n==D.partner;r[n]=pose(n,(pt&&pb)||ob||'crowd',!!(AT[s]&&AT[s][n]),s);if(!ob&&!(pt&&pb)&&s!='conf')r[n].look=s=='hall'||s=='ppdt'?V(-.2,1.7,-3):s=='mess'?null:s=='cor'?null:'hero';if(s=='hall'&&!ob)r[n].post=HANDS(0).write,r[n].look=null;if(s=='mess'&&!ob&&!(pt&&pb)&&n!='c31')r[n].post=HANDS(0).eat;if(s=='cor'&&!hst){r[n].sit={c31:'b0',f1:'b2',c19:'b3'}[n]}else if(s=='cor')r[n].sit={c31:'b1',f1:'b2',c19:'b3'}[n]}
+  const people=(s,hb,hst,bb,ob,pb)=>{const D=SET[s],r={};for(const n of D.others||[]){if(n==D.boss)continue;const pt=n==D.partner;r[n]=pose(n,(pt&&pb)||ob||'crowd',!!(AT[s]&&AT[s][n]),s);if(!ob&&!(pt&&pb)&&s!='conf')r[n].look=s=='hall'||s=='ppdt'?V(-.2,1.7,-3):s=='mess'?null:s=='cor'?null:'hero';if(s=='hall'&&!ob)r[n].post=HANDS(0).write,r[n].look=null;if(s=='mess'&&!ob&&!(pt&&pb)&&n!='c31')r[n].post=HANDS(0).eat;if(s=='cor'&&!hst){r[n].sit=pt?'b0':{c31:'b3',f1:'b2',c19:'b3'}[n]}else if(s=='cor')r[n].sit={c31:'b1',f1:'b2',c19:'b3'}[n]}
    if(D.boss){const st=!!(AT[s]&&AT[s][D.boss]);const o=pose(D.boss,bb||'stern',st,s);if(s=='io'||s=='piq'){if(!bb||bb=='calm'||bb=='stern')delete o.clip;o.nod=o.head;delete o.head;if(s=='io')delete o.at}if(st&&!o.clip)o.clip='m_gestic_listen_neutral_01',o.t0=1;r[D.boss]=o}
    if(s!='piq'||1){const h=pose('hero',hb||'calm',hst,s,1);if(h.look=='@')h.look=s=='io'?'io':s=='piq'?V(-.25,1.35,-2.6):s=='gd'?D.partner:s=='lec'?'c31':D.boss||(s=='mess'||s=='dorm'?D.partner:s=='cor'?(hst?V(1.3,1.5,7):null):s=='ppdt'?V(0,1.7,-2.8):null);if(s=='hall'&&hb!='worry')h.look=h.look==D.boss?V(-.3,1.7,-3):h.look;if(!hst&&s=='cor')h.sit='b1';r.hero=h}
    return r};
   const camOf=(s,code,st)=>{const q=(C[s]||{})[code];if(q&&!(st&&!SET[s].stand&&'mcslfk'.includes(code)))return q;if('mcslfk'.includes(code)){const k=CAMS[st?'u':'s'][code];const h=st?HS[s]:H0[s]||[0,0];if(!h)return k;if(st&&s=='cor'){const f=p=>[h[0]-p[0],p[1],h[1]-p[2]];return[f(k[0]),f(k[1]),f(k[2]),f(k[3]),k[4]]}const f=p=>[p[0]+h[0],p[1],p[2]+h[1]];return[f(k[0]),f(k[1]),f(k[2]),f(k[3]),k[4]]}return q||camOf(s,'m',st)};
   const BOSSC=s=>s=='gd'||s=='lec'||s=='hall'||s=='home'?['i']:['i','j','o'];
   const phys=physical(K,camOf);const xs=[];let ci=seed%3;
-  spec.lines.forEach((l,i)=>{const s=l.set||spec.set||'io',D=SET[s],L=VO.lines[i],W=L.w,dur=L.b-L.a;let bs=(l.beats||[]).slice();const isx=l.title&&l.title[0]=='x',isv=l.title&&l.title[0]=='v';
+  const COR=SET.cor;let gi=-1;spec.lines.forEach((l,i)=>{if(spec.guys){if(l.title&&l.title[0]=='x')gi++;const g=spec.guys[Math.max(0,Math.min(gi,spec.guys.length-1))];SET.cor={...COR,partner:g,others:[g,'f1',g=='c31'?'c19':'c31']}}const s=l.set||spec.set||'io',D=SET[s],L=VO.lines[i],W=L.w,dur=L.b-L.a;let bs=(l.beats||[]).slice();const isx=l.title&&l.title[0]=='x',isv=l.title&&l.title[0]=='v';
    if(!bs.length)bs=l.who=='i'?['i.say']:l.who=='c'?['say']:l.who=='d'?['p.say']:i==0?['#']:i>=spec.lines.length-1?['#']:[isx?'worry':'good'];
    if(bs[0]=='#'){out.push({l:i+1,t:i?undefined:0,refx:1});return}
    // where the cuts go: after a comma or a full stop, a shot lasts about 2.3 s
@@ -107,6 +107,7 @@ export function make(spec,VO){
     if(s=='station'&&1)o.pre=()=>{K.Z.G.case.visible=true};
     if(s=='ground'&&B[name].fix){const q=o.pre;o.pre=(u,t)=>{q&&q(u,t);const g=K.Z.G.model;g.visible=true;g.position.set(0,0,-.95)}}
     if(isx&&first&&!xs.find(x=>x[0]=='x'+i)){o.id='x'+i;xs.push([o.id,.6])}X.s=s;const pr=o.pre;o.pre=(u,t)=>{X.s=s;if(s=='piq')piqForm(K);pr&&pr(u,t)};out.push(o)});ci++});
+  SET.cor=COR;
   for(const o of out)if(o.refx){delete o.refx;o.ref=(xs.length?xs:[[out.find(z=>!z.ref)?.id,0]]).slice(0,5);if(o.t===undefined)delete o.t;else delete o.l}
   return out};
  return{name:spec.name,cast:[...cast],set:spec.set||'io',clips:[...clips],titles,marks,shots,voice,model}}
