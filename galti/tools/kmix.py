@@ -3,6 +3,15 @@ import sys,json,numpy as np,soundfile as sf,os,subprocess
 A='/home/user/voxtoon-factory-/audio';sys.path.insert(0,A)
 from instruments import m2f,pluck,musicbox,vibes,pad,brush,glock
 SR=48000
+def _c(f):                    # the same notes come back in every reel: each is made once and kept
+    import hashlib
+    k_=[0]
+    def g(*a,**k):
+        r=k.pop('r',None);k_[0]=(k_[0]+1)%3;h=hashlib.md5(repr((f.__name__,np.round(np.atleast_1d(a[0]) if a else 0,2).tolist(),a[1:],sorted(k.items()),k_[0])).encode()).hexdigest();p=f'/tmp/g/cache/{h}.npy'
+        if os.path.exists(p):return np.load(p)
+        x=f(*a,**k,r=np.random.default_rng(k_[0]+7));os.makedirs('/tmp/g/cache',exist_ok=True);np.save(p+f'.{os.getpid()}.npy',x);os.replace(p+f'.{os.getpid()}.npy',p);return x
+    return g
+pluck,brush,pad,glock=map(_c,(pluck,brush,pad,glock))
 NM=sys.argv[1];TL=json.load(open(f'/tmp/g/{NM}.tl.json'))
 from scipy.signal import butter,sosfilt,fftconvolve
 vo,_=sf.read(f'/tmp/g/{NM}.wav');N=len(vo);mu=np.zeros((N,2));fx=np.zeros((N,2));R=np.random.default_rng(5)
