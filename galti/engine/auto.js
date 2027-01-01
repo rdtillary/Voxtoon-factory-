@@ -45,7 +45,7 @@ export function make(spec,VO){
  const voice={hero:'c'};const titles=[],marks=[];let T=null;const beats=[];
  spec.lines.forEach((l,i)=>{const s=l.set||spec.set||'io',D=SET[s];for(const n of D.others||[])cast.add(n);if(D.boss){cast.add(D.boss);voice[D.boss]='i'}const pr=D.partner;if(pr&&pr!==D.boss&&!(pr in voice)){cast.add(pr);voice[pr]='d'}
   if(l.title){titles.push([i+1,0,l.title]);if(l.title[0]=='x'){const w=VO.lines[i].w;let k=w.findIndex(x=>/[!।]$/.test(x[0]));if(k<0||k>7)k=Math.min(3,w.length-1);marks.push([i+1,'w'+k+'+.12'])}}
-  for(const b of l.beats||[]){const n=b.split(/[@!.]/)[0];const d=B[n];if(d){d.s&&clips.add(d.s);d.u&&clips.add(d.u)}}});
+  for(const b of l.beats||[]){const n=b.replace(/^[a-z]\./,'').split(/[@!^]/)[0];const d=B[n];if(d){d.s&&clips.add(d.s);d.u&&clips.add(d.u)}}});
  cast.delete('hero');
  if(marks.length!=5)console.log('MARKS',spec.name,marks.length);
  const shots=K=>{const out=[],X={};
