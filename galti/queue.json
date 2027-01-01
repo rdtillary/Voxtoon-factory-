@@ -51,6 +51,54 @@
   {
    "name": "galti-lecturette",
    "title": "Lecturette ki 5 galtiyan"
+  },
+  {
+   "name": "galti-pitaji",
+   "title": "5 galtiyan: family questions"
+  },
+  {
+   "name": "galti-salary",
+   "title": "5 galtiyan: Army hi kyun"
+  },
+  {
+   "name": "galti-dobara",
+   "title": "5 galtiyan: SSB repeater"
+  },
+  {
+   "name": "galti-command",
+   "title": "5 galtiyan: command task"
+  },
+  {
+   "name": "galti-tat",
+   "title": "5 galtiyan: TAT"
+  },
+  {
+   "name": "galti-khabar",
+   "title": "5 galtiyan: current affairs"
+  },
+  {
+   "name": "galti-armyday",
+   "title": "5 galtiyan: Army ke sawaal"
+  },
+  {
+   "name": "galti-mess",
+   "title": "5 galtiyan: SSB mess"
+  },
+  {
+   "name": "galti-aawaaz",
+   "title": "5 galtiyan: bolne ka tareeka"
+  },
+  {
+   "name": "galti-dost",
+   "title": "5 galtiyan: personal questions"
+  },
+  {
+   "name": "galti-srt",
+   "title": "5 galtiyan: SRT"
+  },
+  {
+   "name": "galti-parichay",
+   "title": "5 galtiyan: introduce yourself"
   }
  ]
 }
