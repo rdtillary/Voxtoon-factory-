@@ -8,4 +8,5 @@ o=[];i=j=0
 while i<len(io) or j<len(ot):
     if j*len(io)<=i*len(ot)-len(ot)*.5 and j<len(ot) or i>=len(io):o.append(ot[j]);j+=1
     else:o.append(io[i]);i+=1
-open('/tmp/g/order','w').write('\n'.join(b1+o));print(len(b1+o));print(' '.join(f'{n}' if S[n]=='io' else n.upper() for n in b1+o))
+T=b1+o;T.remove('armyday');T.insert(7,'armyday')   # 15 January is Army Day
+open('/tmp/g/order','w').write('\n'.join(T));print(len(b1+o));print(' '.join(f'{n}' if S[n]=='io' else n.upper() for n in b1+o))
