@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The 1 PM main page slot (rd, 28 Dec 2026): 29 Dec to 2 Jan only "5 galtiyan" reels, after that alternate days: one day a 3D story, the next day a "5 galtiyan" reel from galti/queue.json.
+# The 1 PM main page slot: every day a "5 galtiyan" reel from galti/queue.json; the 3D stories are on hold (rd, 1 Jan 2027).
 # Called by the "Daily 3D story" workflow before it picks a story, from the root of its own checkout:
 #   exit 10 = not this series' day, or no reel waiting: the 3D story goes out as always, so no day stays empty
 #   exit 0  = today's reel is out (or was already)      exit 1 = it is this series' day and posting failed; the next timer tries again
