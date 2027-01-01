@@ -1,0 +1,7 @@
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as W from '/world.js';const{T}=W;const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1600,900,false);r.shadowMap.enabled=true;r.toneMapping=T.ACESFilmicToneMapping;W.buildRoom();W.lights(r);
+const P=[['Male_Adult_14','m012'],['Male_Adult_02','m003',{op:1}],['Male_Adult_11','m001',{op:1}],['Business_Female_04','f020',{op:1}],['Business_Male_04','m015',{op:1}],['Business_Male_02','m008',{op:1}],['Business_Female_01','f014',{op:1}],['Male_Adult_08','m014',{op:1}]];await W.clip('m_idle_neutral_01');
+let i=0;for(const[d,p,o]of P){try{const x=await W.Person.make(d,p,o||{});x.at(-1.9+i*.72,-.3,0);x.pose('m_idle_neutral_01',1+i)}catch(e){console.log(d,e&&e.message||e.type||'err')}i++}
+const cam=new T.PerspectiveCamera(34,16/9,.05,40);window.shot=()=>{r.render(W.scene,cam);return r.domElement.toDataURL('image/jpeg',.9)};cam.position.set(.6,1.35,3.2);cam.lookAt(.6,1.15,0);window.cam=cam;window.info=1;window.READY=1
+</script>
