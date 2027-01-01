@@ -4,7 +4,7 @@ post: 5 galtiyan: SSB reporting day
 cap: SSB station se hi shuru ho jaata hai! Reporting day ki 5 galtiyan 👇
 m: Aakhri minute par pahunchna|Call letter bag ke andar|Staff se badtameezi|Kaan mein earphone, akela khada|Apna samaan doosre par
 n [#] पहला दिन, 5 गलतियाँ :: एस-एस-बी कमरे से नहीं, रेलवे स्टेशन से शुरू हो जाता है! पहले दिन की पाँच गलतियाँ देखो।
-n [watch, run, worry@c] x आखिरी मिनट पर पहुँचना :: पहली गलती, आखिरी मिनट पर पहुँचना! ट्रेन लेट हुई, और रिपोर्टिंग टाइम निकल गया।
+n [watch, shock@w, worry@c] x आखिरी मिनट पर पहुँचना :: पहली गलती, आखिरी मिनट पर पहुँचना! ट्रेन लेट हुई, और रिपोर्टिंग टाइम निकल गया।
 n [good, good@w] v एक दिन पहले पहुँचो :: हो सके तो एक दिन पहले उस शहर पहुँच जाओ। नींद पूरी, दिमाग शांत।
 n [i.say@i, tie, stammer] x कागज़ बैग में दबे :: दूसरी गलती, कॉल लेटर बैग के सबसे नीचे! सामने अफ़सर खड़े हैं, और ये पूरा बैग खोल रहा है।
 n [read, i.smile] v एक फ़ाइल हाथ में :: कॉल लेटर, आधार, मार्कशीट, और फ़ोटो, सब एक फ़ाइल में रखो, और फ़ाइल हाथ में।
