@@ -1,5 +1,5 @@
 set: io
-model: hero=c22
+model: hero=c31
 cover: हिंदी मीडियम, गाँव से | 5 गलतियाँ
 post: 5 galtiyan: gaon aur Hindi medium
 cap: Gaon se ho? Hindi medium se ho? Ye 5 galtiyan mat karna! 👇

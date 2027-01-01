@@ -1,5 +1,4 @@
 set: io
-model: hero=h2
 cover: 2 साल क्या किया? | 5 गलत जवाब
 post: 5 galtiyan: gap year
 cap: Gap year hai? I.O. ye sawaal zaroor poochenge 👇

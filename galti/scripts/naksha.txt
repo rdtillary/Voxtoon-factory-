@@ -1,5 +1,4 @@
 set: io
-model: hero=h2
 cover: भूगोल के 5 सवाल | 5 गलत जवाब
 post: 5 galtiyan: India ka map
 cap: India ke map ke 5 sawaal. Kitne aate hain? 👇

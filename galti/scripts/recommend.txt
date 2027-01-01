@@ -1,5 +1,4 @@
 set: cor
-model: hero=h2
 cover: Recommend हो गए! | फिर 5 गलतियाँ
 post: 5 galtiyan: recommend hone ke baad
 cap: Recommend ho gaye! Par ruko, ab ye 5 galtiyan mat karna 👇

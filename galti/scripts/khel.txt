@@ -1,5 +1,4 @@
 set: io
-model: hero=h2
 cover: क्रिकेट खेलते हो? | 5 आसान सवाल
 post: 5 galtiyan: khel ke sawaal
 cap: Roz cricket khelte ho, par ye 5 jawab aate hain? 👇

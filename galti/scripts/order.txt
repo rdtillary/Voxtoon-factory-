@@ -1,5 +1,4 @@
 set: io
-model: hero=h2
 cover: सीनियर गलत बोले तो? | 5 गलत जवाब
 post: 5 galtiyan: mushkil haalaat wale sawaal
 cap: "Aapka senior galat order de to?" 5 jawab, 5 galtiyan 👇

@@ -1,5 +1,5 @@
 set: io
-model: hero=h2 io=io2
+model: io=io2
 cover: अच्छी नौकरी छोड़कर Army? | 5 गलत जवाब
 post: 5 galtiyan: job chhodkar Army
 cap: Private job chhodkar Army? I.O. ye zaroor poochenge 👇

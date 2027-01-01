@@ -1,5 +1,4 @@
 set: io
-model: hero=h2
 cover: "मैं लीडर हूँ" | 5 गलतियाँ
 post: 5 galtiyan: leadership ka sawaal
 cap: "Sir, main natural leader hoon." Phir I.O. ne 5 baatein pakdi 👇

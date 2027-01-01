@@ -1,5 +1,4 @@
 set: io
-model: hero=h2
 cover: पसंदीदा फ़िल्म? | 5 गलत जवाब
 post: 5 galtiyan: favourite film
 cap: "Aapki favourite film kaun si hai?" Aasaan lagta hai na? 5 galtiyan 👇
