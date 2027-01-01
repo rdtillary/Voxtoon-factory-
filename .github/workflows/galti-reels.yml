@@ -4,7 +4,7 @@ name: Make 5-galtiyan reels
 on:
   push:
     branches: ["claude/**"]
-    paths: ["galti/jobs/**/mix.m4a"]
+    paths: ["galti/jobs/**/mix.m4a", "galti/jobs/**/*.json"]
 permissions:
   contents: write
 env:
@@ -25,7 +25,7 @@ jobs:
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import json,os,subprocess
           n=int(os.environ['CHUNKS']);f=subprocess.run('git diff --name-only --diff-filter=AM '+os.environ['FROM']+' HEAD -- galti/jobs',shell=True,capture_output=True,text=True).stdout.split()
-          R=sorted({x.split('/')[2] for x in f if x.endswith('mix.m4a')});o=[]
+          R=sorted({x.split('/')[2] for x in f if x.endswith(('.json','mix.m4a')) and os.path.exists('galti/jobs/'+x.split('/')[2]+'/mix.m4a')});o=[]
           for r in R:
               t=round(json.load(open(f'galti/jobs/{r}/{r}.vo.json'))['dur']*30)
               o+=[dict(reel=r,chunk=c,a=t*c//n,b=t*(c+1)//n) for c in range(n)]
