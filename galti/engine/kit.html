@@ -1,0 +1,10 @@
+<style>@font-face{font-family:AD;src:url(fonts/devanagari.woff2);font-weight:100 800;unicode-range:U+0900-097F,U+200C-200D,U+25CC}@font-face{font-family:AD;src:url(fonts/latin.woff2);font-weight:100 800;unicode-range:U+0000-00FF,U+2000-206F,U+2026}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as W from '/world.js';const{T}=W;const P=new URLSearchParams(location.search),w=+(P.get('w')||360),h=w*16/9;
+await Promise.all([600,700,800].flatMap(k=>[document.fonts.load(k+' 40px AD','SSB'),document.fonts.load(k+' 40px AD','गलती')]));
+const F=await import('/kit.js');
+const ssaa=+(P.get('s')||1);const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(w*ssaa,h*ssaa,false);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.02;
+const cam=new T.PerspectiveCamera(40,9/16,.05,40);await F.init(cam);W.lights(r);const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');
+window.F=F;window.fr=(t,q=.93)=>{F.render(t,r,g);return c.toDataURL('image/jpeg',q)};for(let i=0;i<14;i++){for(const t of[.6,3,12.7,20.6,40.3,57.5])F.render(t,r,g);if(i<2)await document.fonts.ready;if(i>0)break;await new Promise(q=>setTimeout(q,600))}window.info={dur:F.VO.dur};window.READY=1;
+</script>

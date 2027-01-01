@@ -1,0 +1,106 @@
+name: Make 5-galtiyan reels
+# Push galti/jobs/<name>/{<name>.json,<name>.vo.json,mix.m4a} on a claude/** branch: the reel is rendered on several machines
+# and committed as galti/reels/galti-<name>.mp4 next to its cover and caption. Nothing is published here; galti/post.sh does that, one a day.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["galti/jobs/**/mix.m4a"]
+permissions:
+  contents: write
+env:
+  CHUNKS: 6
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      render: ${{ steps.p.outputs.render }}
+      reels: ${{ steps.p.outputs.reels }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2, sparse-checkout: galti/jobs}
+      - id: p
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json,os,subprocess
+          n=int(os.environ['CHUNKS']);f=subprocess.run('git diff --name-only --diff-filter=AM HEAD~1 HEAD -- galti/jobs',shell=True,capture_output=True,text=True).stdout.split()
+          R=sorted({x.split('/')[2] for x in f if x.endswith('mix.m4a')});o=[]
+          for r in R:
+              t=round(json.load(open(f'galti/jobs/{r}/{r}.vo.json'))['dur']*30)
+              o+=[dict(reel=r,chunk=c,a=t*c//n,b=t*(c+1)//n) for c in range(n)]
+          print('render='+json.dumps(o));print('reels='+json.dumps(R))
+          EOF
+  render:
+    needs: plan
+    if: needs.plan.outputs.reels != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.render) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            galti/engine
+            galti/jobs/${{ matrix.reel }}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            galti/engine/a/anim
+            ~/.cache/ms-playwright
+          key: galti-${{ hashFiles('galti/engine/anims.txt') }}-pw1.63.0
+      - name: Renderer
+        run: |
+          cat > /tmp/setup.sh <<'EOF'
+          set -ex
+          A="-qq -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3 -o DPkg::Lock::Timeout=60"
+          sudo apt-get update $A || true
+          sudo apt-get install -y $A ffmpeg mesa-vulkan-drivers > /dev/null
+          cd galti/engine; mkdir -p a/anim shows; cp ../jobs/${{ matrix.reel }}/*.json shows/
+          while read n p; do [ -s a/anim/$n.fbx ] || echo "$n $p"; done < anims.txt | xargs -r -P 8 -n 2 sh -c 'curl -sf --retry 4 -o a/anim/$0.fbx "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/$1"'
+          [ "$(ls a/anim | wc -l)" -ge "$(wc -l < anims.txt)" ]
+          npm init -y > /dev/null; npm i --silent three@0.170 playwright@1.63.0
+          timeout 100 npx playwright install-deps chromium > /dev/null || true
+          npx playwright install chromium > /dev/null
+          EOF
+          for i in 1 2 3; do timeout -k 10 280 bash /tmp/setup.sh && exit 0; echo "setup try $i failed"; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true
+            sudo grep -rl azure.archive.ubuntu.com /etc/apt | xargs -r sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g'; sleep 5; done; exit 1
+      - name: Frames ${{ matrix.a }}-${{ matrix.b }}
+        env:
+          CHROME_ARGS: "--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist --disable-gpu-sandbox --enable-unsafe-swiftshader"
+        run: |
+          cd galti/engine; for i in 1 2 3; do timeout 1500 node render.cjs . ${{ matrix.reel }} ${{ matrix.a }} ${{ matrix.b }} && break; sleep 5; done
+          [ "$(ls f/*.jpg | wc -l)" = $(( ${{ matrix.b }} - ${{ matrix.a }} )) ]
+          ffmpeg -v error -y -framerate 30 -start_number ${{ matrix.a }} -i f/%05d.jpg -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset medium -crf 13 -g 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 seg.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.reel }}-${{ matrix.chunk }}
+          path: galti/engine/seg.mp4
+          retention-days: 2
+  finish:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.reels != '[]'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        reel: ${{ fromJson(needs.plan.outputs.reels) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: galti/jobs/${{ matrix.reel }}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "seg-${{ matrix.reel }}-*", path: segs}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          r=${{ matrix.reel }}; for c in $(seq 0 $((CHUNKS-1))); do [ -s segs/seg-$r-$c/seg.mp4 ] || { echo "part $c missing"; exit 1; }; echo "file 'seg-$r-$c/seg.mp4'" >> segs/l.txt; done
+          mkdir -p galti/reels; ffmpeg -v error -y -f concat -i segs/l.txt -i galti/jobs/$r/mix.m4a -map 0:v -map 1:a -c:v libx264 -preset slow -crf 23 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart galti/reels/galti-$r.mp4
+          ls -la galti/reels; rm -rf segs; cp galti/reels/galti-$r.mp4 /tmp/
+          git config user.name voxtoon-factory; git config user.email actions@users.noreply.github.com
+          for i in 1 2 3 4 5 6; do git fetch -q --depth 1 origin ${{ github.ref_name }} && git reset -q FETCH_HEAD && cp /tmp/galti-$r.mp4 galti/reels/ && git add --sparse galti/reels/galti-$r.mp4 && git commit -qm "Reel rendered: $r" && git push -q origin HEAD:${{ github.ref_name }} && exit 0; sleep $((i*4)); done; exit 1
