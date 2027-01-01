@@ -81,7 +81,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: seg-${{ matrix.reel }}-${{ matrix.chunk }}
-          path: galti/engine/seg.mp4
+          path: |
+            galti/engine/seg.mp4
+            galti/engine/cover*.jpg
           retention-days: 2
   finish:
     needs: [plan, render]
@@ -103,6 +105,6 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           r=${{ matrix.reel }}; for c in $(seq 0 $((CHUNKS-1))); do [ -s segs/seg-$r-$c/seg.mp4 ] || { echo "part $c missing"; exit 1; }; echo "file 'seg-$r-$c/seg.mp4'" >> segs/l.txt; done
           mkdir -p galti/reels; ffmpeg -v error -y -f concat -i segs/l.txt -i galti/jobs/$r/mix.m4a -map 0:v -map 1:a -c:v libx264 -preset slow -crf 25 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart galti/reels/galti-$r.mp4
-          ls -la galti/reels; rm -rf segs; cp galti/reels/galti-$r.mp4 /tmp/
+          ls -la galti/reels; mkdir -p /tmp/cv; cp segs/seg-$r-0/cover*.jpg /tmp/cv/ 2>/dev/null || true; rm -rf segs; cp galti/reels/galti-$r.mp4 /tmp/
           git config user.name voxtoon-factory; git config user.email actions@users.noreply.github.com
-          for i in 1 2 3 4 5 6; do git fetch -q --depth 1 origin ${{ github.ref_name }} && git reset -q FETCH_HEAD && cp /tmp/galti-$r.mp4 galti/reels/ && git add --sparse galti/reels/galti-$r.mp4 && git commit -qm "Reel rendered: $r" && git push -q origin HEAD:${{ github.ref_name }} && exit 0; sleep $((i*4)); done; exit 1
+          for i in 1 2 3 4 5 6; do git fetch -q --depth 1 origin ${{ github.ref_name }} && git reset -q FETCH_HEAD && cp /tmp/galti-$r.mp4 galti/reels/ && { [ ! -s /tmp/cv/cover0.jpg ] || cp /tmp/cv/cover0.jpg galti/reels/galti-$r.jpg; cp /tmp/cv/cover[12].jpg galti/jobs/$r/ 2>/dev/null; git add --sparse galti/reels/galti-$r.* galti/jobs/$r; } && git commit -qm "Reel rendered: $r" && git push -q origin HEAD:${{ github.ref_name }} && exit 0; sleep $((i*4)); done; exit 1
