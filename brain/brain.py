@@ -37,7 +37,7 @@ def ai(parts, schema=None, temp=.9, t=110):
     err = ""; t0 = time.time()
     for m in models():
         busy = 0
-        for i, k in enumerate(KEYS):
+        for i, k in random.sample(list(enumerate(KEYS)), len(KEYS)):          # spread the work over all keys
             if _dead.get(m, 0) > time.time(): break
             if time.time() - t0 > 480: raise NoAI("too slow: " + err)
             if _dead.get((m, i), 0) > time.time(): continue
@@ -372,10 +372,20 @@ def gate(name, mp4, strict=True):
 def note(name, **k):
     st = load("state.json", {"reels": {}}); st["reels"].setdefault(name, {}).update(k); save("state.json", st)
 def deliver(name, url, cover, size):
-    st = load("state.json", {"reels": {}})["reels"][name]; fn = f"brain-{name}.mp4"
-    if any(r.get("fileName") == fn for r in reels()): return print("already in TR Pilot")
-    r = get(TR + "/api/reels", dict(title=st["title"], videoUrl=url, fileName=fn, fileSizeBytes=size, destination="trial", caption=open(f"{B}/out/{name}/caption.txt", encoding="utf8").read().strip(), type="test", source="brain", tags=st["tags"], **({"coverUrl": cover} if cover.startswith("http") else {})), t=280)
-    print("TR Pilot:", json.dumps(r)[:300])
+    f = f"{B}/out/{name}/caption.txt"
+    note(name, hand=dict(url=url, cover=cover if cover.startswith("http") else None, size=size, caption=open(f, encoding="utf8").read().strip())); hand(name)
+def hand(name):
+    x = load("state.json", {"reels": {}})["reels"][name]; h = x["hand"]; fn = f"brain-{name}.mp4"
+    if not any(r.get("fileName") == fn for r in reels()):
+        r = get(TR + "/api/reels", dict(title=x["title"], videoUrl=h["url"], fileName=fn, fileSizeBytes=h["size"], destination="trial", caption=h["caption"], type="test", source="brain", tags=x["tags"], **({"coverUrl": h["cover"]} if h["cover"] else {})), t=280); print("TR Pilot:", json.dumps(r)[:400])
+        if not any(r.get("fileName") == fn for r in reels()): raise SystemExit("TR Pilot does not show the reel")
+    st = load("state.json", {"reels": {}}); st["reels"][name].update(status="delivered", handed=now()); st["reels"][name].pop("hand"); save("state.json", st)
+def leftover():
+    """Good reels that TR Pilot did not take last time."""
+    for n, x in load("state.json", {"reels": {}})["reels"].items():
+        if x["status"] == "ready" and x.get("hand"):
+            try: hand(n)
+            except Exception as e: print("still not taken:", n, e)
 def calibrate():
     """Is the eye any good? Reels that were watched and posted must pass, the same reel with planted faults must not."""
     U = "https://raw.githubusercontent.com/rdtillary/voxtoon-factory-/claude/project-thread-jukkgn/galti/"; os.makedirs("/tmp/cal", exist_ok=True)
@@ -388,7 +398,7 @@ def calibrate():
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "study": study()
-    elif a[0] == "make": make(int(a[1]) if len(a) > 1 else 2)
+    elif a[0] == "make": leftover(); make(int(a[1]) if len(a) > 1 else 2)
     elif a[0] == "gate": sys.exit(0 if gate(a[1], a[2])["ok"] else 3)
     elif a[0] == "deliver": deliver(a[1], a[2], a[3], int(a[4]))
     elif a[0] == "calibrate": calibrate()
