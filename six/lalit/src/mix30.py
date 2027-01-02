@@ -33,7 +33,6 @@ slam(.03,.9);d=lambda i:S[i+1]-S[i]
 put(fx,M('stamp',2),S[2]+d(2)*.78+.1,.5);put(fx,M('ding'),S[3]+d(3)*.72,.3);put(fx,M('thunk'),S[4]+d(4)*.5,.4);slam(S[8]+.3);slam(S[9]+.1,1.15);put(fx,M('stamp',2),S[9]+.12,.5)
 for k in range(5):put(fx,M('ding',1+k%2),S[9]+.35+k*.22,.22)
 put(fx,M('ding',2),S[12]+d(12)*.6,.35);put(fx,M('stamp',2),S[13]+d(13)*.3,.3);put(fx,M('ding',2),S[15]+1.2,.35)
-for k in range(90):put(fx,r.normal(0,1,int(.012*SR))*np.exp(-np.arange(int(.012*SR))/SR/.003),S[9]+.35+abs(r.normal(.5,.45)),.13,r.uniform(-.6,.6))   # short applause
 v2=st(vo);e=np.sqrt(np.convolve(vo**2,np.ones(4800)/4800,'same'));duck=np.convolve(1-.42*np.clip(e/.06,0,1),np.ones(9600)/9600,'same')[:,None];rms=lambda x:np.sqrt((x[np.abs(x).max(1)>.004]**2).mean())
 mu*=.13*10**(-14/20)/rms(mu)/np.mean(duck);mix=v2+mu*duck+fx*.62;f=int(.5*SR);mix[-f:]*=np.linspace(1,0,f)[:,None];sf.write('/tmp/l/raw.wav',mix*.7,SR,subtype='FLOAT')
 subprocess.run('ffmpeg -v error -y -i /tmp/l/raw.wav -af "loudnorm=I=-14:TP=-1.3:LRA=9,aresample=48000" -c:a pcm_s24le '+E+'mix.wav',shell=True,check=True);print('ok',N/SR)

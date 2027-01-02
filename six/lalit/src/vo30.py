@@ -5,9 +5,12 @@ from concurrent.futures import ThreadPoolExecutor
 import re
 D='/tmp/w/me/voice_jobs/lalit-d30/';Y=yaml.safe_load(open(D+'reel.yaml'))['lines'];SR=48000
 src=open('/tmp/l/engine/ep30/mk.py').read();C=eval(re.search(r'^C=(\[.*\])$',src,re.M).group(1));assert len(C)==len(Y)==16
+def debuzz(x):   # every Gemini take ends with 0.165 s of junk: loud static, digital silence, loud static. Make it silent (rd heard it as a buzz, 2 Jan 2027)
+    k=len(x)-int(.168*24000);assert np.abs(x[k-240:k]).max()<.05,np.abs(x[k-240:k]).max()
+    x=x.copy();x[k-120:]=0;return x
 out=[np.zeros(int(.05*SR))];t=.05;LN=[];seg=[]
 for i,(y,c) in enumerate(zip(Y,C)):
-    f=f'{D}take1/L{i+1:02d}.wav';x,sr=sf.read(f);x=x if x.ndim==1 else x.mean(1);z=run(f,y['say']);w=z['words'];a=max(0,w[0][1]-.08);b=min(len(x)/sr,w[-1][2]+.28)
+    f=f'{D}take1/L{i+1:02d}.wav';x,sr=sf.read(f);x=x if x.ndim==1 else x.mean(1);x=debuzz(x);z=run(f,y['say']);w=z['words'];a=max(0,w[0][1]-.08);b=min(len(x)/sr,w[-1][2]+.28)
     cps=len(y['say'])/(w[-1][2]-w[0][1]);T=float(np.clip(15.5/cps,1,1.18));print(i+1,'score',z['score'],'%.1f c/s T %.2f'%(cps,T),z['heard'][:70])
     s=x[int(a*sr):int(b*sr)].copy()
     n=int(.01*sr);e=np.array([np.sqrt((s[k:k+n]**2).mean()) for k in range(0,len(s)-n,n)]);q=e<.03*np.percentile(e,98);cuts=[];k=0
