@@ -11,6 +11,8 @@ if job == "next":
     since = (datetime.date.fromisoformat(day) - datetime.date.fromisoformat(q["start"])).days
     daily = q["every_day_from"] <= day <= q["every_day_until"]  # rd, 1 Jan 2027: these reels every day, the 3D stories are on hold
     waiting = [r for r in q["reels"] if not r.get("posted")]
+    # a reel with "on" belongs to one date (Army Day): it goes out on that day, or on the first day after it, never before
+    waiting = [r for r in waiting if r.get("on") and r["on"] <= day] + [r for r in waiting if not r.get("on")]
     if any(r.get("posted") == day for r in q["reels"]):
         print("done: today's reel is already out")
     elif not daily and (since < 0 or since % q["every_days"]):

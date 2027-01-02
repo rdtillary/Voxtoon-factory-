@@ -39,22 +39,6 @@
    "title": "IO ke 5 trap sawaal"
   },
   {
-   "name": "galti-ppdt",
-   "title": "PPDT ki 5 galtiyan"
-  },
-  {
-   "name": "galti-waiting",
-   "title": "SSB waiting room ki 5 galtiyan"
-  },
-  {
-   "name": "galti-piq",
-   "title": "PIQ form ki 5 galtiyan"
-  },
-  {
-   "name": "galti-lecturette",
-   "title": "Lecturette ki 5 galtiyan"
-  },
-  {
    "name": "galti-pitaji",
    "title": "5 galtiyan: family questions"
   },
@@ -65,10 +49,6 @@
   {
    "name": "galti-dobara",
    "title": "5 galtiyan: SSB repeater"
-  },
-  {
-   "name": "galti-command",
-   "title": "5 galtiyan: command task"
   },
   {
    "name": "galti-baithna",
@@ -83,40 +63,12 @@
    "title": "5 galtiyan: current affairs"
   },
   {
-   "name": "galti-armyday",
-   "title": "5 galtiyan: Army ke sawaal"
-  },
-  {
-   "name": "galti-mess",
-   "title": "5 galtiyan: SSB mess"
-  },
-  {
-   "name": "galti-aawaaz",
-   "title": "5 galtiyan: bolne ka tareeka"
-  },
-  {
    "name": "galti-dost",
    "title": "5 galtiyan: personal questions"
   },
   {
-   "name": "galti-srt",
-   "title": "5 galtiyan: SRT"
-  },
-  {
    "name": "galti-parichay",
    "title": "5 galtiyan: introduce yourself"
-  },
-  {
-   "name": "galti-reporting",
-   "title": "5 galtiyan: SSB reporting day"
-  },
-  {
-   "name": "galti-ghar",
-   "title": "5 galtiyan: ghar par taiyari"
-  },
-  {
-   "name": "galti-raat",
-   "title": "5 galtiyan: interview se pehli raat"
   },
   {
    "name": "galti-seedhi",
@@ -127,28 +79,21 @@
    "title": "5 galtiyan: weakness wala sawaal"
   },
   {
-   "name": "galti-wat",
-   "title": "5 galtiyan: WAT"
+   "name": "galti-waiting",
+   "title": "SSB waiting room ki 5 galtiyan"
+  },
+  {
+   "name": "galti-armyday",
+   "title": "5 galtiyan: Army ke sawaal",
+   "on": "2027-01-15"
   },
   {
    "name": "galti-gapyear",
    "title": "5 galtiyan: gap year"
   },
   {
-   "name": "galti-haath",
-   "title": "5 galtiyan: haathon ki bhasha"
-  },
-  {
-   "name": "galti-screenout",
-   "title": "5 galtiyan: screen out hone ke baad"
-  },
-  {
    "name": "galti-fauj",
    "title": "5 galtiyan: Army kyun"
-  },
-  {
-   "name": "galti-gdpart2",
-   "title": "5 galtiyan: GD mein chup"
   },
   {
    "name": "galti-jhooth",
@@ -159,36 +104,24 @@
    "title": "5 galtiyan: padhai ke basic sawaal"
   },
   {
-   "name": "galti-medical",
-   "title": "5 galtiyan: medical"
-  },
-  {
    "name": "galti-ladki",
    "title": "5 galtiyan: girls SSB interview"
+  },
+  {
+   "name": "galti-command",
+   "title": "5 galtiyan: command task"
   },
   {
    "name": "galti-stress",
    "title": "5 galtiyan: stress interview"
   },
   {
-   "name": "galti-coaching",
-   "title": "5 galtiyan: SSB ke jhooth"
-  },
-  {
    "name": "galti-marks",
    "title": "5 galtiyan: kam marks"
   },
   {
-   "name": "galti-ppdt2",
-   "title": "5 galtiyan: PPDT kahani"
-  },
-  {
    "name": "galti-asafalta",
    "title": "5 galtiyan: failure wala sawaal"
-  },
-  {
-   "name": "galti-pehlaraat",
-   "title": "5 galtiyan: SSB ka safar"
   },
   {
    "name": "galti-din",
@@ -199,8 +132,8 @@
    "title": "5 galtiyan: kamre se nikalna"
   },
   {
-   "name": "galti-ladke5",
-   "title": "5 galtiyan: SSB ke 5 ladke"
+   "name": "galti-reporting",
+   "title": "5 galtiyan: SSB reporting day"
   },
   {
    "name": "galti-chai",
@@ -215,24 +148,12 @@
    "title": "5 galtiyan: select nahi hue to"
   },
   {
-   "name": "galti-snake",
-   "title": "5 galtiyan: group obstacle race"
-  },
-  {
-   "name": "galti-aankhein",
-   "title": "5 galtiyan: eye contact"
-  },
-  {
-   "name": "galti-mobile",
-   "title": "5 galtiyan: mobile aur tayyari"
-  },
-  {
    "name": "galti-gaon",
    "title": "5 galtiyan: gaon aur Hindi medium"
   },
   {
-   "name": "galti-conf2",
-   "title": "5 galtiyan: conference mein"
+   "name": "galti-piq",
+   "title": "PIQ form ki 5 galtiyan"
   },
   {
    "name": "galti-ajeeb",
@@ -247,36 +168,24 @@
    "title": "5 galtiyan: jawab na pata ho to"
   },
   {
-   "name": "galti-sd",
-   "title": "5 galtiyan: self description"
+   "name": "galti-srt",
+   "title": "5 galtiyan: SRT"
   },
   {
    "name": "galti-dushman",
    "title": "5 galtiyan: dosti ya niyam"
   },
   {
-   "name": "galti-lec2",
-   "title": "5 galtiyan: lecturette mein body language"
-  },
-  {
    "name": "galti-aakhri",
    "title": "5 galtiyan: interview ka aakhri minute"
-  },
-  {
-   "name": "galti-dress",
-   "title": "5 galtiyan: interview ke kapde"
-  },
-  {
-   "name": "galti-dorm2",
-   "title": "5 galtiyan: dormitory mein"
   },
   {
    "name": "galti-chalaak",
    "title": "5 galtiyan: chalaak sawaal"
   },
   {
-   "name": "galti-gpe",
-   "title": "5 galtiyan: GPE planning"
+   "name": "galti-mess",
+   "title": "5 galtiyan: SSB mess"
   },
   {
    "name": "galti-paise",
@@ -287,48 +196,140 @@
    "title": "5 galtiyan: leadership ka sawaal"
   },
   {
-   "name": "galti-maa",
-   "title": "5 galtiyan: ghar walon ko manana"
-  },
-  {
    "name": "galti-niji",
    "title": "5 galtiyan: niji sawaal"
-  },
-  {
-   "name": "galti-piq2",
-   "title": "5 galtiyan: PIQ form 2"
   },
   {
    "name": "galti-teenshabd",
    "title": "5 galtiyan: 3 shabdon mein khud ko batao"
   },
   {
-   "name": "galti-obstacle",
-   "title": "5 galtiyan: 3 minute 10 obstacles"
+   "name": "galti-ppdt",
+   "title": "PPDT ki 5 galtiyan"
   },
   {
    "name": "galti-yaar",
    "title": "5 galtiyan: dost kaise hain"
   },
   {
+   "name": "galti-yojana",
+   "title": "5 galtiyan: desh ki samasya"
+  },
+  {
+   "name": "galti-nabbe",
+   "title": "5 galtiyan: naya saal, nayi tayyari"
+  },
+  {
+   "name": "galti-raat",
+   "title": "5 galtiyan: interview se pehli raat"
+  },
+  {
+   "name": "galti-wat",
+   "title": "5 galtiyan: WAT"
+  },
+  {
+   "name": "galti-screenout",
+   "title": "5 galtiyan: screen out hone ke baad"
+  },
+  {
+   "name": "galti-medical",
+   "title": "5 galtiyan: medical"
+  },
+  {
+   "name": "galti-lecturette",
+   "title": "Lecturette ki 5 galtiyan"
+  },
+  {
+   "name": "galti-haath",
+   "title": "5 galtiyan: haathon ki bhasha"
+  },
+  {
+   "name": "galti-ghar",
+   "title": "5 galtiyan: ghar par taiyari"
+  },
+  {
+   "name": "galti-coaching",
+   "title": "5 galtiyan: SSB ke jhooth"
+  },
+  {
+   "name": "galti-aankhein",
+   "title": "5 galtiyan: eye contact"
+  },
+  {
+   "name": "galti-ppdt2",
+   "title": "5 galtiyan: PPDT kahani"
+  },
+  {
+   "name": "galti-pehlaraat",
+   "title": "5 galtiyan: SSB ka safar"
+  },
+  {
+   "name": "galti-ladke5",
+   "title": "5 galtiyan: SSB ke 5 ladke"
+  },
+  {
    "name": "galti-didi",
    "title": "5 galtiyan: girls body language"
+  },
+  {
+   "name": "galti-snake",
+   "title": "5 galtiyan: group obstacle race"
+  },
+  {
+   "name": "galti-mobile",
+   "title": "5 galtiyan: mobile aur tayyari"
+  },
+  {
+   "name": "galti-aawaaz",
+   "title": "5 galtiyan: bolne ka tareeka"
+  },
+  {
+   "name": "galti-conf2",
+   "title": "5 galtiyan: conference mein"
+  },
+  {
+   "name": "galti-sd",
+   "title": "5 galtiyan: self description"
+  },
+  {
+   "name": "galti-dress",
+   "title": "5 galtiyan: interview ke kapde"
+  },
+  {
+   "name": "galti-lec2",
+   "title": "5 galtiyan: lecturette mein body language"
+  },
+  {
+   "name": "galti-dorm2",
+   "title": "5 galtiyan: dormitory mein"
+  },
+  {
+   "name": "galti-maa",
+   "title": "5 galtiyan: ghar walon ko manana"
+  },
+  {
+   "name": "galti-gpe",
+   "title": "5 galtiyan: GPE planning"
+  },
+  {
+   "name": "galti-piq2",
+   "title": "5 galtiyan: PIQ form 2"
+  },
+  {
+   "name": "galti-obstacle",
+   "title": "5 galtiyan: 3 minute 10 obstacles"
+  },
+  {
+   "name": "galti-gdpart2",
+   "title": "5 galtiyan: GD mein chup"
   },
   {
    "name": "galti-recommend",
    "title": "5 galtiyan: recommend hone ke baad"
   },
   {
-   "name": "galti-yojana",
-   "title": "5 galtiyan: desh ki samasya"
-  },
-  {
    "name": "galti-garmi",
    "title": "5 galtiyan: interview se pehle"
-  },
-  {
-   "name": "galti-nabbe",
-   "title": "5 galtiyan: naya saal, nayi tayyari"
   }
  ]
 }
