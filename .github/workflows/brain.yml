@@ -1,0 +1,155 @@
+name: Self-learning reels
+# Studies our own reels and viral SSB Shorts (weekly), writes, checks, voices and renders new "5 galtiyan" reels (daily),
+# looks at them and hands the good ones to TR Pilot as trials. Nobody has to do anything. Code and memory: branch below, folder brain/.
+# By hand: "Run workflow", or change brain/RUN on that branch. Stop it: Actions > Self-learning reels > ... > Disable workflow.
+on:
+  schedule:
+    - cron: "23 20 * * *"
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+    inputs:
+      run: {description: "study=auto|yes|no make=N deliver=yes|no", default: "study=auto make=2 deliver=yes"}
+  push:
+    branches: ["claude/project-thread-v66809"]
+    paths: ["brain/RUN"]
+permissions:
+  contents: write
+concurrency: {group: self-learning-reels, cancel-in-progress: false}
+env:
+  BR: claude/project-thread-v66809
+jobs:
+  think:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    outputs:
+      render: ${{ steps.m.outputs.render }}
+      reels: ${{ steps.m.outputs.reels }}
+      deliver: ${{ steps.r.outputs.deliver }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ env.BR }}", sparse-checkout: "brain\naudio\ntools"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/asr
+            /tmp/w/a/anim
+            ~/.cache/ms-playwright
+          key: brain-${{ hashFiles('brain/engine/anims.txt', 'brain/setup.sh') }}
+      - id: r
+        env: {IN: "${{ inputs.run }}"}
+        run: |
+          s="${IN:-study=auto make=2 deliver=yes}"; [ "$GITHUB_EVENT_NAME" = push ] && s=$(cat brain/RUN)
+          echo "asked: $s"; for x in $s; do case $x in study=*|make=*|deliver=*|force=*|watch=*) echo "$x" | tr -cd 'a-z0-9=\n' >> "$GITHUB_OUTPUT";; esac; done
+          stale=$(python3 -c "import json,datetime as d;p='brain/data/playbook.json'
+          try: print('yes' if (d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(json.load(open(p))['updated'])).days>=6 else 'no')
+          except Exception: print('yes')"); echo "stale=$stale" >> "$GITHUB_OUTPUT"
+      - name: Tools
+        run: |
+          for i in 1 2 3; do timeout 300 bash brain/setup.sh voice render && break; sleep 10; done
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          cd /tmp/w; for i in 1 2 3; do timeout 300 npx playwright install --with-deps chromium >/dev/null 2>&1 && break; sleep 10; done; ls node_modules/three/package.json
+      - name: Study
+        if: steps.r.outputs.study == 'yes' || (steps.r.outputs.study == 'auto' && steps.r.outputs.stale == 'yes')
+        continue-on-error: true
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          WATCH: ${{ steps.r.outputs.watch }}
+        run: set -o pipefail; python3 -u brain/brain.py study 2>&1 | tee -a /tmp/log.txt
+      - name: Write, voice and plan
+        id: m
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
+          FORCE: ${{ steps.r.outputs.force }}
+        run: |
+          set -o pipefail; cd /tmp/w; (python3 /tmp/g/serve.py >/dev/null 2>&1 &); sleep 1; cd "$GITHUB_WORKSPACE"
+          python3 -u brain/brain.py make ${{ steps.r.outputs.make }} 2>&1 | tee -a /tmp/log.txt
+      - name: Remember
+        if: always()
+        run: |
+          mkdir -p brain/log; cp /tmp/log.txt "brain/log/think-$(date -u +%a).txt" 2>/dev/null || true; bash brain/save.sh "Brain: study and scripts"
+      - uses: actions/upload-artifact@v4
+        if: steps.m.outputs.reels != '' && steps.m.outputs.reels != '[]'
+        with: {name: plan, path: brain/out, retention-days: 5}
+  render:
+    needs: think
+    if: needs.think.outputs.reels != '' && needs.think.outputs.reels != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include: ${{ fromJson(needs.think.outputs.render) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ env.BR }}", sparse-checkout: brain}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            /tmp/asr
+            /tmp/w/a/anim
+            ~/.cache/ms-playwright
+          key: brain-${{ hashFiles('brain/engine/anims.txt', 'brain/setup.sh') }}
+      - uses: actions/download-artifact@v4
+        with: {name: plan, path: brain/out}
+      - name: Renderer
+        run: |
+          cat > /tmp/setup.sh <<'EOF'
+          set -ex
+          A="-qq -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=3 -o DPkg::Lock::Timeout=60"
+          sudo apt-get update $A || true
+          sudo apt-get install -y $A ffmpeg mesa-vulkan-drivers > /dev/null
+          bash brain/setup.sh render; cp brain/out/${{ matrix.reel }}/*.json /tmp/w/shows/
+          cd /tmp/w; timeout 100 npx playwright install-deps chromium > /dev/null || true
+          npx playwright install chromium > /dev/null
+          EOF
+          for i in 1 2 3; do timeout -k 10 280 bash /tmp/setup.sh && exit 0; echo "setup try $i failed"; sudo pkill -9 apt-get || true; sudo dpkg --configure -a || true
+            sudo grep -rl azure.archive.ubuntu.com /etc/apt | xargs -r sudo sed -i 's/azure\.archive\.ubuntu\.com/archive.ubuntu.com/g'; sleep 5; done; exit 1
+      - name: Frames ${{ matrix.a }}-${{ matrix.b }}
+        env:
+          CHROME_ARGS: "--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist --disable-gpu-sandbox --enable-unsafe-swiftshader"
+        run: |
+          cd /tmp/w; for i in 1 2 3; do timeout 1500 node render.cjs . ${{ matrix.reel }} ${{ matrix.a }} ${{ matrix.b }} && break; sleep 5; done
+          [ "$(ls f/*.jpg | wc -l)" = $(( ${{ matrix.b }} - ${{ matrix.a }} )) ]
+          ffmpeg -v error -y -framerate 30 -start_number ${{ matrix.a }} -i f/%05d.jpg -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset medium -crf 13 -g 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 seg.mp4
+          mkdir -p /tmp/up; mv seg.mp4 /tmp/up/; mv cover*.jpg /tmp/up/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with: {name: "seg-${{ matrix.reel }}-${{ matrix.chunk }}", path: /tmp/up, retention-days: 2}
+  finish:
+    needs: [think, render]
+    if: always() && needs.think.outputs.reels != '' && needs.think.outputs.reels != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        reel: ${{ fromJson(needs.think.outputs.reels) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ env.BR }}", sparse-checkout: brain}
+      - uses: actions/download-artifact@v4
+        with: {name: plan, path: brain/out}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "seg-${{ matrix.reel }}-*", path: segs}
+      - name: Join
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          r=${{ matrix.reel }}; for c in 0 1 2 3 4 5; do [ -s segs/seg-$r-$c/seg.mp4 ] || { echo "part $c missing"; python3 brain/brain.py note $r status="render failed"; bash brain/save.sh "Brain: $r not rendered"; exit 1; }; echo "file 'seg-$r-$c/seg.mp4'" >> segs/l.txt; done
+          ffmpeg -v error -y -f concat -i segs/l.txt -i brain/out/$r/mix.m4a -map 0:v -map 1:a -c:v libx264 -preset slow -crf 25 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart /tmp/brain-$r.mp4
+          cp segs/seg-$r-0/cover*.jpg brain/out/$r/; ls -la /tmp/brain-$r.mp4 brain/out/$r
+      - uses: actions/upload-artifact@v4
+        with: {name: "reel-${{ matrix.reel }}", path: "/tmp/brain-${{ matrix.reel }}.mp4", retention-days: 14}
+      - name: Look, listen, hand over
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
+          GH_TOKEN: ${{ github.token }}
+          DELIVER: ${{ needs.think.outputs.deliver }}
+        run: bash brain/finish.sh ${{ matrix.reel }}

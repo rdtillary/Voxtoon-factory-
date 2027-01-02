@@ -1,0 +1,15 @@
+# Facts a script may use. Anything with a number, a date, a rule or a name that is not here must stay out of the script.
+- SSB is a five-day selection process for officer entries (NDA, CDS, AFCAT, TGC, SSC and others). Candidates stay at the centre.
+- Day 1 is screening: OIR (reasoning test) and PPDT. Whoever does not clear it goes home the same day.
+- PPDT: a hazy picture for 30 seconds, then about 4 minutes to write a story, then each one narrates it, then a group discussion.
+- Day 2 is the psychology test: TAT (11 pictures and one blank, 30 seconds to see, 4 minutes to write), WAT (60 words, 15 seconds each), SRT (60 situations, 30 minutes), Self Description (15 minutes).
+- GTO tests on two days: group discussion, group planning exercise, progressive group task, half group task, individual obstacles, command task, snake race, lecturette, final group task.
+- Individual obstacles: 10 obstacles, 3 minutes. Lecturette: about 3 minutes to prepare and 3 minutes to speak.
+- The personal interview is one officer and one candidate. It usually lasts about 30 to 60 minutes. The officer has read the PIQ form (Personal Information Questionnaire) before.
+- The last day is the conference: all the officers sit together and each candidate goes in for a few minutes. Then the result.
+- Officers look for 15 Officer Like Qualities. Nobody outside gets to see the marks of the single tests.
+- A candidate who is not recommended can come again with the next entry. Many officers were selected on a later attempt.
+- Recommended candidates go for a medical examination. The merit list comes after that.
+- English or Hindi: a candidate may ask the officer politely to answer in Hindi. Clear thinking matters more than perfect English.
+- A candidate who does not know an answer should say so politely ("Sorry sir, I don't know this"). Guessing and lying are the real mistakes.
+- Navy is led by the Chief of the Naval Staff, Army by the Chief of the Army Staff, Air Force by the Chief of the Air Staff. Do NOT name who holds a post today.
