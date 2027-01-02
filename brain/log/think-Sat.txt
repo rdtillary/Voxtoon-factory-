@@ -1,0 +1,133 @@
+YouTube search: 174 videos
+models ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+   gemini-3.8-flash key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.8-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.7-flash key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.7-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.6-flash key 1 TimeoutError
+   gemini-3.5-flash key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+  watched 1 196 s: Secret character test before an SSB officer interview
+  watched 2 287 s: SSB candidate character tested secretly on street before interview
+   gemini-3.5-flash key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.5-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+  watched 3 309 s: Testing human values before the army interview
+  watched 4 316 s: List of numerous military honors and awards received by an officer
+  watched 5 322 s: Drinking culture myth versus reality in the army
+  watched 6 328 s: Parents pinning rank insignia on their newly commissioned military officer son
+  watched 7 338 s: Listing extraordinary military achievements
+  watched 8 350 s: Tricky psychological trap in SSB personal interview
+  watched 9 360 s: Journey from failing exams to entering military service
+  watched 10 370 s: senior cadets checking in on tired juniors after a run
+  watched 11 379 s: salary comparison among Indian paramilitary forces for constables
+  watched 12 389 s: Achieving success to make parents proud
+playbook: {
+ "lessons": [
+  "Mistake and test lists perform exceptionally well, as shown by 'SSB interview ke 5 galat jawab' and 'SSB interview: 5 galtiyan pakdo'.",
+  "Specific PIQ hobbies generate high engagement, proven by 'PIQ mein hobby: Gym'.",
+  "Information reels focusing on grouping or criteria drive strong saves, demonstrated by '15 OLQ, sirf 4 group'.",
+  "Dramatic storytelling or heavy action scenarios without proper setup lead to high skips and poor scores, as seen in '35 pirates, 17 bandhak, 40 ghante'.",
+  "Current affairs and generic discussions with long introductions cause high drop-offs, evidenced by 'Chintu current affairs'.",
+  "Conference and administrative process reels struggle to retain viewers, shown by 'Conference: agar recommend nahi hue toh?'.",
+  "Testing formats with immediate interactive puzzles engage viewers longer, supported by 'OIR: CAT = DBU · DOG = ?'.",
+  "Emotional storytelling about failure and rejection works well when concise, verified by 'Chautha attempt'."
+ ],
+ "avoid": [
+  "Action-heavy adventure stories about piracy or rescue missions that stray from the interview room setting",
+  "Vague or philosophical questions about life after rejection",
+  "Overly long current affairs lectures without a direct interview room context",
+  "Dry administrative announcements regarding call-up letters or station arrival",
+  "Purely emotional personal narratives about family fears without an evaluation angle",
+  "Complex scenarios that cannot be visually represented within an interview room setting"
+ ],
+ "hooks": [
+  "Officer ne pucha yeh sawal, aur candidate ne kar di badi galti.",
+  "Agar aapne PIQ form mein yeh likha, toh interview mein fasoge.",
+  "In 5 galtiyo ki wajah se 90% candidate SSB mein reject hote hain.",
+  "Kya aap bata sakte hain is OIR sawal ka sahi jawab?",
+  "Interviewing officer ke yeh 5 sawal sabse mushkil hote hain.",
+  "Jab officer ne pucha yeh ajeeb sawal, toh candidate chup ho gaya.",
+  "Agar aapne yeh ek jhooth bola, toh selection radd ho jayegi.",
+  "Yeh 5 cheezein interview room mein kabhi mat karna."
+ ],
+ "topics": [
+  "Five mistakes candidates make when explaining their graduation gap",
+  "Officer asks why you failed your previous three SSB attempts",
+  "Five common lies candidates tell about their hobbies in PIQ",
+  "Answering the unexpected question about your biggest failure in life",
+  "Five mistakes while describing your parents profession and income",
+  "Officer tests honesty when asked about past disciplinary actions",
+  "Five reasons candidates fail to justify their career choice in defense",
+  "How to answer questions about your low academic percentage",
+  "Five mistakes made while explaining sports achievements in PIQ",
+  "Officer cross-questions about your role in family responsibilities",
+  "Five red flags officers notice in your body language during interview",
+  "Answering why you chose graduation over immediate NDA entry",
+  "Five mistakes when asked about your strengths and weaknesses",
+  "Officer challenges your knowledge on hometown current affairs",
+  "Five traps to avoid when discussing your close friends",
+  "How to explain a long gap after college without sounding idle",
+  "Five mistakes while narrating your participation in social work",
+  "Officer asks why you want to join forces at a late age",
+  "Five wrong ways to answer questions about your pocket money",
+  "Handling the trick question about your ex-girlfriend or relationship",
+  "Five mistakes when discussing your reading habits and favorite books",
+  "Officer tests your reaction to being insulted during rapid fire",
+  "Five blunders candidates make while explaining their future goals",
+  "How to justify lack of participation in school extracurriculars"
+ ]
+}
+models ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+   gemini-3.8-flash key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.8-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.7-flash key 1 TimeoutError
+   gemini-3.6-flash key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.6-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.5-flash key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.5-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+looks: [{"frames": [{"number": 1, "problem": "arm stretched in an impossible way", "serious": true}, {"number": 4, "problem": "arm twisted in an impossible way", "serious": true}], "best_cover": 0, "cover_problem": "", "overall": 9}, {"frames": [{"number": 1, "problem": "Arm clipping through plant pot", "serious": true}, {"number": 4, "problem": "Twisted wrist/arm artifact", "serious": true}, {"number": 18, "problem": "Missing eyes / closed eye glitch", "serious": true}], "best_cover": 0, "cover_problem": "", "overall": 7}]
+{"ok": false, "problems": ["seen twice: 1.77 s arm stretched in an impossible way; 11.39 s arm twisted in an impossible way"], "cover": 0, "seconds": 67.4, "loudness": -14.1}
+===== stress good -> REJECT
+looks: [{"frames": [{"number": 1, "problem": "mouth open abnormally", "serious": false}, {"number": 19, "problem": "head turned backwards", "serious": true}], "best_cover": -1, "cover_problem": "hand covering the face and eyes half closed", "overall": 8}, {"frames": [{"number": 1, "problem": "none", "serious": false}, {"number": 2, "problem": "none", "serious": false}, {"number": 3, "problem": "none", "serious": false}, {"number": 4, "problem": "none", "serious": false}, {"number": 5, "problem": "none", "serious": false}, {"number": 6, "problem": "none", "serious": false}, {"number": 7, "problem": "none", "serious": false}, {"number": 8, "problem": "none", "serious": false}, {"number": 9, "problem": "none", "serious": false}, {"number": 10, "problem": "none", "serious": false}, {"number": 11, "problem": "none", "serious": false}, {"number": 12, "problem": "none", "serious": false}, {"number": 13, "problem": "none", "serious": false}, {"number": 14, "problem": "none", "serious": false}, {"number": 15, "problem": "none", "serious": false}, {"number": 16, "problem": "none", "serious": false}, {"number": 17, "problem": "none", "serious": false}, {"number": 18, "problem": "none", "serious": false}, {"number": 19, "problem": "head turned backwards", "serious": true}, {"number": 20, "problem": "none", "serious": false}, {"number": 21, "problem": "text over other text", "serious": true}, {"number": 22, "problem": "none", "serious": false}], "best_cover": 0, "cover_problem": "hand covering the whole face", "overall": 8}]
+{"ok": false, "problems": ["seen twice: 56.09 s head turned backwards"], "cover": 0, "seconds": 63.5, "loudness": -14.1}
+===== nabbe good -> REJECT
+looks: [{"frames": [{"number": 1, "problem": "none", "serious": false}, {"number": 2, "problem": "none", "serious": false}, {"number": 3, "problem": "none", "serious": false}, {"number": 4, "problem": "none", "serious": false}, {"number": 5, "problem": "none", "serious": false}, {"number": 6, "problem": "none", "serious": false}, {"number": 7, "problem": "none", "serious": false}, {"number": 8, "problem": "none", "serious": false}, {"number": 9, "problem": "none", "serious": false}, {"number": 10, "problem": "none", "serious": false}, {"number": 11, "problem": "none", "serious": false}, {"number": 12, "problem": "none", "serious": false}, {"number": 13, "problem": "none", "serious": false}, {"number": 14, "problem": "none", "serious": false}, {"number": 15, "problem": "none", "serious": false}, {"number": 16, "problem": "none", "serious": false}, {"number": 17, "problem": "none", "serious": false}, {"number": 18, "problem": "none", "serious": false}, {"number": 19, "problem": "none", "serious": false}, {"number": 20, "problem": "none", "serious": false}, {"number": 21, "problem": "top text overlap", "serious": true}, {"number": 22, "problem": "top text overlap", "serious": true}], "best_cover": 0, "cover_problem": "", "overall": 9}, {"frames": [{"number": 1, "problem": "none", "serious": false}, {"number": 2, "problem": "none", "serious": false}, {"number": 3, "problem": "none", "serious": false}, {"number": 4, "problem": "none", "serious": false}, {"number": 5, "problem": "none", "serious": false}, {"number": 6, "problem": "none", "serious": false}, {"number": 7, "problem": "none", "serious": false}, {"number": 8, "problem": "none", "serious": false}, {"number": 9, "problem": "none", "serious": false}, {"number": 10, "problem": "none", "serious": false}, {"number": 11, "problem": "none", "serious": false}, {"number": 12, "problem": "none", "serious": false}, {"number": 13, "problem": "none", "serious": false}, {"number": 14, "problem": "none", "serious": false}, {"number": 15, "problem": "none", "serious": false}, {"number": 16, "problem": "none", "serious": false}, {"number": 17, "problem": "none", "serious": false}, {"number": 18, "problem": "none", "serious": false}, {"number": 19, "problem": "none", "serious": false}, {"number": 20, "problem": "none", "serious": false}, {"number": 21, "problem": "none", "serious": false}, {"number": 22, "problem": "none", "serious": false}], "best_cover": 0, "cover_problem": "", "overall": 9}]
+{"ok": true, "problems": [], "cover": 0, "seconds": 77.9, "loudness": -14.1}
+===== gaon good -> PASS
+looks: [{"frames": [{"number": 1, "problem": "Red ring around neck area", "serious": false}, {"number": 2, "problem": "No significant fault", "serious": false}, {"number": 3, "problem": "No significant fault", "serious": false}, {"number": 4, "problem": "Arm outstretched unnaturally long", "serious": true}, {"number": 5, "problem": "No significant fault", "serious": false}, {"number": 6, "problem": "No significant fault", "serious": false}, {"number": 7, "problem": "Red ring around neck area", "serious": false}, {"number": 8, "problem": "Arm outstretched unnaturally", "serious": true}, {"number": 9, "problem": "No significant fault", "serious": false}, {"number": 10, "problem": "No significant fault", "serious": false}, {"number": 11, "problem": "Arm outstretched unnaturally", "serious": true}, {"number": 12, "problem": "No significant fault", "serious": false}, {"number": 13, "problem": "No significant fault", "serious": false}, {"number": 14, "problem": "No significant fault", "serious": false}, {"number": 15, "problem": "No significant fault", "serious": false}, {"number": 16, "problem": "No significant fault", "serious": false}, {"number": 17, "problem": "No significant fault", "serious": false}, {"number": 18, "problem": "No significant fault", "serious": false}, {"number": 19, "problem": "Red ring around neck area", "serious": false}, {"number": 20, "problem": "No significant fault", "serious": false}, {"number": 21, "problem": "Floating comment box artifact", "serious": true}, {"number": 22, "problem": "No significant fault", "serious": false}], "best_cover": 0, "cover_problem": "", "overall": 8}, {"frames": [], "best_cover": 0, "cover_problem": "", "overall": 9}]
+{"ok": false, "problems": ["several faults: Arm outstretched unnaturally long; Arm outstretched unnaturally; Arm outstretched unnaturally"], "cover": 0, "seconds": 70.6, "loudness": -14.3}
+===== ladki good -> REJECT
+looks: [{"frames": [{"number": 1, "problem": "none", "serious": false}, {"number": 2, "problem": "none", "serious": false}, {"number": 3, "problem": "none", "serious": false}, {"number": 4, "problem": "arm twisted in impossible way", "serious": true}, {"number": 5, "problem": "upside down picture inside frame", "serious": true}, {"number": 6, "problem": "upside down picture inside frame", "serious": true}, {"number": 7, "problem": "upside down picture inside frame", "serious": true}, {"number": 8, "problem": "upside down picture inside frame", "serious": true}, {"number": 9, "problem": "none", "serious": false}, {"number": 10, "problem": "none", "serious": false}, {"number": 11, "problem": "none", "serious": false}, {"number": 12, "problem": "none", "serious": false}, {"number": 13, "problem": "none", "serious": false}, {"number": 14, "problem": "none", "serious": false}, {"number": 15, "problem": "none", "serious": false}, {"number": 16, "problem": "none", "serious": false}, {"number": 17, "problem": "none", "serious": false}, {"number": 18, "problem": "eyes closed awkwardly", "serious": false}, {"number": 19, "problem": "none", "serious": false}, {"number": 20, "problem": "none", "serious": false}, {"number": 21, "problem": "none", "serious": false}, {"number": 22, "problem": "none", "serious": false}], "best_cover": 0, "cover_problem": "", "overall": 4}, {"frames": [{"number": 1, "problem": "normal pose", "serious": false}, {"number": 2, "problem": "normal pose", "serious": false}, {"number": 3, "problem": "normal pose", "serious": false}, {"number": 4, "problem": "impossible twisted arm", "serious": true}, {"number": 5, "problem": "upside-down head overlay glitch", "serious": true}, {"number": 6, "problem": "upside-down head overlay glitch", "serious": true}, {"number": 7, "problem": "upside-down head overlay glitch", "serious": true}, {"number": 8, "problem": "upside-down head overlay glitch", "serious": true}, {"number": 9, "problem": "normal pose", "serious": false}, {"number": 10, "problem": "normal pose", "serious": false}, {"number": 11, "problem": "normal pose", "serious": false}, {"number": 12, "problem": "normal pose", "serious": false}, {"number": 13, "problem": "normal pose", "serious": false}, {"number": 14, "problem": "normal pose", "serious": false}, {"number": 15, "problem": "normal pose", "serious": false}, {"number": 16, "problem": "normal pose", "serious": false}, {"number": 17, "problem": "normal pose", "serious": false}, {"number": 18, "pr
+{"ok": false, "problems": ["seen twice: 11.39 s arm twisted in impossible way; 14.6 s upside down picture inside frame; 17.81 s upside down picture inside frame; 21.02 s upside down picture inside frame; 24.23 s upside down picture inside frame", "overall too low"], "cover": 0, "seconds": 67.4, "loudness": -14.1}
+===== stress upside -> REJECT
+looks: [{"frames": [{"number": 1, "problem": "mouth texture error", "serious": false}, {"number": 19, "problem": "head turned backwards", "serious": true}], "best_cover": -1, "cover_problem": "hand covering the face", "overall": 8}, {"frames": [{"number": 1, "problem": "weird mouth expression", "serious": false}, {"number": 2, "problem": "no fault", "serious": false}, {"number": 3, "problem": "no fault", "serious": false}, {"number": 4, "problem": "clipped picture inset over text", "serious": true}, {"number": 5, "problem": "clipped picture inset over text", "serious": true}, {"number": 6, "problem": "clipped picture inset over text", "serious": true}, {"number": 7, "problem": "clipped picture inset over text", "serious": true}, {"number": 8, "problem": "clipped picture inset over text", "serious": true}, {"number": 9, "problem": "clipped picture inset over text", "serious": true}, {"number": 10, "problem": "clipped picture inset over text", "serious": true}, {"number": 11, "problem": "no fault", "serious": false}, {"number": 12, "problem": "no fault", "serious": false}, {"number": 13, "problem": "no fault", "serious": false}, {"number": 14, "problem": "no fault", "serious": false}, {"number": 15, "problem": "no fault", "serious": false}, {"number": 16, "problem": "no fault", "serious": false}, {"number": 17, "problem": "no fault", "serious": false}, {"number": 18, "problem": "no fault", "serious": false}, {"number": 19, "problem": "head turned backwards", "serious": true}, {"number": 20, "problem": "no fault", "serious": false}, {"number": 21, "problem": "no fault", "serious": false}, {"number": 22, "problem": "no fault", "serious": false}], "best_cover": -1, "cover_problem": "hand covering face", "overall": 6}]
+{"ok": false, "problems": ["seen twice: 56.09 s head turned backwards", "no usable cover"], "cover": -1, "seconds": 63.5, "loudness": -14.1}
+===== nabbe textcut -> REJECT
+looks: [{"frames": [{"number": 1, "problem": "none", "serious": false}, {"number": 2, "problem": "none", "serious": false}, {"number": 3, "problem": "none", "serious": false}, {"number": 4, "problem": "none", "serious": false}, {"number": 5, "problem": "ui overlap on face", "serious": true}, {"number": 6, "problem": "ui overlap on face", "serious": true}, {"number": 7, "problem": "ui overlap on face", "serious": true}, {"number": 8, "problem": "ui overlap on face", "serious": true}, {"number": 9, "problem": "ui overlap on face", "serious": true}, {"number": 10, "problem": "none", "serious": false}, {"number": 11, "problem": "none", "serious": false}, {"number": 12, "problem": "none", "serious": false}, {"number": 13, "problem": "none", "serious": false}, {"number": 14, "problem": "none", "serious": false}, {"number": 15, "problem": "none", "serious": false}, {"number": 16, "problem": "none", "serious": false}, {"number": 17, "problem": "none", "serious": false}, {"number": 18, "problem": "none", "serious": false}, {"number": 19, "problem": "none", "serious": false}, {"number": 20, "problem": "none", "serious": false}, {"number": 21, "problem": "none", "serious": false}, {"number": 22, "problem": "none", "serious": false}], "best_cover": 0, "cover_problem": "", "overall": 8}, {"frames": [{"number": 1, "problem": "none", "serious": false}, {"number": 2, "problem": "none", "serious": false}, {"number": 3, "problem": "none", "serious": false}, {"number": 4, "problem": "none", "serious": false}, {"number": 5, "problem": "video glitch covering the head", "serious": true}, {"number": 6, "problem": "video glitch covering the face", "serious": true}, {"number": 7, "problem": "video glitch covering the head", "serious": true}, {"number": 8, "problem": "video glitch covering the face", "serious": true}, {"number": 9, "problem": "video glitch covering the head", "serious": true}, {"number": 10, "problem": "none", "serious": false}, {"number": 11, "problem": "none", "serious": false}, {"number": 12, "problem": "none", "serious": false}, {"number": 13, "problem": "none", "serious": false}, {"number": 14, "problem": "none", "serious": false}, {"number": 15, "problem": "none", "serious": false}, {"number": 16, "problem": "none", "serious": false}, {"number": 17, "problem": "none", "serious": false}, {"number": 18, "problem": "none", "serious": false}, {"number": 19, "problem": "none", "serious": false}, {"number": 20, "problem": "none", "serious": false}, {"number": 21, "problem
+{"ok": false, "problems": ["seen twice: 16.89 s ui overlap on face; 20.6 s ui overlap on face; 24.31 s ui overlap on face; 28.02 s ui overlap on face; 31.73 s ui overlap on face"], "cover": 0, "seconds": 77.9, "loudness": -14.1}
+===== gaon hole -> REJECT
+waiting 0 being made 0 -> make 1
+models ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+idea winner : Hook: The interviewing officer leans forward and asks, 'Din bhar phone mein kya karte ho, sach batana?' The reel details five terrible answers candidates give about mobile screen time and social media: claiming zero social media presence, pretending they only watch educational videos for 8 hours, ma
+   gemini-3.8-flash key 1 TimeoutError
+  try 1: hook 7 useful 6 hindi 8 share 6; 2 remarks
+  try 2: all text together is 1017 letters; it must be 820 to 970
+   gemini-3.7-flash key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+   gemini-3.7-flash key 2 TimeoutError
+   gemini-3.6-flash key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.6-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.5-flash key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.5-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+  try 3: hook 8 useful 8 hindi 9 share 7; 2 remarks
+  try 4: all text together is 1067 letters; it must be 820 to 970
+  try 5: all text together is 732 letters; it must be 820 to 970
+  try 6: all text together is 1154 letters; it must be 820 to 970
+idea viral : Officer and candidate in the interview room discussing five mistakes candidates make when explaining their graduation gap, hook: Officer points at the gap in the marksheet and asks why the candidate wasted two years, structure: Officer grills the candidate, candidate gives defensive excuses, and nar
+  try 1: hook 8 useful 9 hindi 9 share 8; 0 remarks
+Traceback (most recent call last):
+  File "/home/runner/work/Voxtoon-factory-/Voxtoon-factory-/brain/brain.py", line 373, in <module>
+    elif a[0] == "make": make(int(a[1]) if len(a) > 1 else 2)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Voxtoon-factory-/Voxtoon-factory-/brain/brain.py", line 307, in make
+    t = dsl(s, model, vc); open(f"{B}/scripts/{name}.txt", "w", encoding="utf8").write(t); open(f"/tmp/g/r/{name}.txt", "w", encoding="utf8").write(t); used.append(s["topic"])
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/Voxtoon-factory-/Voxtoon-factory-/brain/scripts/gap.txt'
