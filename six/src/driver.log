@@ -1,0 +1,33 @@
+afcat-dates afcat-dates n score -0.117 chars/s 20.0
+  CHECK line 14 Comment karo *PRO*, 27.6 c/s thin 0.00
+  CHECK line 15 link *DM* mein. 31.2 c/s thin 0.00
+afcat-dates 30.1 s
+afcat-dates mix ok
+-rw-r--r-- 1 root root 7095569 Jan  2 08:38 ../out/afcat-dates.mp4
+ 
+pro-pehla-interview pro-pehla-interview n score -0.281 chars/s 21.1
+pro-pehla-interview c score -0.078 chars/s 12.9
+pro-pehla-interview i score -0.17 chars/s 18.5
+  CHECK line 13 link *DM* mein bhej dunga. 29.8 c/s thin 0.00
+pro-pehla-interview 28.3 s
+pro-pehla-interview mix ok
+-rw-r--r-- 1 root root 11615745 Jan  2 08:39 ../out/pro-pehla-interview.mp4
+ 
+afcat-negative afcat-negative n score -0.166 chars/s 18.7
+afcat-negative 27.1 s
+afcat-negative mix ok
+-rw-r--r-- 1 root root 6628404 Jan  2 08:40 ../out/afcat-negative.mp4
+ 
+nda-maths4 nda-maths4 n score -0.426 chars/s 19.0
+  CHECK line 10 *SSB Arena Pro* mein khulte hain, 27.4 c/s thin 0.33
+nda-maths4 27.2 s
+nda-maths4 mix ok
+-rw-r--r-- 1 root root 6801252 Jan  2 08:43 ../out/nda-maths4.mp4
+ 
+cds-unit cds-unit n score -0.192 chars/s 20.3
+  CHECK line 12 *₹99* mahina. 27.5 c/s thin 0.00
+  CHECK line 14 link *DM* mein. 28.8 c/s thin 0.00
+cds-unit 32.6 s
+cds-unit mix ok
+-rw-r--r-- 1 root root 7277773 Jan  2 08:44 ../out/cds-unit.mp4
+ 

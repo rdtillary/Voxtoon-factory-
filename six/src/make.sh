@@ -1,0 +1,2 @@
+# make.sh NAME [workers] : voice -> finished reel out/NAME.mp4
+cd /tmp/k; n=$1; python3 prep.py $n && python3 mix.py $n && cd web && node render.cjs $n video ${2:-3} && mkdir -p ../out && ffmpeg -v error -y -f concat -safe 0 -i /tmp/k/$n.txt -i $n.mix.wav -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest ../out/$n.mp4 && rm -f /tmp/k/$n.p*.mp4 /tmp/k/$n.txt && ls -la ../out/$n.mp4
