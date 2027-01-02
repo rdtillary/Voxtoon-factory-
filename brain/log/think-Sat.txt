@@ -1,60 +1,59 @@
-waiting 0 being made 0 -> make 2
+waiting 1 being made 0 -> make 2
 models ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite-preview']
    gemini-3.8-flash key 7 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.8-flash key 5 TimeoutError
+   gemini-3.8-flash key 4 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
    gemini-3.7-flash key 4 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.7-flash key 6 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.6-flash key 5 TimeoutError
-idea viral : The IO sets a subtle psychological trap by asking the candidate about their biggest life regret. The hook captures the officer leaning in after a relaxed conversation to spring the question. The candidate reveals five fatal mistakes: blaming external factors, claiming to have zero regrets, sharing o
-  try 1: line 2: title has 36 letters, at most 30; line 7: text may only have Devanagari letters and । , ! ? - : remove '...'; write numbers as words and short forms like आई-ओ, एस-एस-बी, पी-आई-क्यू; line 10: beat 'breathe@s' is not in the list; officer must speak at least 2 lines, together at least 60 letter
-  try 2: hook 8 useful 8 hindi 8 share 8; 0 remarks
-  key #2: HTTP 429 {
-   n score -0.087 chars/s 15.2 | ; c score -0.058 chars/s 18.7 | ; i score -0.107 chars/s 18.6 | ; regret seconds 71.1;  
-   gemini-3.5-flash key 6 TimeoutError
-   heard n: 0.98 []
-   heard c: 0.99 []
-   gemini-3.8-flash key 5 TimeoutError
-   gemini-3.7-flash key 6 TimeoutError
-   heard i: 0.99 []
-   regret 16 1008 0;     I:         -14.3 LUFS;     Peak:       -1.3 dBFS; music/voice dB -14.086433517478289; regret 10.48 [(9.866666666666667, 10.48, 'sad@m'), (9.4, 45.96, 'scratch@m'), (8.95, 18.54, 'proud@m'), (8.916666666666666, 29.05, 'worry@m'), (8.533333333333333, 39.28, 'sad@c')]; 
-   gemini-3.6-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.6-flash key 5 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-idea winner : Five mistakes candidates make when explaining their graduation gap in the SSB interview room.
-   gemini-3.5-flash-lite key 6 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.5-flash-lite key 4 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-  try 1: line 10: beat 'nervous@s' is not in the list; officer must speak at least 2 lines, together at least 60 letters
-  try 2: all text together is 1096 letters; it must be 820 to 970: cut about 176 letters, shorten the longest lines and keep everything else word for word; line 2: title has 33 letters, at most 30
-  try 3: hook 8 useful 6 hindi 9 share 7; 6 remarks
-  try 4: line 4: beat 'nervous@s' is not in the list
-  try 5: hook 6 useful 5 hindi 7 share 5; 6 remarks
-  try 6: hook 8 useful 9 hindi 8 share 7; 4 remarks
-  try 7: hook 8 useful 9 hindi 8 share 8; 4 remarks
-  try 8: hook 8 useful 9 hindi 8 share 7; 4 remarks
-idea fresh : Five mistakes candidates make while describing their parents profession and income. Hook: 'Why do you sound embarrassed about your father’s occupation?' Mistake 1: Undervaluing manual labor. Mistake 2: Giving vague income figures. Mistake 3: Showing dependency instead of gratitude. Mistake 4: Hiding
-  try 1: line 6: the first beat needs a camera (@); line 8: the first beat needs a camera (@); line 10: the first beat needs a camera (@); line 13: text may only have Devanagari letters and । , ! ? - : remove 'v'; write numbers as words and short forms like आई-ओ, एस-एस-बी, पी-आई-क्यू; officer must speak at l
-  try 2: all text together is 1042 letters; it must be 820 to 970: cut about 122 letters, shorten the longest lines and keep everything else word for word; line 10: beat 'i.calm@o' is not in the list
-  try 3: line 10: beat 'i.calm@i' is not in the list
-  try 4: line 10: the first beat needs a camera (@)
-  try 5: hook 7 useful 8 hindi 8 share 7; 4 remarks
-  try 6: all text together is 1060 letters; it must be 820 to 970: cut about 140 letters, shorten the longest lines and keep everything else word for word
-  try 7: officer must speak at least 2 lines, together at least 60 letters
-  try 8: hook 7 useful 8 hindi 7 share 6; 5 remarks
-idea winner : Five mistakes candidates make while explaining their sports achievements in PIQ. Hook: SSB Interview mein Sports ka sach kya hai? The five mistakes are: exaggerating your role in a team, failing to mention the level of competition, lying about participation dates, showing no depth in tactical knowle
-  try 1: line 5: the first beat needs a camera (@); line 10: the first beat needs a camera (@); line 13: the first beat needs a camera (@)
-  try 2: line 11: the first beat needs a camera (@); line 13: beat 'good@c@j' is not in the list
-  try 3: line 11: beat 'i.calm@c' is not in the list
-  try 4: line 11: the first beat needs a camera (@)
-  try 5: hook 8 useful 7 hindi 9 share 7; 7 remarks
-  try 6: hook 7 useful 6 hindi 7 share 6; 9 remarks
-  try 7: hook 7 useful 6 hindi 8 share 6; 5 remarks
-  try 8: hook 8 useful 6 hindi 9 share 7; 4 remarks
-idea viral : Five mistakes candidates make when explaining their career switch from corporate to Army; hook: 'Your resume shows a high salary, why quit now?' followed by five points like over-dramatizing sacrifices or lacking clarity on specific service benefits.
-  try 1: all text together is 1226 letters; it must be 820 to 970: cut about 306 letters, shorten the longest lines and keep everything else word for word; officer must speak at least 2 lines, together at least 60 letters; slug: one word, 3 to 14 small Latin letters
+   gemini-3.7-flash key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.6-flash key 1 TimeoutError
+   gemini-3.5-flash key 5 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.5-flash key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+   gemini-3.5-flash key 3 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+idea winner : SSB interview ke 5 galat jawab: Graduation gap
+  try 1: all text together is 1028 letters; it must be 820 to 970: cut about 108 letters, shorten the longest lines and keep everything else word for word; officer must speak at least 2 lines, together at least 60 letters
   try 2: officer must speak at least 2 lines, together at least 60 letters
-  try 3: all text together is 1083 letters; it must be 820 to 970: cut about 163 letters, shorten the longest lines and keep everything else word for word
-  try 4: hook 7 useful 6 hindi 8 share 6; 6 remarks
-  try 5: all text together is 1035 letters; it must be 820 to 970: cut about 115 letters, shorten the longest lines and keep everything else word for word
-  try 6: hook 8 useful 8 hindi 7 share 7; 4 remarks
-  try 7: all text together is 1104 letters; it must be 820 to 970: cut about 184 letters, shorten the longest lines and keep everything else word for word; line 15: text may only have Devanagari letters and । , ! ? - : remove 'PIQ'; write numbers as words and short forms like आई-ओ, एस-एस-बी, पी-आई-क्यू
-  try 8: hook 8 useful 9 hindi 8 share 7; 4 remarks
-made: ['regret']
+  try 3: officer must speak at least 2 lines, together at least 60 letters
+  try 4: officer must speak at least 2 lines, together at least 60 letters
+  try 5: officer must speak at least 2 lines, together at least 60 letters
+  try 6: officer must speak at least 2 lines, together at least 60 letters
+  try 7: officer must speak at least 2 lines, together at least 60 letters
+  try 8: officer must speak at least 2 lines, together at least 60 letters
+idea fresh : Five mistakes candidates make when explaining their graduation gap, featuring an intense officer cross-questioning the candidate on wasted years, and the candidate nervously making excuses about health or laziness instead of constructive upskilling.
+  try 1: line 5: beat 'sweat@c' is not in the list; line 11: beat 'dash@c' is not in the list; officer must speak at least 2 lines, together at least 60 letters
+  try 2: officer must speak at least 2 lines, together at least 60 letters
+  try 3: officer must speak at least 2 lines, together at least 60 letters
+  try 4: officer must speak at least 2 lines, together at least 60 letters
+  try 5: officer must speak at least 2 lines, together at least 60 letters
+  try 6: officer must speak at least 2 lines, together at least 60 letters
+  try 7: officer must speak at least 2 lines, together at least 60 letters
+  try 8: officer must speak at least 2 lines, together at least 60 letters
+idea winner : SSB interview ke 5 galat jawab: Career choice in defense. Officer asks why you chose defense after a tech degree. 1. Saying it was parents' dream instead of personal calling. 2. Claiming salary and job security are top priorities. 3. Faking extreme patriotism with rehearsed movie dialogues. 4. Blami
+  try 1: all text together is 1120 letters; it must be 820 to 970: cut about 200 letters, shorten the longest lines and keep everything else word for word; officer must speak at least 2 lines, together at least 60 letters
+  try 2: officer must speak at least 2 lines, together at least 60 letters
+  try 3: officer must speak at least 2 lines, together at least 60 letters
+  try 4: officer must speak at least 2 lines, together at least 60 letters
+  try 5: officer must speak at least 2 lines, together at least 60 letters
+  try 6: officer must speak at least 2 lines, together at least 60 letters
+  try 7: officer must speak at least 2 lines, together at least 60 letters
+  try 8: officer must speak at least 2 lines, together at least 60 letters
+idea viral : Officer asks why you failed your previous three SSB attempts, and the candidate gives five wrong defense mechanisms instead of accepting reality.
+  try 1: all text together is 1085 letters; it must be 820 to 970: cut about 165 letters, shorten the longest lines and keep everything else word for word; line 7: beat 'complain@c' is not in the list; line 11: beat 'down@c' is not in the list; line 12: beat 'down@s' is not in the list; officer must speak at
+  try 2: line 11: beat 'shrugg@c' is not in the list; officer must speak at least 2 lines, together at least 60 letters
+  try 3: officer must speak at least 2 lines, together at least 60 letters
+  try 4: all text together is 1059 letters; it must be 820 to 970: cut about 139 letters, shorten the longest lines and keep everything else word for word
+  try 5: all text together is 1025 letters; it must be 820 to 970: cut about 105 letters, shorten the longest lines and keep everything else word for word
+  try 6: hook 8 useful 9 hindi 9 share 8; must fix 0, wishes 0 
+   n score -0.071 chars/s 15.9 | ; c score -0.045 chars/s 19.8 | ; i score -0.1 chars/s 20.2 | ; attempt seconds 72.0;  
+   heard n: 0.99 []
+   heard c: 1.00 []
+   heard i: 1.00 []
+   attempt 17 1008 0;     I:         -14.3 LUFS;     Peak:       -1.3 dBFS; music/voice dB -13.96269217669035; attempt 26.86 [(9.216666666666667, 26.86, 'sad@m'), (7.766666666666667, 35.56, 'point@m'), (7.616666666666666, 20.68, 'deny@m'), (7.216666666666667, 28.2, 'nervous@c'), (7.066666666666666, 45.35, 'stammer@m')]; 
+idea winner : SSB interview ke 5 galat jawab: Sports achievements mein jhooth. Officer asks candidate about their sports certificates, and the candidate names a sport they never actually played.
+  try 1: all text together is 1217 letters; it must be 820 to 970: cut about 297 letters, shorten the longest lines and keep everything else word for word; line 6: beat 'sweat@c' is not in the list
+  try 2: hook 8 useful 9 hindi 9 share 8; must fix 0, wishes 0 
+  key #1: HTTP 429 {
+   n score -0.094 chars/s 15.6 | ; c score -0.078 chars/s 20.3 | ; i score -0.146 chars/s 21.2 | ; sports seconds 68.7;  
+   heard n: 0.97 []
+   heard c: 0.98 []
+   heard i: 0.97 []
+   sports 18 985 0;     I:         -14.2 LUFS;     Peak:       -1.3 dBFS; music/voice dB -14.033287991326926; sports 21.01 [(9.966666666666667, 21.01, 'scratch@m'), (8.183333333333334, 37.58, 'floor@m'), (7.966666666666667, 22.26, 'nervous@c'), (7.616666666666666, 46.3, 'deny@m'), (7.6, 29.84, 'argue@c')]; 
+made: ['attempt', 'sports']

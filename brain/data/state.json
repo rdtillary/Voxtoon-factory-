@@ -42,6 +42,48 @@
     "would_share": 8
    },
    "handed": "2027-01-02T10:57:55+00:00"
+  },
+  "attempt": {
+   "status": "made",
+   "day": "2027-01-02T11:06:39+00:00",
+   "topic": "Reasons for failing previous SSB attempts",
+   "title": "5 galtiyan: pichle attempt",
+   "seconds": 72.035,
+   "tags": {
+    "topic": "Reasons for failing previous SSB attempts",
+    "setting": "io",
+    "hook": "Why you failed previous attempts",
+    "mix": "viral",
+    "like": "Tricky psychological trap in SSB personal interview",
+    "look": "hero=c31"
+   },
+   "judge": {
+    "hook": 8,
+    "useful": 9,
+    "natural_hindi": 9,
+    "would_share": 8
+   }
+  },
+  "sports": {
+   "status": "made",
+   "day": "2027-01-02T11:08:33+00:00",
+   "topic": "Sports achievements in SSB interview",
+   "title": "5 galtiyan: sports certificates mein jhooth",
+   "seconds": 68.703,
+   "tags": {
+    "topic": "Sports achievements in SSB interview",
+    "setting": "io",
+    "hook": "Jhootha certificate fasata hai.",
+    "mix": "winner",
+    "like": "SSB interview ke 5 galat jawab",
+    "look": "io"
+   },
+   "judge": {
+    "hook": 8,
+    "useful": 9,
+    "natural_hindi": 9,
+    "would_share": 8
+   }
   }
  }
 }
