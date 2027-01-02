@@ -1,0 +1,5 @@
+models ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+   gemini-3.8-flash key 7 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.8-flash key 5 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+  cover: {'best': 3, 'why': 'Cover 3 features a clear, expressive face mid-response that conveys the tension of answering an interview question. The iconic SSB chest number is fully visible, and the Hindi text is sharp, complete, and unobstructed.'}
+{"ok": true, "problems": [], "cover": 3, "seconds": 71.1, "loudness": -14.3}
