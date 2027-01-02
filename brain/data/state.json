@@ -20,6 +20,27 @@
     "natural_hindi": 9,
     "would_share": 8
    }
+  },
+  "regret": {
+   "status": "made",
+   "day": "2027-01-02T10:34:54+00:00",
+   "topic": "Answering the biggest regret question in SSB interview",
+   "title": "5 galtiyan: sabse bada afsoos",
+   "seconds": 71.108,
+   "tags": {
+    "topic": "Answering the biggest regret question in SSB interview",
+    "setting": "io",
+    "hook": "Officer asks biggest life regret",
+    "mix": "viral",
+    "like": "Tricky psychological trap in SSB personal interview",
+    "look": "io=io2"
+   },
+   "judge": {
+    "hook": 8,
+    "useful": 8,
+    "natural_hindi": 8,
+    "would_share": 8
+   }
   }
  }
 }

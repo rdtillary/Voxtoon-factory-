@@ -1,94 +1,60 @@
+waiting 0 being made 0 -> make 2
 models ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite-preview']
-   gemini-3.8-flash key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
-   gemini-3.8-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.8-flash key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.8-flash key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
-   gemini-3.8-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.8-flash key 3 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.7-flash key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
-   gemini-3.7-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.7-flash key 3 TimeoutError
-   gemini-3.6-flash key 1 TimeoutError
-  look 2, 63.4 s: text broken (three candidates with top text cut off)
-  cover: {'best': 0, 'why': 'Cover 0 has a clear face with an expressive concern, no hand obscuring the face, and the text overlay is complete, high-contrast, and easy to read.'}
-{"ok": true, "problems": [], "cover": 0, "seconds": 67.4, "loudness": -14.1}
-===== stress good -> PASS
-   gemini-3.5-flash key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
-   gemini-3.5-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.5-flash key 3 TimeoutError
-  look 1, 56.09 s: impossible body (neck twisted backwards awkwardly)
-  look 1, 59.5 s: text broken (title text overlapping near top)
-  look 2, 56.09 s: impossible body (man with impossible head twist)
-  cover: {'best': -1, 'why': 'The cover shows a hand covering a significant portion of the face, violating the criteria that the face must be clear and unobstructed by hands.'}
-{"ok": true, "problems": [], "cover": -1, "seconds": 63.5, "loudness": -14.1}
-===== nabbe good -> PASS
-   gemini-3.5-flash-lite key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.5-flash-lite key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-  cover: {'best': 0, 'why': "Cover 0 features a clear, unobstructed view of the candidate's face with a serious expression suitable for an SSB interview context. The text is legible, well-positioned, and does not overlap with the subject's face."}
-{"ok": true, "problems": [], "cover": 0, "seconds": 77.9, "loudness": -14.1}
-===== gaon good -> PASS
-   gemini-3.1-flash-lite-preview key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
-  cover: {'best': 0, 'why': "Cover 0 features a clear, unobstructed view of the subject's face with a focused expression, and the text is legible and well-positioned, meeting all the specified criteria."}
-{"ok": true, "problems": [], "cover": 0, "seconds": 70.6, "loudness": -14.3}
-===== ladki good -> PASS
-   gemini-3.8-flash key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
-   gemini-3.8-flash key 2 TimeoutError
-  look 1, 14.6 s: upside down (Upside-down image pasted over person)
-  look 1, 14.6 s: something pasted over the picture (Upside-down image pasted over person)
-  look 1, 17.81 s: upside down (Inverted image pasted over upper head)
-  look 1, 17.81 s: something pasted over the picture (Inverted image pasted over upper head)
-   gemini-3.7-flash key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
-   gemini-3.7-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-   gemini-3.7-flash key 3 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
-  look 2, 14.6 s: upside down (Upside down face pasted over the main person.)
-  look 2, 14.6 s: something pasted over the picture (Upside down face pasted over the main person.)
-  look 2, 17.81 s: upside down (Upside down face pasted over the main person.)
-  look 2, 17.81 s: something pasted over the picture (Upside down face pasted over the main person.)
-  look 1, 21.02 s: upside down (An upside-down image is pasted over the person.)
-  look 1, 21.02 s: something pasted over the picture (An upside-down image is pasted over the person.)
-  look 1, 24.23 s: upside down (An upside-down face is pasted over the person.)
-  look 1, 24.23 s: something pasted over the picture (An upside-down face is pasted over the person.)
-  look 2, 21.02 s: upside down (An upside-down image is pasted over the person.)
-  look 2, 21.02 s: something pasted over the picture (An upside-down image is pasted over the person.)
-  look 2, 24.23 s: upside down (An upside-down face is pasted over the person.)
-  look 2, 24.23 s: something pasted over the picture (An upside-down face is pasted over the person.)
-  cover: {'best': 0, 'why': "The image features a clear, unobstructed view of the character's face with a focused expression, and the text is legible and well-positioned, meeting all the specified criteria."}
-{"ok": false, "problems": ["upside down: 14.6 s, 17.81 s, 21.02 s, 24.23 s", "something pasted over the picture: 14.6 s, 17.81 s, 21.02 s, 24.23 s"], "cover": 0, "seconds": 67.4, "loudness": -14.1}
-===== stress upside -> REJECT
-  look 1, 10.73 s: something pasted over the picture (Duplicate image pasted over the lower half.)
-  look 1, 10.73 s: text broken (Duplicate image pasted over the lower half.)
-  look 1, 13.76 s: something pasted over the picture (Duplicate image pasted over the lower half.)
-  look 1, 13.76 s: text broken (Duplicate image pasted over the lower half.)
-  look 1, 16.78 s: something pasted over the picture (Duplicate image pasted over the lower half.)
-  look 1, 16.78 s: text broken (Duplicate image pasted over the lower half.)
-  look 2, 10.73 s: something pasted over the picture (Duplicate image pasted over the lower half.)
-  look 2, 13.76 s: something pasted over the picture (Duplicate image pasted over the lower half.)
-  look 2, 16.78 s: something pasted over the picture (Duplicate image pasted over the lower half.)
-  look 1, 19.81 s: something pasted over the picture (A second copy of the lower body is pasted.)
-  look 1, 22.83 s: something pasted over the picture (A second copy of the lower body is pasted.)
-  look 1, 25.85 s: something pasted over the picture (A second copy of the lower body is pasted.)
-  look 1, 28.88 s: something pasted over the picture (A second copy of the lower body is pasted.)
-  look 2, 19.81 s: something pasted over the picture (A second copy of the lower body is pasted over.)
-  look 2, 22.83 s: something pasted over the picture (A second copy of the lower body is pasted over.)
-  look 2, 25.85 s: something pasted over the picture (A second copy of the lower body is pasted over.)
-  look 2, 28.88 s: something pasted over the picture (A second copy of the lower body is pasted over.)
-  cover: {'best': -1, 'why': 'The provided image has a hand covering the face, which violates the requirement for a clear face without obstruction.'}
-{"ok": false, "problems": ["something pasted over the picture: 10.73 s, 13.76 s, 16.78 s, 19.81 s, 22.83 s, 25.85 s, 28.88 s"], "cover": -1, "seconds": 63.5, "loudness": -14.1}
-===== nabbe textcut -> REJECT
-  look 1, 16.89 s: something pasted over the picture (Large square block covering the man's face.)
-  look 1, 20.6 s: something pasted over the picture (Large square block covering the man's face.)
-  look 2, 16.89 s: something pasted over the picture (A square block covers the man's face.)
-  look 2, 16.89 s: text broken (A square block covers the man's face.)
-  look 2, 20.6 s: something pasted over the picture (A square block covers the man's face.)
-  look 2, 20.6 s: text broken (A square block covers the man's face.)
-  look 1, 24.31 s: something pasted over the picture (A square block is pasted over the person's face.)
-  look 1, 28.02 s: something pasted over the picture (A square block is pasted over the person's chest.)
-  look 1, 31.73 s: something pasted over the picture (A square block is pasted over the person's face.)
-  look 2, 24.31 s: something pasted over the picture (A square block is pasted over the person's face.)
-  look 2, 28.02 s: something pasted over the picture (A square block is pasted over the person's chest.)
-  look 2, 31.73 s: something pasted over the picture (A square block is pasted over the person's face.)
-  cover: {'best': 0, 'why': "Cover 0 features a clear, unobstructed view of the candidate's face with a serious expression suitable for an SSB interview context. The text is legible, well-placed, and does not interfere with the subject."}
-{"ok": false, "problems": ["something pasted over the picture: 16.89 s, 20.6 s, 24.31 s, 28.02 s, 31.73 s"], "cover": 0, "seconds": 77.9, "loudness": -14.1}
-===== gaon hole -> REJECT
-waiting 0 being made 0 -> make 0
-made: []
+   gemini-3.8-flash key 7 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.8-flash key 5 TimeoutError
+   gemini-3.7-flash key 4 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.7-flash key 6 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.6-flash key 5 TimeoutError
+idea viral : The IO sets a subtle psychological trap by asking the candidate about their biggest life regret. The hook captures the officer leaning in after a relaxed conversation to spring the question. The candidate reveals five fatal mistakes: blaming external factors, claiming to have zero regrets, sharing o
+  try 1: line 2: title has 36 letters, at most 30; line 7: text may only have Devanagari letters and । , ! ? - : remove '...'; write numbers as words and short forms like आई-ओ, एस-एस-बी, पी-आई-क्यू; line 10: beat 'breathe@s' is not in the list; officer must speak at least 2 lines, together at least 60 letter
+  try 2: hook 8 useful 8 hindi 8 share 8; 0 remarks
+  key #2: HTTP 429 {
+   n score -0.087 chars/s 15.2 | ; c score -0.058 chars/s 18.7 | ; i score -0.107 chars/s 18.6 | ; regret seconds 71.1;  
+   gemini-3.5-flash key 6 TimeoutError
+   heard n: 0.98 []
+   heard c: 0.99 []
+   gemini-3.8-flash key 5 TimeoutError
+   gemini-3.7-flash key 6 TimeoutError
+   heard i: 0.99 []
+   regret 16 1008 0;     I:         -14.3 LUFS;     Peak:       -1.3 dBFS; music/voice dB -14.086433517478289; regret 10.48 [(9.866666666666667, 10.48, 'sad@m'), (9.4, 45.96, 'scratch@m'), (8.95, 18.54, 'proud@m'), (8.916666666666666, 29.05, 'worry@m'), (8.533333333333333, 39.28, 'sad@c')]; 
+   gemini-3.6-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.6-flash key 5 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+idea winner : Five mistakes candidates make when explaining their graduation gap in the SSB interview room.
+   gemini-3.5-flash-lite key 6 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.5-flash-lite key 4 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+  try 1: line 10: beat 'nervous@s' is not in the list; officer must speak at least 2 lines, together at least 60 letters
+  try 2: all text together is 1096 letters; it must be 820 to 970: cut about 176 letters, shorten the longest lines and keep everything else word for word; line 2: title has 33 letters, at most 30
+  try 3: hook 8 useful 6 hindi 9 share 7; 6 remarks
+  try 4: line 4: beat 'nervous@s' is not in the list
+  try 5: hook 6 useful 5 hindi 7 share 5; 6 remarks
+  try 6: hook 8 useful 9 hindi 8 share 7; 4 remarks
+  try 7: hook 8 useful 9 hindi 8 share 8; 4 remarks
+  try 8: hook 8 useful 9 hindi 8 share 7; 4 remarks
+idea fresh : Five mistakes candidates make while describing their parents profession and income. Hook: 'Why do you sound embarrassed about your father’s occupation?' Mistake 1: Undervaluing manual labor. Mistake 2: Giving vague income figures. Mistake 3: Showing dependency instead of gratitude. Mistake 4: Hiding
+  try 1: line 6: the first beat needs a camera (@); line 8: the first beat needs a camera (@); line 10: the first beat needs a camera (@); line 13: text may only have Devanagari letters and । , ! ? - : remove 'v'; write numbers as words and short forms like आई-ओ, एस-एस-बी, पी-आई-क्यू; officer must speak at l
+  try 2: all text together is 1042 letters; it must be 820 to 970: cut about 122 letters, shorten the longest lines and keep everything else word for word; line 10: beat 'i.calm@o' is not in the list
+  try 3: line 10: beat 'i.calm@i' is not in the list
+  try 4: line 10: the first beat needs a camera (@)
+  try 5: hook 7 useful 8 hindi 8 share 7; 4 remarks
+  try 6: all text together is 1060 letters; it must be 820 to 970: cut about 140 letters, shorten the longest lines and keep everything else word for word
+  try 7: officer must speak at least 2 lines, together at least 60 letters
+  try 8: hook 7 useful 8 hindi 7 share 6; 5 remarks
+idea winner : Five mistakes candidates make while explaining their sports achievements in PIQ. Hook: SSB Interview mein Sports ka sach kya hai? The five mistakes are: exaggerating your role in a team, failing to mention the level of competition, lying about participation dates, showing no depth in tactical knowle
+  try 1: line 5: the first beat needs a camera (@); line 10: the first beat needs a camera (@); line 13: the first beat needs a camera (@)
+  try 2: line 11: the first beat needs a camera (@); line 13: beat 'good@c@j' is not in the list
+  try 3: line 11: beat 'i.calm@c' is not in the list
+  try 4: line 11: the first beat needs a camera (@)
+  try 5: hook 8 useful 7 hindi 9 share 7; 7 remarks
+  try 6: hook 7 useful 6 hindi 7 share 6; 9 remarks
+  try 7: hook 7 useful 6 hindi 8 share 6; 5 remarks
+  try 8: hook 8 useful 6 hindi 9 share 7; 4 remarks
+idea viral : Five mistakes candidates make when explaining their career switch from corporate to Army; hook: 'Your resume shows a high salary, why quit now?' followed by five points like over-dramatizing sacrifices or lacking clarity on specific service benefits.
+  try 1: all text together is 1226 letters; it must be 820 to 970: cut about 306 letters, shorten the longest lines and keep everything else word for word; officer must speak at least 2 lines, together at least 60 letters; slug: one word, 3 to 14 small Latin letters
+  try 2: officer must speak at least 2 lines, together at least 60 letters
+  try 3: all text together is 1083 letters; it must be 820 to 970: cut about 163 letters, shorten the longest lines and keep everything else word for word
+  try 4: hook 7 useful 6 hindi 8 share 6; 6 remarks
+  try 5: all text together is 1035 letters; it must be 820 to 970: cut about 115 letters, shorten the longest lines and keep everything else word for word
+  try 6: hook 8 useful 8 hindi 7 share 7; 4 remarks
+  try 7: all text together is 1104 letters; it must be 820 to 970: cut about 184 letters, shorten the longest lines and keep everything else word for word; line 15: text may only have Devanagari letters and । , ! ? - : remove 'PIQ'; write numbers as words and short forms like आई-ओ, एस-एस-बी, पी-आई-क्यू
+  try 8: hook 8 useful 9 hindi 8 share 7; 4 remarks
+made: ['regret']
