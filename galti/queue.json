@@ -144,6 +144,10 @@
    "title": "5 galtiyan: padosi desh ka sawaal"
   },
   {
+   "name": "galti-rapid",
+   "title": "5 galtiyan: rapid fire questions"
+  },
+  {
    "name": "galti-planb",
    "title": "5 galtiyan: select nahi hue to"
   },
@@ -156,12 +160,20 @@
    "title": "PIQ form ki 5 galtiyan"
   },
   {
+   "name": "galti-khel",
+   "title": "5 galtiyan: khel ke sawaal"
+  },
+  {
    "name": "galti-ajeeb",
    "title": "5 galtiyan: achanak interview mein"
   },
   {
    "name": "galti-order",
    "title": "5 galtiyan: mushkil haalaat wale sawaal"
+  },
+  {
+   "name": "galti-naam",
+   "title": "5 galtiyan: naam aur sheher"
   },
   {
    "name": "galti-nahipata",
@@ -176,12 +188,20 @@
    "title": "5 galtiyan: dosti ya niyam"
   },
   {
+   "name": "galti-seva",
+   "title": "5 galtiyan: teeno sena"
+  },
+  {
    "name": "galti-aakhri",
    "title": "5 galtiyan: interview ka aakhri minute"
   },
   {
    "name": "galti-chalaak",
    "title": "5 galtiyan: chalaak sawaal"
+  },
+  {
+   "name": "galti-kitab",
+   "title": "5 galtiyan: reading hobby"
   },
   {
    "name": "galti-mess",
@@ -196,6 +216,10 @@
    "title": "5 galtiyan: leadership ka sawaal"
   },
   {
+   "name": "galti-train",
+   "title": "5 galtiyan: haalaat wale sawaal"
+  },
+  {
    "name": "galti-niji",
    "title": "5 galtiyan: niji sawaal"
   },
@@ -208,6 +232,10 @@
    "title": "PPDT ki 5 galtiyan"
   },
   {
+   "name": "galti-naksha",
+   "title": "5 galtiyan: India ka map"
+  },
+  {
    "name": "galti-yaar",
    "title": "5 galtiyan: dost kaise hain"
   },
@@ -216,12 +244,24 @@
    "title": "5 galtiyan: desh ki samasya"
   },
   {
+   "name": "galti-film",
+   "title": "5 galtiyan: favourite film"
+  },
+  {
    "name": "galti-nabbe",
    "title": "5 galtiyan: naya saal, nayi tayyari"
   },
   {
    "name": "galti-raat",
    "title": "5 galtiyan: interview se pehli raat"
+  },
+  {
+   "name": "galti-engineer",
+   "title": "5 galtiyan: job chhodkar Army"
+  },
+  {
+   "name": "galti-bhai",
+   "title": "5 galtiyan: parivaar ke sawaal"
   },
   {
    "name": "galti-wat",
@@ -248,6 +288,10 @@
    "title": "5 galtiyan: ghar par taiyari"
   },
   {
+   "name": "galti-pgt",
+   "title": "5 galtiyan: group task ground"
+  },
+  {
    "name": "galti-coaching",
    "title": "5 galtiyan: SSB ke jhooth"
   },
@@ -272,6 +316,10 @@
    "title": "5 galtiyan: girls body language"
   },
   {
+   "name": "galti-oir",
+   "title": "5 galtiyan: OIR test"
+  },
+  {
    "name": "galti-snake",
    "title": "5 galtiyan: group obstacle race"
   },
@@ -286,6 +334,10 @@
   {
    "name": "galti-conf2",
    "title": "5 galtiyan: conference mein"
+  },
+  {
+   "name": "galti-hgt",
+   "title": "5 galtiyan: commander bane to"
   },
   {
    "name": "galti-sd",
@@ -318,6 +370,10 @@
   {
    "name": "galti-obstacle",
    "title": "5 galtiyan: 3 minute 10 obstacles"
+  },
+  {
+   "name": "galti-taiyari",
+   "title": "5 galtiyan: ghar par tayyari"
   },
   {
    "name": "galti-gdpart2",
