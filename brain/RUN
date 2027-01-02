@@ -1,1 +1,1 @@
-study=yes make=1 deliver=no
+study=yes make=1 deliver=no force=yes calibrate=yes

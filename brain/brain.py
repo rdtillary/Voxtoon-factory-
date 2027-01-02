@@ -31,12 +31,14 @@ def models():
             _m.extend(f[:4] + l[:2]); print("models", _m); return _m
         except Exception as e: print("model list:", type(e).__name__, getattr(e, "code", ""))
     raise NoAI("no key works")
-def ai(parts, schema=None, temp=.9, t=240):
+def ai(parts, schema=None, temp=.9, t=110):
     parts = [{"text": p} if isinstance(p, str) else p for p in (parts if isinstance(parts, list) else [parts])]
-    body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": {"temperature": temp, "maxOutputTokens": 30000, **({"responseMimeType": "application/json", "responseSchema": schema} if schema else {})}}
+    body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": {"temperature": temp, "maxOutputTokens": 30000, **({"mediaResolution": "MEDIA_RESOLUTION_LOW"} if any("fileData" in p for p in parts) else {}), **({"responseMimeType": "application/json", "responseSchema": schema} if schema else {})}}
     err = ""; t0 = time.time()
     for m in models():
+        busy = 0
         for i, k in enumerate(KEYS):
+            if _dead.get(m, 0) > time.time(): break
             if time.time() - t0 > 480: raise NoAI("too slow: " + err)
             if _dead.get((m, i), 0) > time.time(): continue
             try:
@@ -46,7 +48,12 @@ def ai(parts, schema=None, temp=.9, t=240):
                 err = f"{m} key {i+1} HTTP {e.code}"; msg = e.read().decode("utf8", "ignore")[:300].replace("\n", " "); print("  ", err, msg[:160])
                 if e.code == 400 and "API key" not in msg: break      # this model does not take the request: next model
                 _dead[(m, i)] = time.time() + (90 if e.code == 429 else 600 if e.code in (400, 403) else 20)
-            except Exception as e: err = f"{m} key {i+1} {type(e).__name__}"; print("  ", err)
+                if e.code >= 500:
+                    busy += 1
+                    if busy > 1: _dead[m] = time.time() + 600          # the whole model is overloaded, not the key
+            except Exception as e:
+                err = f"{m} key {i+1} {type(e).__name__}"; print("  ", err); busy += 1
+                if busy > 1 or "imeout" in err: _dead[m] = time.time() + 600
     raise NoAI(err or "all keys are resting")
 S = lambda **k: {"type": "OBJECT", "properties": k, "required": list(k)}
 s_, i_, b_ = {"type": "STRING"}, {"type": "INTEGER"}, {"type": "BOOLEAN"}
