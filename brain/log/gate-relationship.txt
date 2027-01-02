@@ -1,0 +1,16 @@
+models ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite-preview']
+   gemini-3.8-flash key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.8-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.7-flash key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+   gemini-3.7-flash key 2 TimeoutError
+   gemini-3.6-flash key 1 TimeoutError
+   gemini-3.5-flash key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+   gemini-3.8-flash key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+   gemini-3.8-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.8-flash key 3 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.5-flash key 1 HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,
+   gemini-3.5-flash key 2 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.5-flash key 3 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+   gemini-3.5-flash-lite key 1 HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later
+  cover: {'best': 0, 'why': "Cover 0 shows the candidate with a clear, highly engaged face and strong expression, looking towards the side during the interview setting. There are no hands covering the face or the chest number 27, and the caption text at the bottom is complete, unobstructed, and easy to read. In contrast, Cover 1 has a weaker expression looking downwards, and Cover 2 has the candidate's arms blocking the view of the chest number."}
+{"ok": true, "problems": [], "cover": 0, "seconds": 67.3, "loudness": -14.3}
