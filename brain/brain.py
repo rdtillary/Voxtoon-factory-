@@ -34,9 +34,10 @@ def models():
 def ai(parts, schema=None, temp=.9, t=240):
     parts = [{"text": p} if isinstance(p, str) else p for p in (parts if isinstance(parts, list) else [parts])]
     body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": {"temperature": temp, "maxOutputTokens": 30000, **({"responseMimeType": "application/json", "responseSchema": schema} if schema else {})}}
-    err = ""
+    err = ""; t0 = time.time()
     for m in models():
         for i, k in enumerate(KEYS):
+            if time.time() - t0 > 480: raise NoAI("too slow: " + err)
             if _dead.get((m, i), 0) > time.time(): continue
             try:
                 r = get(f"{G}/{m}:generateContent", body, {"x-goog-api-key": k}, t); s = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"] if not p.get("thought"))
@@ -101,11 +102,13 @@ def study():
     old = load("viral.json", []); seen = {x["id"] for x in old}; L = viral(); by = {x["id"]: x for x in L}; n = 0
     for x in old:
         if x["id"] in by: x["views"] = by[x["id"]]["views"]; x["checked"] = now()
+    t0 = time.time()
     for x in [x for x in L if x["id"] not in seen][:int(os.environ.get("WATCH") or 12)]:
+        if time.time() - t0 > 900: print("enough watching for today"); break
         try: q = ai([{"fileData": {"fileUri": "https://www.youtube.com/watch?v=" + x["id"], "mimeType": "video/*"}}, "You study why short videos go viral for Indian candidates of the SSB (Services Selection Board) officer interview. Watch this Short. Write short English notes in your own words about HOW it works. Never quote its sentences, never name people or channels. topic = the question or theme in under 12 words; setting = where it plays; hook_kind = what the first 3 seconds do (question, mistake, shock, story, challenge, ...); hook_idea = that hook described in general words; structure = how it keeps people watching; why_it_works; usable_for_us = could a reel with two animated people in an interview room use this idea without copying it?"], NOTE, .3)
         except NoAI as e: print("watching stopped:", e); break
         except Exception as e: print("skip", type(e).__name__); continue
-        old.append(dict(id=x["id"], views=x["views"], day=x["day"], speed=x["speed"], checked=now(), **q)); n += 1; time.sleep(4)
+        old.append(dict(id=x["id"], views=x["views"], day=x["day"], speed=x["speed"], checked=now(), **q)); n += 1; save("viral.json", old); print("  watched", n, round(time.time() - t0), "s:", q["topic"]); time.sleep(4)
     old = sorted([x for x in old if days(x["checked"]) < 30], key=lambda x: -x["views"])[:80]; save("viral.json", old)
     R = results(); used = [s["topic"] for s in load("state.json", {"reels": {}})["reels"].values() if s.get("topic")]
     fmt = lambda x: {k: x[k] for k in ("title", "group", "type", "views", "skip", "save", "watch", "score", "tags")}

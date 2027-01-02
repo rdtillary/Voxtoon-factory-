@@ -55,6 +55,7 @@ jobs:
       - name: Study
         if: steps.r.outputs.study == 'yes' || (steps.r.outputs.study == 'auto' && steps.r.outputs.stale == 'yes')
         continue-on-error: true
+        timeout-minutes: 30
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
