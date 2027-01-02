@@ -5,12 +5,12 @@ E=[b for a,b in ORDER_EXAM];O=['afcat-dates','pro-pehla-interview'];a=ORDER_PRO[
 while a or b:
     if b:O.append(b.pop(0))
     if a:O.append(a.pop(0))
-CN=json.load(open('/tmp/w/clips.json'));F='/tmp/w/jukkgn/galti/engine/f/'
+CN=json.load(open('/tmp/w/clips.json'));F='/tmp/k/web/clips/'
 def ok(n):
     d=f'/tmp/w/me/voice_jobs/{n}/take1/'
     if not all(os.path.exists(f'{d}L{k+1:02d}.wav') for k in range(len(who(lines(n))))):return False
     C={s['o'].get('c') if s['k']=='clip' else s['o'].get('clip') for s in P[n]['scenes']}-{None}
-    return all(os.path.exists(f'{F}{CN.index(c)*108+k:05d}.jpg') for c in C for k in range(107))
+    return all(os.path.exists(f'{F}{c}/{k:03d}.jpg') for c in C for k in range(107))
 todo=[n for n in O if not os.path.exists(f'/tmp/k/out/{n}.mp4')]
 while todo:
     subprocess.run('cd /tmp/w/me && timeout 40 git pull -q --rebase',shell=True,capture_output=True)

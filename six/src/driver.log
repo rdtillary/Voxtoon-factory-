@@ -31,3 +31,58 @@ cds-unit 32.6 s
 cds-unit mix ok
 -rw-r--r-- 1 root root 7277773 Jan  2 08:44 ../out/cds-unit.mp4
  
+nda1-notice nda1-notice n score -0.139 chars/s 19.2
+nda1-notice 31.4 s
+nda1-notice mix ok
+-rw-r--r-- 1 root root 7298203 Jan  2 08:45 ../out/nda1-notice.mp4
+ 
+afcat-saman afcat-saman n score -0.09 chars/s 18.2
+afcat-saman 29.8 s
+afcat-saman mix ok
+-rw-r--r-- 1 root root 6322601 Jan  2 08:47 ../out/afcat-saman.mp4
+ 
+nda2-dates nda2-dates n score -0.099 chars/s 18.9
+nda2-dates 26.2 s
+nda2-dates mix ok
+-rw-r--r-- 1 root root 5614225 Jan  2 08:50 ../out/nda2-dates.mp4
+ 
+pro-screening pro-screening n score -0.131 chars/s 18.6
+  CHECK line 13 link *DM* mein bhej dunga. 27.8 c/s thin 0.20
+pro-screening 28.7 s
+pro-screening mix ok
+-rw-r--r-- 1 root root 10417848 Jan  2 08:51 ../out/pro-screening.mp4
+ 
+afcat-negative afcat-negative n score -0.166 chars/s 18.7
+afcat-negative 27.1 s
+afcat-negative mix ok
+ node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Error: no clip ex_w,18
+    at draw (http://localhost:40955/kinds.js:40:308)
+    at async eval (eval at evaluate (:311:30), <anonymous>:1:16)
+    at async <anonymous>:337:30
+    at grab (/tmp/k/web/render.cjs:6:23)
+    at /tmp/k/web/render.cjs:11:49
+    at async /tmp/k/web/render.cjs:10:1 {
+  log: []
+}
+
+Node.js v22.24.0
+[mjpeg @ 0x55bf164386c0] overread 8
+
+afcat-chapters afcat-chapters n score -0.147 chars/s 19.4
+  CHECK line 10 phir *English*, 28.6 c/s thin 0.00
+  CHECK line 16 link *DM* mein. 27.8 c/s thin 0.00
+afcat-chapters 32.1 s
+afcat-chapters mix ok
+-rw-r--r-- 1 root root 7705475 Jan  2 08:54 ../out/afcat-chapters.mp4
+ 
+cds-gk cds-gk n score -0.107 chars/s 19.1
+  CHECK line 1 CDS ka GK, *samundar* lagta hai na? 17.0 c/s thin 0.43
+  CHECK line 12 phir *history*. 27.1 c/s thin 0.00
+cds-gk 30.1 s
+cds-gk mix ok
+-rw-r--r-- 1 root root 7615849 Jan  2 08:57 ../out/cds-gk.mp4
+ 

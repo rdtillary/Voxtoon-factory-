@@ -1,0 +1,10 @@
+afcat-dates n score -0.117 chars/s 20.0
+  CHECK line 14 Comment karo *PRO*, 27.6 c/s thin 0.00
+  CHECK line 15 link *DM* mein. 31.2 c/s thin 0.00
+afcat-dates 30.1 s
+afcat-dates mix ok
+-rw-r--r-- 1 root root 7147291 Jan  2 08:54 ../out/afcat-dates.mp4
+nda1-notice n score -0.139 chars/s 19.2
+nda1-notice 31.4 s
+nda1-notice mix ok
+-rw-r--r-- 1 root root 7280638 Jan  2 08:57 ../out/nda1-notice.mp4
