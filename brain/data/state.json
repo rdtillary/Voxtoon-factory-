@@ -22,7 +22,7 @@
    }
   },
   "regret": {
-   "status": "ready",
+   "status": "delivered",
    "day": "2027-01-02T10:34:54+00:00",
    "topic": "Answering the biggest regret question in SSB interview",
    "title": "5 galtiyan: sabse bada afsoos",
@@ -40,7 +40,8 @@
     "useful": 8,
     "natural_hindi": 8,
     "would_share": 8
-   }
+   },
+   "handed": "2027-01-02T10:57:55+00:00"
   }
  }
 }
