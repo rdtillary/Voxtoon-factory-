@@ -43,7 +43,7 @@ jobs:
         env: {IN: "${{ inputs.run }}"}
         run: |
           s="${IN:-study=auto make=2 deliver=yes}"; [ "$GITHUB_EVENT_NAME" = push ] && s=$(cat brain/RUN)
-          echo "asked: $s"; for x in $s; do case $x in study=*|make=*|deliver=*|force=*|watch=*) echo "$x" | tr -cd 'a-z0-9=\n' >> "$GITHUB_OUTPUT";; esac; done
+          echo "asked: $s"; for x in $s; do case $x in study=*|make=*|deliver=*|force=*|calibrate=*|watch=*) echo "$x" | tr -cd 'a-z0-9=\n' >> "$GITHUB_OUTPUT";; esac; done
           stale=$(python3 -c "import json,datetime as d;p='brain/data/playbook.json'
           try: print('yes' if (d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(json.load(open(p))['updated'])).days>=6 else 'no')
           except Exception: print('yes')"); echo "stale=$stale" >> "$GITHUB_OUTPUT"
@@ -60,6 +60,11 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           WATCH: ${{ steps.r.outputs.watch }}
         run: set -o pipefail; python3 -u brain/brain.py study 2>&1 | tee -a /tmp/log.txt
+      - name: Test the eye
+        if: steps.r.outputs.calibrate == 'yes'
+        env:
+          GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
+        run: set -o pipefail; python3 -u brain/brain.py calibrate 2>&1 | tee -a /tmp/log.txt; rm -rf brain/out
       - name: Write, voice and plan
         id: m
         env:

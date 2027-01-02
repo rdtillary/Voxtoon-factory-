@@ -173,6 +173,8 @@ def lint(s, ok):
         if len(t) < 2 or sum(map(len, t)) < 55: E.append(f"{'officer' if w == 'i' else 'candidate'} must speak at least 2 lines, together at least 60 letters")
     for k, n in (("cover_top", 26), ("cover_big", 16), ("post", 60), ("cap", 110)):
         if not s[k].strip() or len(s[k]) > n or re.search(r"[|\n]", s[k]): E.append(f"{k}: 1 to {n} letters, no | ")
+    # rd, 2 Jan 2027: the only comment keywords are PRO and SSB. The fixed ending and the caption already say "comment SSB", so a script may not ask for any keyword itself.
+    if re.search(r"कमेंट कर|कॉमेंट कर|टाइप कर|लिंक|फ़?फ़ॉलो|फॉलो|सब्सक्राइब|डी-एम", " ".join(l["text"] + l["title"] for l in L)) or re.search(r"comment|link|\bdm\b|follow", " ".join([s["cap"], s["post"]] + s["mistakes"]), re.I): E.append("no call to comment a keyword, no link, DM or follow: the ending with the keyword SSB is added later. The last line may ask a question to answer, without a keyword")
     if any("|" in m or "\n" in m or len(m) > 50 for m in s["mistakes"]): E.append("mistakes: at most 45 letters each, no |")
     if not re.fullmatch(r"[a-z]{3,14}", s["slug"]): E.append("slug: one word, 3 to 14 small Latin letters")
     return E
@@ -321,7 +323,8 @@ def gate(name, mp4, strict=True):
         if q: E.append(f"{k} {q[:3]}")
     I = re.findall(r"I:\s+(-?[\d.]+) LUFS", o); I = float(I[-1]) if I else -99
     if not -16.5 < I < -12: E.append(f"loudness {I}")
-    S_ = json.load(open(f"{d}/{name}.tl.json"))["S"]; cut = [s for s in S_ if s[1] - s[0] > .5]; step = max(1, len(cut) / 20); ts = [round(c[0] + (c[1] - c[0]) * .55, 2) for c in (cut[int(i * step)] for i in range(min(20, len(cut))))] + [round(T - 4, 2), round(T - 1.5, 2)]
+    if E and os.environ.get("DRY"): return print(json.dumps(E)) or dict(ok=False)
+    S_ = json.load(open(f"{d}/{name}.tl.json"))["S"] if os.path.exists(f"{d}/{name}.tl.json") else [[x * T / 21, (x + 1) * T / 21] for x in range(20)]; cut = [s for s in S_ if s[1] - s[0] > .5]; step = max(1, len(cut) / 20); ts = [round(c[0] + (c[1] - c[0]) * .55, 2) for c in (cut[int(i * step)] for i in range(min(20, len(cut))))] + [round(T - 4, 2), round(T - 1.5, 2)]
     parts = [EYE]
     for i, t in enumerate(ts):
         f = f"{w}/{i}.jpg"; sh(f"ffmpeg -v error -y -ss {t} -i '{mp4}' -frames:v 1 -vf scale=540:-2 -q:v 4 {f}"); parts += [f"PICTURE {i+1}", {"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(open(f, "rb").read()).decode()}}]
@@ -345,11 +348,21 @@ def deliver(name, url, cover, size):
     if any(r.get("fileName") == fn for r in reels()): return print("already in TR Pilot")
     r = get(TR + "/api/reels", dict(title=st["title"], videoUrl=url, fileName=fn, fileSizeBytes=size, destination="trial", caption=open(f"{B}/out/{name}/caption.txt", encoding="utf8").read().strip(), type="test", source="brain", tags=st["tags"], coverUrl=cover), t=280)
     print("TR Pilot:", json.dumps(r)[:300])
+def calibrate():
+    """Is the eye any good? Reels that were watched and posted must pass, the same reel with planted faults must not."""
+    U = "https://raw.githubusercontent.com/rdtillary/voxtoon-factory-/claude/project-thread-jukkgn/galti/"; os.makedirs("/tmp/cal", exist_ok=True)
+    bad = {"upside": "crop=800:700:140:500,hflip,vflip[q];[0:v][q]overlay=140:500:enable='between(t,12,26)'", "textcut": "crop=1080:500:0:1150[q];[0:v][q]overlay=420:1250:enable='between(t,10,30)'", "hole": "crop=420:420:40:60[q];[0:v][q]overlay=330:640:enable='between(t,15,32)'"}
+    for n, kind in (("stress", ""), ("nabbe", ""), ("gaon", ""), ("ladki", ""), ("stress", "upside"), ("nabbe", "textcut"), ("gaon", "hole")):
+        d = f"{B}/out/{n}"; os.makedirs(d, exist_ok=True); f = f"/tmp/cal/{n}.mp4"
+        if not os.path.exists(f): urllib.request.urlretrieve(U + f"reels/galti-{n}.mp4", f); urllib.request.urlretrieve(U + f"reels/galti-{n}.jpg", d + "/cover0.jpg"); urllib.request.urlretrieve(U + f"jobs/{n}/{n}.vo.json", f"{d}/{n}.vo.json")
+        if kind: g = f"/tmp/cal/{n}-{kind}.mp4"; sh(f"ffmpeg -v error -y -i {f} -filter_complex \"[0:v]{bad[kind]}\" -c:a copy -preset ultrafast -crf 20 {g}"); f = g
+        print("=====", n, kind or "good", "->", "PASS" if gate(n, f)["ok"] else "REJECT")
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "study": study()
     elif a[0] == "make": make(int(a[1]) if len(a) > 1 else 2)
     elif a[0] == "gate": sys.exit(0 if gate(a[1], a[2])["ok"] else 3)
     elif a[0] == "deliver": deliver(a[1], a[2], a[3], int(a[4]))
+    elif a[0] == "calibrate": calibrate()
     elif a[0] == "note": note(a[1], **dict(x.split("=", 1) for x in a[2:]))
     elif a[0] == "results": print(json.dumps(results()[:int(a[1])], ensure_ascii=False, indent=0))
