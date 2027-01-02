@@ -17,12 +17,13 @@ jobs:
       - run: pip install -q pyyaml numpy
       - env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }},${{ secrets.GEMINI_API_KEYS_2 }},${{ secrets.GEMINI_API_KEYS_3 }}
-          TAKES: "2"
+          TAKES: "1"
+          SKIP_DONE: "1"
         run: |
           # take 1 of every reel first, so a quota stop still leaves one full set; every reel is saved as soon as it is voiced
           git config user.name "voxtoon-factory"; git config user.email "actions@users.noreply.github.com"
           save() { git add voice_jobs; git diff --cached --quiet && return 0; git commit -qm "Voice takes"; for i in 1 2 3; do git pull -q --rebase && git push -q && return 0; sleep 3; done; }
           jobs=$(git diff --name-only HEAD~1 HEAD -- voice_jobs | grep reel.yaml$)
           for t in $(seq 1 $TAKES); do for y in $jobs; do
-            d=$(dirname "$y"); python tools/build.py lines "$d" "/tmp/v"; python tools/gemini_tts.py /tmp/v/vo_lines.json "$d/take$t" --model "$(cat "$d/model.txt" 2>/dev/null || echo gemini-3.8-flash-tts)" || true; save
+            d=$(dirname "$y"); [ "$(ls $d/take$t/*.wav 2>/dev/null | wc -l)" -ge "$(grep -c '^- say' $y)" ] && continue; python tools/build.py lines "$d" "/tmp/v"; python tools/gemini_tts.py /tmp/v/vo_lines.json "$d/take$t" --model "$(cat "$d/model.txt" 2>/dev/null || echo gemini-3.8-flash-tts)" || true; save
           done; done
